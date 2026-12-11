@@ -1717,75 +1717,6 @@ main:focus {
   font-size: 0.9rem;
 }
 
-/* ------------------------------------------------------------------- hero */
-
-.hero {
-  display: grid;
-  grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
-  gap: clamp(2rem, 5vw, 5rem);
-  align-items: center;
-  min-height: min(82vh, 52rem);
-}
-
-.hero-copy {
-  display: grid;
-  gap: 1.5rem;
-  justify-items: start;
-}
-
-.hero-actions {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.7rem;
-}
-
-.seal {
-  display: grid;
-  gap: 1.2rem;
-}
-
-.seal-stage {
-  aspect-ratio: 1;
-  width: min(100%, 34rem);
-  margin: 0 auto;
-  cursor: crosshair;
-}
-
-.seal-ledger {
-  display: grid;
-  gap: 0.9rem;
-  padding: 1.2rem 1.3rem 1.3rem;
-  background: var(--sheet);
-  border: 1px solid var(--rule);
-  border-radius: var(--radius);
-  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.6) inset;
-}
-
-.seal-title {
-  font-family: var(--display);
-  font-size: 1.35rem;
-  font-weight: 500;
-  display: flex;
-  align-items: center;
-  gap: 0.7rem;
-  flex-wrap: wrap;
-}
-
-.seal-meta,
-.seal-caption,
-.seal-note {
-  font-size: 0.88rem;
-  color: var(--ink-3);
-}
-
-.seal-foot {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 0.7rem;
-}
-
 .swatch {
   display: inline-block;
   width: 0.62rem;
@@ -1849,76 +1780,6 @@ main:focus {
   font-weight: 400;
   font-size: 0.8rem;
   color: var(--ink-3);
-}
-
-/* ---------------------------------------------------------------- docket */
-
-.docket {
-  border-top: 1px solid var(--rule-strong);
-}
-
-.docket-row {
-  display: grid;
-  grid-template-columns: minmax(0, 2.2fr) auto auto minmax(8rem, auto) minmax(11rem, auto);
-  grid-template-areas:
-    "link stamp date audit verdict"
-    "link run run run run";
-  gap: 0.4rem 1.4rem;
-  align-items: baseline;
-  padding: 1.2rem 0.2rem;
-  border-bottom: 1px solid var(--rule);
-}
-
-.docket-link {
-  grid-area: link;
-  display: grid;
-  gap: 0.15rem;
-  text-decoration: none;
-  color: var(--ink);
-}
-
-.docket-jip {
-  font-family: var(--display);
-  font-size: 1.6rem;
-  font-weight: 600;
-  line-height: 1.1;
-}
-
-.docket-title {
-  color: var(--ink-2);
-}
-
-@media (hover: hover) and (pointer: fine) {
-  .docket-link:hover .docket-title {
-    color: var(--ink);
-    text-decoration: underline;
-    text-underline-offset: 0.2em;
-  }
-}
-
-.docket-stamp {
-  grid-area: stamp;
-}
-
-.docket-date {
-  grid-area: date;
-  color: var(--ink-3);
-  font-size: 0.9rem;
-}
-
-.docket-audit {
-  grid-area: audit;
-  font-size: 0.9rem;
-}
-
-.docket-verdict {
-  grid-area: verdict;
-}
-
-.docket-run {
-  grid-area: run;
-  font-size: 0.9rem;
-  justify-self: start;
 }
 
 /* --------------------------------------------------------- investigations */
@@ -3317,8 +3178,7 @@ blockquote.struck {
   border-radius: var(--radius);
 }
 
-.receipt-card .cite,
-.seal-foot .cite {
+.receipt-card .cite {
   justify-self: start;
 }
 
@@ -4442,14 +4302,6 @@ blockquote.struck {
 /* ------------------------------------------------------------ responsive */
 
 @media (max-width: 1080px) {
-  .hero {
-    grid-template-columns: 1fr;
-    min-height: 0;
-  }
-  .seal {
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-    align-items: center;
-  }
   .inv-layout {
     grid-template-columns: minmax(0, 1fr);
   }
@@ -4524,20 +4376,6 @@ blockquote.struck {
   .nav a,
   .nav span {
     padding: 0.42rem 0.8rem;
-  }
-  .seal {
-    grid-template-columns: 1fr;
-  }
-  .docket-row {
-    grid-template-columns: 1fr auto;
-    grid-template-areas:
-      "link link"
-      "stamp verdict"
-      "date audit"
-      "run run";
-  }
-  .docket-audit {
-    justify-self: end;
   }
   .lattice {
     height: 24rem;
