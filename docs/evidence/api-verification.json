@@ -1,0 +1,180 @@
+{
+  "generated_at": "2026-12-11T12:21:02+00:00",
+  "read_only": true,
+  "results": [
+    {
+      "check": "openai.primary_model",
+      "ok": true,
+      "latency_ms": 2343,
+      "detail": {
+        "model": "gpt-6.2-sol",
+        "listed": "gpt-6.2-sol",
+        "responses_api": 200,
+        "status": "completed",
+        "output_text": "OK",
+        "usage": 18
+      }
+    },
+    {
+      "check": "openai.verifier_model",
+      "ok": true,
+      "latency_ms": 3349,
+      "detail": {
+        "model": "gpt-6.2-astra",
+        "listed": "gpt-6.2-astra",
+        "responses_api": 200,
+        "status": "completed",
+        "output_text": "OK",
+        "usage": 18
+      }
+    },
+    {
+      "check": "openai.primary_structured_output",
+      "ok": true,
+      "latency_ms": 1959,
+      "detail": {
+        "model": "gpt-6.2-sol",
+        "structured_output": {
+          "ok": true
+        }
+      }
+    },
+    {
+      "check": "coingecko.key_plan",
+      "ok": true,
+      "latency_ms": 391,
+      "detail": {
+        "plan": "Other",
+        "rate_limit_request_per_minute": 500,
+        "monthly_call_credit": 500000
+      }
+    },
+    {
+      "check": "coingecko.simple_price",
+      "ok": true,
+      "latency_ms": 160,
+      "detail": {
+        "jito-governance-token": {
+          "usd": 0.151083,
+          "last_updated_at": 1796991626
+        },
+        "solana": {
+          "usd": 57.51,
+          "last_updated_at": 1796991647
+        },
+        "jito-staked-sol": {
+          "usd": 75.54,
+          "last_updated_at": 1796991639
+        },
+        "usd-coin": {
+          "usd": 0.999769,
+          "last_updated_at": 1796991647
+        }
+      }
+    },
+    {
+      "check": "coingecko.onchain_token_price",
+      "ok": true,
+      "latency_ms": 228,
+      "detail": {
+        "J1toso1uCk3RLmjorhTtrVwY9HJ7X8V9yYac6Y7kGCPn": "75.2290573432911719930996761488",
+        "jtojtomepa8beP8AuQc6eXt5FriJwfFMwQx2v2f9mCL": "0.151216947131576288529001112575976513889322752"
+      }
+    },
+    {
+      "check": "coingecko.historical_snapshot",
+      "ok": true,
+      "latency_ms": 312,
+      "detail": {
+        "date": "2024-08-20",
+        "jto_usd": 2.3650278703177867
+      }
+    },
+    {
+      "check": "coingecko.market_chart_range",
+      "ok": true,
+      "latency_ms": 197,
+      "detail": {
+        "points": 168,
+        "first": [
+          1723532400000,
+          2.458136010015345
+        ],
+        "last": [
+          1724133600000,
+          2.435091390662145
+        ]
+      }
+    },
+    {
+      "check": "helius.rpc_basic",
+      "ok": true,
+      "latency_ms": 232,
+      "detail": {
+        "health": "ok",
+        "slot": 480200314,
+        "jito_treasury_sol": 12245.570205814
+      }
+    },
+    {
+      "check": "helius.token_accounts",
+      "ok": true,
+      "latency_ms": 47,
+      "detail": {
+        "jto_accounts": [
+          "0",
+          "210150608.912257987"
+        ]
+      }
+    },
+    {
+      "check": "helius.das_get_asset",
+      "ok": true,
+      "latency_ms": 58,
+      "detail": {
+        "id": "J1toso1uCk3RLmjorhTtrVwY9HJ7X8V9yYac6Y7kGCPn",
+        "symbol": "JitoSOL"
+      }
+    },
+    {
+      "check": "helius.enhanced_transactions",
+      "ok": true,
+      "latency_ms": 305,
+      "detail": {
+        "latest_type": "TRANSFER",
+        "timestamp": 1796982271
+      }
+    },
+    {
+      "check": "jupiter.lite_quote",
+      "ok": true,
+      "latency_ms": 189,
+      "detail": {
+        "in_jto": 100000,
+        "out_usdc": 14628.034562,
+        "price_impact_pct": "0.0294045396852600556031385801",
+        "route_hops": 4,
+        "context_slot": 480200317
+      }
+    },
+    {
+      "check": "jupiter.lite_price_v3",
+      "ok": true,
+      "latency_ms": 63,
+      "detail": {
+        "J1toso1uCk3RLmjorhTtrVwY9HJ7X8V9yYac6Y7kGCPn": 75.59660243975397,
+        "So11111111111111111111111111111111111111112": 57.44732078861322,
+        "jtojtomepa8beP8AuQc6eXt5FriJwfFMwQx2v2f9mCL": 0.1506765785596003
+      }
+    },
+    {
+      "check": "jupiter.api_host_without_key",
+      "ok": true,
+      "latency_ms": 134,
+      "detail": {
+        "status": 200,
+        "note": "api.jup.ag without x-api-key"
+      }
+    }
+  ]
+}

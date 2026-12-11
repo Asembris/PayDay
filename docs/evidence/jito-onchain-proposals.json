@@ -1,0 +1,2283 @@
+{
+ "program": "jtogvBNH3WBSWDYD5FJfQP2ZxNTuf82zL8GkEhPeaJx",
+ "slot": 480200828,
+ "captured_at": "2026-12-11T12:22:52+00:00",
+ "proposal_count": 115,
+ "proposals": [
+  {
+   "proposal": "A8TE41Go9XHYkhShR4wBc8JJQGiDbYboTuQLhSjAKWTz",
+   "name": "Update Wallet Rules for “ConZj9CRwe8JLgEr7s7LgJb9Ge8Cxt27P9tEBMoG6dg8”",
+   "state": "Completed",
+   "option_weights_jto": {
+    "Approve": 0
+   },
+   "deny_weight_jto": 0,
+   "transactions": [
+    [
+     1,
+     1
+    ]
+   ],
+   "voting_at": "2023-11-27T21:28:40+00:00",
+   "voting_completed_at": "2023-11-27T23:25:51+00:00",
+   "executing_at": "2023-11-27T23:26:43+00:00",
+   "draft_at": "2023-11-27T21:28:39+00:00"
+  },
+  {
+   "proposal": "4vREDHEU1ZNtzg3KEFYfFwA3qF4z5DXdfiXWKFBug5MA",
+   "name": "Set total voting duration to 5 days",
+   "state": "Completed",
+   "option_weights_jto": {
+    "Approve": 0
+   },
+   "deny_weight_jto": 0,
+   "transactions": [
+    [
+     1,
+     1
+    ]
+   ],
+   "voting_at": "2023-11-29T20:13:10+00:00",
+   "voting_completed_at": "2023-11-29T20:20:39+00:00",
+   "executing_at": "2023-11-29T20:20:52+00:00",
+   "draft_at": "2023-11-29T20:13:10+00:00"
+  },
+  {
+   "proposal": "6mXHT3mrPaTW4i3ewdLJst1Zkq1vgd42WqmnHyiKruCV",
+   "name": "Set JitoSOL Stake Pool Manager to DAO",
+   "state": "Cancelled",
+   "option_weights_jto": {
+    "Approve": 0
+   },
+   "deny_weight_jto": 0,
+   "transactions": [
+    [
+     0,
+     1
+    ]
+   ],
+   "voting_at": "2023-12-04T20:29:41+00:00",
+   "voting_completed_at": null,
+   "executing_at": null,
+   "draft_at": "2023-12-04T20:29:40+00:00"
+  },
+  {
+   "proposal": "AGhUn9p5WvFPQCW19iUn992L85xzXhZq2uRkXkmYhcJG",
+   "name": "Set JitoSOL Stake Pool Manager to DAO",
+   "state": "Completed",
+   "option_weights_jto": {
+    "Approve": 0
+   },
+   "deny_weight_jto": 0,
+   "transactions": [
+    [
+     1,
+     1
+    ]
+   ],
+   "voting_at": "2023-12-04T20:30:48+00:00",
+   "voting_completed_at": "2023-12-04T20:52:47+00:00",
+   "executing_at": "2023-12-04T20:54:13+00:00",
+   "draft_at": "2023-12-04T20:30:47+00:00"
+  },
+  {
+   "proposal": "GJknW1SY9Whwbr9zoTYcK2GyN5bfK8oWQGB3D7hXuirG",
+   "name": "Upgrade mERKcfxMC5SqJn4Ld4BUris3WKZZ1ojjWJ3A3J5CKxv",
+   "state": "Completed",
+   "option_weights_jto": {
+    "Approve": 0
+   },
+   "deny_weight_jto": 0,
+   "transactions": [
+    [
+     1,
+     1
+    ]
+   ],
+   "voting_at": "2023-12-05T20:41:13+00:00",
+   "voting_completed_at": "2023-12-05T20:54:19+00:00",
+   "executing_at": "2023-12-05T20:54:59+00:00",
+   "draft_at": "2023-12-05T20:41:11+00:00"
+  },
+  {
+   "proposal": "9mcwaPsWHcqXhmzegpcM9CVsEEBgG1EJKMYJdUNuXBdY",
+   "name": "Set upgrade authority for governance program",
+   "state": "Completed",
+   "option_weights_jto": {
+    "Approve": 0
+   },
+   "deny_weight_jto": 0,
+   "transactions": [
+    [
+     1,
+     1
+    ]
+   ],
+   "voting_at": "2023-12-07T01:45:19+00:00",
+   "voting_completed_at": "2023-12-07T02:05:53+00:00",
+   "executing_at": "2023-12-07T02:12:50+00:00",
+   "draft_at": "2023-12-07T01:45:19+00:00"
+  },
+  {
+   "proposal": "3pEEyxhbraw4BLPKzzbMsTwGtZ5PJM56gS9JfTAHYrr7",
+   "name": "Freeze upgrade authority for Distributor",
+   "state": "Completed",
+   "option_weights_jto": {
+    "Approve": 0
+   },
+   "deny_weight_jto": 0,
+   "transactions": [
+    [
+     1,
+     1
+    ]
+   ],
+   "voting_at": "2023-12-07T02:49:00+00:00",
+   "voting_completed_at": "2023-12-07T03:35:01+00:00",
+   "executing_at": "2023-12-07T03:37:36+00:00",
+   "draft_at": "2023-12-07T02:48:59+00:00"
+  },
+  {
+   "proposal": "BeB9mw6yp6R5pQ7kzHL63SJkYLAhXQRsh6nF7AwfWmBF",
+   "name": "Add council member BNg2J…bfhw2",
+   "state": "Cancelled",
+   "option_weights_jto": {
+    "Approve": 0
+   },
+   "deny_weight_jto": 0,
+   "transactions": [
+    [
+     0,
+     1
+    ]
+   ],
+   "voting_at": "2023-12-07T04:17:13+00:00",
+   "voting_completed_at": null,
+   "executing_at": null,
+   "draft_at": "2023-12-07T04:17:12+00:00"
+  },
+  {
+   "proposal": "HoDSbPtiQuq3zYQLxukZPdNULexnPQUzWZHVArn2BcnN",
+   "name": "Add council member C7eHx…cRxmC",
+   "state": "Cancelled",
+   "option_weights_jto": {
+    "Approve": 0
+   },
+   "deny_weight_jto": 0,
+   "transactions": [
+    [
+     0,
+     1
+    ]
+   ],
+   "voting_at": "2023-12-07T04:17:43+00:00",
+   "voting_completed_at": null,
+   "executing_at": null,
+   "draft_at": "2023-12-07T04:17:43+00:00"
+  },
+  {
+   "proposal": "Dya9PaoEhQYL3Rx4HaUfSJxpS8XNq3jseBSqpuiFPxDG",
+   "name": "Add council member BNg2J…bfhw2",
+   "state": "Completed",
+   "option_weights_jto": {
+    "Approve": 0
+   },
+   "deny_weight_jto": 0,
+   "transactions": [
+    [
+     1,
+     1
+    ]
+   ],
+   "voting_at": "2023-12-07T04:30:23+00:00",
+   "voting_completed_at": "2023-12-07T04:30:37+00:00",
+   "executing_at": "2023-12-07T04:33:54+00:00",
+   "draft_at": "2023-12-07T04:30:22+00:00"
+  },
+  {
+   "proposal": "8ZDih4hCaqz8Gw9J823HJQjUM9o9hWCM89Vd3WZKGWNL",
+   "name": "Add council member C7eHx…cRxmC",
+   "state": "Completed",
+   "option_weights_jto": {
+    "Approve": 0
+   },
+   "deny_weight_jto": 0,
+   "transactions": [
+    [
+     1,
+     1
+    ]
+   ],
+   "voting_at": "2023-12-07T04:31:23+00:00",
+   "voting_completed_at": "2023-12-07T04:31:37+00:00",
+   "executing_at": "2023-12-07T04:35:36+00:00",
+   "draft_at": "2023-12-07T04:31:18+00:00"
+  },
+  {
+   "proposal": "HaqNR6WWWTwQ5UYrjLm8hHmU7uVhN2pGepHxJWwYm5dW",
+   "name": "Remove council member 7eRbx…GzPZn",
+   "state": "Completed",
+   "option_weights_jto": {
+    "Approve": 0
+   },
+   "deny_weight_jto": 0,
+   "transactions": [
+    [
+     1,
+     1
+    ]
+   ],
+   "voting_at": "2023-12-07T14:07:32+00:00",
+   "voting_completed_at": "2023-12-07T14:08:28+00:00",
+   "executing_at": "2023-12-07T14:09:15+00:00",
+   "draft_at": "2023-12-07T14:07:30+00:00"
+  },
+  {
+   "proposal": "8mj1BUsGG875rQC9Eh3ndA7s6U3YFjE2eAZadwFhp63m",
+   "name": "Seed month 1 Liquidity Mining budget",
+   "state": "Completed",
+   "option_weights_jto": {
+    "Approve": 0
+   },
+   "deny_weight_jto": 0,
+   "transactions": [
+    [
+     1,
+     1
+    ]
+   ],
+   "voting_at": "2023-12-07T14:15:12+00:00",
+   "voting_completed_at": "2023-12-07T14:18:27+00:00",
+   "executing_at": "2023-12-07T14:18:56+00:00",
+   "draft_at": "2023-12-07T14:15:10+00:00"
+  },
+  {
+   "proposal": "4T4t5x3XQSBFTbxUpkLoKVZ1zREQamw6bQHVP2aPbxSa",
+   "name": "Add council member GHDZt…n64rY",
+   "state": "Completed",
+   "option_weights_jto": {
+    "Approve": 0
+   },
+   "deny_weight_jto": 0,
+   "transactions": [
+    [
+     1,
+     1
+    ]
+   ],
+   "voting_at": "2023-12-07T15:10:25+00:00",
+   "voting_completed_at": "2023-12-07T15:15:16+00:00",
+   "executing_at": "2023-12-07T16:03:47+00:00",
+   "draft_at": "2023-12-07T15:10:23+00:00"
+  },
+  {
+   "proposal": "CHPXxNg6CoW1GaU9J1AZPqg2DEa8LCcg4hLkzHLD2K4D",
+   "name": "Add council member ZsGax…7s3cA",
+   "state": "Completed",
+   "option_weights_jto": {
+    "Approve": 0
+   },
+   "deny_weight_jto": 0,
+   "transactions": [
+    [
+     1,
+     1
+    ]
+   ],
+   "voting_at": "2023-12-07T15:11:42+00:00",
+   "voting_completed_at": "2023-12-07T15:16:40+00:00",
+   "executing_at": "2023-12-07T15:29:17+00:00",
+   "draft_at": "2023-12-07T15:11:40+00:00"
+  },
+  {
+   "proposal": "9gswaeH6G6hEeXmn6ztckxrYw2iC5Y9kaVZtYxZAgLxw",
+   "name": "Update Wallet Rules for “ConZj9CRwe8JLgEr7s7LgJb9Ge8Cxt27P9tEBMoG6dg8”",
+   "state": "Completed",
+   "option_weights_jto": {
+    "Approve": 0
+   },
+   "deny_weight_jto": 0,
+   "transactions": [
+    [
+     1,
+     1
+    ]
+   ],
+   "voting_at": "2023-12-07T15:18:15+00:00",
+   "voting_completed_at": "2023-12-07T15:20:39+00:00",
+   "executing_at": "2023-12-07T15:21:09+00:00",
+   "draft_at": "2023-12-07T15:18:11+00:00"
+  },
+  {
+   "proposal": "EkdDM2DqXZGGBdYEWMKnDf5n7jNirVAB4nVV2t7QY9Uh",
+   "name": "Remove council member GHDZt…n64rY",
+   "state": "Completed",
+   "option_weights_jto": {
+    "Approve": 0
+   },
+   "deny_weight_jto": 0,
+   "transactions": [
+    [
+     1,
+     1
+    ]
+   ],
+   "voting_at": "2023-12-08T16:54:20+00:00",
+   "voting_completed_at": "2023-12-09T01:34:36+00:00",
+   "executing_at": "2023-12-09T01:36:01+00:00",
+   "draft_at": "2023-12-08T16:54:18+00:00"
+  },
+  {
+   "proposal": "7wKX7CztSDgiRkCRnuiAKaLqJ7SvpLVCEpkXApHi12s",
+   "name": "Add council member EgTHr…DvndT",
+   "state": "Completed",
+   "option_weights_jto": {
+    "Approve": 0
+   },
+   "deny_weight_jto": 0,
+   "transactions": [
+    [
+     1,
+     1
+    ]
+   ],
+   "voting_at": "2023-12-08T16:55:32+00:00",
+   "voting_completed_at": "2023-12-09T01:34:59+00:00",
+   "executing_at": "2023-12-09T01:39:33+00:00",
+   "draft_at": "2023-12-08T16:55:28+00:00"
+  },
+  {
+   "proposal": "HFjEmkR4NZQ57yED12fKQw2st4t6adcbsn4NqRom2Tdm",
+   "name": "Add council member EuCpc…C1GVQ",
+   "state": "Completed",
+   "option_weights_jto": {
+    "Approve": 0
+   },
+   "deny_weight_jto": 0,
+   "transactions": [
+    [
+     1,
+     1
+    ]
+   ],
+   "voting_at": "2023-12-11T14:58:24+00:00",
+   "voting_completed_at": "2023-12-12T03:08:33+00:00",
+   "executing_at": "2023-12-12T05:40:38+00:00",
+   "draft_at": "2023-12-11T14:58:23+00:00"
+  },
+  {
+   "proposal": "4JCVfS5C1Au3bghcPy4sV5nJFM4C2mmmygyGvRfT85Q3",
+   "name": "Add council member SEcuR…Xw5UJ",
+   "state": "Completed",
+   "option_weights_jto": {
+    "Approve": 0
+   },
+   "deny_weight_jto": 0,
+   "transactions": [
+    [
+     1,
+     1
+    ]
+   ],
+   "voting_at": "2023-12-11T14:59:18+00:00",
+   "voting_completed_at": "2023-12-12T03:07:03+00:00",
+   "executing_at": "2023-12-12T03:17:00+00:00",
+   "draft_at": "2023-12-11T14:59:15+00:00"
+  },
+  {
+   "proposal": "UsDTHjRE2eEQzwLyTp1VDjypnd67h4kKp1ZMFP1omDQ",
+   "name": "Add council member BhQKx…Mihtd",
+   "state": "Completed",
+   "option_weights_jto": {
+    "Approve": 0
+   },
+   "deny_weight_jto": 0,
+   "transactions": [
+    [
+     1,
+     1
+    ]
+   ],
+   "voting_at": "2024-01-08T21:27:12+00:00",
+   "voting_completed_at": "2024-01-09T18:12:01+00:00",
+   "executing_at": "2024-01-10T15:10:34+00:00",
+   "draft_at": "2024-01-08T21:27:05+00:00"
+  },
+  {
+   "proposal": "2RqqVgFXmTL5kLpjXjYcwefiVhXrpYTFfSd5x4hR9oH5",
+   "name": "Add council member Hda8g…q8Lg9",
+   "state": "Completed",
+   "option_weights_jto": {
+    "Approve": 0
+   },
+   "deny_weight_jto": 0,
+   "transactions": [
+    [
+     1,
+     1
+    ]
+   ],
+   "voting_at": "2024-01-08T21:27:52+00:00",
+   "voting_completed_at": "2024-01-09T08:16:15+00:00",
+   "executing_at": "2024-01-09T18:35:47+00:00",
+   "draft_at": "2024-01-08T21:27:50+00:00"
+  },
+  {
+   "proposal": "AkfHKPuTzTRRCmd4hQondcNsHUFGSivKDmPnAmcjSpo2",
+   "name": "Remove council members",
+   "state": "Completed",
+   "option_weights_jto": {
+    "Approve": 0
+   },
+   "deny_weight_jto": 0,
+   "transactions": [
+    [
+     4,
+     4
+    ]
+   ],
+   "voting_at": "2024-01-08T21:31:22+00:00",
+   "voting_completed_at": "2024-01-09T00:36:49+00:00",
+   "executing_at": "2024-01-10T19:25:42+00:00",
+   "draft_at": "2024-01-08T21:31:16+00:00"
+  },
+  {
+   "proposal": "Bw5sznUB8ie2JrLVc7XLFo638YAjN8UyiNwGS4hC1gbp",
+   "name": "Add council member 7jZEt…vmQ4c",
+   "state": "Completed",
+   "option_weights_jto": {
+    "Approve": 0
+   },
+   "deny_weight_jto": 0,
+   "transactions": [
+    [
+     1,
+     1
+    ]
+   ],
+   "voting_at": "2024-01-10T00:58:00+00:00",
+   "voting_completed_at": "2024-01-10T21:28:53+00:00",
+   "executing_at": "2024-01-11T01:19:03+00:00",
+   "draft_at": "2024-01-10T00:57:57+00:00"
+  },
+  {
+   "proposal": "7QBGUo866eNRiKJREkkKGs7hNcSNT3B9ov6wrVSmz4qk",
+   "name": "Modifying JTO Quorum & Delegating 12 Million Token Voting Power",
+   "state": "Completed",
+   "option_weights_jto": {
+    "Yes": 103828,
+    "No": 0
+   },
+   "deny_weight_jto": 0,
+   "transactions": [
+    [
+     0,
+     0
+    ],
+    [
+     0,
+     0
+    ]
+   ],
+   "voting_at": "2024-02-06T17:56:47+00:00",
+   "voting_completed_at": "2024-02-11T17:56:47+00:00",
+   "executing_at": null,
+   "draft_at": "2024-02-06T17:54:51+00:00"
+  },
+  {
+   "proposal": "HHL2fyRBEbFUpYubkNh6t6E7kVjop4nYX4YgE9rDrUjV",
+   "name": "Reduce Quorum from 30M to 10M JTO",
+   "state": "Completed",
+   "option_weights_jto": {
+    "Approve": 0
+   },
+   "deny_weight_jto": 0,
+   "transactions": [
+    [
+     1,
+     1
+    ]
+   ],
+   "voting_at": "2024-02-15T22:36:50+00:00",
+   "voting_completed_at": "2024-02-16T14:54:24+00:00",
+   "executing_at": "2024-02-16T15:01:39+00:00",
+   "draft_at": "2024-02-15T22:36:49+00:00"
+  },
+  {
+   "proposal": "F6m5M8BBk3iy8FtRmcWtTfaEd9Cdgi5pkj3JoHjCFQh1",
+   "name": "JIP 1: Expanding Validator Set; Protocol Development",
+   "state": "Completed",
+   "option_weights_jto": {
+    "Yes": 10166190,
+    "No": 0
+   },
+   "deny_weight_jto": 0,
+   "transactions": [
+    [
+     0,
+     0
+    ],
+    [
+     0,
+     0
+    ]
+   ],
+   "voting_at": "2024-04-09T14:24:49+00:00",
+   "voting_completed_at": "2024-04-14T14:24:49+00:00",
+   "executing_at": null,
+   "draft_at": "2024-04-09T08:36:05+00:00"
+  },
+  {
+   "proposal": "6rabtBcajTnVfnoxMvwK3fV7n6aCxf6B3ZuEnLsj2511",
+   "name": "JIP-2: Incentive Budget and Framework for Strategic Growth",
+   "state": "Completed",
+   "option_weights_jto": {
+    "Approve": 12036434
+   },
+   "deny_weight_jto": 51,
+   "transactions": [
+    [
+     1,
+     1
+    ]
+   ],
+   "voting_at": "2024-06-10T15:42:04+00:00",
+   "voting_completed_at": "2024-06-15T15:42:04+00:00",
+   "executing_at": "2024-06-15T16:19:56+00:00",
+   "draft_at": "2024-06-10T14:49:16+00:00"
+  },
+  {
+   "proposal": "CTaYLKaPw7gexrjp8gi2aDkG8QJuWzqz6LrySCJoRhyt",
+   "name": "JIP-3: Transfer of Jito Stake Pool management to StakeNet",
+   "state": "Completed",
+   "option_weights_jto": {
+    "Yes": 12070003,
+    "No": 0
+   },
+   "deny_weight_jto": 0,
+   "transactions": [
+    [
+     0,
+     0
+    ],
+    [
+     0,
+     0
+    ]
+   ],
+   "voting_at": "2024-07-01T14:35:26+00:00",
+   "voting_completed_at": "2024-07-06T14:35:26+00:00",
+   "executing_at": null,
+   "draft_at": "2024-07-01T14:24:28+00:00"
+  },
+  {
+   "proposal": "EPW3GgVHaXQXCc8qx6dGvCwuAbYHXbjchuUjWmxAQFNj",
+   "name": "JIP-4: Authorization to Blacklist Validators for Mempool Participation",
+   "state": "Completed",
+   "option_weights_jto": {
+    "Yes": 10606187,
+    "No": 35
+   },
+   "deny_weight_jto": 0,
+   "transactions": [
+    [
+     0,
+     0
+    ],
+    [
+     0,
+     0
+    ]
+   ],
+   "voting_at": "2024-07-22T17:56:25+00:00",
+   "voting_completed_at": "2024-07-27T17:56:25+00:00",
+   "executing_at": null,
+   "draft_at": "2024-07-22T14:22:32+00:00"
+  },
+  {
+   "proposal": "BZehbbAcVXbVny1H9PNbko4G2nNzFvAEoDYrJWMTobkD",
+   "name": "Update Wallet Rules for “AvPs1yXdaJ3ZxAYGuH58WkGFLUPteSzWtqNZogGzpgxo”",
+   "state": "Completed",
+   "option_weights_jto": {
+    "Approve": 0
+   },
+   "deny_weight_jto": 0,
+   "transactions": [
+    [
+     1,
+     1
+    ]
+   ],
+   "voting_at": "2024-08-14T16:17:47+00:00",
+   "voting_completed_at": "2024-08-14T16:18:02+00:00",
+   "executing_at": "2024-08-14T16:18:10+00:00",
+   "draft_at": "2024-08-14T16:17:45+00:00"
+  },
+  {
+   "proposal": "6wCAed5BGNy69eVomeZqLHBJgXzJZD4bHPFu4qrXprrz",
+   "name": "Give me money",
+   "state": "Completed",
+   "option_weights_jto": {
+    "Approve": 0
+   },
+   "deny_weight_jto": 0,
+   "transactions": [
+    [
+     1,
+     1
+    ]
+   ],
+   "voting_at": "2024-08-14T16:19:19+00:00",
+   "voting_completed_at": "2024-08-14T16:19:27+00:00",
+   "executing_at": "2024-08-14T16:19:33+00:00",
+   "draft_at": "2024-08-14T16:19:17+00:00"
+  },
+  {
+   "proposal": "AHnRL83SMbvTKURgr1yytELxSTEKbt8vqjwWtF7d92pH",
+   "name": "Give DAO money",
+   "state": "Completed",
+   "option_weights_jto": {
+    "Approve": 0
+   },
+   "deny_weight_jto": 0,
+   "transactions": [
+    [
+     1,
+     1
+    ]
+   ],
+   "voting_at": "2024-08-14T16:20:48+00:00",
+   "voting_completed_at": "2024-08-14T16:21:13+00:00",
+   "executing_at": "2024-08-14T16:21:18+00:00",
+   "draft_at": "2024-08-14T16:20:47+00:00"
+  },
+  {
+   "proposal": "AHZnwUTocdUrTMMKZpwjeX5poCogeYNcxALCq9BRbwkG",
+   "name": "Create metadata for 6DTA48TN9m7HPPM9yXQaWzHgknrsCMjz1dRikTT2uqs1",
+   "state": "Succeeded",
+   "option_weights_jto": {
+    "Approve": 0
+   },
+   "deny_weight_jto": 0,
+   "transactions": [
+    [
+     0,
+     1
+    ]
+   ],
+   "voting_at": "2024-08-14T16:32:23+00:00",
+   "voting_completed_at": "2024-08-14T16:32:29+00:00",
+   "executing_at": null,
+   "draft_at": "2024-08-14T16:32:22+00:00"
+  },
+  {
+   "proposal": "5uDAd1FyEVk1CT5NJJe2go2EfocLHvkSiyiaAs9x6a9",
+   "name": "Actually create metadata (this will work)",
+   "state": "Completed",
+   "option_weights_jto": {
+    "Approve": 0
+   },
+   "deny_weight_jto": 0,
+   "transactions": [
+    [
+     1,
+     1
+    ]
+   ],
+   "voting_at": "2024-08-14T18:28:18+00:00",
+   "voting_completed_at": "2024-08-14T18:28:26+00:00",
+   "executing_at": "2024-08-14T18:28:36+00:00",
+   "draft_at": "2024-08-14T18:28:15+00:00"
+  },
+  {
+   "proposal": "4EGs4zsLDYNSyDyKVTTBQN4gHbNvBFPLQEQ2mBMdmkG9",
+   "name": "JIP-5: Bug Bounty Program",
+   "state": "Completed",
+   "option_weights_jto": {
+    "Approve": 10640114
+   },
+   "deny_weight_jto": 752,
+   "transactions": [
+    [
+     1,
+     1
+    ]
+   ],
+   "voting_at": "2024-08-14T21:28:48+00:00",
+   "voting_completed_at": "2024-08-19T21:28:48+00:00",
+   "executing_at": "2024-08-20T06:57:27+00:00",
+   "draft_at": "2024-08-14T19:34:23+00:00"
+  },
+  {
+   "proposal": "7T6HUatujpm2GLRVG4CoQfa96GuPbXUAKASvVUoLuvvY",
+   "name": "Lower Council quorum",
+   "state": "Completed",
+   "option_weights_jto": {
+    "Approve": 0
+   },
+   "deny_weight_jto": 0,
+   "transactions": [
+    [
+     1,
+     1
+    ]
+   ],
+   "voting_at": "2024-08-14T21:55:26+00:00",
+   "voting_completed_at": "2024-08-14T21:55:31+00:00",
+   "executing_at": "2024-08-14T21:55:36+00:00",
+   "draft_at": "2024-08-14T21:55:23+00:00"
+  },
+  {
+   "proposal": "Bhp7Xg1iY5mYBk5yxoiqMiFwfJdrCucbD8onDQiVePKU",
+   "name": "Add council member 77r3S…BxtGd",
+   "state": "Cancelled",
+   "option_weights_jto": {
+    "Approve": 0
+   },
+   "deny_weight_jto": 0,
+   "transactions": [
+    [
+     0,
+     1
+    ]
+   ],
+   "voting_at": "2024-08-14T21:55:58+00:00",
+   "voting_completed_at": null,
+   "executing_at": null,
+   "draft_at": "2024-08-14T21:55:57+00:00"
+  },
+  {
+   "proposal": "9PXyVG1B7VooefAuqK9a2f2pbqS9PNv8JAKdgYsJro4t",
+   "name": "Add council member 77r3S…BxtGd",
+   "state": "Succeeded",
+   "option_weights_jto": {
+    "Approve": 0
+   },
+   "deny_weight_jto": 0,
+   "transactions": [
+    [
+     0,
+     1
+    ]
+   ],
+   "voting_at": "2024-08-14T21:57:22+00:00",
+   "voting_completed_at": "2024-08-14T21:57:29+00:00",
+   "executing_at": null,
+   "draft_at": "2024-08-14T21:57:20+00:00"
+  },
+  {
+   "proposal": "3rNWW1vCs3spQDMb62QkFMjyuSa6zxrWGkkMxBm8oEkm",
+   "name": "Jito Foundation Delegation Program Sentiment Check",
+   "state": "Completed",
+   "option_weights_jto": {
+    "Yes": 796687,
+    "No": 5
+   },
+   "deny_weight_jto": 0,
+   "transactions": [
+    [
+     0,
+     0
+    ],
+    [
+     0,
+     0
+    ]
+   ],
+   "voting_at": "2024-09-09T19:46:04+00:00",
+   "voting_completed_at": "2024-09-14T19:46:04+00:00",
+   "executing_at": null,
+   "draft_at": "2024-09-09T19:45:02+00:00"
+  },
+  {
+   "proposal": "4LqquqjWTvb8fZzoA42stFUWgGejvXxhYYVzH5ELkWe9",
+   "name": "JIP-6: Phased Deployment of Jito (Re)staking Protocol",
+   "state": "Completed",
+   "option_weights_jto": {
+    "Yes": 9924395,
+    "No": 5
+   },
+   "deny_weight_jto": 0,
+   "transactions": [
+    [
+     0,
+     0
+    ],
+    [
+     0,
+     0
+    ]
+   ],
+   "voting_at": "2024-10-24T17:14:53+00:00",
+   "voting_completed_at": "2024-10-29T17:14:53+00:00",
+   "executing_at": null,
+   "draft_at": "2024-10-24T17:14:52+00:00"
+  },
+  {
+   "proposal": "FmDtogWJdbBC8uZenjBDdgEDjfbvb1rTHdvcY9FL2fMq",
+   "name": "JIP-7: Node Consensus Network (NCN) Grants Program",
+   "state": "Completed",
+   "option_weights_jto": {
+    "Approve": 11456747
+   },
+   "deny_weight_jto": 6103,
+   "transactions": [
+    [
+     1,
+     1
+    ]
+   ],
+   "voting_at": "2024-11-12T17:24:37+00:00",
+   "voting_completed_at": "2024-11-17T17:24:37+00:00",
+   "executing_at": "2024-11-17T18:03:32+00:00",
+   "draft_at": "2024-11-12T17:07:47+00:00"
+  },
+  {
+   "proposal": "DVNMsw2HPC84Q46rK3TjtV1ME9mpwYEjwx4AvALHBwai",
+   "name": "Adopt TipRouter NCN (Protocol Development)",
+   "state": "Cancelled",
+   "option_weights_jto": {
+    "Approve": 0
+   },
+   "deny_weight_jto": 0,
+   "transactions": [
+    [
+     0,
+     1
+    ]
+   ],
+   "voting_at": null,
+   "voting_completed_at": null,
+   "executing_at": null,
+   "draft_at": "2024-12-17T17:51:28+00:00"
+  },
+  {
+   "proposal": "8n7X2QRuPwcdseZ7RfdLJLivEkL2dGyXkSmXZEJ1DcoT",
+   "name": "JIP-8: Adopt TipRouter NCN (Protocol Development)",
+   "state": "Completed",
+   "option_weights_jto": {
+    "Approve": 14265051
+   },
+   "deny_weight_jto": 269,
+   "transactions": [
+    [
+     1,
+     1
+    ]
+   ],
+   "voting_at": "2024-12-17T17:58:48+00:00",
+   "voting_completed_at": "2024-12-22T17:58:48+00:00",
+   "executing_at": "2024-12-23T12:12:54+00:00",
+   "draft_at": "2024-12-17T17:55:54+00:00"
+  },
+  {
+   "proposal": "8kPbGBySfeCJr2GiG1bihqhmi8EH1naUgGVL6Qo2pKX2",
+   "name": "JIP-9: Adopt Interceptor Liquidity Defense",
+   "state": "Completed",
+   "option_weights_jto": {
+    "Yes": 10729443,
+    "No": 2851023
+   },
+   "deny_weight_jto": 0,
+   "transactions": [
+    [
+     0,
+     0
+    ],
+    [
+     0,
+     0
+    ]
+   ],
+   "voting_at": "2024-12-17T18:54:18+00:00",
+   "voting_completed_at": "2024-12-22T18:54:18+00:00",
+   "executing_at": null,
+   "draft_at": "2024-12-17T18:29:19+00:00"
+  },
+  {
+   "proposal": "4wfWTShL8BjT7a76awSAP3CGb9PXTUg7VcTSMAtvf4Rn",
+   "name": "Add AT",
+   "state": "Completed",
+   "option_weights_jto": {
+    "Approve": 0
+   },
+   "deny_weight_jto": 0,
+   "transactions": [
+    [
+     1,
+     1
+    ]
+   ],
+   "voting_at": "2025-01-04T16:35:18+00:00",
+   "voting_completed_at": "2025-01-04T16:35:24+00:00",
+   "executing_at": "2025-01-04T16:40:47+00:00",
+   "draft_at": "2025-01-04T16:35:17+00:00"
+  },
+  {
+   "proposal": "7hsCNNDWHsuUXC6P1eFWPU1WD4V9tCa71B8zbZ8zMHoK",
+   "name": "JIP-10: Decision Market on Whether to Adopt JTO in the TipRouter NCN (Protocol Development)",
+   "state": "Completed",
+   "option_weights_jto": {
+    "Yes": 12570027,
+    "No": 96
+   },
+   "deny_weight_jto": 0,
+   "transactions": [
+    [
+     0,
+     0
+    ],
+    [
+     0,
+     0
+    ]
+   ],
+   "voting_at": "2025-01-06T19:39:22+00:00",
+   "voting_completed_at": "2025-01-11T19:39:22+00:00",
+   "executing_at": null,
+   "draft_at": "2025-01-06T19:24:36+00:00"
+  },
+  {
+   "proposal": "6bCBfidNnVsPRutptYRHZWYE7PJ2tU9QbmCYLPLCiHLf",
+   "name": "JIP-11: Discussion, Voting, and Cooldown Window Amendment",
+   "state": "Completed",
+   "option_weights_jto": {
+    "Approve": 13222226
+   },
+   "deny_weight_jto": 18517,
+   "transactions": [
+    [
+     1,
+     1
+    ]
+   ],
+   "voting_at": "2025-01-06T19:30:34+00:00",
+   "voting_completed_at": "2025-01-11T19:30:34+00:00",
+   "executing_at": "2025-01-11T21:23:55+00:00",
+   "draft_at": "2025-01-06T19:30:32+00:00"
+  },
+  {
+   "proposal": "DMNPQuFGXm4eMkDVkRGkhgS2ABQQuCWAaRufsJJVv7et",
+   "name": "JIP-12: JTO Vault Parameters Proposal",
+   "state": "Cancelled",
+   "option_weights_jto": {
+    "Yes": 0,
+    "No": 0
+   },
+   "deny_weight_jto": 0,
+   "transactions": [
+    [
+     0,
+     0
+    ],
+    [
+     0,
+     0
+    ]
+   ],
+   "voting_at": null,
+   "voting_completed_at": null,
+   "executing_at": null,
+   "draft_at": "2025-01-06T19:31:52+00:00"
+  },
+  {
+   "proposal": "5YqWUA5Ghgn1WX7CKzjm24G9sLfQchvr8SC7bxUycvti",
+   "name": "JIP-12: JTO Vault Parameters Proposal",
+   "state": "Completed",
+   "option_weights_jto": {
+    "Yes": 13266053,
+    "No": 0
+   },
+   "deny_weight_jto": 0,
+   "transactions": [
+    [
+     0,
+     0
+    ],
+    [
+     0,
+     0
+    ]
+   ],
+   "voting_at": "2025-01-06T19:39:27+00:00",
+   "voting_completed_at": "2025-01-13T19:39:27+00:00",
+   "executing_at": null,
+   "draft_at": "2025-01-06T19:36:01+00:00"
+  },
+  {
+   "proposal": "AtfdWWxXdw1VPyxtmezpnVUrHtQYp7QoYtM85Dz3dSzi",
+   "name": "Add council member TJ",
+   "state": "Succeeded",
+   "option_weights_jto": {
+    "Approve": 0
+   },
+   "deny_weight_jto": 0,
+   "transactions": [
+    [
+     0,
+     1
+    ]
+   ],
+   "voting_at": "2025-01-15T02:37:53+00:00",
+   "voting_completed_at": "2025-01-18T02:37:53+00:00",
+   "executing_at": null,
+   "draft_at": "2025-01-15T02:37:52+00:00"
+  },
+  {
+   "proposal": "FbErbXS36Q2hpzRtB32YTHPz6ui7ivZLLJ7qsn9SKQw5",
+   "name": "JIP-13: 2025 Incentive Budget",
+   "state": "Completed",
+   "option_weights_jto": {
+    "Approve": 12146627
+   },
+   "deny_weight_jto": 32777,
+   "transactions": [
+    [
+     1,
+     1
+    ]
+   ],
+   "voting_at": "2025-01-16T21:15:07+00:00",
+   "voting_completed_at": "2025-01-23T21:15:07+00:00",
+   "executing_at": "2025-01-23T21:33:09+00:00",
+   "draft_at": "2025-01-16T21:13:50+00:00"
+  },
+  {
+   "proposal": "HhbFgwExHWWqZ3NE4rXNu4R7adTC9CQ2qUChv1YcXMty",
+   "name": "Security Council: Upgrade Restaking Program",
+   "state": "Completed",
+   "option_weights_jto": {
+    "Approve": 0
+   },
+   "deny_weight_jto": 0,
+   "transactions": [
+    [
+     1,
+     1
+    ]
+   ],
+   "voting_at": "2025-01-25T15:19:22+00:00",
+   "voting_completed_at": "2025-01-27T16:06:56+00:00",
+   "executing_at": "2025-01-27T16:30:55+00:00",
+   "draft_at": "2025-01-25T15:09:53+00:00"
+  },
+  {
+   "proposal": "6JtxHeJMFvM1ttihWoPcnJGMPb5G2MV8c24akcSLzaf5",
+   "name": "Security Council: Upgrade Vault Program",
+   "state": "Completed",
+   "option_weights_jto": {
+    "Approve": 0
+   },
+   "deny_weight_jto": 0,
+   "transactions": [
+    [
+     1,
+     1
+    ]
+   ],
+   "voting_at": "2025-01-25T15:20:21+00:00",
+   "voting_completed_at": "2025-01-27T16:04:39+00:00",
+   "executing_at": "2025-01-27T16:21:43+00:00",
+   "draft_at": "2025-01-25T15:17:16+00:00"
+  },
+  {
+   "proposal": "7chcRE1Xedv2qU8wXmMLWifkRfG1bpbT1uLsPBep5gFx",
+   "name": "Security Council: Deploy Interceptor",
+   "state": "Completed",
+   "option_weights_jto": {
+    "Approve": 0
+   },
+   "deny_weight_jto": 0,
+   "transactions": [
+    [
+     1,
+     1
+    ]
+   ],
+   "voting_at": "2025-01-30T02:40:27+00:00",
+   "voting_completed_at": "2025-01-31T07:31:42+00:00",
+   "executing_at": "2025-01-31T17:31:06+00:00",
+   "draft_at": "2025-01-30T02:38:24+00:00"
+  },
+  {
+   "proposal": "Ge6PDxNvfBJPYtPfjk7ujUyWQdDrM61ENDtN725sN1Z3",
+   "name": "JIP-14: Reaffirmation of the Security Council for a 12‑Month Term",
+   "state": "Completed",
+   "option_weights_jto": {
+    "Yes": 12784473,
+    "No": 96
+   },
+   "deny_weight_jto": 0,
+   "transactions": [
+    [
+     0,
+     0
+    ],
+    [
+     0,
+     0
+    ]
+   ],
+   "voting_at": "2025-03-04T13:03:19+00:00",
+   "voting_completed_at": "2025-03-11T13:03:19+00:00",
+   "executing_at": null,
+   "draft_at": "2025-03-04T13:00:54+00:00"
+  },
+  {
+   "proposal": "8VrzJmkT2VuJYppVvspc27N6WGWyNtqyj7QcSFSWnPkB",
+   "name": "Security Council: Upgrade Tip Distribution Program",
+   "state": "Completed",
+   "option_weights_jto": {
+    "Approve": 0
+   },
+   "deny_weight_jto": 0,
+   "transactions": [
+    [
+     1,
+     1
+    ]
+   ],
+   "voting_at": "2025-03-05T16:45:41+00:00",
+   "voting_completed_at": "2025-03-06T19:13:41+00:00",
+   "executing_at": "2025-03-06T20:16:43+00:00",
+   "draft_at": "2025-03-05T16:42:33+00:00"
+  },
+  {
+   "proposal": "DwrWwYHvkXs6JpBwDAa1B1VQzr5HQv8nhmqjhyCzCwoN",
+   "name": "Security Council: Execute InitializeMerkleRootUploadConfig",
+   "state": "Completed",
+   "option_weights_jto": {
+    "Approve": 0
+   },
+   "deny_weight_jto": 0,
+   "transactions": [
+    [
+     1,
+     1
+    ]
+   ],
+   "voting_at": "2025-03-05T16:55:55+00:00",
+   "voting_completed_at": "2025-03-06T19:14:43+00:00",
+   "executing_at": "2025-03-06T20:17:56+00:00",
+   "draft_at": "2025-03-05T16:51:29+00:00"
+  },
+  {
+   "proposal": "4F7hxCq2EtwdjQ53LLoAj2xxJae3U19NzECY5ySTfZ2d",
+   "name": "JIP-15: Authorization of New Blacklist for Malicious MEV Activity",
+   "state": "Completed",
+   "option_weights_jto": {
+    "Yes": 12058636,
+    "No": 0
+   },
+   "deny_weight_jto": 0,
+   "transactions": [
+    [
+     0,
+     0
+    ],
+    [
+     0,
+     0
+    ]
+   ],
+   "voting_at": "2025-03-24T19:42:43+00:00",
+   "voting_completed_at": "2025-03-31T19:42:43+00:00",
+   "executing_at": null,
+   "draft_at": "2025-03-24T19:42:18+00:00"
+  },
+  {
+   "proposal": "3dCYustMJCwCZEhVcTNYoUxP84ubEyjcBiGeDvoPuHRx",
+   "name": "JIP-16: TipRouter and StakeNet Adjustments for Priority Fees",
+   "state": "Completed",
+   "option_weights_jto": {
+    "Approve": 12766088
+   },
+   "deny_weight_jto": 251,
+   "transactions": [
+    [
+     1,
+     1
+    ]
+   ],
+   "voting_at": "2025-04-07T17:11:41+00:00",
+   "voting_completed_at": "2025-04-14T17:11:41+00:00",
+   "executing_at": "2025-04-14T17:14:00+00:00",
+   "draft_at": "2025-04-07T17:10:20+00:00"
+  },
+  {
+   "proposal": "3QtjgxCjGRbCTq5unK4VV5XvHXhxzvze8aEMhWvjQEf4",
+   "name": "Security Council: Upgrade Vault Program",
+   "state": "Completed",
+   "option_weights_jto": {
+    "Approve": 0
+   },
+   "deny_weight_jto": 0,
+   "transactions": [
+    [
+     1,
+     1
+    ]
+   ],
+   "voting_at": "2025-04-16T22:09:58+00:00",
+   "voting_completed_at": "2025-04-17T00:04:55+00:00",
+   "executing_at": "2025-04-17T01:11:54+00:00",
+   "draft_at": "2025-04-16T22:07:40+00:00"
+  },
+  {
+   "proposal": "B3r6EhbVaomTykbpBCSicq3FamErDydAG9xXShKeFiy2",
+   "name": "Security Council: Upgrade TipProgram",
+   "state": "Completed",
+   "option_weights_jto": {
+    "Approve": 0
+   },
+   "deny_weight_jto": 0,
+   "transactions": [
+    [
+     1,
+     1
+    ]
+   ],
+   "voting_at": "2025-05-02T00:24:07+00:00",
+   "voting_completed_at": "2025-05-02T23:27:18+00:00",
+   "executing_at": "2025-05-02T23:31:47+00:00",
+   "draft_at": "2025-05-01T23:57:09+00:00"
+  },
+  {
+   "proposal": "5YMi72229CTt4EQApdbgERQLzcjZvUDhXCxpWZBTa7Ui",
+   "name": "Security Council: JIP-15 Enforce Blacklist Committee Recommendations",
+   "state": "Completed",
+   "option_weights_jto": {
+    "Approve": 0
+   },
+   "deny_weight_jto": 0,
+   "transactions": [
+    [
+     1,
+     1
+    ]
+   ],
+   "voting_at": "2025-05-06T19:41:38+00:00",
+   "voting_completed_at": "2025-05-10T12:03:25+00:00",
+   "executing_at": "2025-05-10T12:05:04+00:00",
+   "draft_at": "2025-05-06T19:40:18+00:00"
+  },
+  {
+   "proposal": "9G1UWLe5oQeP47VUnPyYsoMf2jDVUntbNrJ36zh3iEjw",
+   "name": "Security Council: Upgrade Steward Program",
+   "state": "Completed",
+   "option_weights_jto": {
+    "Approve": 0
+   },
+   "deny_weight_jto": 0,
+   "transactions": [
+    [
+     1,
+     1
+    ]
+   ],
+   "voting_at": "2025-06-02T19:42:41+00:00",
+   "voting_completed_at": "2025-06-05T00:49:12+00:00",
+   "executing_at": "2025-06-05T00:55:20+00:00",
+   "draft_at": "2025-06-02T19:38:21+00:00"
+  },
+  {
+   "proposal": "CDSrRa26ekqqT5cHT8VcS1vLLiaeWNRJhXQ3msoAzNJV",
+   "name": "JIP-17: Activate a Cryptoeconomics subDAO (The CSD)",
+   "state": "Completed",
+   "option_weights_jto": {
+    "Approve": 12710163
+   },
+   "deny_weight_jto": 14,
+   "transactions": [
+    [
+     2,
+     2
+    ]
+   ],
+   "voting_at": "2025-07-08T13:44:43+00:00",
+   "voting_completed_at": "2025-07-15T13:44:43+00:00",
+   "executing_at": "2025-07-15T13:47:44+00:00",
+   "draft_at": "2025-07-08T13:34:17+00:00"
+  },
+  {
+   "proposal": "GtS9ZYBeHZud8zYw8vXkJL6mBJ45nsJZEYDAj5i3kMJH",
+   "name": "Security Council: Upgrade Validator History",
+   "state": "Completed",
+   "option_weights_jto": {
+    "Approve": 0
+   },
+   "deny_weight_jto": 0,
+   "transactions": [
+    [
+     1,
+     1
+    ]
+   ],
+   "voting_at": "2025-07-18T15:55:52+00:00",
+   "voting_completed_at": "2025-07-22T09:36:54+00:00",
+   "executing_at": "2025-07-22T14:51:54+00:00",
+   "draft_at": "2025-07-18T15:54:57+00:00"
+  },
+  {
+   "proposal": "9jxZW8LxApcqxkFvd8bGUbPyCD8faUptCc3oFqWrFtrh",
+   "name": "JIP 20 – Resolution of Transitionary TipRouter Payments",
+   "state": "Completed",
+   "option_weights_jto": {
+    "Approve": 12779516
+   },
+   "deny_weight_jto": 0,
+   "transactions": [
+    [
+     1,
+     1
+    ]
+   ],
+   "voting_at": "2025-08-05T21:12:09+00:00",
+   "voting_completed_at": "2025-08-12T21:12:09+00:00",
+   "executing_at": "2025-08-13T08:02:18+00:00",
+   "draft_at": "2025-08-05T21:05:42+00:00"
+  },
+  {
+   "proposal": "3izUtH8zLYf3L97YDkGcy3RihgwCftyJBCSJCRhDZdcn",
+   "name": "JIP-18: Mint all SOL to JitoSOL",
+   "state": "Completed",
+   "option_weights_jto": {
+    "Approve": 12779568
+   },
+   "deny_weight_jto": 0,
+   "transactions": [
+    [
+     1,
+     1
+    ]
+   ],
+   "voting_at": "2025-08-05T21:10:14+00:00",
+   "voting_completed_at": "2025-08-12T21:10:14+00:00",
+   "executing_at": "2025-08-13T08:00:36+00:00",
+   "draft_at": "2025-08-05T21:10:14+00:00"
+  },
+  {
+   "proposal": "5QqF5ZAu8dL9UvZQZLicTPGhdAcPwRsqCrKvpaDP6pAa",
+   "name": "JIP-22: Establish a Mechanistic MEV Blacklist & Blacklist Operations Committee",
+   "state": "Completed",
+   "option_weights_jto": {
+    "Approve": 12775610
+   },
+   "deny_weight_jto": 0,
+   "transactions": [
+    [
+     1,
+     1
+    ]
+   ],
+   "voting_at": "2025-08-05T21:18:11+00:00",
+   "voting_completed_at": "2025-08-12T21:18:11+00:00",
+   "executing_at": "2025-08-13T08:01:47+00:00",
+   "draft_at": "2025-08-05T21:16:47+00:00"
+  },
+  {
+   "proposal": "BWJi5e4pSZZeeRkJTTMV7VGWeNRjUhFYNjWPeqjoMjZU",
+   "name": "JIP-23: Crack Down on Lagging Leaders",
+   "state": "Completed",
+   "option_weights_jto": {
+    "Yes": 12779467,
+    "No": 0
+   },
+   "deny_weight_jto": 0,
+   "transactions": [
+    [
+     0,
+     0
+    ],
+    [
+     0,
+     0
+    ]
+   ],
+   "voting_at": "2025-08-05T21:21:27+00:00",
+   "voting_completed_at": "2025-08-12T21:21:27+00:00",
+   "executing_at": null,
+   "draft_at": "2025-08-05T21:21:26+00:00"
+  },
+  {
+   "proposal": "2WmmU22mcJLXFSJ6qboBmcbKyudEEufku93MZgcaA8YH",
+   "name": "JIP-19: Rotate the Security Council",
+   "state": "Completed",
+   "option_weights_jto": {
+    "Yes": 12776834,
+    "No": 0
+   },
+   "deny_weight_jto": 0,
+   "transactions": [
+    [
+     0,
+     0
+    ],
+    [
+     0,
+     0
+    ]
+   ],
+   "voting_at": "2025-08-05T21:27:04+00:00",
+   "voting_completed_at": "2025-08-12T21:27:04+00:00",
+   "executing_at": null,
+   "draft_at": "2025-08-05T21:27:03+00:00"
+  },
+  {
+   "proposal": "6Wv4EimsDXRF2si1do2nKDsEZ2AFxSn2bH5cUpJjS1w8",
+   "name": "Security Council: Upgrade Validator History, Steward Programs and Update Steward Config",
+   "state": "Cancelled",
+   "option_weights_jto": {
+    "Approve": 0
+   },
+   "deny_weight_jto": 0,
+   "transactions": [
+    [
+     0,
+     3
+    ]
+   ],
+   "voting_at": null,
+   "voting_completed_at": null,
+   "executing_at": null,
+   "draft_at": "2025-08-11T16:27:07+00:00"
+  },
+  {
+   "proposal": "5E8kpQzjQA58omzG8hrWny8zL8tH4fpuZePchwRFZ8L8",
+   "name": "Security Council: Upgrade Validator History And Steward Programs",
+   "state": "Completed",
+   "option_weights_jto": {
+    "Approve": 0
+   },
+   "deny_weight_jto": 0,
+   "transactions": [
+    [
+     2,
+     2
+    ]
+   ],
+   "voting_at": "2025-08-11T16:35:01+00:00",
+   "voting_completed_at": "2025-08-15T22:15:51+00:00",
+   "executing_at": "2025-08-15T23:00:48+00:00",
+   "draft_at": "2025-08-11T16:32:31+00:00"
+  },
+  {
+   "proposal": "ESYwSUKMGrr3mR848aZ5phvJNb3GMgaL751L4bC2P2CC",
+   "name": "Security Council: Update Steward Program Configuration",
+   "state": "Completed",
+   "option_weights_jto": {
+    "Approve": 0
+   },
+   "deny_weight_jto": 0,
+   "transactions": [
+    [
+     1,
+     1
+    ]
+   ],
+   "voting_at": "2025-08-11T16:35:24+00:00",
+   "voting_completed_at": "2025-08-15T22:15:28+00:00",
+   "executing_at": "2025-08-15T23:01:51+00:00",
+   "draft_at": "2025-08-11T16:34:08+00:00"
+  },
+  {
+   "proposal": "D5sU8Xe6M1PcyW6bcmHArwxsyfLVm8GDoBMdQbc43YBi",
+   "name": "JIP-24: Jito DAO Receives All Jito Block Engine Fees and Future BAM Fees",
+   "state": "Completed",
+   "option_weights_jto": {
+    "Yes": 11385001,
+    "No": 20
+   },
+   "deny_weight_jto": 0,
+   "transactions": [
+    [
+     0,
+     0
+    ],
+    [
+     0,
+     0
+    ]
+   ],
+   "voting_at": "2025-08-25T20:39:20+00:00",
+   "voting_completed_at": "2025-09-01T20:39:20+00:00",
+   "executing_at": null,
+   "draft_at": "2025-08-25T20:36:29+00:00"
+  },
+  {
+   "proposal": "9gatC7d8FoV2jAqeMzZG5BZ4k3WHqPnS9hTkbyNgd7TQ",
+   "name": "JIP-21: Accelerate Jito Expansion by Activating a Community subDAO (Season One)",
+   "state": "Cancelled",
+   "option_weights_jto": {
+    "Approve": 0
+   },
+   "deny_weight_jto": 0,
+   "transactions": [
+    [
+     0,
+     2
+    ]
+   ],
+   "voting_at": "2025-08-25T20:59:36+00:00",
+   "voting_completed_at": null,
+   "executing_at": null,
+   "draft_at": "2025-08-25T20:55:53+00:00"
+  },
+  {
+   "proposal": "5zK73YvBs9qT2wkCsCWRp3h2EffCZi4qJ1gAihfJy1uJ",
+   "name": "JIP-21: Accelerate Jito Expansion by Activating a Community subDAO (Season One)",
+   "state": "Completed",
+   "option_weights_jto": {
+    "Approve": 11384878
+   },
+   "deny_weight_jto": 0,
+   "transactions": [
+    [
+     2,
+     2
+    ]
+   ],
+   "voting_at": "2025-08-25T21:09:13+00:00",
+   "voting_completed_at": "2025-09-01T21:09:13+00:00",
+   "executing_at": "2025-09-01T23:50:41+00:00",
+   "draft_at": "2025-08-25T21:07:07+00:00"
+  },
+  {
+   "proposal": "7ZG5KuATeLpV2LyYL7oNoK3MsHU5sXzCPF4gHJU2LFsn",
+   "name": "JIP-25: Expand the Validator Set and Modify Jito Stake Pool Eligibility and Ranking Criteria",
+   "state": "Draft",
+   "option_weights_jto": {
+    "Approve": 0
+   },
+   "deny_weight_jto": 0,
+   "transactions": [
+    [
+     0,
+     0
+    ]
+   ],
+   "voting_at": null,
+   "voting_completed_at": null,
+   "executing_at": null,
+   "draft_at": "2025-10-01T17:46:43+00:00"
+  },
+  {
+   "proposal": "33cPG9ydAzpYo1jg4PQbg7XcmebBiGu4B3HrxPm4WLja",
+   "name": "JIP-25: Expand the Validator Set and Modify Jito Stake Pool Eligibility and Ranking Criteria",
+   "state": "Cancelled",
+   "option_weights_jto": {
+    "Approve": 0
+   },
+   "deny_weight_jto": 0,
+   "transactions": [
+    [
+     0,
+     3
+    ]
+   ],
+   "voting_at": null,
+   "voting_completed_at": null,
+   "executing_at": null,
+   "draft_at": "2025-10-01T17:47:34+00:00"
+  },
+  {
+   "proposal": "7RGpRn1NmKEB9vBaysEdixPWHfhGYxpkFrURNKpFrqmg",
+   "name": "JIP-25: Expand the Validator Set and Modify Jito Stake Pool Eligibility and Ranking Criteria",
+   "state": "Completed",
+   "option_weights_jto": {
+    "Approve": 10129864
+   },
+   "deny_weight_jto": 707852,
+   "transactions": [
+    [
+     3,
+     3
+    ]
+   ],
+   "voting_at": "2025-10-01T18:10:40+00:00",
+   "voting_completed_at": "2025-10-08T18:10:40+00:00",
+   "executing_at": "2025-10-08T18:14:25+00:00",
+   "draft_at": "2025-10-01T18:03:27+00:00"
+  },
+  {
+   "proposal": "H2tigE1iGJPkYMx6z936WccFv1z9VBVL7e3Ks6W9ZWKq",
+   "name": "Security Council: Update Steward Program Unstake Cap",
+   "state": "Completed",
+   "option_weights_jto": {
+    "Approve": 0
+   },
+   "deny_weight_jto": 0,
+   "transactions": [
+    [
+     1,
+     1
+    ]
+   ],
+   "voting_at": "2025-10-31T20:16:37+00:00",
+   "voting_completed_at": "2025-11-01T02:16:15+00:00",
+   "executing_at": "2025-11-01T02:17:09+00:00",
+   "draft_at": "2025-10-31T20:14:55+00:00"
+  },
+  {
+   "proposal": "FxxA5CNMSRSZKXQNoudpmYREj29LReS6rhD8zFowXtGG",
+   "name": "Security Council: Update Steward Program Unstake Cap 20%/30%",
+   "state": "Cancelled",
+   "option_weights_jto": {
+    "Approve": 0
+   },
+   "deny_weight_jto": 0,
+   "transactions": [
+    [
+     0,
+     1
+    ]
+   ],
+   "voting_at": "2025-11-04T15:38:01+00:00",
+   "voting_completed_at": null,
+   "executing_at": null,
+   "draft_at": "2025-11-04T15:38:00+00:00"
+  },
+  {
+   "proposal": "5QYwzzTwJJarFQkoLVANXzEjF6unop1rH1YCaF6UzHWj",
+   "name": "Security Council: Update Steward Program Unstake Cap 20%/30%",
+   "state": "Completed",
+   "option_weights_jto": {
+    "Approve": 0
+   },
+   "deny_weight_jto": 0,
+   "transactions": [
+    [
+     1,
+     1
+    ]
+   ],
+   "voting_at": "2025-11-04T15:44:12+00:00",
+   "voting_completed_at": "2025-11-04T21:34:49+00:00",
+   "executing_at": "2025-11-04T21:50:00+00:00",
+   "draft_at": "2025-11-04T15:44:11+00:00"
+  },
+  {
+   "proposal": "k8rP4Yigd5qTdb8jPBGFDKF7GGoju5quq4RvsxxXBzM",
+   "name": "JIP-26: Extend the Budget of the Cryptoeconomics subDAO (CSD) ",
+   "state": "Completed",
+   "option_weights_jto": {
+    "Approve": 12718219
+   },
+   "deny_weight_jto": 0,
+   "transactions": [
+    [
+     1,
+     1
+    ]
+   ],
+   "voting_at": "2025-11-24T18:53:49+00:00",
+   "voting_completed_at": "2025-12-01T18:53:49+00:00",
+   "executing_at": "2025-12-04T23:04:34+00:00",
+   "draft_at": "2025-11-24T18:52:22+00:00"
+  },
+  {
+   "proposal": "6v3E1CuoisrjMaNqjBDwi46UM72Z6b5YExp84b37ycPK",
+   "name": "JIP-27: Introduce Directed Staking to the Jito Stake Pool",
+   "state": "Completed",
+   "option_weights_jto": {
+    "Yes": 12011711,
+    "No": 707850
+   },
+   "deny_weight_jto": 0,
+   "transactions": [
+    [
+     0,
+     0
+    ],
+    [
+     0,
+     0
+    ]
+   ],
+   "voting_at": "2025-11-24T18:58:39+00:00",
+   "voting_completed_at": "2025-12-01T18:58:39+00:00",
+   "executing_at": null,
+   "draft_at": "2025-11-24T18:58:36+00:00"
+  },
+  {
+   "proposal": "2WeYr3VaLzz3NEHQVTBHpvsC2V2qSzeHnaxZRR7Reasz",
+   "name": "JIP-28: Accelerate BAM Adoption",
+   "state": "Completed",
+   "option_weights_jto": {
+    "Yes": 12719559,
+    "No": 0
+   },
+   "deny_weight_jto": 0,
+   "transactions": [
+    [
+     0,
+     0
+    ],
+    [
+     0,
+     0
+    ]
+   ],
+   "voting_at": "2025-11-24T19:06:09+00:00",
+   "voting_completed_at": "2025-12-01T19:06:09+00:00",
+   "executing_at": null,
+   "draft_at": "2025-11-24T19:05:00+00:00"
+  },
+  {
+   "proposal": "Ez5xsWbjRGVuSWpS7BeR6eGL275xLCKcVHtBUQ44nnVu",
+   "name": "JIP-29: Update the NCN Grants Programme and Commit to Futarchy Experimentation",
+   "state": "Completed",
+   "option_weights_jto": {
+    "Yes": 11340753,
+    "No": 707782
+   },
+   "deny_weight_jto": 0,
+   "transactions": [
+    [
+     0,
+     0
+    ],
+    [
+     0,
+     0
+    ]
+   ],
+   "voting_at": "2025-11-24T19:09:32+00:00",
+   "voting_completed_at": "2025-12-01T19:09:32+00:00",
+   "executing_at": null,
+   "draft_at": "2025-11-24T19:08:32+00:00"
+  },
+  {
+   "proposal": "Fz1YgEJ7LoBVVpGLRQQcVBj2ALvemR5NyL9xRx6W8X4j",
+   "name": "JIP-30: Ensure JitoSOL Participation in Solana Governance",
+   "state": "Completed",
+   "option_weights_jto": {
+    "Approve": 12047820
+   },
+   "deny_weight_jto": 705882,
+   "transactions": [
+    [
+     1,
+     1
+    ]
+   ],
+   "voting_at": "2025-11-24T19:23:44+00:00",
+   "voting_completed_at": "2025-12-01T19:23:44+00:00",
+   "executing_at": "2025-12-04T23:04:43+00:00",
+   "draft_at": "2025-11-24T19:21:49+00:00"
+  },
+  {
+   "proposal": "CJ3yivCBMWKcj2A5PB91ad4zVHEsGi4fUdy9wxiGMzfH",
+   "name": "Execute Directed Staking, Part One",
+   "state": "Completed",
+   "option_weights_jto": {
+    "Approve": 0
+   },
+   "deny_weight_jto": 0,
+   "transactions": [
+    [
+     2,
+     2
+    ]
+   ],
+   "voting_at": "2025-12-16T18:29:07+00:00",
+   "voting_completed_at": "2025-12-18T19:07:34+00:00",
+   "executing_at": "2025-12-18T19:21:14+00:00",
+   "draft_at": "2025-12-16T18:23:47+00:00"
+  },
+  {
+   "proposal": "B3SA7cmpVdB2HaFJfkf3NV8n9G5JG9vuhT2janoN4g1o",
+   "name": "Execute Directed Staking, Part Two",
+   "state": "Completed",
+   "option_weights_jto": {
+    "Approve": 0
+   },
+   "deny_weight_jto": 0,
+   "transactions": [
+    [
+     3,
+     3
+    ]
+   ],
+   "voting_at": "2025-12-16T18:41:11+00:00",
+   "voting_completed_at": "2025-12-18T19:07:12+00:00",
+   "executing_at": "2025-12-18T19:24:03+00:00",
+   "draft_at": "2025-12-16T18:37:42+00:00"
+  },
+  {
+   "proposal": "Fow8hjNpL7zJgoSKZYmzPPPz3xhtDbjoinYGkoQjdCaC",
+   "name": "Add council member 7mMam…gApFp",
+   "state": "Completed",
+   "option_weights_jto": {
+    "Approve": 0
+   },
+   "deny_weight_jto": 0,
+   "transactions": [
+    [
+     1,
+     1
+    ]
+   ],
+   "voting_at": "2025-12-16T18:51:12+00:00",
+   "voting_completed_at": "2025-12-18T19:06:55+00:00",
+   "executing_at": "2026-01-05T23:29:27+00:00",
+   "draft_at": "2025-12-16T18:51:11+00:00"
+  },
+  {
+   "proposal": "DKpS7otGaiX66EsaPGf6Gzn5wq1DMAKrXNuQU3YriLML",
+   "name": "JIP-31: Introduce a BAM Early Adopter Subsidy Programme",
+   "state": "Completed",
+   "option_weights_jto": {
+    "Approve": 12791988
+   },
+   "deny_weight_jto": 0,
+   "transactions": [
+    [
+     1,
+     1
+    ]
+   ],
+   "voting_at": "2026-01-08T19:12:45+00:00",
+   "voting_completed_at": "2026-01-15T19:12:45+00:00",
+   "executing_at": "2026-01-15T21:56:08+00:00",
+   "draft_at": "2026-01-08T19:11:23+00:00"
+  },
+  {
+   "proposal": "211EF7Kzu63XJBWCpvD2r478DWBybqoNZqoP5KZwp642",
+   "name": "JIP-32: Activate Season Two of the Community subDAO and Accelerate Jito Expansion Further",
+   "state": "Cancelled",
+   "option_weights_jto": {
+    "Approve": 0
+   },
+   "deny_weight_jto": 0,
+   "transactions": [
+    [
+     0,
+     2
+    ]
+   ],
+   "voting_at": "2026-01-08T19:28:41+00:00",
+   "voting_completed_at": null,
+   "executing_at": null,
+   "draft_at": "2026-01-08T19:27:02+00:00"
+  },
+  {
+   "proposal": "FQHmFjCZ2aM8wuXA9Nwz2eJWgPY1qPhTndxuCLjysBtR",
+   "name": "JIP-32: Activate Season Two of the Community subDAO and Accelerate Jito Expansion Further",
+   "state": "Completed",
+   "option_weights_jto": {
+    "Approve": 12742073
+   },
+   "deny_weight_jto": 0,
+   "transactions": [
+    [
+     2,
+     2
+    ]
+   ],
+   "voting_at": "2026-01-08T19:35:28+00:00",
+   "voting_completed_at": "2026-01-15T19:35:28+00:00",
+   "executing_at": "2026-01-16T02:11:41+00:00",
+   "draft_at": "2026-01-08T19:33:09+00:00"
+  },
+  {
+   "proposal": "E1J4oPybiLLkeLi78Nd26mD9Fp2jfKByjS2f74wvdCQM",
+   "name": "Security Council: Steward Program Bug Fix",
+   "state": "Completed",
+   "option_weights_jto": {
+    "Approve": 0
+   },
+   "deny_weight_jto": 0,
+   "transactions": [
+    [
+     1,
+     1
+    ]
+   ],
+   "voting_at": "2026-01-12T17:40:37+00:00",
+   "voting_completed_at": "2026-01-14T12:00:15+00:00",
+   "executing_at": "2026-01-14T15:39:27+00:00",
+   "draft_at": "2026-01-12T17:38:29+00:00"
+  },
+  {
+   "proposal": "H8TpTJHuRKd6uZoTp7DX5uYS65JQGGjqNgVhykyo3x6o",
+   "name": "Add council member 41XyY…sC2n6",
+   "state": "Completed",
+   "option_weights_jto": {
+    "Approve": 0
+   },
+   "deny_weight_jto": 0,
+   "transactions": [
+    [
+     1,
+     1
+    ]
+   ],
+   "voting_at": "2026-01-12T17:56:35+00:00",
+   "voting_completed_at": "2026-01-14T12:01:57+00:00",
+   "executing_at": "2026-01-15T23:02:19+00:00",
+   "draft_at": "2026-01-12T17:56:31+00:00"
+  },
+  {
+   "proposal": "EyhPgPjoevGLvCmZwkBrZnDgoYCbWu5J8828T3yRTog5",
+   "name": "Remove council member Hda8g…q8Lg9",
+   "state": "Completed",
+   "option_weights_jto": {
+    "Approve": 0
+   },
+   "deny_weight_jto": 0,
+   "transactions": [
+    [
+     1,
+     1
+    ]
+   ],
+   "voting_at": "2026-01-12T18:04:52+00:00",
+   "voting_completed_at": "2026-01-14T12:00:30+00:00",
+   "executing_at": "2026-01-14T15:38:28+00:00",
+   "draft_at": "2026-01-12T18:04:52+00:00"
+  },
+  {
+   "proposal": "7tFGFWQbq8JMPpXyBVJa5bQc7KE9CWJkgtbZMTb7JetJ",
+   "name": "Add council member DWXH4…XC8CS",
+   "state": "Defeated",
+   "option_weights_jto": {
+    "Approve": 0
+   },
+   "deny_weight_jto": 0,
+   "transactions": [
+    [
+     0,
+     1
+    ]
+   ],
+   "voting_at": "2026-01-20T18:41:16+00:00",
+   "voting_completed_at": "2026-01-27T18:41:16+00:00",
+   "executing_at": null,
+   "draft_at": "2026-01-20T18:41:13+00:00"
+  },
+  {
+   "proposal": "AHHXHqueP9dgyxwdvix2QL4wGKuhjwcykk96dEZEMYcX",
+   "name": "Remove council member BhQKx…Mihtd",
+   "state": "Defeated",
+   "option_weights_jto": {
+    "Approve": 0
+   },
+   "deny_weight_jto": 0,
+   "transactions": [
+    [
+     0,
+     1
+    ]
+   ],
+   "voting_at": "2026-01-20T18:44:04+00:00",
+   "voting_completed_at": "2026-01-27T18:44:04+00:00",
+   "executing_at": null,
+   "draft_at": "2026-01-20T18:44:03+00:00"
+  },
+  {
+   "proposal": "A5U5tQkXXWpWPJLn43CWEbqPCJTSXnhFkBDrTmyUx6nv",
+   "name": "JIP-34: Liquidity and Incentive Budget",
+   "state": "Draft",
+   "option_weights_jto": {
+    "Approve": 0
+   },
+   "deny_weight_jto": 0,
+   "transactions": [
+    [
+     0,
+     1
+    ]
+   ],
+   "voting_at": null,
+   "voting_completed_at": null,
+   "executing_at": null,
+   "draft_at": "2026-02-09T20:07:14+00:00"
+  },
+  {
+   "proposal": "4jBwdtcMd2Eg6xqzhiWhQHX827dhSKz9iQvL8kPGFMs9",
+   "name": "JIP-34: Liquidity and Incentive Budget",
+   "state": "Completed",
+   "option_weights_jto": {
+    "Approve": 11304571
+   },
+   "deny_weight_jto": 3319,
+   "transactions": [
+    [
+     1,
+     1
+    ]
+   ],
+   "voting_at": "2026-02-09T20:20:53+00:00",
+   "voting_completed_at": "2026-02-16T20:20:53+00:00",
+   "executing_at": "2026-02-17T13:42:07+00:00",
+   "draft_at": "2026-02-09T20:18:04+00:00"
+  },
+  {
+   "proposal": "G3tAAjjd1jLCBxtXQF682Puf9t1xcnGAwgtCDgn3qTyW",
+   "name": "JIP-33: A Jito X Coinbase Collaboration",
+   "state": "Completed",
+   "option_weights_jto": {
+    "Approve": 10601886
+   },
+   "deny_weight_jto": 59,
+   "transactions": [
+    [
+     2,
+     2
+    ]
+   ],
+   "voting_at": "2026-02-09T21:33:08+00:00",
+   "voting_completed_at": "2026-02-16T21:33:08+00:00",
+   "executing_at": "2026-02-17T13:45:46+00:00",
+   "draft_at": "2026-02-09T21:33:07+00:00"
+  },
+  {
+   "proposal": "DSPVsbsnDAMize7VM8d24YuE18z73q9iEEJJridcencW",
+   "name": "Necessary Upgrade to Prepare for the SIMD-0185 Feature Gate and Bug Fix - Part 1",
+   "state": "Completed",
+   "option_weights_jto": {
+    "Approve": 0
+   },
+   "deny_weight_jto": 0,
+   "transactions": [
+    [
+     2,
+     2
+    ]
+   ],
+   "voting_at": "2026-02-23T21:11:56+00:00",
+   "voting_completed_at": "2026-02-25T22:55:52+00:00",
+   "executing_at": "2026-03-02T15:20:17+00:00",
+   "draft_at": "2026-02-23T21:10:01+00:00"
+  },
+  {
+   "proposal": "423Xgw3GJbnh1NCbZwukqzNtYsaSrxWTQqKQkSmsGn9P",
+   "name": "Necessary Upgrade to Prepare for the SIMD-0185 Feature Gate  - Part 2",
+   "state": "Completed",
+   "option_weights_jto": {
+    "Approve": 0
+   },
+   "deny_weight_jto": 0,
+   "transactions": [
+    [
+     1,
+     1
+    ]
+   ],
+   "voting_at": "2026-02-23T23:07:08+00:00",
+   "voting_completed_at": "2026-02-25T22:56:12+00:00",
+   "executing_at": "2026-03-01T21:43:57+00:00",
+   "draft_at": "2026-02-23T22:54:28+00:00"
+  },
+  {
+   "proposal": "GkNkHVhCyBzudNSnEz1c7LnETFt1qvEmh6UiUmuYdyiE",
+   "name": "Intervention to Resolve a Feature Gate Triggered StakeNet Bug",
+   "state": "Completed",
+   "option_weights_jto": {
+    "Approve": 0
+   },
+   "deny_weight_jto": 0,
+   "transactions": [
+    [
+     2,
+     2
+    ]
+   ],
+   "voting_at": "2026-04-01T17:39:21+00:00",
+   "voting_completed_at": "2026-04-01T20:57:42+00:00",
+   "executing_at": "2026-04-01T21:08:47+00:00",
+   "draft_at": "2026-04-01T17:39:19+00:00"
+  },
+  {
+   "proposal": "JCiYA8qWyQPXr1cukDwepUm7669zcqQEtWc23tp7YECv",
+   "name": "BAM to 100% following JIP-28 Mandate",
+   "state": "Cancelled",
+   "option_weights_jto": {
+    "Approve": 0
+   },
+   "deny_weight_jto": 0,
+   "transactions": [
+    [
+     0,
+     1
+    ]
+   ],
+   "voting_at": null,
+   "voting_completed_at": null,
+   "executing_at": null,
+   "draft_at": "2026-05-21T20:00:16+00:00"
+  },
+  {
+   "proposal": "4VoaTCcfJ7NAMPba31H9nwoMa1sUvPbFoCentU2SUL3u",
+   "name": "Security Council Intervention to execute BAM to 100% following JIP-28 Mandate",
+   "state": "Completed",
+   "option_weights_jto": {
+    "Approve": 0
+   },
+   "deny_weight_jto": 0,
+   "transactions": [
+    [
+     1,
+     1
+    ]
+   ],
+   "voting_at": "2026-05-21T20:18:10+00:00",
+   "voting_completed_at": "2026-05-22T18:21:57+00:00",
+   "executing_at": "2026-05-22T23:31:36+00:00",
+   "draft_at": "2026-05-21T20:18:10+00:00"
+  },
+  {
+   "proposal": "D4qSVqYaMzb27JUfTAFSxghxSE7kvjf2qXMHJH7tYHiG",
+   "name": "JIP-35: Activate an updated Jito DAO Constitution",
+   "state": "Completed",
+   "option_weights_jto": {
+    "Approve": 11319650
+   },
+   "deny_weight_jto": 8,
+   "transactions": [
+    [
+     3,
+     3
+    ]
+   ],
+   "voting_at": "2026-06-09T19:06:32+00:00",
+   "voting_completed_at": "2026-06-16T19:06:32+00:00",
+   "executing_at": "2026-06-18T14:22:58+00:00",
+   "draft_at": "2026-06-09T19:06:08+00:00"
+  },
+  {
+   "proposal": "G8trsNESQSD2n8mXf9qKxYMotVEDjzoMrFpSFzEWsmhN",
+   "name": "JIP-36: Install a Jito DAO Veto Trigger",
+   "state": "Succeeded",
+   "option_weights_jto": {
+    "Approve": 12027500
+   },
+   "deny_weight_jto": 8,
+   "transactions": [
+    [
+     0,
+     0
+    ]
+   ],
+   "voting_at": "2026-06-09T19:12:30+00:00",
+   "voting_completed_at": "2026-06-16T19:12:30+00:00",
+   "executing_at": null,
+   "draft_at": "2026-06-09T19:12:29+00:00"
+  },
+  {
+   "proposal": "3ZMpQs9FmoZXkpNchZapxJYrGNxVbEkJZmFtbzLfxSaY",
+   "name": "JIP-37: Extend BAM Subsidy at Full Rate and Mandate Q3 Value Accrual",
+   "state": "Succeeded",
+   "option_weights_jto": {
+    "Approve": 12027497
+   },
+   "deny_weight_jto": 8,
+   "transactions": [
+    [
+     0,
+     0
+    ]
+   ],
+   "voting_at": "2026-06-09T19:18:47+00:00",
+   "voting_completed_at": "2026-06-16T19:18:47+00:00",
+   "executing_at": null,
+   "draft_at": "2026-06-09T19:18:47+00:00"
+  },
+  {
+   "proposal": "2bg8RniuQevz1zpeRZri3pJFBSsRnJs1wkBaGDmY7d66",
+   "name": "Security Council Membership Rotation",
+   "state": "Completed",
+   "option_weights_jto": {
+    "Approve": 0
+   },
+   "deny_weight_jto": 0,
+   "transactions": [
+    [
+     3,
+     3
+    ]
+   ],
+   "voting_at": "2026-06-23T18:18:33+00:00",
+   "voting_completed_at": "2026-06-26T14:58:32+00:00",
+   "executing_at": "2026-06-26T15:00:56+00:00",
+   "draft_at": "2026-06-23T18:17:58+00:00"
+  },
+  {
+   "proposal": "5vNktXWkLEpV1q5wvvU7Xux1U4Ng7vcbqwUdx1W3WsyQ",
+   "name": "JitoSOL: Vote FOR SGP-0001, SGP-0002 and SGP-0003",
+   "state": "Completed",
+   "option_weights_jto": {
+    "Approve": 0
+   },
+   "deny_weight_jto": 0,
+   "transactions": [
+    [
+     882,
+     882
+    ]
+   ],
+   "voting_at": "2026-08-25T20:52:35+00:00",
+   "voting_completed_at": "2026-08-26T23:37:39+00:00",
+   "executing_at": "2026-08-27T00:12:55+00:00",
+   "draft_at": "2026-08-25T19:37:00+00:00"
+  },
+  {
+   "proposal": "BTfgF5BYJe5dgTP4nsNfg9U3t5yVxXJviv4NDx6WmaoH",
+   "name": "JitoSOL: Vote FOR SGP-0001, SGP-0002 and SGP-0003",
+   "state": "Cancelled",
+   "option_weights_jto": {
+    "Approve": 0
+   },
+   "deny_weight_jto": 0,
+   "transactions": [
+    [
+     0,
+     0
+    ]
+   ],
+   "voting_at": null,
+   "voting_completed_at": null,
+   "executing_at": null,
+   "draft_at": "2026-08-25T19:41:10+00:00"
+  },
+  {
+   "proposal": "C8cbW5JKedxxY4vcetKYfk5TH9kgMrFUJ1AfBSe6WNdh",
+   "name": "JIP-38: Confirm Jito as a Token Centric Network",
+   "state": "Succeeded",
+   "option_weights_jto": {
+    "Approve": 11304215
+   },
+   "deny_weight_jto": 10,
+   "transactions": [
+    [
+     0,
+     0
+    ]
+   ],
+   "voting_at": "2026-09-15T20:10:13+00:00",
+   "voting_completed_at": "2026-09-22T20:10:13+00:00",
+   "executing_at": null,
+   "draft_at": "2026-09-15T20:07:59+00:00"
+  },
+  {
+   "proposal": "5b1bx3WFBwFoMEaEwD1s9fPhGP9RRCc6Yqrzyb2ZnFLt",
+   "name": "JIP-39: Maximising JitoSOL Performance - The next phase of JitoSOL economics",
+   "state": "Succeeded",
+   "option_weights_jto": {
+    "Approve": 10598332
+   },
+   "deny_weight_jto": 705892,
+   "transactions": [
+    [
+     0,
+     0
+    ]
+   ],
+   "voting_at": "2026-09-15T20:14:39+00:00",
+   "voting_completed_at": "2026-09-22T20:14:39+00:00",
+   "executing_at": null,
+   "draft_at": "2026-09-15T20:14:39+00:00"
+  }
+ ]
+}
