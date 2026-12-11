@@ -197,3 +197,15 @@ def test_deadline_and_governance_gate_fixed_token_requirements():
         inputs.model_copy(update={"obligations": (o, closed)}), CaseMode.REPLAY, POLICY
     )
     assert result.readiness == Readiness.READY and result.requirements == (amount(SOL, 100000),)
+
+
+def test_forum_evidence_cannot_prove_onchain_balances_or_approval():
+    inputs = CASES["jip20-tiprouter-reimbursement-2025"].inputs
+    forum = next(e.id for e in inputs.evidence if e.source_type == SourceType.GOVERNANCE_FORUM)
+    o = inputs.obligations[0].model_copy(update={"evidence_ids": (forum,)})
+    holding = inputs.treasury.holdings[0].model_copy(update={"evidence_ids": (forum,)})
+    snapshot = inputs.treasury.model_copy(update={"holdings": (holding,)})
+    for change in ({"obligations": (o,)}, {"treasury": snapshot}):
+        plan = evaluate(inputs.model_copy(update=change), CaseMode.REPLAY, POLICY)
+        assert plan.readiness == Readiness.UNDETERMINED
+        assert any("lacks on-chain" in f.detail for f in plan.findings)

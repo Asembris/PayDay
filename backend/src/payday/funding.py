@@ -103,6 +103,12 @@ def _evaluate(
     accounts: set[str] = set()
     for h in snapshot.holdings:
         require_asset(h.amount.asset)
+        if not any(
+            evidence[ref].source_type
+            in (SourceType.ONCHAIN_ACCOUNT, SourceType.ONCHAIN_TRANSACTION)
+            for ref in h.evidence_ids
+        ):
+            blockers.append(f"{h.amount.asset.symbol} holding lacks on-chain balance evidence")
         account = h.token_account or h.owner
         if (
             account in accounts
@@ -251,6 +257,16 @@ def _resolve_obligations(
         ids.add(o.id)
         a = o.settlement_asset
         require_asset(a)
+        cited = [by_id[ref] for ref in o.evidence_ids]
+        if o.status in (ObligationStatus.APPROVED, ObligationStatus.REJECTED) and not any(
+            e.source_type == SourceType.ONCHAIN_PROPOSAL for e in cited
+        ):
+            blockers.append(f"{o.id}: governance status lacks on-chain proposal evidence")
+        if o.status == ObligationStatus.EXECUTED and not any(
+            e.source_type == SourceType.ONCHAIN_TRANSACTION and e.locator == o.execution_signature
+            for e in cited
+        ):
+            blockers.append(f"{o.id}: executed status lacks the cited settlement transaction")
         if o.status in (ObligationStatus.EXECUTED, ObligationStatus.REJECTED):
             record(o.id, True, f"{o.status}: excluded from outstanding payments")
             continue
