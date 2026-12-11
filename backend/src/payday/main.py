@@ -9,9 +9,11 @@ from fastapi import FastAPI, HTTPException
 from payday import __version__
 from payday.agent.graph import run_audit
 from payday.cases import load_cases
-from payday.contracts import DemoCase
+from payday.contracts import CaseInputs, DemoCase
+from payday.evidence_api import router as evidence_router
 
 app = FastAPI(title="Payday", version=__version__)
+app.include_router(evidence_router)
 
 
 @app.get("/api/health")
@@ -44,6 +46,11 @@ def _case(case_id: str) -> DemoCase:
 @app.get("/api/cases/{case_id}", response_model=DemoCase)
 def get_case(case_id: str) -> DemoCase:
     return _case(case_id)
+
+
+@app.get("/api/cases/{case_id}/inputs")
+def get_case_inputs(case_id: str) -> CaseInputs:
+    return _case(case_id).inputs
 
 
 @app.get("/api/cases/{case_id}/audit")
