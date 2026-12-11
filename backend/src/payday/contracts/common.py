@@ -5,7 +5,7 @@ from __future__ import annotations
 from datetime import datetime
 from decimal import Decimal
 from enum import StrEnum
-from typing import Annotated
+from typing import Annotated, Literal
 
 from pydantic import AfterValidator, BaseModel, ConfigDict, Field, model_validator
 
@@ -65,6 +65,7 @@ class Evidence(Frozen):
     """Where a fact came from, precisely enough for a third party to re-check it."""
 
     id: str = Field(pattern=r"^[a-z0-9][a-z0-9_.:-]*$")
+    use: Literal["live", "archive", "evaluation"] | None = None
     source_type: SourceType
     description: str
     url: str | None = None

@@ -27,6 +27,13 @@ def b58encode(data: bytes) -> str:
     return "1" * (len(data) - len(data.lstrip(b"\0"))) + out
 
 
+def b58decode(value: str) -> bytes:
+    n = 0
+    for char in value:
+        n = n * 58 + _B58.index(char)
+    return bytes(len(value) - len(value.lstrip("1"))) + n.to_bytes((n.bit_length() + 7) // 8, "big")
+
+
 class ProposalState(StrEnum):
     DRAFT = "Draft"
     SIGNING_OFF = "SigningOff"
@@ -74,7 +81,7 @@ class Proposal:
         )
 
 
-class _Reader:
+class BorshReader:
     def __init__(self, data: bytes) -> None:
         self.data = data
         self.offset = 0
@@ -109,6 +116,14 @@ class _Reader:
         self.offset += 32
         return v
 
+    def blob(self) -> bytes:
+        size = self.u32()
+        if self.offset + size > len(self.data):
+            raise ValueError("instruction overruns account data")
+        value = self.data[self.offset : self.offset + size]
+        self.offset += size
+        return value
+
     def string(self) -> str:
         n = self.u32()
         if self.offset + n > len(self.data):
@@ -132,7 +147,7 @@ def _ts(seconds: int) -> datetime:
 
 
 def decode_proposal(data: bytes) -> Proposal:
-    r = _Reader(data)
+    r = BorshReader(data)
     if (account_type := r.u8()) != PROPOSAL_V2:
         raise ValueError(f"not a ProposalV2 account (type {account_type})")
     governance = r.pubkey()

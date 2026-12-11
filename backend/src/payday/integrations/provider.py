@@ -9,7 +9,7 @@ from collections.abc import Callable
 from datetime import UTC, datetime
 from decimal import Decimal
 from email.utils import parsedate_to_datetime
-from typing import Any
+from typing import Any, Literal
 
 import httpx
 
@@ -22,12 +22,19 @@ class ProviderError(RuntimeError):
 
 
 def evidence(
-    kind: SourceType, locator: str, description: str, observed: datetime, slot: int | None = None
+    kind: SourceType,
+    locator: str,
+    description: str,
+    observed: datetime,
+    slot: int | None = None,
+    *,
+    use: Literal["live", "archive", "evaluation"] = "live",
 ) -> Evidence:
     identity = f"{kind}:{locator}:{observed.isoformat()}:{slot}:{description}"
     return Evidence(
         id=f"{kind.value}.{hashlib.sha256(identity.encode()).hexdigest()[:24]}",
         source_type=kind,
+        use=use,
         locator=locator,
         description=description,
         slot=slot,

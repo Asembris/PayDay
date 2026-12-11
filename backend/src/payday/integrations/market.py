@@ -161,6 +161,7 @@ def historical_market(api: Providers, asset: Asset, as_of: datetime) -> Historic
         path + "?" + urlencode(params),
         "CoinGecko hourly USD archive; left-held time-weighted prices and rolling 24h USD volume",
         cutoff,
+        use="archive",
     )
     return HistoricalMarket(
         asset=asset,

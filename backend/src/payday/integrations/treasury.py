@@ -216,6 +216,7 @@ def historical_inventory(
             f"Finalized post-balance of {address}, latest indexed touch through slot {slot}",
             observed,
             tx["slot"],
+            use="archive",
         )
         refs.append(ref)
         if address == owner:
