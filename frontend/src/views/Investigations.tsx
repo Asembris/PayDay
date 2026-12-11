@@ -7,7 +7,7 @@ import { EffectsTable } from "../components/Effects";
 import { Stamp } from "../components/Provenance";
 import { CoinGeckoCredit } from "../components/Shell";
 import { Stage } from "../components/Stage";
-import { Loading, Problem, Verdict } from "../components/ui";
+import { Loading, Problem, TONE, Verdict } from "../components/ui";
 import { FEATURED, metaFor, RECORDS } from "../lib/catalog";
 import { readinessLabel, seconds, sentence, usd } from "../lib/format";
 import { href } from "../lib/router";
@@ -17,6 +17,7 @@ import {
   totals,
   type TraceGraph,
   type TraceNode,
+  type TraceTotals,
 } from "../lib/trace";
 import { useAsync, useReducedMotion } from "../lib/useAsync";
 import {
@@ -24,7 +25,7 @@ import {
   latticeScene,
   type LatticeController,
 } from "../three/latticeScene";
-import { ViewHead } from "../components/Engraving";
+import { rosette, ViewHead } from "../components/Engraving";
 
 const SPEEDS = [1, 2, 4] as const;
 
@@ -375,39 +376,12 @@ function Replay({ id, result }: { id: string; result: InvestigationResult }) {
             </p>
           )}
         </div>
-        <dl className="replay-facts">
-          <div>
-            <dt>Outcome</dt>
-            <dd>
-              <Verdict value={result.status} size="large" />
-            </dd>
-          </div>
-          <div>
-            <dt>Review</dt>
-            <dd>{status ? sentence(status) : "Recorded before M6 review"}</dd>
-          </div>
-          <div>
-            <dt>Elapsed</dt>
-            <dd className="num">{seconds(result.latency_ms)}</dd>
-          </div>
-          <div>
-            <dt>Decisions</dt>
-            <dd className="num">
-              {t.decisions}{" "}
-              <span className="muted">
-                by Sol {t.sol}, Astra {t.astra}
-              </span>
-            </dd>
-          </div>
-          <div>
-            <dt>Tool rejections</dt>
-            <dd className="num">{t.blocked}</dd>
-          </div>
-          <div>
-            <dt>Model cost</dt>
-            <dd className="num">{usd(result.openai_cost_usd, 4)}</dd>
-          </div>
-        </dl>
+        <RunCertificate
+          result={result}
+          totals={t}
+          status={status}
+          progress={graph.duration ? playhead / graph.duration : 1}
+        />
       </header>
 
       <section className="theater" aria-label="Investigation replay">
@@ -830,6 +804,107 @@ function Outcome({ result }: { result: InvestigationResult }) {
           Simulation withheld: {check.blocked_reason}
         </p>
       )}
+    </section>
+  );
+}
+
+/**
+ * The run's certificate. Its seal ring fills with the replay, then the verdict is struck in foil;
+ * the facts beneath are fixed properties of the recording, shown from the first frame.
+ */
+function RunCertificate({
+  result,
+  totals: t,
+  status,
+  progress,
+}: {
+  result: InvestigationResult;
+  totals: TraceTotals;
+  status: string | null;
+  progress: number;
+}) {
+  const tone = TONE[result.status] ?? "neutral";
+  const done = progress >= 1;
+  const solShare = t.decisions ? t.sol / t.decisions : 0;
+  const [secs, unit] = seconds(result.latency_ms).split(" ");
+  const circumference = 2 * Math.PI * 44;
+  return (
+    <section className="certificate" data-tone={tone} data-done={done || undefined} aria-label="Run outcome">
+      <div className="cert-top">
+        <svg className="cert-seal" viewBox="0 0 100 100" aria-hidden="true">
+          <circle className="cert-seal-track" cx="50" cy="50" r="44" />
+          <circle
+            className="cert-seal-progress"
+            cx="50"
+            cy="50"
+            r="44"
+            strokeDasharray={circumference}
+            strokeDashoffset={circumference * (1 - Math.min(1, progress))}
+          />
+          <g className="cert-seal-rosette">
+            {[0, 1, 2].map((i) => (
+              <path key={i} d={rosette(50, 50, 27, 5, 9, (i / 3) * ((Math.PI * 2) / 9))} />
+            ))}
+          </g>
+          <circle className="cert-seal-core" cx="50" cy="50" r="11" />
+          <circle className="cert-seal-strike" cx="50" cy="50" r="44" />
+        </svg>
+        <div className="cert-verdict">
+          <p className="cert-label">Outcome</p>
+          <Verdict value={result.status} size="large" />
+          <p className="cert-progress" aria-live="polite">
+            {done ? "Replay complete, verdict as recorded" : `Replaying, ${Math.floor(progress * 100)}% of the run`}
+          </p>
+        </div>
+      </div>
+      <dl className="cert-facts">
+        <div className="cert-fact">
+          <dt>Review</dt>
+          <dd className="cert-review" data-verified={status === "verified" || undefined}>
+            {status ? sentence(status) : "Recorded before M6 review"}
+          </dd>
+        </div>
+        <div className="cert-fact cert-fact-r">
+          <dt>Elapsed</dt>
+          <dd>
+            <span className="cert-num">{secs}</span>
+            <span className="cert-unit">{unit === "s" ? "seconds" : unit}</span>
+          </dd>
+        </div>
+        <div className="cert-fact cert-fact-wide">
+          <dt>Decisions</dt>
+          <dd>
+            <span className="cert-num">{t.decisions}</span>
+            <span className="cert-split" aria-hidden="true">
+              <span className="cert-split-sol" style={{ flexGrow: solShare }} />
+              <span className="cert-split-astra" style={{ flexGrow: 1 - solShare }} />
+            </span>
+            <span className="cert-split-key">
+              <span className="cert-key-sol">Sol {t.sol}</span>
+              <span className="cert-key-astra">Astra {t.astra}</span>
+            </span>
+          </dd>
+        </div>
+        <div className="cert-fact">
+          <dt>Tool rejections</dt>
+          <dd data-some={t.blocked > 0 || undefined}>
+            <span className="cert-num">{t.blocked}</span>
+            {t.blocked > 0 && (
+              <span className="cert-ticks" aria-hidden="true">
+                {Array.from({ length: Math.min(t.blocked, 12) }, (_, i) => (
+                  <span key={i} />
+                ))}
+              </span>
+            )}
+          </dd>
+        </div>
+        <div className="cert-fact cert-fact-r">
+          <dt>Model cost</dt>
+          <dd>
+            <span className="cert-num">{usd(result.openai_cost_usd, 4)}</span>
+          </dd>
+        </div>
+      </dl>
     </section>
   );
 }

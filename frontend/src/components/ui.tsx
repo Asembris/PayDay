@@ -26,7 +26,7 @@ export function Problem({ error, what, retry }: { error: string; what: string; r
   );
 }
 
-const TONE: Record<string, "pass" | "warn" | "fail" | "neutral"> = {
+export const TONE: Record<string, "pass" | "warn" | "fail" | "neutral"> = {
   ready: "pass",
   ready_with_swap: "pass",
   ready_with_redemption: "pass",
