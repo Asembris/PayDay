@@ -15,6 +15,7 @@ import {
   type FlowSpec,
 } from "../three/flowScene";
 import { ViewHead } from "../components/Engraving";
+import { ProgramLogs } from "../components/ProgramLogs";
 
 const COLOR: Record<string, string> = {
   USDC: "#2a6a86",
@@ -123,13 +124,6 @@ function Receipt({
     plan.evidence_ids,
   );
   const logs = check.simulation?.logs ?? [];
-  const programs = [
-    ...new Set(
-      logs
-        .map((l) => /^Program (\w+) invoke/.exec(l)?.[1])
-        .filter((x): x is string => !!x),
-    ),
-  ];
 
   return (
     <div className="view settlement">
@@ -293,18 +287,7 @@ function Receipt({
 
         <EffectsTable check={check} labels={labels} />
 
-        <details className="logs">
-          <summary>
-            Program logs, {logs.length} lines across {programs.length} programs
-          </summary>
-          <ol>
-            {logs.map((l, i) => (
-              <li key={i} className="code">
-                {l}
-              </li>
-            ))}
-          </ol>
-        </details>
+        <ProgramLogs logs={logs} computeUnits={check.simulation?.units_consumed} />
       </section>
 
       {blocked && (
