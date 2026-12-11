@@ -1,4 +1,4 @@
-"""FastAPI entrypoint. GET-only: no endpoint can sign, broadcast or otherwise mutate state."""
+"""FastAPI entrypoint. Read-only Solana tools and explicit metered agent investigations."""
 
 from __future__ import annotations
 
@@ -7,6 +7,7 @@ from typing import Any
 from fastapi import FastAPI, HTTPException
 
 from payday import __version__
+from payday.agent.api import router as investigation_router
 from payday.agent.graph import run_audit
 from payday.cases import load_cases
 from payday.contracts import CaseInputs, DemoCase, FundingPlan, TreasuryPolicy
@@ -18,6 +19,7 @@ from payday.integrations.scope import UnsupportedScopeError
 app = FastAPI(title="Payday", version=__version__)
 app.add_exception_handler(UnsupportedScopeError, scope_error)
 app.include_router(evidence_router)
+app.include_router(investigation_router)
 
 
 @app.get("/api/health")

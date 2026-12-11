@@ -3,9 +3,13 @@
 import os
 from datetime import UTC, datetime
 from decimal import Decimal
+from uuid import uuid4
 
 import pytest
 
+from payday.agent.budget import NANO, Ledger
+from payday.agent.planner import SOL as PLANNER_MODEL
+from payday.agent.planner import Planner
 from payday.cases import load_cases
 from payday.config import get_settings
 from payday.contracts import QuoteRead
@@ -33,6 +37,16 @@ def test_live_owner_inventory(api):
     r = inventory(api, TREASURY)
     assert r.totals and len(r.evidence) == 3 and all(e.slot for e in r.evidence)
     assert (r.snapshot.slot is None) == (len({e.slot for e in r.evidence}) > 1)
+
+
+def test_live_metered_structured_tool_selection(api):
+    ledger = Ledger()
+    run = f"live-test-{uuid4().hex}"
+    decision, call = Planner(api.client, api.settings, ledger).choose(
+        run, PLANNER_MODEL, ["treasury"], "Inspect treasury holdings", set(), Decimal("0.10"), 25
+    )
+    assert decision.action == "treasury" and call.usage.output_tokens > 0
+    assert ledger.totals(run) == (int(call.cost_usd * NANO), 0)
 
 
 def test_live_market_and_volume(api):

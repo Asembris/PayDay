@@ -29,5 +29,8 @@ def test_audit_endpoint() -> None:
 
 
 def test_no_mutating_routes() -> None:
-    methods = {m for route in app.routes for m in getattr(route, "methods", set())}
-    assert methods <= {"GET", "HEAD"}
+    for route in app.routes:
+        if getattr(route, "path", "") in ("/api/investigations", "/api/investigations/stream"):
+            assert route.methods == {"POST"}
+        else:
+            assert getattr(route, "methods", set()) <= {"GET", "HEAD"}
