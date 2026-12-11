@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import base64
 import hashlib
 import json
 import time
@@ -12,10 +13,11 @@ from email.utils import parsedate_to_datetime
 from typing import Any, Literal
 
 import httpx
+from solders.transaction import VersionedTransaction
 
 from payday.config import Settings
 from payday.contracts import Evidence, SourceType
-from payday.contracts.jupiter import JupiterQuoteRequest
+from payday.contracts.jupiter import JupiterQuoteRequest, QuoteRead
 
 
 class ProviderError(RuntimeError):
@@ -88,8 +90,11 @@ class Providers:
                         raise ProviderError("Invalid upstream JSON") from None
                     if method == "GET" or not isinstance(data, dict) or not data.get("error"):
                         return data, response
-                    if data["error"].get("code") not in (-32429, 429, -32005):
-                        raise ProviderError("RPC rejected read")
+                    code = data["error"].get("code")
+                    if code not in (-32429, 429, -32005, -32016, -32004):
+                        raise ProviderError(
+                            f"RPC rejected read (code {code if type(code) is int else 'unknown'})"
+                        )
                 elif response.status_code not in (408, 429, 500, 502, 503, 504):
                     raise ProviderError(f"Provider returned HTTP {response.status_code}")
                 delay = response.headers.get("Retry-After")
@@ -98,6 +103,11 @@ class Providers:
         raise ProviderError("Provider temporarily unavailable after three attempts")
 
     def rpc(self, method: str, params: list[Any]) -> Any:
+        if method == "simulateTransaction":
+            raise ValueError("Use the fixed unsigned simulation options")
+        return self._rpc_read(method, params)
+
+    def _rpc_read(self, method: str, params: list[Any]) -> Any:
         if method not in {
             "getBalance",
             "getTokenAccountsByOwner",
@@ -106,6 +116,10 @@ class Providers:
             "getTransaction",
             "getAccountInfo",
             "getProgramAccounts",
+            "getMultipleAccounts",
+            "getLatestBlockhash",
+            "getMinimumBalanceForRentExemption",
+            "simulateTransaction",
         }:
             raise ValueError("Unsupported RPC read")
         if not self.settings.helius_api_key:
@@ -119,6 +133,53 @@ class Providers:
         if not isinstance(data, dict) or "result" not in data:
             raise ProviderError("Missing RPC result")
         return data["result"]
+
+    def simulate_unsigned(
+        self, wire_base64: str, min_slot: int, accounts: list[str]
+    ) -> tuple[list[Any], Any]:
+        wire = base64.b64decode(wire_base64, validate=True)
+        if len(wire) > 1232 or not wire.startswith(bytes([1]) + bytes(64) + bytes([128, 1])):
+            raise ValueError("Expected an unsigned single-authority v0 transaction")
+        VersionedTransaction.from_bytes(wire).sanitize()
+        params = [
+            wire_base64,
+            {
+                "encoding": "base64",
+                "commitment": "confirmed",
+                "minContextSlot": min_slot,
+                "sigVerify": False,
+                "replaceRecentBlockhash": True,
+                "innerInstructions": True,
+                "accounts": {"encoding": "base64", "addresses": accounts},
+            },
+        ]
+        return params, self._rpc_read("simulateTransaction", params)
+
+    def swap_instructions(self, read: QuoteRead, owner: str) -> tuple[str, str]:
+        endpoint = self.settings.jupiter_base_url.rstrip("/") + "/swap/v1/swap-instructions"
+        if (
+            endpoint
+            not in {
+                "https://lite-api.jup.ag/swap/v1/swap-instructions",
+                "https://api.jup.ag/swap/v1/swap-instructions",
+            }
+            or endpoint
+            != read.capture.request.endpoint.removesuffix("/quote") + "/swap-instructions"
+        ):
+            raise ProviderError("Builder and captured quote require the same Jupiter origin")
+        options = json.dumps(
+            {
+                "userPublicKey": owner,
+                "wrapAndUnwrapSol": False,
+                "prioritizationFeeLamports": 0,
+                "dynamicComputeUnitLimit": False,
+            }
+        )
+        body = options[:-1] + ',"quoteResponse":' + read.capture.response_json + "}"
+        _, response = self._read(
+            "POST", endpoint, content=body.encode(), headers={"Content-Type": "application/json"}
+        )
+        return body, response.content.decode("utf-8")
 
     def coingecko(self, path: str, **params: str) -> Any:
         key = self.settings.coingecko_api_key

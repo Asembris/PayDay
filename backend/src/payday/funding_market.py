@@ -7,7 +7,15 @@ from urllib.parse import parse_qs, urlsplit
 
 from pydantic import Field, model_validator
 
-from payday.contracts import Asset, Evidence, PriceSource, SourceType, TokenAmount, TreasuryPolicy
+from payday.contracts import (
+    Asset,
+    CaseInputs,
+    Evidence,
+    PriceSource,
+    SourceType,
+    TokenAmount,
+    TreasuryPolicy,
+)
 from payday.contracts.common import Frozen, SolanaAddress, UtcDatetime
 from payday.contracts.jupiter import QuoteRead
 from payday.integrations.assets import WSOL, require_asset
@@ -220,3 +228,10 @@ def funding_quotes(
         quote(api, asset, target.asset, raw, policy.max_slippage_bps, policy.max_quote_age_seconds)
         for asset, raw in requests
     )
+
+
+class FundingInputs(Frozen):
+    inputs: CaseInputs
+    markets: tuple[FundingMarket, ...]
+    quotes: tuple[QuoteRead, ...]
+    policy: TreasuryPolicy

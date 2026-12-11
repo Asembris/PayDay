@@ -11,6 +11,7 @@ dependencies = [
     "httpx>=0.28",
     "langgraph>=0.2.60",
     "truststore>=0.10.5",
+    "solders>=0.29.0",
 ]
 
 [dependency-groups]

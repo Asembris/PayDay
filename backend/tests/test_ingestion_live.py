@@ -145,3 +145,23 @@ def test_live_funding_plan_from_current_captures(api):
         )
     else:
         assert any(not finding.passed for finding in plan.findings)
+
+
+def test_unsigned_live_funding_and_policy_rejection(api):
+    from payday.simulation_demo import run, verify_record
+
+    demo = run(api)
+    verify_record(demo)
+    assert demo.funded.result.verified
+    check = demo.funded.result.checks[-1]
+    assert check.effects.payment_raw == 100_000_000 and check.simulation.succeeded
+    assert check.effects.swap_output_raw >= check.effects.minimum_output_raw > 0
+    # An ATA may already exist on a later live bank. Check the enabled policy against actual costs.
+    capped = demo.fee_limited.result.checks[-1]
+    if capped.effects:
+        assert (
+            capped.effects.network_fee_lamports + capped.effects.account_rent_lamports
+            <= demo.fee_limited.prepared.plan.fee_budget_lamports
+        )
+    else:
+        assert capped.blocked_code == "fee_budget"

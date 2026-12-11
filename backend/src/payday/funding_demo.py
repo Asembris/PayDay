@@ -6,6 +6,7 @@ from decimal import Decimal
 
 from payday.config import REPO_ROOT, get_settings
 from payday.contracts import (
+    Asset,
     CaseInputs,
     CaseMode,
     Denomination,
@@ -13,13 +14,12 @@ from payday.contracts import (
     Obligation,
     ObligationStatus,
     Payee,
-    QuoteRead,
     SourceType,
     TreasuryPolicy,
 )
-from payday.contracts.common import Frozen
 from payday.funding import amount, evaluate
-from payday.funding_market import FundingMarket, capture_market, funding_quotes
+from payday.funding_market import FundingInputs as FundingExample
+from payday.funding_market import capture_market, funding_quotes
 from payday.integrations.assets import ASSETS, SOL
 from payday.integrations.http import make_client
 from payday.integrations.provider import Providers
@@ -29,27 +29,25 @@ from payday.integrations.treasury import inventory
 CAPTURE = REPO_ROOT / "data" / "funding" / "hypothetical-usdc.json"
 
 
-class FundingExample(Frozen):
-    inputs: CaseInputs
-    markets: tuple[FundingMarket, ...]
-    quotes: tuple[QuoteRead, ...]
-    policy: TreasuryPolicy
-
-
-def capture(api: Providers) -> FundingExample:
+def capture(
+    api: Providers,
+    *,
+    sources: tuple[Asset, ...] = (SOL, ASSETS["JitoSOL"]),
+    policy: TreasuryPolicy | None = None,
+    quote_cushion_raw: int = 0,
+) -> FundingExample:
     inv = inventory(api, TREASURY)
     target = ASSETS["USDC"]
     units = 100 * 10**target.decimals
     gap = units - sum(h.amount.raw for h in inv.snapshot.holdings if h.amount.asset == target)
     if gap <= 0:
         raise ValueError("Scenario no longer needs conversion")
-    policy = TreasuryPolicy(id="hypothetical-payment-v1")
-    sources = (SOL, ASSETS["JitoSOL"])
+    policy = policy or TreasuryPolicy(id="hypothetical-payment-v1")
     markets = {a: capture_market(api, a) for a in (*sources, target)}
     captured = funding_quotes(
         api,
         markets[target],
-        amount(target, gap),
+        amount(target, gap + quote_cushion_raw),
         tuple(
             (
                 markets[src],
