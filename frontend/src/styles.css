@@ -767,6 +767,8 @@ main:focus {
 .key-toggle-text {
   display: grid;
   position: relative;
+  justify-items: start;
+  text-align: left;
 }
 
 /* Both labels share one cell so the width never jumps; they cross-fade with a slight blur. */
