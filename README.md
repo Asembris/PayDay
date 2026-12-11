@@ -14,8 +14,7 @@ Built for the CoinGecko × Superteam Long Tail hackathon, AI Agents track.
 
 ## Status
 
-Milestone M1 (Foundation & Factual Grounding) on branch `feat/m1-foundation`. See
-[docs/roadmap.md](docs/roadmap.md).
+Milestone M1 (Foundation & Factual Grounding). See [docs/roadmap.md](docs/roadmap.md).
 
 ## Layout
 

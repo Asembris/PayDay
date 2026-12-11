@@ -7,6 +7,7 @@ import pytest
 from pydantic import ValidationError
 
 from payday.cases import CASES_DIR, load_cases
+from payday.config import REPO_ROOT
 from payday.contracts import CaseMode, DemoCase, HoldingsCompleteness, ObligationStatus
 from payday.money import div
 
@@ -115,4 +116,20 @@ def test_unknown_evidence_reference_is_rejected() -> None:
     raw = _raw("jip5_bug_bounty_2024.json")
     raw["inputs"]["obligations"][0]["evidence_ids"].append("does.not.exist")
     with pytest.raises(ValidationError, match="unknown evidence"):
+        DemoCase.model_validate(raw)
+
+
+def test_evidence_references_are_durable() -> None:
+    for c in load_cases().values():
+        evidence = c.inputs.evidence + (c.ground_truth.evidence if c.ground_truth else ())
+        for e in evidence:
+            if e.artifact:
+                assert (REPO_ROOT / e.artifact).is_file(), e.artifact
+            assert not (e.url and "github.com" in e.url), e.id
+
+
+def test_branch_specific_url_is_rejected() -> None:
+    raw = _raw("jip41_subdao_strategy_2027.json")
+    raw["inputs"]["evidence"][1]["url"] = "https://github.com/o/r/blob/some-branch/x.json"
+    with pytest.raises(ValidationError, match="not durable"):
         DemoCase.model_validate(raw)

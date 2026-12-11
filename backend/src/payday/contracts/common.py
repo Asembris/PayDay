@@ -72,6 +72,11 @@ class Evidence(Frozen):
         None, description="Account address, transaction signature or API path"
     )
     slot: int | None = Field(None, ge=0)
+    artifact: str | None = Field(
+        None,
+        pattern=r"^(docs|data)/[A-Za-z0-9_./-]+$",
+        description="Repo-relative path of a committed snapshot; durable across branches",
+    )
     observed_at: UtcDatetime
     retrieved_at: UtcDatetime
     derived_from: tuple[str, ...] = ()
@@ -83,4 +88,6 @@ class Evidence(Frozen):
                 raise ValueError("derived evidence must list the evidence it was derived from")
         elif not (self.url or self.locator):
             raise ValueError("primary evidence needs a url or an on-chain locator")
+        if self.url and ("/blob/" in self.url or "/tree/" in self.url):
+            raise ValueError("branch-specific repository URLs are not durable; use `artifact`")
         return self
