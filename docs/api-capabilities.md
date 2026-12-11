@@ -28,5 +28,37 @@ Notes:
   100k × $0.1507 reference.
 - CoinGecko aggregate and on-chain JitoSOL prices differed by 0.41% at the same moment; Payday
   must record which source and rule priced each obligation.
-- Jupiter's keyless hosts may be rate-limited or deprecated; M2 adds backoff and a recorded-response
-  fallback for tests.
+- Offline tests use recorded responses. Production reads surface provider failures.
+
+## M2 evidence API
+
+All operations below use GET under `/api/evidence`. FastAPI serves the parameter and response schemas at `/docs`. Python callers can use the same functions in `payday.integrations.treasury`, `market` and `governance` with a `Providers` instance.
+
+| Path | Inputs and result |
+| --- | --- |
+| `/live/treasuries/{owner}` | Finalized native SOL, SPL and Token-2022 accounts, allow-listed totals, excluded accounts and context slots. |
+| `/archive/treasuries/{owner}` | Required `slot` and optional repeated `token_account`. Returns the last indexed post-balances through the end of that slot. |
+| `/live/markets/{symbol}` | CoinGecko aggregate and on-chain USD prices and rolling 24h volume, Jupiter v3 USD price and signed deviations from both CoinGecko observations in basis points. |
+| `/archive/markets/{symbol}` | Required timezone-aware `as_of`. Hourly price observations, rolling 24h USD volumes and a seven-day time-weighted USD price. |
+| `/live/quote` | `input_symbol`, `output_symbol`, integer `raw`, `slippage_bps`, optional `max_age_seconds` (default 60). Expected and minimum output, route steps, impact fraction, slot, block time and freshness at check time. |
+| `/live/proposals/{proposal}` | Current Jito ProposalV2 and linked ProposalTransactionV2 payload accounts. Each read carries its own context slot. |
+| `/archive/proposals/{proposal}/payloads/{address}` | Required `slot`. Decodes the immutable insertion when it is the latest successful touch of the payload at cutoff. |
+| `/archive/proposals/{proposal}/payloads/{address}/reconciliation` | `slot`, Discourse `post` and `revision`. Verifies the original post belongs to the topic referenced at proposal creation, compares literal asset and amount mentions with transfer instructions and flags ambiguity for review. |
+| `/evaluation/proposals/{proposal}/executions/{signature}` | Required upper-bound `slot`. Returns transfers under the successful governance execution and marks the evidence for evaluation. |
+
+The allow-list contains SOL, wSOL, JitoSOL, JTO, USDC and PYUSD. Token identity requires the mint, program and decimals to agree. SPL wSOL is tracked separately from native SOL in inventory. Frozen and unrecognized accounts appear in the exclusions. Missing enumerations fail the read. Mixed-slot results and unparsed accounts produce partial snapshots. A balance describes inventory and carries no assertion that a transfer would succeed. [PYUSD issuer mint](https://www.paypal.com/us/cshelp/article/what-is-paypal-usd-pyusd-help1005)
+
+The historical market window integrates the last known price over elapsed milliseconds. It requests a leading sample for the opening boundary, discards observations beyond the cutoff and rejects price gaps over 90 minutes. Each reported volume is a rolling 24-hour observation. Provider archives can incorporate revisions after the original observation. The JIP-8 case depends solely on revision-pinned governance text and chain history. [CoinGecko range data](https://docs.coingecko.com/reference/coins-id-market-chart-range)
+
+Jupiter quote age is measured from the context slot's block time and must be nonnegative. Recheck freshness when consuming a quote. The threshold expresses the minimum output conditional on successful execution. Live routes reject historical query parameters. Missing archive rows, unsupported payload touches and exhausted transient retries surface as errors. Reads try at most three times and honor short Retry-After delays. Longer cooldowns return control to the caller.
+
+The mainnet recordings in `backend/tests/fixtures/m2/` retain the request path or RPC arguments and response body. Forum fixtures retain only identity, timestamps and the excerpts used by the tests. Live integration tests repeat these operations against the providers. Use `PAYDAY_LIVE_TESTS=1 uv run pytest -m live` from `backend/`.
+
+### Recorded measurements
+
+| Observation | Measured result |
+| --- | --- |
+| Jito treasury on December 11, 2026 | Seven included accounts, 53 exclusions. Native and token reads landed at slots 480,218,107 and 480,218,108, so the inventory is partial. Two accounts held a combined 95,176.123886940 JitoSOL. |
+| JTO spot cross-check | Aggregate $0.151879, on-chain $0.1518700 rounded, Jupiter $0.1513124 rounded. Jupiter was 37.30 bps below the aggregate. CoinGecko reported $23,986,553.427060686 of rolling 24h volume. |
+| SOL to USDC at 13:24:42 UTC on December 11, 2026 | Jupiter quoted 57.305685 USDC for 1 SOL, with a 57.019157 USDC floor at 50 bps slippage, one route step, reported impact 0 and context slot 480,218,112. |
+| JitoSOL archive ending at the JIP-8 cutoff | Seven-day TWAP $276.7686485873 rounded, using 169 price observations including the opening anchor and 168 rolling volume observations. |
