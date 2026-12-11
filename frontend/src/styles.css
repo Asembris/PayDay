@@ -485,6 +485,222 @@ main:focus {
   justify-items: start;
 }
 
+/* The engraved page plate: rising title, a ruled lede, a self-engraving medallion and a
+   guilloché rule that draws across, then drifts. */
+.view-plate {
+  position: relative;
+  grid-template-columns: minmax(0, 1fr) auto;
+  column-gap: clamp(2rem, 5vw, 5rem);
+  align-items: center;
+  justify-items: stretch;
+  row-gap: 1.6rem;
+}
+
+.view-plate-copy {
+  display: grid;
+  gap: 1.15rem;
+  justify-items: start;
+}
+
+.view-plate .display-s {
+  font-size: clamp(2.5rem, 4.8vw, 4.2rem);
+  line-height: 1.02;
+  letter-spacing: -0.022em;
+  max-width: 21ch;
+}
+
+.rise {
+  display: inline;
+}
+
+.rise-mask {
+  display: inline-block;
+  overflow: hidden;
+  vertical-align: top;
+  /* room for descenders inside the mask */
+  padding-bottom: 0.14em;
+  margin-bottom: -0.14em;
+}
+
+.rise-word {
+  display: inline-block;
+  transform: translateY(108%) rotate(2deg);
+  transform-origin: 0 100%;
+  animation: rise 950ms var(--ease-out) calc(60ms + var(--i) * 55ms) forwards;
+}
+
+@keyframes rise {
+  to {
+    transform: none;
+  }
+}
+
+.view-plate .view-stamps {
+  animation: plate-in 520ms var(--ease-out) both;
+}
+
+.view-plate-lede {
+  position: relative;
+  display: grid;
+  gap: 1rem;
+  padding-left: 1.15rem;
+  animation: plate-in 700ms var(--ease-out) 380ms both;
+}
+
+.view-plate-lede .lede {
+  font-size: clamp(1.04rem, 1.25vw, 1.18rem);
+  line-height: 1.62;
+  max-width: 60ch;
+}
+
+/* a foil-to-plate hairline that draws down beside the lede */
+.view-plate-lede::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.35rem;
+  bottom: 0.35rem;
+  width: 2px;
+  border-radius: 2px;
+  background: linear-gradient(var(--foil), var(--plate) 70%, transparent);
+  transform: scaleY(0);
+  transform-origin: 50% 0;
+  animation: draw-down 900ms var(--ease-in-out) 520ms forwards;
+}
+
+@keyframes draw-down {
+  to {
+    transform: scaleY(1);
+  }
+}
+
+@keyframes plate-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+    filter: blur(4px);
+  }
+}
+
+.view-plate-rule {
+  grid-column: 1 / -1;
+  width: 100%;
+  height: 18px;
+  overflow: hidden;
+}
+
+.wave-rule path {
+  fill: none;
+  stroke: var(--plate);
+  stroke-width: 0.8;
+  opacity: 0.5;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  animation: engrave 1.7s var(--ease-in-out) calc(420ms + var(--n) * 90ms) forwards;
+}
+
+.wave-rule path:nth-child(odd) {
+  stroke: var(--foil);
+  opacity: 0.6;
+}
+
+.wave-rule-drift {
+  animation: drift 11s linear infinite;
+}
+
+@keyframes drift {
+  to {
+    transform: translateX(-64px);
+  }
+}
+
+@keyframes engrave {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+.medallion {
+  overflow: visible;
+}
+
+.medallion path,
+.medallion circle {
+  fill: none;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+}
+
+.medallion path {
+  stroke: var(--plate);
+  stroke-width: 0.32;
+  opacity: 0.8;
+  animation: engrave 2s var(--ease-in-out) calc(200ms + var(--n) * 110ms) forwards;
+}
+
+.medallion-ring-0 path {
+  stroke: var(--sim);
+  opacity: 0.55;
+}
+
+.medallion-ring-2 path {
+  stroke: var(--ink);
+}
+
+.medallion-rim {
+  stroke: var(--foil);
+  stroke-width: 0.7;
+  animation: engrave 1.6s var(--ease-in-out) 100ms forwards;
+}
+
+.medallion-rim-inner {
+  stroke-width: 0.3;
+  animation-delay: 260ms;
+}
+
+.view-plate-medallion {
+  width: clamp(10rem, 15vw, 13.5rem);
+  height: auto;
+  animation: turn 180s linear infinite;
+}
+
+.medallion-ring-1 {
+  transform-origin: 50px 50px;
+  animation: turn 90s linear infinite reverse;
+}
+
+@keyframes turn {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (max-width: 860px) {
+  .view-plate {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .view-plate-medallion {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rise-word,
+  .view-plate .view-stamps,
+  .view-plate-lede,
+  .view-plate-lede::before,
+  .wave-rule path,
+  .wave-rule-drift,
+  .medallion path,
+  .medallion circle,
+  .view-plate-medallion,
+  .medallion-ring-1 {
+    animation: none;
+    transform: none;
+    stroke-dashoffset: 0;
+  }
+}
+
 .view-stamps,
 .replay-stamps {
   display: flex;

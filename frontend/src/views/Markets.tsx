@@ -8,6 +8,7 @@ import { Loading, Problem } from "../components/ui";
 import { COINGECKO_IDS } from "../lib/assets";
 import { bps, dateTime, magnitude, usd } from "../lib/format";
 import { useAsync } from "../lib/useAsync";
+import { ViewHead } from "../components/Engraving";
 
 const SYMBOLS = ["SOL", "JitoSOL", "JTO", "USDC"] as const;
 
@@ -22,31 +23,43 @@ const places = (p: string) => (p.startsWith("0.") ? 4 : 2);
 export default function Markets() {
   return (
     <div className="view markets">
-      <header className="view-head">
-        <h1 className="display-s">What CoinGecko contributes</h1>
+      <ViewHead title="What CoinGecko contributes" lobes={9}>
         <p className="lede">
-          Jupiter can tell Payday how to sell an asset. CoinGecko tells it how much it can sell, and whether a price is
-          believable. Every funding decision is checked against CoinGecko's aggregate price, its on-chain DEX price, 24h
-          volume, pool reserves and a seven-day hourly history.
+          Jupiter can tell Payday how to sell an asset. CoinGecko tells it how
+          much it can sell, and whether a price is believable. Every funding
+          decision is checked against CoinGecko's aggregate price, its on-chain
+          DEX price, 24h volume, pool reserves and a seven-day hourly history.
         </p>
         <CoinGeckoCredit />
-      </header>
+      </ViewHead>
       <ol className="contribution">
         <li>
           <h2>Valuation</h2>
-          <p>Aggregate USD prices value every holding and obligation. Sells are costed at the higher of spot and seven-day TWAP.</p>
+          <p>
+            Aggregate USD prices value every holding and obligation. Sells are
+            costed at the higher of spot and seven-day TWAP.
+          </p>
         </li>
         <li>
           <h2>Agreement</h2>
-          <p>Aggregate, on-chain and Jupiter prices must agree within policy, or the route is refused as unreliable.</p>
+          <p>
+            Aggregate, on-chain and Jupiter prices must agree within policy, or
+            the route is refused as unreliable.
+          </p>
         </li>
         <li>
           <h2>Capacity</h2>
-          <p>On-chain 24h volume and pool reserves cap the size of any conversion before a route is quoted.</p>
+          <p>
+            On-chain 24h volume and pool reserves cap the size of any conversion
+            before a route is quoted.
+          </p>
         </li>
         <li>
           <h2>History</h2>
-          <p>An hourly market-chart archive gives the TWAP and the context a reviewer needs to judge today's price.</p>
+          <p>
+            An hourly market-chart archive gives the TWAP and the context a
+            reviewer needs to judge today's price.
+          </p>
         </li>
       </ol>
       <LiveBoard />
@@ -57,23 +70,44 @@ export default function Markets() {
 
 function LiveBoard() {
   const state = useAsync(
-    () => Promise.all(SYMBOLS.map(async (s) => [s, await api.liveMarket(s).catch((e: unknown) => (e instanceof Error ? e.message : "unavailable"))] as const)),
+    () =>
+      Promise.all(
+        SYMBOLS.map(
+          async (s) =>
+            [
+              s,
+              await api
+                .liveMarket(s)
+                .catch((e: unknown) =>
+                  e instanceof Error ? e.message : "unavailable",
+                ),
+            ] as const,
+        ),
+      ),
     [],
   );
   if (state.status === "loading") return <Loading what="live markets" />;
-  if (state.status === "error") return <Problem what="live markets" error={state.error} />;
-  const all = state.data.filter((x): x is readonly [(typeof SYMBOLS)[number], SpotMarket] => typeof x[1] !== "string");
+  if (state.status === "error")
+    return <Problem what="live markets" error={state.error} />;
+  const all = state.data.filter(
+    (x): x is readonly [(typeof SYMBOLS)[number], SpotMarket] =>
+      typeof x[1] !== "string",
+  );
   return (
     <section className="section" aria-labelledby="live-title">
       <header className="section-head">
         <h2 id="live-title">
           Three prices per asset, read now <Stamp kind="live" />
         </h2>
-        <p className="section-lede">Disagreement is reported in basis points against the CoinGecko aggregate.</p>
+        <p className="section-lede">
+          Disagreement is reported in basis points against the CoinGecko
+          aggregate.
+        </p>
       </header>
       {all.length === 0 && (
         <p className="problem" role="alert">
-          Live reads need the backend's provider keys. The recorded history below is unaffected.
+          Live reads need the backend's provider keys. The recorded history
+          below is unaffected.
         </p>
       )}
       <div className="quotes">
@@ -81,7 +115,11 @@ function LiveBoard() {
           <article key={s} className="quote-card" aria-labelledby={`q-${s}`}>
             <header>
               <h3 id={`q-${s}`}>{s}</h3>
-              <a href={`https://www.coingecko.com/en/coins/${COINGECKO_IDS[s]}`} target="_blank" rel="noreferrer">
+              <a
+                href={`https://www.coingecko.com/en/coins/${COINGECKO_IDS[s]}`}
+                target="_blank"
+                rel="noreferrer"
+              >
                 {s} on CoinGecko
               </a>
             </header>
@@ -89,7 +127,9 @@ function LiveBoard() {
               {m.prices.map((p) => (
                 <div key={p.source} data-source={p.source}>
                   <dt>{SOURCE_LABEL[p.source] ?? p.source}</dt>
-                  <dd className="num">{usd(p.usd_price, places(p.usd_price))}</dd>
+                  <dd className="num">
+                    {usd(p.usd_price, places(p.usd_price))}
+                  </dd>
                 </div>
               ))}
               <div>
@@ -98,11 +138,17 @@ function LiveBoard() {
               </div>
               <div>
                 <dt>On-chain 24h volume</dt>
-                <dd className="num">{m.onchain_volume_24h_usd ? usd(m.onchain_volume_24h_usd, 0) : "unreported"}</dd>
+                <dd className="num">
+                  {m.onchain_volume_24h_usd
+                    ? usd(m.onchain_volume_24h_usd, 0)
+                    : "unreported"}
+                </dd>
               </div>
             </dl>
             <footer>
-              <span className="muted">{m.prices[0] ? dateTime(m.prices[0].observed_at) : ""}</span>
+              <span className="muted">
+                {m.prices[0] ? dateTime(m.prices[0].observed_at) : ""}
+              </span>
               <Cite title={`${s} market evidence`} items={m.evidence}>
                 {m.evidence.length} sources
               </Cite>
@@ -116,13 +162,20 @@ function LiveBoard() {
 
 function History() {
   const state = useAsync(async () => {
-    const [cap, multi] = await Promise.all([api.fundingCapture(), api.multiswap()]);
+    const [cap, multi] = await Promise.all([
+      api.fundingCapture(),
+      api.multiswap(),
+    ]);
     const bySymbol = new Map<string, FundingMarket>();
-    for (const m of [...multi.funding.markets, ...cap.markets]) bySymbol.set(m.asset.symbol, m);
-    return SYMBOLS.map((s) => bySymbol.get(s)).filter((m): m is FundingMarket => !!m);
+    for (const m of [...multi.funding.markets, ...cap.markets])
+      bySymbol.set(m.asset.symbol, m);
+    return SYMBOLS.map((s) => bySymbol.get(s)).filter(
+      (m): m is FundingMarket => !!m,
+    );
   }, []);
   if (state.status === "loading") return <Loading what="market history" />;
-  if (state.status === "error") return <Problem what="market history" error={state.error} />;
+  if (state.status === "error")
+    return <Problem what="market history" error={state.error} />;
   return (
     <section className="section" aria-labelledby="hist-title">
       <header className="section-head">
@@ -130,8 +183,9 @@ function History() {
           Seven days, hour by hour <Stamp kind="recorded" />
         </h2>
         <p className="section-lede">
-          The CoinGecko hourly archive frozen with the funding captures of 11 December. The dashed line is the seven-day
-          TWAP the engine uses as a valuation floor.
+          The CoinGecko hourly archive frozen with the funding captures of 11
+          December. The dashed line is the seven-day TWAP the engine uses as a
+          valuation floor.
         </p>
       </header>
       <div className="ribbons">
@@ -147,7 +201,9 @@ function Ribbon({ market }: { market: FundingMarket }) {
   const W = 560;
   const H = 120;
   const { path, area, twapY, lo, hi } = useMemo(() => {
-    const pts = market.history.prices.map((p) => [p.unix_ms, magnitude(p.usd)] as const);
+    const pts = market.history.prices.map(
+      (p) => [p.unix_ms, magnitude(p.usd)] as const,
+    );
     const xs = pts.map((p) => p[0]);
     const ys = pts.map((p) => p[1]);
     const x0 = Math.min(...xs);
@@ -161,7 +217,12 @@ function Ribbon({ market }: { market: FundingMarket }) {
     }
     const sx = (x: number) => ((x - x0) / (x1 - x0 || 1)) * W;
     const sy = (y: number) => H - 8 - ((y - y0) / (y1 - y0 || 1)) * (H - 16);
-    const d = pts.map(([x, y], i) => `${i ? "L" : "M"}${sx(x).toFixed(1)},${sy(y).toFixed(1)}`).join("");
+    const d = pts
+      .map(
+        ([x, y], i) =>
+          `${i ? "L" : "M"}${sx(x).toFixed(1)},${sy(y).toFixed(1)}`,
+      )
+      .join("");
     const lowIdx = ys.indexOf(Math.min(...ys));
     const highIdx = ys.indexOf(Math.max(...ys));
     return {
@@ -178,16 +239,34 @@ function Ribbon({ market }: { market: FundingMarket }) {
       <figcaption>
         <span className="ribbon-sym">{s}</span>
         <span className="num">
-          TWAP {usd(market.history.twap_7d_usd, places(market.history.twap_7d_usd))}, range {usd(lo, places(lo))} to {usd(hi, places(hi))}
+          TWAP{" "}
+          {usd(market.history.twap_7d_usd, places(market.history.twap_7d_usd))},
+          range {usd(lo, places(lo))} to {usd(hi, places(hi))}
         </span>
         <Cite title={`${s} hourly history`} items={[market.history.evidence]}>
           Source
         </Cite>
       </figcaption>
-      <svg viewBox={`0 0 ${W} ${H}`} preserveAspectRatio="none" role="img" aria-label={`${s} hourly price over seven days`}>
+      <svg
+        viewBox={`0 0 ${W} ${H}`}
+        preserveAspectRatio="none"
+        role="img"
+        aria-label={`${s} hourly price over seven days`}
+      >
         <path d={area} className="ribbon-area" />
-        <path d={path} className="ribbon-line" vectorEffect="non-scaling-stroke" />
-        <line x1={0} x2={W} y1={twapY} y2={twapY} className="ribbon-twap" vectorEffect="non-scaling-stroke" />
+        <path
+          d={path}
+          className="ribbon-line"
+          vectorEffect="non-scaling-stroke"
+        />
+        <line
+          x1={0}
+          x2={W}
+          y1={twapY}
+          y2={twapY}
+          className="ribbon-twap"
+          vectorEffect="non-scaling-stroke"
+        />
       </svg>
       <p className="ribbon-axis">
         <span>{market.history.prices.length} hourly points</span>

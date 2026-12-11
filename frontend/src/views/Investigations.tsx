@@ -11,14 +11,26 @@ import { Loading, Problem, Verdict } from "../components/ui";
 import { FEATURED, metaFor, RECORDS } from "../lib/catalog";
 import { readinessLabel, seconds, sentence, usd } from "../lib/format";
 import { href } from "../lib/router";
-import { buildGraph, LANES, totals, type TraceGraph, type TraceNode } from "../lib/trace";
+import {
+  buildGraph,
+  LANES,
+  totals,
+  type TraceGraph,
+  type TraceNode,
+} from "../lib/trace";
 import { useAsync, useReducedMotion } from "../lib/useAsync";
-import { LATTICE, latticeScene, type LatticeController } from "../three/latticeScene";
+import {
+  LATTICE,
+  latticeScene,
+  type LatticeController,
+} from "../three/latticeScene";
+import { ViewHead } from "../components/Engraving";
 
 const SPEEDS = [1, 2, 4] as const;
 
 function verdictColor(status: string) {
-  if (status.startsWith("verified") || status.startsWith("ready")) return "#a8863a";
+  if (status.startsWith("verified") || status.startsWith("ready"))
+    return "#a8863a";
   if (status === "blocked") return "#a83a2c";
   return "#1a2a33";
 }
@@ -28,27 +40,37 @@ export default function Investigations({ id }: { id?: string }) {
   const ids = catalog.status === "ready" ? catalog.data : [];
   // Links may carry a short prefix; resolve it against the catalog before fetching anything.
   const wanted = id ?? FEATURED;
-  const selected = ids.find((x) => x === wanted) ?? ids.find((x) => x.startsWith(wanted)) ?? (id ? undefined : ids[0]);
+  const selected =
+    ids.find((x) => x === wanted) ??
+    ids.find((x) => x.startsWith(wanted)) ??
+    (id ? undefined : ids[0]);
   return (
     <div className="view investigations">
-      <header className="view-head">
-        <h1 className="display-s">Investigations</h1>
+      <ViewHead title="Investigations" lobes={7}>
         <p className="lede">
-          Each run is a recorded LangGraph investigation on mainnet data, replayed at the pace it happened. The planner
-          chooses one tool at a time. Rejections are kept, not hidden, and an independent model reviews the report
-          before it is released.
+          Each run is a recorded LangGraph investigation on mainnet data,
+          replayed at the pace it happened. The planner chooses one tool at a
+          time. Rejections are kept, not hidden, and an independent model
+          reviews the report before it is released.
         </p>
-      </header>
+      </ViewHead>
       <div className="inv-layout">
         <nav className="inv-index" aria-label="Recorded investigations">
           {catalog.status === "loading" && <Loading what="recordings" />}
-          {catalog.status === "error" && <Problem what="recordings" error={catalog.error} />}
-          {catalog.status === "ready" && <RecordIndex ids={ids} selected={selected} />}
+          {catalog.status === "error" && (
+            <Problem what="recordings" error={catalog.error} />
+          )}
+          {catalog.status === "ready" && (
+            <RecordIndex ids={ids} selected={selected} />
+          )}
         </nav>
         <div className="inv-main">
           {selected && <Theater key={selected} id={selected} />}
           {catalog.status === "ready" && id && !selected && (
-            <Problem what="this investigation" error={`No recorded run matches “${id}”. Choose one from the list.`} />
+            <Problem
+              what="this investigation"
+              error={`No recorded run matches “${id}”. Choose one from the list.`}
+            />
           )}
         </div>
       </div>
@@ -58,7 +80,9 @@ export default function Investigations({ id }: { id?: string }) {
 
 function RecordIndex({ ids, selected }: { ids: string[]; selected?: string }) {
   const groups = new Map<string, string[]>();
-  for (const id of [...ids].sort((a, b) => metaFor(a).order - metaFor(b).order)) {
+  for (const id of [...ids].sort(
+    (a, b) => metaFor(a).order - metaFor(b).order,
+  )) {
     const g = metaFor(id).group;
     groups.set(g, [...(groups.get(g) ?? []), id]);
   }
@@ -69,7 +93,11 @@ function RecordIndex({ ids, selected }: { ids: string[]; selected?: string }) {
   const thumb = useRef<HTMLSpanElement>(null);
   const tick = useRef<HTMLSpanElement>(null);
   const plateShown = useRef(false);
-  const [edges, setEdges] = useState({ top: false, bottom: false, overflow: false });
+  const [edges, setEdges] = useState({
+    top: false,
+    bottom: false,
+    overflow: false,
+  });
 
   // Rail, edge fades and the selected-record tick all follow the list's own scroll position.
   const measure = useCallback(() => {
@@ -79,7 +107,11 @@ function RecordIndex({ ids, selected }: { ids: string[]; selected?: string }) {
     const overflow = scrollHeight > clientHeight + 2;
     const top = scrollTop > 4;
     const bottom = scrollTop + clientHeight < scrollHeight - 4;
-    setEdges((e) => (e.top === top && e.bottom === bottom && e.overflow === overflow ? e : { top, bottom, overflow }));
+    setEdges((e) =>
+      e.top === top && e.bottom === bottom && e.overflow === overflow
+        ? e
+        : { top, bottom, overflow },
+    );
     const rail = clientHeight - 16;
     if (thumb.current && overflow) {
       const h = Math.max(28, (clientHeight / scrollHeight) * rail);
@@ -111,8 +143,14 @@ function RecordIndex({ ids, selected }: { ids: string[]; selected?: string }) {
     m.style.height = `${el.offsetHeight}px`;
     if (first) requestAnimationFrame(() => (m.style.transition = ""));
     const top = el.offsetTop;
-    if (top < box.scrollTop + 24 || top + el.offsetHeight > box.scrollTop + box.clientHeight - 24) {
-      box.scrollTo?.({ top: Math.max(0, top - box.clientHeight / 3), behavior: first || reduced ? "auto" : "smooth" });
+    if (
+      top < box.scrollTop + 24 ||
+      top + el.offsetHeight > box.scrollTop + box.clientHeight - 24
+    ) {
+      box.scrollTo?.({
+        top: Math.max(0, top - box.clientHeight / 3),
+        behavior: first || reduced ? "auto" : "smooth",
+      });
     }
     measure();
   }, [selected, ids.length, measure, reduced]);
@@ -142,7 +180,8 @@ function RecordIndex({ ids, selected }: { ids: string[]; selected?: string }) {
     p.style.transform = `translateY(${a.offsetTop}px)`;
     p.style.height = `${a.offsetHeight}px`;
     p.style.opacity = "1";
-    if (!plateShown.current) requestAnimationFrame(() => delete p.dataset.instant);
+    if (!plateShown.current)
+      requestAnimationFrame(() => delete p.dataset.instant);
     plateShown.current = true;
   };
   const leave = () => {
@@ -151,11 +190,22 @@ function RecordIndex({ ids, selected }: { ids: string[]; selected?: string }) {
   };
 
   const onKey = (e: React.KeyboardEvent) => {
-    const links = [...(scroller.current?.querySelectorAll<HTMLAnchorElement>("a[href]") ?? [])];
+    const links = [
+      ...(scroller.current?.querySelectorAll<HTMLAnchorElement>("a[href]") ??
+        []),
+    ];
     const at = links.indexOf(document.activeElement as HTMLAnchorElement);
     if (at < 0) return;
     const to =
-      e.key === "ArrowDown" ? Math.min(links.length - 1, at + 1) : e.key === "ArrowUp" ? Math.max(0, at - 1) : e.key === "Home" ? 0 : e.key === "End" ? links.length - 1 : -1;
+      e.key === "ArrowDown"
+        ? Math.min(links.length - 1, at + 1)
+        : e.key === "ArrowUp"
+          ? Math.max(0, at - 1)
+          : e.key === "Home"
+            ? 0
+            : e.key === "End"
+              ? links.length - 1
+              : -1;
     if (to < 0) return;
     e.preventDefault();
     links[to]!.focus();
@@ -190,7 +240,10 @@ function RecordIndex({ ids, selected }: { ids: string[]; selected?: string }) {
                 const m = metaFor(rid);
                 return (
                   <li key={rid}>
-                    <a href={href({ view: "investigations", id: rid })} aria-current={rid === selected ? "page" : undefined}>
+                    <a
+                      href={href({ view: "investigations", id: rid })}
+                      aria-current={rid === selected ? "page" : undefined}
+                    >
                       <span className="inv-title">{m.title}</span>
                       <span className="inv-stamps">
                         {m.provenance.map((p) => (
@@ -205,8 +258,10 @@ function RecordIndex({ ids, selected }: { ids: string[]; selected?: string }) {
           </div>
         ))}
         <p className="inv-index-note">
-          {ids.length} recordings, {RECORDS.length >= ids.length ? "all" : "some"} published in the repository. Opening a
-          record is free; new live runs are operator-authorized and metered on the server.
+          {ids.length} recordings,{" "}
+          {RECORDS.length >= ids.length ? "all" : "some"} published in the
+          repository. Opening a record is free; new live runs are
+          operator-authorized and metered on the server.
         </p>
       </div>
       <span className="inv-fade inv-fade-top" aria-hidden="true" />
@@ -221,8 +276,10 @@ function RecordIndex({ ids, selected }: { ids: string[]; selected?: string }) {
 
 function Theater({ id }: { id: string }) {
   const state = useAsync(() => api.recorded(id), [id]);
-  if (state.status === "loading") return <Loading what="the investigation record" />;
-  if (state.status === "error") return <Problem what="the investigation" error={state.error} />;
+  if (state.status === "loading")
+    return <Loading what="the investigation record" />;
+  if (state.status === "error")
+    return <Problem what="the investigation" error={state.error} />;
   return <Replay id={id} result={state.data} />;
 }
 
@@ -250,7 +307,10 @@ function Replay({ id, result }: { id: string; result: InvestigationResult }) {
     let last = performance.now();
     let lastCommit = 0;
     const tick = (now: number) => {
-      head.current = Math.min(graph.duration, head.current + (now - last) * speed);
+      head.current = Math.min(
+        graph.duration,
+        head.current + (now - last) * speed,
+      );
       last = now;
       controller.setPlayhead?.(head.current);
       if (now - lastCommit > 100 || head.current >= graph.duration) {
@@ -285,9 +345,14 @@ function Replay({ id, result }: { id: string; result: InvestigationResult }) {
   );
 
   const visible = graph.nodes.filter((n) => n.ms <= playhead);
-  const current = selected ? graph.nodes.find((n) => n.id === selected) : visible[visible.length - 1];
+  const current = selected
+    ? graph.nodes.find((n) => n.id === selected)
+    : visible[visible.length - 1];
   const done = playhead >= graph.duration;
-  const status = result.verification_status && result.verification_status !== "unverified" ? result.verification_status : null;
+  const status =
+    result.verification_status && result.verification_status !== "unverified"
+      ? result.verification_status
+      : null;
 
   return (
     <article className="replay" aria-labelledby="replay-title">
@@ -304,7 +369,9 @@ function Replay({ id, result }: { id: string; result: InvestigationResult }) {
           <p className="replay-question">{meta.question}</p>
           {meta.caseId && (
             <p>
-              <a href={href({ view: "case", id: meta.caseId })}>Open the case file and its held-out outcome</a>
+              <a href={href({ view: "case", id: meta.caseId })}>
+                Open the case file and its held-out outcome
+              </a>
             </p>
           )}
         </div>
@@ -326,7 +393,10 @@ function Replay({ id, result }: { id: string; result: InvestigationResult }) {
           <div>
             <dt>Decisions</dt>
             <dd className="num">
-              {t.decisions} <span className="muted">by Sol {t.sol}, Astra {t.astra}</span>
+              {t.decisions}{" "}
+              <span className="muted">
+                by Sol {t.sol}, Astra {t.astra}
+              </span>
             </dd>
           </div>
           <div>
@@ -347,7 +417,8 @@ function Replay({ id, result }: { id: string; result: InvestigationResult }) {
           deps={[graph]}
           onPointerMove={(e) => {
             const r = e.currentTarget.getBoundingClientRect();
-            const hit = controller.pick?.(e.clientX - r.left, e.clientY - r.top) ?? null;
+            const hit =
+              controller.pick?.(e.clientX - r.left, e.clientY - r.top) ?? null;
             if (hit !== hover) {
               setHover(hit);
               controller.setHover?.(hit);
@@ -359,13 +430,21 @@ function Replay({ id, result }: { id: string; result: InvestigationResult }) {
           }}
           onClick={(e) => {
             const r = e.currentTarget.getBoundingClientRect();
-            const hit = controller.pick?.(e.clientX - r.left, e.clientY - r.top);
+            const hit = controller.pick?.(
+              e.clientX - r.left,
+              e.clientY - r.top,
+            );
             if (hit) select(hit);
           }}
         >
           <ol className="lanes" aria-hidden="true">
             {LANES.map((l, i) => (
-              <li key={l.key} style={{ top: `calc(${LATTICE.top}px + (100% - ${LATTICE.top + LATTICE.bottom}px) * ${(i + 0.5) / LANES.length})` }}>
+              <li
+                key={l.key}
+                style={{
+                  top: `calc(${LATTICE.top}px + (100% - ${LATTICE.top + LATTICE.bottom}px) * ${(i + 0.5) / LANES.length})`,
+                }}
+              >
                 {l.label}
               </li>
             ))}
@@ -390,9 +469,19 @@ function Replay({ id, result }: { id: string; result: InvestigationResult }) {
           >
             {playing ? "Pause" : done ? "Replay" : "Play"}
           </button>
-          <div className="segmented" role="radiogroup" aria-label="Playback speed">
+          <div
+            className="segmented"
+            role="radiogroup"
+            aria-label="Playback speed"
+          >
             {SPEEDS.map((s) => (
-              <button key={s} type="button" role="radio" aria-checked={speed === s} onClick={() => setSpeed(s)}>
+              <button
+                key={s}
+                type="button"
+                role="radio"
+                aria-checked={speed === s}
+                onClick={() => setSpeed(s)}
+              >
                 {s}×
               </button>
             ))}
@@ -409,7 +498,11 @@ function Replay({ id, result }: { id: string; result: InvestigationResult }) {
                 setPlaying(false);
                 seek(Number(e.target.value));
               }}
-              style={{ "--fill": `${(playhead / graph.duration) * 100}%` } as React.CSSProperties}
+              style={
+                {
+                  "--fill": `${(playhead / graph.duration) * 100}%`,
+                } as React.CSSProperties
+              }
               aria-valuetext={`${seconds(playhead)} of ${seconds(graph.duration)}`}
             />
           </label>
@@ -430,14 +523,22 @@ function Replay({ id, result }: { id: string; result: InvestigationResult }) {
       </section>
 
       <div className="replay-body">
-        <EventLog graph={graph} visible={visible} selected={current?.id ?? null} onSelect={select} />
+        <EventLog
+          graph={graph}
+          visible={visible}
+          selected={current?.id ?? null}
+          onSelect={select}
+        />
         <NodeDetail node={current ?? null} result={result} />
       </div>
 
       {done ? (
         <Outcome result={result} />
       ) : (
-        <p className="pending-outcome">The report, its review and the simulated balance changes appear when the replay reaches its verdict.</p>
+        <p className="pending-outcome">
+          The report, its review and the simulated balance changes appear when
+          the replay reaches its verdict.
+        </p>
       )}
     </article>
   );
@@ -480,31 +581,46 @@ function EventLog({
     if (!box || !el) return;
     const top = el.offsetTop - box.offsetTop;
     if (top < box.scrollTop) box.scrollTop = top;
-    else if (top + el.offsetHeight > box.scrollTop + box.clientHeight) box.scrollTop = top + el.offsetHeight - box.clientHeight;
+    else if (top + el.offsetHeight > box.scrollTop + box.clientHeight)
+      box.scrollTop = top + el.offsetHeight - box.clientHeight;
   }, [selected, visible.length]);
   const latest = visible[visible.length - 1];
   return (
     <section className="event-log" aria-labelledby="log-title">
       <h3 id="log-title">
-        Tool activity <span className="muted num">{visible.length} of {graph.nodes.length}</span>
+        Tool activity{" "}
+        <span className="muted num">
+          {visible.length} of {graph.nodes.length}
+        </span>
       </h3>
       <p className="visually-hidden" aria-live="polite">
-        {latest && (latest.kind === "blocked" || latest.kind.startsWith("review") || latest.kind === "verdict")
+        {latest &&
+        (latest.kind === "blocked" ||
+          latest.kind.startsWith("review") ||
+          latest.kind === "verdict")
           ? `${PHASE_NOTE[latest.kind]}: ${latest.label}`
           : ""}
       </p>
       <ol ref={list}>
         {visible.map((n) => (
           <li key={n.id} data-kind={n.kind}>
-            <button type="button" aria-current={n.id === selected ? "true" : undefined} onClick={() => onSelect(n.id)}>
+            <button
+              type="button"
+              aria-current={n.id === selected ? "true" : undefined}
+              onClick={() => onSelect(n.id)}
+            >
               <span className="ev-time num">{seconds(n.ms)}</span>
               <span className="ev-glyph" aria-hidden="true" />
               <span className="ev-text">
                 <span className="ev-label">
-                  {PHASE_NOTE[n.kind] && <span className="ev-flag">{PHASE_NOTE[n.kind]}</span>}
+                  {PHASE_NOTE[n.kind] && (
+                    <span className="ev-flag">{PHASE_NOTE[n.kind]}</span>
+                  )}
                   {n.label}
                 </span>
-                {n.intent && <span className="ev-intent">{sentence(n.intent)}</span>}
+                {n.intent && (
+                  <span className="ev-intent">{sentence(n.intent)}</span>
+                )}
               </span>
             </button>
           </li>
@@ -514,31 +630,55 @@ function EventLog({
   );
 }
 
-function NodeDetail({ node, result }: { node: TraceNode | null; result: InvestigationResult }) {
+function NodeDetail({
+  node,
+  result,
+}: {
+  node: TraceNode | null;
+  result: InvestigationResult;
+}) {
   if (!node) {
     return (
       <section className="node-detail empty">
-        <p>Press Play. Each tool result appears in the lattice and in this log as the planner reaches it.</p>
+        <p>
+          Press Play. Each tool result appears in the lattice and in this log as
+          the planner reaches it.
+        </p>
       </section>
     );
   }
   const e = node.event;
-  const decision = result.trace.filter((x) => x.phase === "selected" && x.seq < e.seq && x.action === e.action).pop();
-  const evIds = [...(e.observations ?? []).flatMap((o) => o.evidence_ids), ...(e.evidence ?? []).map((x) => x.id)];
+  const decision = result.trace
+    .filter(
+      (x) => x.phase === "selected" && x.seq < e.seq && x.action === e.action,
+    )
+    .pop();
+  const evIds = [
+    ...(e.observations ?? []).flatMap((o) => o.evidence_ids),
+    ...(e.evidence ?? []).map((x) => x.id),
+  ];
   const evidence = pick([...result.evidence, ...(e.evidence ?? [])], evIds);
   return (
-    <section className="node-detail" aria-labelledby="detail-title" data-kind={node.kind}>
+    <section
+      className="node-detail"
+      aria-labelledby="detail-title"
+      data-kind={node.kind}
+    >
       <p className="detail-when num">
         Step {e.seq} at {seconds(e.elapsed_ms)}
       </p>
       <h3 id="detail-title">{node.label}</h3>
       {decision?.decision && (
         <p className="detail-decision">
-          {decision.call?.model.includes("astra") ? "Astra" : "Sol"} chose this to {decision.decision.intent.replace(/_/g, " ")}
-          {decision.decision.references.length > 0 && <>, citing {decision.decision.references.join(", ")}</>}
+          {decision.call?.model.includes("astra") ? "Astra" : "Sol"} chose this
+          to {decision.decision.intent.replace(/_/g, " ")}
+          {decision.decision.references.length > 0 && (
+            <>, citing {decision.decision.references.join(", ")}</>
+          )}
           {decision.call && (
             <>
-              . Decision took {seconds(decision.call.latency_ms)} and cost {usd(decision.call.cost_usd, 6)}.
+              . Decision took {seconds(decision.call.latency_ms)} and cost{" "}
+              {usd(decision.call.cost_usd, 6)}.
             </>
           )}
         </p>
@@ -554,10 +694,15 @@ function NodeDetail({ node, result }: { node: TraceNode | null; result: Investig
       ))}
       {e.review && <ReviewNote review={e.review} />}
       {node.kind === "revise" && <p className="detail-block">{e.detail}</p>}
-      {node.kind === "verdict" && <p className="detail-verdict">Final status: {readinessLabel(e.detail ?? result.status)}.</p>}
+      {node.kind === "verdict" && (
+        <p className="detail-verdict">
+          Final status: {readinessLabel(e.detail ?? result.status)}.
+        </p>
+      )}
       <p className="detail-cite">
         <Cite title={`Evidence for ${node.label}`} items={evidence.items}>
-          Inspect {evidence.items.length} source{evidence.items.length === 1 ? "" : "s"}
+          Inspect {evidence.items.length} source
+          {evidence.items.length === 1 ? "" : "s"}
         </Cite>
         {node.kind === "market" && <CoinGeckoCredit compact />}
       </p>
@@ -570,7 +715,13 @@ function ReviewNote({ review }: { review: Review }) {
     return (
       <p className="review-pass">
         Round {review.round}: every submitted claim accepted
-        {review.call && <>, in {seconds(review.call.latency_ms)} for {usd(review.call.cost_usd, 6)}</>}.
+        {review.call && (
+          <>
+            , in {seconds(review.call.latency_ms)} for{" "}
+            {usd(review.call.cost_usd, 6)}
+          </>
+        )}
+        .
       </p>
     );
   return (
@@ -578,7 +729,8 @@ function ReviewNote({ review }: { review: Review }) {
       {review.rejected.map((r) => (
         <div key={r.claim_id}>
           <p>
-            Round {review.round} rejected claim <strong>{r.claim_id}</strong> for {r.reason.replace(/_/g, " ")}:
+            Round {review.round} rejected claim <strong>{r.claim_id}</strong>{" "}
+            for {r.reason.replace(/_/g, " ")}:
           </p>
           <blockquote className="struck">{r.rejected_claim.text}</blockquote>
           <p>Correction requested: {r.correction}</p>
@@ -589,13 +741,19 @@ function ReviewNote({ review }: { review: Review }) {
 }
 
 function claimEvidence(result: InvestigationResult, claim: Claim) {
-  const exhibits = new Map((result.verification_evidence ?? []).map((x) => [x.id, x]));
-  const ids = claim.evidence_ids.flatMap((id) => exhibits.get(id)?.source_ids ?? [id]);
+  const exhibits = new Map(
+    (result.verification_evidence ?? []).map((x) => [x.id, x]),
+  );
+  const ids = claim.evidence_ids.flatMap(
+    (id) => exhibits.get(id)?.source_ids ?? [id],
+  );
   return pick(result.evidence, ids);
 }
 
 function Outcome({ result }: { result: InvestigationResult }) {
-  const check = result.simulation?.checks.find((c) => c.effects) ?? result.simulation?.checks[0];
+  const check =
+    result.simulation?.checks.find((c) => c.effects) ??
+    result.simulation?.checks[0];
   return (
     <section className="outcome" aria-labelledby="outcome-title">
       <h3 id="outcome-title" className="outcome-title">
@@ -610,7 +768,11 @@ function Outcome({ result }: { result: InvestigationResult }) {
                 <li key={c.id}>
                   <p className="claim-section">{sentence(c.section)}</p>
                   <p className="claim-text">{c.text}</p>
-                  <Cite title={`Sources for claim “${c.id}”`} items={ev.items} missing={ev.missing}>
+                  <Cite
+                    title={`Sources for claim “${c.id}”`}
+                    items={ev.items}
+                    missing={ev.missing}
+                  >
                     {ev.items.length
                       ? `${ev.items.length} source${ev.items.length === 1 ? "" : "s"}`
                       : "Verification exhibit"}
@@ -626,7 +788,10 @@ function Outcome({ result }: { result: InvestigationResult }) {
           )}
         </>
       ) : (
-        <p>This run predates the M6 report format. Its trace, plan and receipts are shown as recorded.</p>
+        <p>
+          This run predates the M6 report format. Its trace, plan and receipts
+          are shown as recorded.
+        </p>
       )}
 
       {result.blockers.length > 0 && (
@@ -661,7 +826,9 @@ function Outcome({ result }: { result: InvestigationResult }) {
         </div>
       )}
       {check && !check.effects && check.blocked_reason && (
-        <p className="detail-block">Simulation withheld: {check.blocked_reason}</p>
+        <p className="detail-block">
+          Simulation withheld: {check.blocked_reason}
+        </p>
       )}
     </section>
   );

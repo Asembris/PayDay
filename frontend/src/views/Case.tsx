@@ -4,7 +4,16 @@ import { Cite, pick } from "../components/Evidence";
 import { Stamp } from "../components/Provenance";
 import { Loading, Problem, Verdict } from "../components/ui";
 import { metaFor } from "../lib/catalog";
-import { amount, date, dateTime, formatDecimal, sentence, short, slot, solscanTx } from "../lib/format";
+import {
+  amount,
+  date,
+  dateTime,
+  formatDecimal,
+  sentence,
+  short,
+  slot,
+  solscanTx,
+} from "../lib/format";
 import { href } from "../lib/router";
 import { useAsync } from "../lib/useAsync";
 
@@ -19,13 +28,26 @@ export default function CaseView({ id }: { id: string }) {
     return { c, audit, plan, catalog };
   }, [id]);
   if (state.status === "loading") return <Loading what="the case file" />;
-  if (state.status === "error") return <Problem what="the case file" error={state.error} />;
+  if (state.status === "error")
+    return <Problem what="the case file" error={state.error} />;
   return <CaseFile {...state.data} />;
 }
 
-function CaseFile({ c, audit, plan, catalog }: { c: DemoCase; audit: CaseAudit | null; plan: FundingPlan | null; catalog: string[] }) {
+function CaseFile({
+  c,
+  audit,
+  plan,
+  catalog,
+}: {
+  c: DemoCase;
+  audit: CaseAudit | null;
+  plan: FundingPlan | null;
+  catalog: string[];
+}) {
   const prefix = c.id.split("-")[0]!;
-  const record = catalog.find((r) => r.startsWith(prefix + "-") && metaFor(r).caseId === c.id);
+  const record = catalog.find(
+    (r) => r.startsWith(prefix + "-") && metaFor(r).caseId === c.id,
+  );
   const all = [...c.inputs.evidence, ...(c.ground_truth?.evidence ?? [])];
   const [jip, ...rest] = c.title.split(":");
   return (
@@ -36,14 +58,21 @@ function CaseFile({ c, audit, plan, catalog }: { c: DemoCase; audit: CaseAudit |
         </p>
         <h1 className="display-s">
           <span className="case-jip">{jip}</span>
-          {rest.join(":").replace(/\s*\(.*\)\s*$/, "").trim()}
+          {rest
+            .join(":")
+            .replace(/\s*\(.*\)\s*$/, "")
+            .trim()}
         </h1>
         <p className="lede">{c.summary}</p>
         <p className="case-asof">
-          Assessed as of {dateTime(c.inputs.as_of)}, {slot(c.inputs.treasury.slot)}. Later facts are held out.
+          Assessed as of {dateTime(c.inputs.as_of)},{" "}
+          {slot(c.inputs.treasury.slot)}. Later facts are held out.
         </p>
         {record && (
-          <a className="btn btn-primary" href={href({ view: "investigations", id: record })}>
+          <a
+            className="btn btn-primary"
+            href={href({ view: "investigations", id: record })}
+          >
             Replay the agent's investigation
           </a>
         )}
@@ -57,11 +86,14 @@ function CaseFile({ c, audit, plan, catalog }: { c: DemoCase; audit: CaseAudit |
           <ol className="obligations">
             {c.inputs.obligations.map((o) => {
               const ev = pick(all, o.evidence_ids);
-              const issues = audit?.issues.filter((i) => i.obligation_id === o.id) ?? [];
+              const issues =
+                audit?.issues.filter((i) => i.obligation_id === o.id) ?? [];
               return (
                 <li key={o.id} className="obligation">
                   <p className="ob-amount">
-                    <span className="denomination num">{formatDecimal(o.amount, 4)}</span>{" "}
+                    <span className="denomination num">
+                      {formatDecimal(o.amount, 4)}
+                    </span>{" "}
                     {o.denomination === "usd" ? "USD in " : ""}
                     {o.settlement_asset.symbol}
                   </p>
@@ -71,7 +103,12 @@ function CaseFile({ c, audit, plan, catalog }: { c: DemoCase; audit: CaseAudit |
                       <dt>Payee</dt>
                       <dd>
                         {o.payee.label}
-                        {o.payee.address && <span className="code"> {short(o.payee.address, 5, 5)}</span>}
+                        {o.payee.address && (
+                          <span className="code">
+                            {" "}
+                            {short(o.payee.address, 5, 5)}
+                          </span>
+                        )}
                       </dd>
                     </div>
                     <div>
@@ -105,8 +142,12 @@ function CaseFile({ c, audit, plan, catalog }: { c: DemoCase; audit: CaseAudit |
           </ol>
           {audit && (
             <p className="audit-line">
-              Audit: {audit.issues.length === 0 ? "no blocking issues" : `${audit.issues.length} blocking issues`},{" "}
-              {audit.open_obligation_ids.length} open obligation{audit.open_obligation_ids.length === 1 ? "" : "s"}.
+              Audit:{" "}
+              {audit.issues.length === 0
+                ? "no blocking issues"
+                : `${audit.issues.length} blocking issues`}
+              , {audit.open_obligation_ids.length} open obligation
+              {audit.open_obligation_ids.length === 1 ? "" : "s"}.
             </p>
           )}
         </section>
@@ -121,12 +162,26 @@ function CaseFile({ c, audit, plan, catalog }: { c: DemoCase; audit: CaseAudit |
               <ul className="legs">
                 {plan.legs.map((l, i) => (
                   <li key={i}>
-                    {l.action === "use_existing" ? "Use" : l.action === "swap" ? "Swap" : "Redeem"}{" "}
-                    <span className="num">{amount(l.source.raw, l.source.asset.decimals, 4)}</span> {l.source.asset.symbol}
+                    {l.action === "use_existing"
+                      ? "Use"
+                      : l.action === "swap"
+                        ? "Swap"
+                        : "Redeem"}{" "}
+                    <span className="num">
+                      {amount(l.source.raw, l.source.asset.decimals, 4)}
+                    </span>{" "}
+                    {l.source.asset.symbol}
                     {l.action !== "use_existing" && (
                       <>
                         {" "}
-                        for at least <span className="num">{amount(l.min_output.raw, l.min_output.asset.decimals, 4)}</span>{" "}
+                        for at least{" "}
+                        <span className="num">
+                          {amount(
+                            l.min_output.raw,
+                            l.min_output.asset.decimals,
+                            4,
+                          )}
+                        </span>{" "}
                         {l.min_output.asset.symbol}
                       </>
                     )}
@@ -135,7 +190,13 @@ function CaseFile({ c, audit, plan, catalog }: { c: DemoCase; audit: CaseAudit |
               </ul>
               {plan.shortfalls.length > 0 && (
                 <p className="shortfall">
-                  Short {plan.shortfalls.map((s) => `${amount(s.raw, s.asset.decimals, 4)} ${s.asset.symbol}`).join(", ")}
+                  Short{" "}
+                  {plan.shortfalls
+                    .map(
+                      (s) =>
+                        `${amount(s.raw, s.asset.decimals, 4)} ${s.asset.symbol}`,
+                    )
+                    .join(", ")}
                 </p>
               )}
               <p className="muted">{plan.assumptions.join(" ")}</p>
@@ -148,7 +209,11 @@ function CaseFile({ c, audit, plan, catalog }: { c: DemoCase; audit: CaseAudit |
         {c.ground_truth && (
           <section className="section truth" aria-labelledby="truth-title">
             <h2 id="truth-title" className="sub-head">
-              What actually happened <Stamp kind="historical" detail="Held out from the agent and the funding engine" />
+              What actually happened{" "}
+              <Stamp
+                kind="historical"
+                detail="Held out from the agent and the funding engine"
+              />
             </h2>
             <ul className="outcomes">
               {c.ground_truth.outcomes.map((o) => (
@@ -158,13 +223,21 @@ function CaseFile({ c, audit, plan, catalog }: { c: DemoCase; audit: CaseAudit |
                       Executed {date(o.executed_at)}
                       {o.settled_amount && (
                         <>
-                          , <span className="num">{formatDecimal(o.settled_amount, 4)}</span> {o.settled_asset?.symbol}
+                          ,{" "}
+                          <span className="num">
+                            {formatDecimal(o.settled_amount, 4)}
+                          </span>{" "}
+                          {o.settled_asset?.symbol}
                         </>
                       )}
                       {o.execution_signature && (
                         <>
                           {" "}
-                          <a href={solscanTx(o.execution_signature)} target="_blank" rel="noreferrer">
+                          <a
+                            href={solscanTx(o.execution_signature)}
+                            target="_blank"
+                            rel="noreferrer"
+                          >
                             transaction
                           </a>
                         </>
