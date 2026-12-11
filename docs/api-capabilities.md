@@ -22,6 +22,8 @@ Verified live on 2026-12-11 (12:21Z) by `backend/scripts/verify_apis.py`; redact
 
 Notes:
 
+- Funding coverage must use Jupiter's `otherAmountThreshold` (guaranteed minimum output), not
+  `outAmount`; the contracts enforce this.
 - Jupiter `priceImpactPct` is a fraction: 0.0294 matches the ~2.9% gap between the quote and
   100k × $0.1507 reference.
 - CoinGecko aggregate and on-chain JitoSOL prices differed by 0.41% at the same moment; Payday
