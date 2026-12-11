@@ -43,6 +43,7 @@ export function formatDecimal(value: string, maxPlaces = 6, keepZeros = false): 
 
 /** Exact decimal string for an integer quantity of base units. */
 export function fromRaw(raw: number | string | bigint, decimals: number): string {
+  if (typeof raw === "number" && !Number.isSafeInteger(raw)) throw new RangeError("Unsafe base-unit integer");
   let s = BigInt(raw).toString();
   const neg = s.startsWith("-");
   if (neg) s = s.slice(1);
@@ -162,7 +163,7 @@ export function seconds(ms: number): string {
   return (ms / 1000).toFixed(ms < 10_000 ? 2 : 1) + " s";
 }
 
-export function slot(n: number | null | undefined): string {
+export function slot(n: number | string | null | undefined): string {
   return n == null ? "no slot" : "slot " + group(String(n));
 }
 

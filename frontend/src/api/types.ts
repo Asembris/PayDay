@@ -3,6 +3,7 @@
 // moving the decimal point on the string, never through floating point.
 
 export type DecimalString = string;
+export type ChainInteger = number | string;
 export type ObligationStatus = "hypothetical" | "proposed" | "approved" | "executed" | "rejected";
 export type CaseMode = "replay" | "live";
 
@@ -15,7 +16,7 @@ export interface Asset {
 
 export interface TokenAmount {
   asset: Asset;
-  raw: number | string;
+  raw: ChainInteger;
 }
 
 export interface Evidence {
@@ -25,7 +26,7 @@ export interface Evidence {
   description: string;
   url?: string | null;
   locator?: string | null;
-  slot?: number | null;
+  slot?: ChainInteger | null;
   artifact?: string | null;
   observed_at: string;
   retrieved_at?: string;
@@ -61,7 +62,7 @@ export interface TreasurySnapshot {
   owner: string;
   label: string;
   as_of: string;
-  slot: number | null;
+  slot: ChainInteger | null;
   holdings: Holding[];
   excluded_note?: string | null;
   completeness: "complete" | "filtered" | "partial";
@@ -143,7 +144,7 @@ export interface Policy {
   max_market_deviation: DecimalString;
   max_daily_volume_share: DecimalString;
   max_pool_reserve_share: DecimalString;
-  fee_budget_lamports_per_operation: number;
+  fee_budget_lamports_per_operation: ChainInteger;
   [key: string]: unknown;
 }
 
@@ -155,7 +156,7 @@ export interface FundingPlan {
   available: TokenAmount[];
   requirements: TokenAmount[];
   legs: FundingLeg[];
-  fee_budget_lamports: number;
+  fee_budget_lamports: ChainInteger;
   shortfalls: TokenAmount[];
   constraint_shortfalls: TokenAmount[];
   findings: { rule: string; passed: boolean; detail: string }[];
@@ -204,7 +205,7 @@ export interface FundingCapture {
 
 export interface Inventory {
   snapshot: TreasurySnapshot;
-  exclusions: { account: string; mint: string | null; raw: number; reason: string }[];
+  exclusions: { account: string; mint: string | null; raw: ChainInteger; reason: string }[];
   evidence: Evidence[];
   totals: TokenAmount[];
 }
@@ -269,25 +270,26 @@ export interface Report {
 export interface BalanceEffect {
   account: string;
   asset: string;
-  pre_raw: number;
-  post_raw: number;
+  pre_raw: ChainInteger;
+  post_raw: ChainInteger;
 }
 
 export interface SimulationCheck {
   draft_id: string;
-  simulation: { slot: number; error: unknown; units_consumed: number; logs: string[]; simulated_at: string } | null;
+  simulation: { slot: ChainInteger; error: unknown; units_consumed: number | null; logs: string[]; simulated_at: string } | null;
   effects: {
+    payment_raw: ChainInteger;
     balances: BalanceEffect[];
-    network_fee_lamports: number;
-    account_rent_lamports: number;
+    network_fee_lamports: ChainInteger;
+    account_rent_lamports: ChainInteger;
     created_accounts: string[];
     swaps?: {
       quote_id: string;
       source_mint: string;
-      input_raw: number;
+      input_raw: ChainInteger;
       settlement_mint: string;
-      output_raw: number;
-      minimum_raw: number;
+      output_raw: ChainInteger;
+      minimum_raw: ChainInteger;
     }[];
   } | null;
   blocked_code: string | null;
@@ -303,17 +305,19 @@ export interface InvestigationResult {
   };
   status: string;
   verification_status?: string;
-  blockers: { code?: string; detail?: string; [key: string]: unknown }[];
+  blockers: (string | { code?: string; detail?: string; [key: string]: unknown })[];
   trace: TraceEvent[];
   evidence: Evidence[];
   plan: FundingPlan | null;
   attempts?: FundingPlan[];
-  simulation: { checks: SimulationCheck[]; executed: false; governance_authorized: false } | null;
+  prepared?: { drafts: { id?: string; purpose?: string }[] } | null;
+  simulation: { evidence_scope?: string; checks: SimulationCheck[]; executed: false; governance_authorized: false } | null;
   report: Report | null;
   reviews?: Review[];
   verification_evidence?: { id: string; source_ids: string[]; content: string }[];
   latency_ms: number;
   openai_cost_usd: DecimalString;
+  outstanding_reservation_usd?: DecimalString;
 }
 
 export interface MultiswapRecord {

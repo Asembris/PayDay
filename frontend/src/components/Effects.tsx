@@ -11,7 +11,7 @@ export function EffectsTable({ check, labels = {} }: { check: SimulationCheck; l
       <table className="ledger ledger-wide">
         <caption>
           Balance changes in the simulated bank at {slot(check.simulation?.slot)}
-          {check.simulation ? `, ${check.simulation.units_consumed.toLocaleString("en-US")} compute units` : ""}
+          {check.simulation?.units_consumed != null ? `, ${check.simulation.units_consumed.toLocaleString("en-US")} compute units` : ""}
         </caption>
         <thead>
           <tr>
@@ -51,8 +51,8 @@ export function EffectsTable({ check, labels = {} }: { check: SimulationCheck; l
         </tbody>
       </table>
       <p className="effects-foot">
-        Network fee {fx.network_fee_lamports.toLocaleString("en-US")} lamports, account rent{" "}
-        {fx.account_rent_lamports.toLocaleString("en-US")} lamports. Signature verification was disabled; nothing was
+        Network fee {BigInt(fx.network_fee_lamports).toLocaleString("en-US")} lamports, account rent{" "}
+        {BigInt(fx.account_rent_lamports).toLocaleString("en-US")} lamports. Signature verification was disabled; nothing was
         signed or sent.
       </p>
     </div>

@@ -1,4 +1,5 @@
 import { useMemo, useRef, useState } from "react";
+import { finalSettlement } from "../lib/settlement";
 import { api } from "../api/client";
 import type { MultiswapRecord, SimulationCheck } from "../api/types";
 import { Cite, pick } from "../components/Evidence";
@@ -80,19 +81,22 @@ export default function Settlement() {
     return <Loading what="the settlement receipt" />;
   if (state.status === "error")
     return <Problem what="the settlement receipt" error={state.error} />;
-  return <Receipt record={state.data.ok} blocked={state.data.blocked} />;
+  const check = finalSettlement(state.data.ok);
+  if (!check) return <Problem what="atomic settlement" error="No verified final payment receipt is available." />;
+  return <Receipt check={check} record={state.data.ok} blocked={state.data.blocked} />;
 }
 
 function Receipt({
+  check,
   record,
   blocked,
 }: {
+  check: SimulationCheck;
   record: MultiswapRecord;
   blocked: Awaited<ReturnType<typeof api.multiswapBlocked>> | null;
 }) {
-  const check = record.simulation.checks[0] as SimulationCheck;
   const plan = record.prepared.plan;
-  const draft = record.prepared.drafts[0];
+  const draft = record.prepared.drafts.at(-1);
   const flow = useRef<Partial<FlowController>>({}).current;
   const [focus, setFocus] = useState<string | null>(null);
   const flowSpec = useMemo(() => spec(record), [record]);
@@ -103,12 +107,7 @@ function Receipt({
     for (const b of fx.balances) {
       if (b.asset === "SOL") out[b.account] = "Treasury, pays fee and rent";
       else if (BigInt(b.pre_raw) === 0n && BigInt(b.post_raw) > 0n) {
-        const ob = record.funding.inputs.obligations.find(
-          (o) => BigInt(b.post_raw) === BigInt(Number(o.amount) * 1e6),
-        );
-        out[b.account] = ob
-          ? `${ob.payee.label}, ${short(ob.payee.address)}`
-          : "Recipient";
+        out[b.account] = "Credited account";
       } else out[b.account] = `Treasury ${b.asset} account`;
     }
     return out;
@@ -132,6 +131,7 @@ function Receipt({
         lobes={6}
         stamps={
           <>
+            <Stamp kind="recorded" />
             <Stamp kind="hypothetical" />
             <Stamp
               kind="simulated"
@@ -201,7 +201,7 @@ function Receipt({
               <div>
                 <dt>Compute</dt>
                 <dd className="num">
-                  {check.simulation?.units_consumed.toLocaleString("en-US")}{" "}
+                  {check.simulation?.units_consumed?.toLocaleString("en-US") ?? "Unreported"}{" "}
                   units
                 </dd>
               </div>

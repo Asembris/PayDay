@@ -52,3 +52,13 @@ def test_recorded_catalog_includes_revision_and_adaptive_failures():
     assert any(i.startswith("intentionally-mutated-revision-") for i in ids)
     assert any(i.startswith("rent-") for i in ids)
     assert any(i.startswith("payment-") for i in ids)
+
+
+def test_recorded_receipt_retains_original_jto_integer_tokens():
+    receipt = client.get("/api/records/artifacts/multiswap")
+    receipt.raise_for_status()
+    effects = receipt.json()["simulation"]["checks"][-1]["effects"]
+    (jto,) = (row for row in effects["balances"] if row["asset"] == "JTO")
+    assert jto["pre_raw"] == 210150709070881107
+    assert jto["post_raw"] == 210150396477286711
+    assert str(jto["pre_raw"]).encode() in receipt.content
