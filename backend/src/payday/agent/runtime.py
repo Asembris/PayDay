@@ -1,7 +1,7 @@
 """Run each investigation with a killable deadline and a durable shared cost ledger."""
 
 import multiprocessing as mp
-from collections.abc import Iterator
+from collections.abc import Generator
 from decimal import Decimal
 from multiprocessing.connection import Connection
 from time import monotonic
@@ -11,6 +11,7 @@ import httpx
 
 from payday.agent.budget import NANO, AgentLimitError, Ledger
 from payday.agent.contracts import Event, Investigation, InvestigationResult
+from payday.agent.deployment import Deployment, DeploymentLedger
 from payday.agent.investigation import investigate
 from payday.agent.planner import Planner
 from payday.agent.tools import Toolkit
@@ -19,9 +20,11 @@ from payday.integrations.http import make_client
 from payday.integrations.provider import Providers
 
 
-def _worker(channel: Connection, req: Investigation, run: str, start: float) -> None:
+def _worker(
+    channel: Connection, req: Investigation, run: str, start: float, deployment: Deployment | None
+) -> None:
     try:
-        ledger = Ledger()
+        ledger = DeploymentLedger(deployment) if deployment else Ledger()
         settings = get_settings()
         requests = 0
 
@@ -53,12 +56,17 @@ def _worker(channel: Connection, req: Investigation, run: str, start: float) -> 
         channel.close()
 
 
-def run_events(req: Investigation) -> Iterator[Event | InvestigationResult]:
-    run = uuid4().hex
+def run_events(
+    req: Investigation, deployment: Deployment | None = None, lease: str | None = None
+) -> Generator[Event | InvestigationResult, None, None]:
+    run = lease or uuid4().hex
     start = monotonic()
+    if deployment:
+        remaining = DeploymentLedger(deployment).time_remaining(run)
+        start -= max(0, req.timeout_seconds - remaining)
     ctx = mp.get_context("spawn")
     reader, writer = ctx.Pipe(duplex=False)
-    worker = ctx.Process(target=_worker, args=(writer, req, run, start), daemon=True)
+    worker = ctx.Process(target=_worker, args=(writer, req, run, start, deployment), daemon=True)
     worker.start()
     writer.close()
     trace = []
@@ -83,8 +91,11 @@ def run_events(req: Investigation) -> Iterator[Event | InvestigationResult]:
         if worker.is_alive():
             worker.terminate()
         worker.join(timeout=2)
+        if worker.is_alive():
+            worker.kill()
+            worker.join()
         reader.close()
-    paid, held = Ledger().totals(run)
+    paid, held = (DeploymentLedger(deployment) if deployment else Ledger()).totals(run)
     elapsed = int((monotonic() - start) * 1000)
     terminal = Event(
         run_id=run, seq=len(trace) + 1, elapsed_ms=elapsed, phase="finished", detail=reason

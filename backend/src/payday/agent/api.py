@@ -1,21 +1,108 @@
 """Explicit billable investigation requests and newline-delimited progress events."""
 
+import sqlite3
 from collections.abc import Iterator
+from contextlib import closing
+from pathlib import Path
+from typing import Annotated
 
-from fastapi import APIRouter
+from fastapi import APIRouter, Header, HTTPException
 from fastapi.responses import StreamingResponse
+from starlette.types import ASGIApp, Message, Receive, Scope, Send
 
+from payday.agent.budget import AgentLimitError
 from payday.agent.contracts import Investigation, InvestigationResult
+from payday.agent.deployment import RUN_CAP, AdmissionLimitError, Deployment, DeploymentLedger
 from payday.agent.runtime import run_events
+from payday.config import REPO_ROOT
 
 router = APIRouter(prefix="/api/investigations", tags=["investigation"])
 
 
+class LiveRequestSizeLimit:
+    def __init__(self, app: ASGIApp):
+        self.app = app
+
+    async def __call__(self, scope: Scope, receive: Receive, send: Send) -> None:
+        if (
+            scope["type"] != "http"
+            or scope["method"] != "POST"
+            or scope["path"].rstrip("/")
+            not in (
+                "/api/investigations",
+                "/api/investigations/stream",
+            )
+        ):
+            await self.app(scope, receive, send)
+            return
+        size = 0
+
+        async def bounded_receive() -> Message:
+            nonlocal size
+            message = await receive()
+            size += len(message.get("body", b""))
+            if size > 16384:
+                raise HTTPException(413, "Live investigation request exceeds 16 KiB")
+            return message
+
+        await self.app(scope, bounded_receive, send)
+
+
+def admit(request: Investigation, authorization: str | None) -> tuple[DeploymentLedger, str]:
+    try:
+        config = Deployment.authorized(authorization)
+        if request.max_cost_usd > RUN_CAP:
+            raise HTTPException(422, "Requested live budget exceeds per-run deployment limit")
+        ledger = DeploymentLedger(config)
+        return ledger, ledger.admit(request.timeout_seconds)
+    except PermissionError as exc:
+        raise HTTPException(401, str(exc)) from exc
+    except AdmissionLimitError as exc:
+        raise HTTPException(429, str(exc), headers={"Retry-After": "60"}) from exc
+    except (sqlite3.Error, AgentLimitError, OSError) as exc:
+        raise HTTPException(503, "Deployment persistence unavailable") from exc
+
+
+def recordings() -> dict[str, Path]:
+    verified = REPO_ROOT / "data/verification"
+    hardening = REPO_ROOT / "data/hardening"
+    return {
+        p.stem: p
+        for folder, patterns in (
+            (verified, ("jip*.json", "direct-*.json", "unseen-*.json")),
+            (hardening, ("held-*.json", "pyth-investigation.json")),
+        )
+        for pattern in patterns
+        for p in folder.glob(pattern)
+    }
+
+
+@router.get("/recorded")
+def recorded_catalog() -> list[str]:
+    return sorted(recordings())
+
+
+@router.get("/recorded/{record_id}")
+def recorded(record_id: str) -> InvestigationResult:
+    name = recordings().get(record_id)
+    if name is None:
+        raise HTTPException(404, "Unknown recorded investigation")
+    return InvestigationResult.model_validate_json(name.read_bytes())
+
+
+Auth = Annotated[str | None, Header()]
+
+
 @router.post("")
-def investigate_payment(request: Investigation) -> InvestigationResult:
-    for item in run_events(request):
-        if isinstance(item, InvestigationResult):
-            return item
+def investigate_payment(request: Investigation, authorization: Auth = None) -> InvestigationResult:
+    ledger, key = admit(request, authorization)
+    try:
+        with closing(run_events(request, ledger.instance, key)) as events:
+            for item in events:
+                if isinstance(item, InvestigationResult):
+                    return item
+    finally:
+        ledger.release(key)
     raise RuntimeError("Investigation worker returned no result")
 
 
@@ -37,9 +124,16 @@ def investigate_payment(request: Investigation) -> InvestigationResult:
         }
     },
 )
-def stream_investigation(request: Investigation) -> StreamingResponse:
+def stream_investigation(request: Investigation, authorization: Auth = None) -> StreamingResponse:
+    ledger, key = admit(request, authorization)
+
     def stream() -> Iterator[str]:
-        for item in run_events(request):
-            yield item.model_dump_json() + "\n"
+        # Keep the lease until the worker has been closed, including on disconnect.
+        try:
+            with closing(run_events(request, ledger.instance, key)) as events:
+                for item in events:
+                    yield item.model_dump_json() + "\n"
+        finally:
+            ledger.release(key)
 
     return StreamingResponse(stream(), media_type="application/x-ndjson")
