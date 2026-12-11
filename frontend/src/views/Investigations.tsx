@@ -112,7 +112,7 @@ function RecordIndex({ ids, selected }: { ids: string[]; selected?: string }) {
     if (first) requestAnimationFrame(() => (m.style.transition = ""));
     const top = el.offsetTop;
     if (top < box.scrollTop + 24 || top + el.offsetHeight > box.scrollTop + box.clientHeight - 24) {
-      box.scrollTo({ top: Math.max(0, top - box.clientHeight / 3), behavior: first || reduced ? "auto" : "smooth" });
+      box.scrollTo?.({ top: Math.max(0, top - box.clientHeight / 3), behavior: first || reduced ? "auto" : "smooth" });
     }
     measure();
   }, [selected, ids.length, measure, reduced]);
@@ -120,6 +120,7 @@ function RecordIndex({ ids, selected }: { ids: string[]; selected?: string }) {
   useEffect(() => {
     const box = scroller.current;
     if (!box) return;
+    if (typeof ResizeObserver === "undefined") return;
     const ro = new ResizeObserver(() => {
       measure();
       const el = box.querySelector<HTMLElement>('a[aria-current="page"]');
