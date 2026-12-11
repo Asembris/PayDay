@@ -1,4 +1,4 @@
-"""FastAPI entrypoint. Read-only: no endpoint can sign, send or simulate a transaction."""
+"""FastAPI entrypoint. GET-only: no endpoint can sign, broadcast or otherwise mutate state."""
 
 from __future__ import annotations
 

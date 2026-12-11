@@ -3,8 +3,9 @@
 ## Goals
 
 1. Ground every statement in verifiable evidence (on-chain first, then governance text, then APIs).
-2. Separate *facts* (deterministic, reproducible) from *judgement* (LLM explanation, flagged as such).
-3. Stay read-only end to end.
+2. Separate *facts* (deterministic engine output) from *judgement* (agent reasoning, flagged as such).
+3. Act as an adaptive agent: investigate, select tools, plan, verify and revise within bounds.
+4. Never custody keys, sign or broadcast. Unsigned transaction construction and simulation are allowed (M4).
 
 ## Components
 
@@ -22,7 +23,7 @@
 │  money.py    Decimal-only arithmetic, base-unit conversion        │
 │  agent/      LangGraph StateGraph                                 │
 │              M1: select_open_obligations → audit_evidence         │
-│              M2+: holdings → prices → liquidity → plan → verify   │
+│              M5+: adaptive investigate/plan/verify/revise loop    │
 │  integrations/                                                    │
 │     http.py            httpx + OS trust store                     │
 │     spl_governance.py  ProposalV2 decoder (Jito governance)       │
@@ -32,20 +33,54 @@
        │ Tx (read)     │ history, range│ v3 (read)     │ structured output
 ```
 
-## Data flow (target, M2–M4)
+## Agent loop (target, M5–M6)
 
-1. **Obligations** come from governance: on-chain proposals (decoded, authoritative for status and
-   executed payloads) reconciled against forum text (authoritative for intent only).
-2. **Holdings** are a slot-pinned snapshot of the treasury owner's native SOL and SPL/Token-2022
-   balances. Unverified mints are excluded and the exclusion is recorded.
-3. **Prices** come from CoinGecko (aggregate and on-chain pool prices) with Jupiter price v3 as a
-   cross-check; divergence beyond policy marks the plan `undetermined`.
-4. **Liquidity** comes from Jupiter quotes sized to the actual shortfall; `priceImpactPct` is a
-   fraction (verified: 100k JTO quote returned 0.0294 against a ~2.9% gap to the reference price).
-5. **Planning** is deterministic: cover from the settlement asset first, then the cheapest
-   policy-compliant swaps. The LLM never computes amounts.
-6. **Verification**: a second model (`OPENAI_VERIFIER_MODEL`) checks that each narrative claim maps
-   to an evidence id; unmapped claims are dropped.
+```
+             ┌──────────────────────────────────────────────┐
+             ▼                                              │ revise (bounded:
+  investigate ──► select tools ──► call tools ──► plan ──► verify ─┤ max iterations,
+   (what is      (governance,     (observations   (engine     (verifier model │ tool budget)
+    unknown?)     holdings,        stored as       output,     + recompute)    │
+                  prices,          Evidence)       unsigned                    ▼
+                  liquidity,                       drafts,             report or `undetermined`
+                  engine,                          simulation)         with reasons
+                  simulation)
+```
+
+- The **planner** decides which tool to call next from what is still unknown or contradictory.
+- **Tools** are deterministic and typed: governance decoder, holdings, prices, Jupiter quotes,
+  the funding engine (M3), unsigned-transaction builder and simulator (M4).
+- The **verifier** (`OPENAI_VERIFIER_MODEL`) checks each claim maps to evidence and recomputes
+  numbers through tools. Failures send the agent back with a specific question.
+- **Bounds**: fixed iteration and tool-call budgets; exhaustion yields `undetermined`, never a guess.
+- The LLM never computes amounts; it chooses actions and explains engine results.
+
+## Data sources
+
+1. **Obligations**: on-chain proposals and their payload accounts (authoritative for status and
+   payload), reconciled with forum text (intent only).
+2. **Holdings**: slot-pinned owner snapshots with a completeness label (`complete`, `filtered`,
+   `partial`).
+3. **Prices**: CoinGecko (aggregate and on-chain) cross-checked with Jupiter price v3.
+4. **Liquidity**: Jupiter quotes sized to shortfalls. Coverage uses the guaranteed minimum output
+   (`otherAmountThreshold`), not the expected output. `priceImpactPct` is a fraction.
+5. **Simulation** (M4): `simulateTransaction` with `sigVerify: false` on unsigned drafts.
+
+## Replay integrity
+
+Historical cases split **inputs** (only facts observable at `as_of`) from **ground truth** (what
+happened afterwards). Contract validators reject input evidence observed after `as_of` and
+executed obligations in inputs. Ground truth is for evaluation only and never enters the agent's
+state.
+
+## Safety boundary
+
+| Allowed | Prohibited |
+| --- | --- |
+| Reading chain, APIs and governance | Holding or requesting private keys or seed phrases |
+| Building unsigned transactions (M4) | Signing any transaction or message |
+| `simulateTransaction` with `sigVerify: false` | `sendTransaction`, `sendRawTransaction`, bundle submission |
+| Advisory funding plans (`executable: false`) | Any endpoint that mutates state (API is GET-only) |
 
 ## Key decisions
 
@@ -55,5 +90,6 @@
 | `Decimal` + raw integers | Exact, reproducible arithmetic; floats rejected at the boundary. |
 | Frozen Pydantic models | Contracts are values; a plan cannot be mutated after policy checks. |
 | GET-only API | No endpoint can trigger a side effect; enforced by a test. |
+| No signing or broadcast | Enforced by contracts (`signed`/`broadcast` are `Literal[False]`) and a static guard test. |
 | Status from chain, not text | JIP-20's text says SOL and JitoSOL; the executed payload was SOL. |
 | No premature abstractions | One HTTP factory, no provider interfaces until a second implementation exists. |

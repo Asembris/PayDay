@@ -1,8 +1,8 @@
 """LangGraph orchestration foundation.
 
-M1 wires only deterministic nodes: the graph validates a case and audits its evidence so later
-milestones can add market, liquidity, planning and LLM-explanation nodes behind the same state.
-No node signs or submits transactions.
+M1 wires only deterministic nodes: the graph selects open obligations and audits their evidence.
+Later milestones grow this into an adaptive loop (investigate, select tools, plan, verify, bounded
+revision) behind the same state. No node may sign or broadcast transactions.
 """
 
 from __future__ import annotations

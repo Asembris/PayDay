@@ -5,8 +5,10 @@ Payday is an autonomous **Solana treasury payment-readiness agent**. Given a DAO
 evidence: *can this treasury settle what it owes, in the asset it owes, when it owes it, within
 policy, and what is still unknown?*
 
-Payday is read-only. It never holds keys, signs, simulates for submission or sends transactions.
-Funding plans are advisory and structurally non-executable (`FundingPlan.executable: Literal[False]`).
+Payday is an adaptive agent: it investigates, selects tools, plans, verifies and revises within
+fixed bounds. It may build **unsigned** transactions and simulate them (M4), but it never holds
+keys, never signs and never broadcasts. Plans and drafts are structurally non-executable
+(`executable`, `signed` and `broadcast` are `Literal[False]`).
 
 Built for the CoinGecko × Superteam Long Tail hackathon, AI Agents track.
 
@@ -58,4 +60,4 @@ against the OS trust store (`truststore`); verification is never disabled. On Wi
 - Deterministic finance: `Decimal` only, exact base-unit integers on-chain, floats rejected.
 - Secrets stay server-side; `tests/test_secrets.py` fails the build if a key value appears in any
   tracked or untracked-unignored file.
-- No real transactions, ever.
+- No signing or broadcasting, ever; unsigned drafts and simulation only.

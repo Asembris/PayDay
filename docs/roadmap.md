@@ -1,57 +1,94 @@
 # Roadmap and acceptance criteria
 
-Each milestone lands on its own branch and is merged only after review.
+Eight milestones. Each lands on its own branch and merges only after review. Payday is an
+**adaptive agent**: it investigates, chooses tools, plans, verifies and revises within bounds.
+LLM narration is one output of that loop, not the product.
 
-## M1 — Foundation & factual grounding (this branch)
+Safety boundary for every milestone: Payday may **construct unsigned transactions** and run
+**safe simulation** (M4). It never holds keys, never signs and never broadcasts.
 
-- [x] Git initialised; `.gitignore` committed before any other file; `main` pushed.
+## M1 — Foundation & factual grounding
+
+- [x] Git initialised; `.gitignore` committed first; `main` pushed.
 - [x] Monorepo: FastAPI/Python backend (uv), React/TS frontend (Vite), LangGraph foundation, tests.
-- [x] Live verification of OpenAI (both configured models, structured output), CoinGecko Pro,
-      Helius (RPC, DAS, Enhanced Transactions) and Jupiter (quote, price v3). Report:
-      `docs/evidence/api-verification.json` (redacted).
-- [x] JIP-5, JIP-20, JIP-41 researched with governance and execution status from chain:
-      `docs/governance/jito-jips.md`.
-- [x] Three reproducible demo cases with primary-source evidence: `data/demo_cases/`.
-- [x] Typed contracts for obligations, holdings, market data, policies, funding plans, provenance.
-- [x] `.env.example`, locked dependencies (`uv.lock`, `package-lock.json`), foundational tests.
+- [x] Live verification of OpenAI (both models, structured output), CoinGecko Pro, Helius
+      (RPC, DAS, Enhanced Transactions) and Jupiter (quote, price v3).
+- [x] JIP-5, JIP-20, JIP-41 governance and execution status from chain.
+- [x] Demo cases with primary-source evidence, replay inputs separated from ground truth.
+- [x] Typed contracts: obligations, holdings, market data, policies, funding plans, provenance,
+      unsigned transaction drafts.
+- [x] `.env.example`, locked dependencies, foundational tests, offline CI.
 
-**Acceptance:** `uv run pytest`, `ruff check`, `mypy --strict src`, `npm test`, `tsc` and
-`vite build` pass; live tests pass with `PAYDAY_LIVE_TESTS=1`; secret guard passes.
+**Acceptance:** backend pytest, ruff, mypy `--strict`, frontend tests, `tsc` and build pass
+locally and in CI without credentials; live tests pass with `PAYDAY_LIVE_TESTS=1`; secret guard
+passes; no replay input is observed after its case's `as_of`.
 
-## M2 — Live treasury and market ingestion
+## M2 — Evidence ingestion and a real funding-planning case
 
-- Holdings ingestion by owner and slot (SOL, SPL, Token-2022), mint allow-list, exclusion log.
-- Price ingestion (CoinGecko spot, on-chain, historical, range/TWAP) with Jupiter cross-check.
-- Jupiter quotes sized to shortfalls; quote age and divergence checks.
-- Governance ingestion: proposals plus executed payload decoding (token and system transfers).
+- Holdings by owner and slot (SOL, SPL, Token-2022), mint allow-list, exclusion log, completeness label.
+- Prices (CoinGecko spot, on-chain, historical, range/TWAP) with Jupiter cross-check.
+- Governance ingestion: proposals, payload accounts and executed transfers, time-sliced by slot so
+  replays only see what existed at `as_of`.
+- **Add at least one real obligation whose settlement asset is not already held in sufficient
+  quantity**, so funding requires swaps, aggregation or reserve trade-offs (see
+  `docs/demo-cases.md`). M1's cases are all trivially or directly coverable.
 
-**Acceptance:** replay cases rebuild holdings and prices at their slot from APIs alone and match
-the committed evidence; live case snapshots reproduce within one slot window; recorded-response
-tests run offline.
+**Acceptance:** replay inputs rebuild from APIs at their slot and match committed evidence;
+recorded-response tests run offline; the new case needs a nontrivial plan.
 
-## M3 — Deterministic readiness engine
+## M3 — Deterministic funding engine (agent tools)
 
-- Funding planner over the contracts; policy evaluation producing `PolicyFinding`s.
-- USD obligations priced under their pricing rule (spot, 7-day TWAP); unspecified rule ⇒
-  `undetermined` with the range across candidate rules shown.
-- Property tests: conservation of amounts, monotonicity in holdings, no float paths.
+- Pure functions over the contracts: aggregate obligations by asset and due date, apply reserves,
+  size swaps, evaluate policy, emit `FundingPlan`s.
+- Coverage counts only **guaranteed** swap output (`min_output`), never expected output.
+- Quotes older than `max_quote_age_seconds` make a plan `undetermined`.
+- Property tests: conservation, monotonicity in holdings, determinism, no float paths.
 
-**Acceptance:** JIP-5 and JIP-20 replays return `ready`; JIP-41 returns a verdict per obligation
-plus blockers (not approved, payee unknown, pricing rule unspecified); identical inputs give
-byte-identical plans.
+**Acceptance:** identical inputs produce byte-identical plans; replays produce verdicts consistent
+with ground truth; JIP-41 yields per-obligation blockers.
 
-## M4 — Agent narrative and verification
+## M4 — Unsigned transaction construction and safe simulation
 
-- LangGraph nodes for explanation (primary model) and claim verification (verifier model) using
-  structured outputs; every sentence maps to evidence ids.
-- Monitoring loop for proposals entering voting.
+- Build **unsigned** transactions for each funding leg and payment (Jupiter swap instructions,
+  SPL/System transfers) from the plan, with the payer set to the treasury.
+- Simulate with `simulateTransaction` (`sigVerify: false`, `replaceRecentBlockhash: true`) to check
+  balances, compute and errors. Simulation results become evidence.
+- Hard prohibitions, enforced by tests and contracts: no key material, no signing, no
+  `sendTransaction` / `sendRawTransaction`, no Jito bundle submission.
 
-**Acceptance:** zero unverifiable claims in generated reports on all demo cases; adversarial
-tests (contradictory forum vs chain) are surfaced, not smoothed over.
+**Acceptance:** every leg of a ready plan has an unsigned draft that simulates successfully or a
+recorded reason it cannot; static guard finds no signing or broadcast path.
 
-## M5 — Product and submission
+## M5 — Adaptive LangGraph agent: investigation, tool selection, planning
 
-- Frontend: case view, readiness timeline, evidence drawer, policy editor.
-- Demo script, video and submission write-up.
+- Planner node chooses which tools to call (governance, holdings, prices, liquidity, engine,
+  simulation) based on what is unknown, instead of a fixed pipeline.
+- Investigation of discrepancies (text vs payload, claimed vs on-chain balances, price divergence).
+- Tool calls are budgeted; every observation is stored as `Evidence`.
 
-**Acceptance:** a judge can reproduce every number from the UI's evidence links.
+**Acceptance:** on each case the agent reaches a verdict through a recorded tool trace, and
+surfaces the known discrepancies (JIP-20 SOL/JitoSOL, JIP-41 742k vs 693k JTO) unprompted.
+
+## M6 — Verification and bounded revision
+
+- Independent verifier model checks every claim against evidence ids and recomputes numbers via
+  engine tools; failures route back to the planner.
+- Revision is bounded (max iterations and tool budget); unresolved items end as `undetermined`
+  with the reason, never as invented answers.
+
+**Acceptance:** zero unverifiable claims on all cases; adversarial fixtures (contradictory
+sources, stale quotes, missing payees) are caught; loops terminate within bounds.
+
+## M7 — Product experience
+
+- Case and proposal views, readiness timeline, evidence drawer, agent trace, policy editor,
+  unsigned-transaction and simulation viewer.
+
+**Acceptance:** a judge reproduces every number from the UI's evidence links.
+
+## M8 — Evaluation, hardening and submission
+
+- Replay evaluation across historical JIPs with ground truth held out from inputs.
+- Rate limits, retries, observability, deployment, demo script and video, submission write-up.
+
+**Acceptance:** evaluation report published; fresh clone to running demo with documented steps.

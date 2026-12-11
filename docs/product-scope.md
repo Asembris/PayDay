@@ -21,12 +21,16 @@ between proposal text and executed payloads are common (see JIP-20).
 - Market prices (CoinGecko, cross-checked with Jupiter) and executable liquidity (Jupiter quotes).
 - Policy checks: price impact, slippage, max share of a holding sold, reserves, quote freshness.
 - Readiness verdicts: ready, ready_with_swap, at_risk, insufficient, undetermined.
-- Evidence trail for every number, and an LLM-written explanation verified against it.
+- An adaptive agent that investigates gaps, selects tools, plans funding, verifies its own claims
+  and revises within fixed bounds.
+- Unsigned transaction construction and safe simulation of funding legs and payments (M4).
+- Evidence trail for every number; historical replays with ground truth held out of inputs.
 - Historical replay (as of a past slot) and live assessment.
 
 ## Out of scope
 
-- Signing, simulating for submission or sending transactions; custody of any key.
+- Custody of any key, signing any transaction or message, or broadcasting / submitting
+  transactions or bundles. Simulation of unsigned drafts is in scope; execution is not.
 - Investment advice, price predictions, or recommendations to buy or sell.
 - Chains other than Solana; non-Jito DAOs until the core is proven (the contracts are DAO-agnostic).
 - Tax, accounting or legal opinions.
