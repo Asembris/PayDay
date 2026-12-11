@@ -4,15 +4,27 @@ import json
 from collections.abc import Callable
 from decimal import Decimal
 from time import monotonic
-from typing import Literal, Protocol, TypedDict
+from typing import Protocol, TypedDict
 
 import httpx
 from langgraph.graph import END, START, StateGraph
 
 from payday.agent.budget import NANO, AgentLimitError, Ledger
-from payday.agent.contracts import Call, Decision, Event, Investigation, InvestigationResult
-from payday.agent.planner import ASTRA, SOL
+from payday.agent.contracts import (
+    Call,
+    Decision,
+    Event,
+    Exhibit,
+    Investigation,
+    InvestigationReport,
+    InvestigationResult,
+    Phase,
+    Review,
+)
+from payday.agent.planner import ASTRA, SOL, Planner
+from payday.agent.reporting import material
 from payday.agent.tools import Toolkit
+from payday.agent.verification import verify
 from payday.contracts import Readiness
 from payday.integrations.provider import ProviderError
 from payday.integrations.scope import UnsupportedScopeError
@@ -45,20 +57,28 @@ def investigate(
     run_id: str,
     emit: Callable[[Event], None],
     start: float,
+    reviewer: Planner | None = None,
 ) -> InvestigationResult:
     events: list[Event] = []
     blockers: list[str] = []
     steps = 0
     astra_used = False
     invalid = 0
+    reviews: list[Review] = []
+    report: InvestigationReport | None = None
+    exhibits: tuple[Exhibit, ...] = ()
+    revising = False
+    corrected = False
+    escalated = False
 
     def event(
-        phase: Literal["planning", "selected", "observed", "blocked", "finished"],
+        phase: Phase,
         action: str | None = None,
         decision: Decision | None = None,
         call: Call | None = None,
         detail: str | None = None,
         since: int | None = None,
+        review: Review | None = None,
     ) -> None:
         observed = tuple(list(tools.observations.values())[since:]) if since is not None else ()
         e = Event(
@@ -69,6 +89,7 @@ def investigate(
             seq=len(events) + 1,
             elapsed_ms=int((monotonic() - start) * 1000),
             phase=phase,
+            review=review,
             action=action,
             decision=decision,
             call=call,
@@ -97,6 +118,10 @@ def investigate(
         menu = tools.menu()
         if astra_used and "consult_astra" in menu:
             menu.remove("consult_astra")
+        if revising:
+            menu = sorted(
+                (set(menu) - {"finish", "consult_astra"}) | {"rebuild_report", "escalate"}
+            )
         target = (
             req.payment.model_dump(mode="json")
             if req.payment
@@ -113,6 +138,11 @@ def investigate(
                 "mode": "pinned cutoff; no current data" if tools.case else "live",
                 "policy": req.policy.model_dump(mode="json"),
                 "available_actions": menu,
+                "verification_corrections": [
+                    r.model_dump(mode="json") for r in reviews[-1].rejected
+                ]
+                if revising
+                else [],
                 "actions_taken": history,
                 "observations": observations,
             },
@@ -140,12 +170,22 @@ def investigate(
         return {"decision": d, "stopped": False}
 
     def act(state: State) -> State:
+        nonlocal corrected, escalated
         d = state["decision"]
         if monotonic() >= start + req.timeout_seconds:
             blockers.append("Investigation deadline reached")
             return {"stopped": True}
+        if revising and d.action == "rebuild_report":
+            corrected = True
+            event(
+                "observed",
+                d.action,
+                detail="Rebuild from cutoff-safe source records, rerun funding and reconcile captured receipts",
+            )
+            return {"stopped": True}
         if d.action in ("finish", "escalate"):
             if d.action == "escalate":
+                escalated = revising
                 blockers.append(
                     tools.failure
                     or "; ".join(tools.observations[k].text for k in d.references)
@@ -159,6 +199,7 @@ def investigate(
             tools.execute(d)
             event("observed", d.action, since=before)
             if d.action == "simulate" and tools.sim and tools.sim.verified:
+                corrected = revising
                 return {"stopped": True}
         except (
             PreparationError,
@@ -184,34 +225,73 @@ def investigate(
             event("blocked", d.action, detail=reason, since=before)
         return {"stopped": False}
 
+    def review_report(state: State) -> State:
+        nonlocal report, exhibits, revising, escalated, corrected
+        if reviewer is None or escalated or not (tools.plan or tools.gov or tools.inv):
+            return {"stopped": True}
+        if monotonic() >= start + req.timeout_seconds or (revising and not corrected):
+            escalated = True
+            return {"stopped": True}
+        stopped = bool(tools.source_blockers or blockers or tools.failure)
+        try:
+            draft, _ = material(tools, audit=corrected, stopped=stopped)
+            event("verifying", detail=f"Independent Astra review {len(reviews)}")
+            review, exhibits = verify(
+                tools,
+                draft,
+                reviewer,
+                run_id,
+                req.max_cost_usd,
+                start + req.timeout_seconds,
+                len(reviews),
+                stopped=stopped,
+            )
+        except (
+            AgentLimitError,
+            PreparationError,
+            ValueError,
+            KeyError,
+            IndexError,
+            TypeError,
+        ) as exc:
+            reason = (
+                str(exc)
+                if isinstance(exc, (AgentLimitError, PreparationError))
+                else "Incomplete or malformed verification evidence"
+            )
+            blockers.append(reason)
+            event("blocked", "verify", detail=reason)
+            escalated = True
+            return {"stopped": True}
+        reviews.append(review)
+        event("reviewed", "verify", call=review.call, review=review)
+        if not review.rejected:
+            report = draft
+            return {"stopped": True}
+        if review.round >= 2 or steps >= req.max_steps:
+            blockers.append("Verification revision or planner step limit reached")
+            escalated = True
+            return {"stopped": True}
+        revising = True
+        corrected = False
+        event(
+            "revising", detail=" | ".join(f"{r.claim_id}: {r.correction}" for r in review.rejected)
+        )
+        return {"stopped": False}
+
     graph = StateGraph(State)
     graph.add_node("select", select)
     graph.add_node("act", act)
+    graph.add_node("verify", review_report)
     graph.add_edge(START, "select")
-    graph.add_conditional_edges("select", lambda s: END if s.get("stopped") else "act")
-    graph.add_conditional_edges("act", lambda s: END if s.get("stopped") else "select")
-    graph.compile().invoke({"stopped": False}, config={"recursion_limit": 2 * req.max_steps + 4})
+    graph.add_conditional_edges("select", lambda s: "verify" if s.get("stopped") else "act")
+    graph.add_conditional_edges("act", lambda s: "verify" if s.get("stopped") else "select")
+    graph.add_conditional_edges("verify", lambda s: END if s.get("stopped") else "select")
+    graph.compile().invoke({"stopped": False}, config={"recursion_limit": 2 * req.max_steps + 10})
     blockers.extend(tools.source_blockers)
     plan = tools.plan
-    status: Literal["verified_simulation", "ready_at_cutoff", "investigated", "blocked"] = "blocked"
-    if not blockers and tools.sim and tools.sim.verified:
-        status = "verified_simulation"
-    elif not blockers and tools.case and plan and plan.readiness == Readiness.READY:
-        status = "ready_at_cutoff"
-    elif (
-        not blockers
-        and not tools.failure
-        and (
-            (req.treasury and tools.inv)
-            or (
-                tools.gov
-                and tools.gov.proposal.state.value
-                in ("Completed", "Cancelled", "Defeated", "Vetoed")
-            )
-        )
-    ):
-        status = "investigated"
-    else:
+    status = report.verdict if report else "blocked"
+    if status == "blocked":
         if tools.failure:
             blockers.append(tools.failure)
         if plan and plan.readiness not in (Readiness.READY, Readiness.READY_WITH_SWAP):
@@ -226,10 +306,20 @@ def investigate(
             )
         if not blockers:
             blockers.append("Insufficient evidence for the requested payment or simulation")
+    if report is None:
+        blockers.append(
+            "Independent verification incomplete"
+            if reviewer
+            else "Independent verifier unavailable"
+        )
     event("finished", detail=status)
     paid, held = ledger.totals(run_id)
     return InvestigationResult(
         run_id=run_id,
+        report=report,
+        reviews=tuple(reviews),
+        verification_evidence=exhibits,
+        verification_status="verified" if report else "escalated",
         status=status,
         blockers=tuple(dict.fromkeys(blockers)),
         evidence=tuple(tools.refs.values()),
