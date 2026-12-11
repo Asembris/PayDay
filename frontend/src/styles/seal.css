@@ -1,0 +1,146 @@
+/* The treasury seal: a WebGL engraving with an HTML denomination at its centre. */
+
+.seal-figure {
+  display: grid;
+  gap: 0.9rem;
+  justify-items: center;
+  margin: 0;
+  animation: seal-in 1400ms var(--ease-out) 300ms both;
+}
+
+@keyframes seal-in {
+  from {
+    opacity: 0;
+    transform: scale(0.94) rotate(-4deg);
+  }
+}
+
+.seal-figure .seal-stage {
+  position: relative;
+  aspect-ratio: 1;
+  width: min(100%, 40rem);
+  margin: 0;
+  cursor: crosshair;
+}
+
+.seal-figure[data-focus] .seal-stage {
+  cursor: pointer;
+}
+
+/* A live reading restrikes the finished seal: a quick foil flash across the engraving. */
+.seal-restruck .stage-canvas {
+  animation: restrike 900ms var(--ease-out) both;
+}
+
+@keyframes restrike {
+  0% {
+    opacity: 0.35;
+    filter: sepia(0.8) saturate(2.2) brightness(1.15);
+  }
+  100% {
+    opacity: 1;
+    filter: none;
+  }
+}
+
+/* The denomination: struck into the seal's open centre. */
+.seal-center {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 36%;
+  transform: translate(-50%, -50%);
+  display: grid;
+  place-items: center;
+  text-align: center;
+  pointer-events: none;
+}
+
+.seal-denom-wrap {
+  display: grid;
+  justify-items: center;
+  gap: 0.25rem;
+  animation: denom-in 620ms var(--ease-out) both;
+}
+
+@keyframes denom-in {
+  from {
+    opacity: 0;
+    filter: blur(6px);
+    transform: scale(0.92);
+  }
+}
+
+.seal-denom {
+  font-family: var(--display);
+  font-size: clamp(1.9rem, 3.6vw, 3.1rem);
+  font-weight: 500;
+  line-height: 1;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+  font-variant-numeric: lining-nums;
+}
+
+.seal-denom-s {
+  font-size: clamp(1.6rem, 2.9vw, 2.5rem);
+}
+
+.seal-denom-key {
+  display: inline-flex;
+  align-items: center;
+  font-size: 0.82rem;
+  font-weight: 650;
+  color: var(--ink-2);
+}
+
+.seal-denom-label {
+  max-width: 13rem;
+  font-size: clamp(0.68rem, 0.85vw, 0.78rem);
+  line-height: 1.35;
+  color: var(--ink-3);
+}
+
+.seal-figcaption {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-size: 0.84rem;
+  color: var(--ink-3);
+  text-align: center;
+}
+
+/* A burin at work: three dots engraving in turn while the live read is still in flight. */
+.seal-reading {
+  display: inline-flex;
+  gap: 3px;
+  width: 1.4rem;
+  height: 0.4rem;
+  background:
+    radial-gradient(circle, var(--plate) 45%, transparent 50%) 0 50% / 0.4rem 0.4rem no-repeat,
+    radial-gradient(circle, var(--plate) 45%, transparent 50%) 50% 50% / 0.4rem 0.4rem no-repeat,
+    radial-gradient(circle, var(--plate) 45%, transparent 50%) 100% 50% / 0.4rem 0.4rem no-repeat;
+  animation: reading 1.2s ease-in-out infinite;
+}
+
+@keyframes reading {
+  0%,
+  100% {
+    opacity: 0.35;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+.app[data-intro] .seal-figure {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .seal-figure,
+  .seal-restruck .stage-canvas,
+  .seal-denom-wrap,
+  .seal-reading {
+    animation: none;
+  }
+}
