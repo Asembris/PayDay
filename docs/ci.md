@@ -35,7 +35,7 @@ cd backend && uv run python scripts/offline_assurance.py
 
 ## Container
 
-The [multi-stage Dockerfile](../Dockerfile) builds the frontend with Node, installs the locked backend with uv and copies both into a slim Python runtime. Base images are pinned by digest, and Debian security updates are applied at build time. The service runs as uid 10001 on a read-only root filesystem. FastAPI serves the production bundle and `/api` from one origin (`PAYDAY_STATIC_DIR`). The only writable path is the `/var/lib/payday` volume, which holds the SQLite ledgers. A Python health check probes `/api/health`.
+The [multi-stage Dockerfile](../Dockerfile) builds the frontend with Node.js 24, installs the locked backend with uv and copies both into a slim Python runtime. Base images are pinned by digest, and Debian security updates are applied at build time. The service runs as uid 10001 on a read-only root filesystem. FastAPI serves the production bundle and `/api` from one origin (`PAYDAY_STATIC_DIR`). The only writable path is the `/var/lib/payday` volume, which holds the SQLite ledgers. A Python health check probes `/api/health`.
 
 ```sh
 docker compose up --build -d                       # http://127.0.0.1:8000

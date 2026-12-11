@@ -44,9 +44,8 @@ It reads governance and balances on Solana, prices them with CoinGecko, finds ex
 | **Planted lies** | Six reports, each with one falsified claim, all rejected. The honest control was released. | Recorded |
 | **Frozen 40-report panel** | Deterministic plus model review: 10/10 valid released, 30/30 mutated rejected. The model alone caught 19/30, which is why both ship. | Recorded |
 | **Real governance** | Four Jito proposals replayed at their cutoffs. Surfaced unprompted: JIP-20's forum says JitoSOL, its payload pays native SOL; JIP-41's vault held 693,249.05 JTO against roughly 742,000 mentioned. | Historical |
-| **Cost** | $2.89 of model spend across 389 calls for all of development, evaluation and live tests. | Recorded |
 
-Every figure links to a committed artifact in the [evidence ledger](docs/claims.md), and the [offline assurance runner](docs/ci.md#payday-offline-assurance) recomputes the financial, verification and cost claims with the network blocked. The five labels mean different things and Payday never blurs them:
+Every figure links to a committed artifact in the [evidence ledger](docs/claims.md), and the [offline assurance runner](docs/ci.md#payday-offline-assurance) recomputes the financial and verification claims with the network blocked. The five labels mean different things and Payday never blurs them:
 
 > **Hypothetical** objectives were invented for the demo · **Recorded** runs were captured on mainnet on December 11, 2026 and replay exactly · **Historical** cases see only what was knowable at their cutoff · **Live** reads are fresh and can change · **Simulated** messages ran through `simulateTransaction` unsigned; nothing was executed and no governance approved them.
 
@@ -219,7 +218,7 @@ docker compose down
 
 ### From source
 
-Python 3.12 with [uv](https://docs.astral.sh/uv/), Node 20+.
+Python 3.12 with [uv](https://docs.astral.sh/uv/), Node.js 24.
 
 ```sh
 # terminal 1, from the repository root
