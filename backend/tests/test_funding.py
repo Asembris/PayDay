@@ -133,3 +133,17 @@ def test_quote_freshness_and_floor() -> None:
     assert q.is_fresh(NOW, 60) and not q.is_fresh(NOW, 20)
     with pytest.raises(ValidationError, match="cannot exceed"):
         LiquidityQuote.model_validate(q.model_dump() | {"min_output": amt(USDC, 1_001)})
+
+
+def test_ready_plan_checks_payment_and_swap_outflows_against_caps() -> None:
+    p = POLICY.model_copy(update={"spending_limits": (amt(USDC, 989),)})
+    with pytest.raises(ValidationError, match="spending limit"):
+        plan(policy=p)
+    p = POLICY.model_copy(update={"spending_limits": (amt(JTO, 99),)})
+    with pytest.raises(ValidationError, match="spending limit"):
+        plan(policy=p)
+
+
+def test_float_policy_inputs_require_exact_decimal_values() -> None:
+    with pytest.raises(ValidationError, match="exact decimal"):
+        TreasuryPolicy(id="test", max_market_deviation=0.1)
