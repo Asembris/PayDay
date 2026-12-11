@@ -15,7 +15,7 @@
             └───────────────┬─────────────────────────────┘
                             │ /api (same origin, no keys)
 ┌───────────────────────────▼──────────────────────────────────────┐
-│ backend (FastAPI, GET-only)                                       │
+│ backend (FastAPI)                                                 │
 │                                                                   │
 │  contracts/  Pydantic models: Obligation, TreasurySnapshot,       │
 │              PriceObservation, LiquidityQuote, TreasuryPolicy,    │
@@ -23,7 +23,7 @@
 │  money.py    Decimal-only arithmetic, base-unit conversion        │
 │  agent/      LangGraph StateGraph                                 │
 │              M1: select_open_obligations → audit_evidence         │
-│              M5+: adaptive investigate/plan/verify/revise loop    │
+│              M5: adaptive tool selection and simulation loop      │
 │  integrations/                                                    │
 │     http.py            httpx + OS trust store                     │
 │     spl_governance.py  ProposalV2 decoder (Jito governance)       │
@@ -50,10 +50,10 @@
 - The **planner** decides which tool to call next from what is still unknown or contradictory.
 - **Tools** are deterministic and typed: governance decoder, holdings, prices, Jupiter quotes,
   the funding engine (M3), unsigned-transaction builder and simulator (M4).
-- The **verifier** (`OPENAI_VERIFIER_MODEL`) checks each claim maps to evidence and recomputes
+- The planned M6 **verifier** (`OPENAI_VERIFIER_MODEL`) checks each claim maps to evidence and recomputes
   numbers through tools. Failures send the agent back with a specific question.
 - **Bounds**: fixed iteration and tool-call budgets; exhaustion yields `undetermined`, never a guess.
-- The LLM never computes amounts; it chooses actions and explains engine results.
+- The M5 planner chooses an action and cites observations. Financial results come from the tools. See the [investigation trace and API](adaptive-agent.md).
 
 ## Data sources
 
@@ -80,7 +80,7 @@ state.
 | Reading chain, APIs and governance | Holding or requesting private keys or seed phrases |
 | Building unsigned transactions (M4) | Signing any transaction or message |
 | `simulateTransaction` with `sigVerify: false` | `sendTransaction`, `sendRawTransaction`, bundle submission |
-| Advisory funding plans (`executable: false`) | Any endpoint that mutates state (API is GET-only) |
+| Advisory funding plans (`executable: false`) | Any endpoint that mutates on-chain state |
 
 ## Key decisions
 
@@ -89,7 +89,7 @@ state.
 | On-chain decode over Realms UI | Realms is a SPA; decoding `ProposalV2` gives state, votes and payload with no third party. |
 | `Decimal` + raw integers | Exact, reproducible arithmetic; floats rejected at the boundary. |
 | Frozen Pydantic models | Contracts are values; a plan cannot be mutated after policy checks. |
-| GET-only API | No endpoint can trigger a side effect; enforced by a test. |
+| Explicit investigation POST | Only the investigation routes accept POST. They can incur metered model charges and simulate unsigned drafts. |
 | No signing or broadcast | Enforced by contracts (`signed`/`broadcast` are `Literal[False]`) and a static guard test. |
 | Status from chain, not text | JIP-20's text says SOL and JitoSOL; the executed payload was SOL. |
 | No premature abstractions | One HTTP factory, no provider interfaces until a second implementation exists. |

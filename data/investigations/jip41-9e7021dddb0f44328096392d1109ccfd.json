@@ -1,0 +1,1442 @@
+{
+  "run_id": "9e7021dddb0f44328096392d1109ccfd",
+  "status": "blocked",
+  "blockers": [
+    "jip41-community-subdao-s3: governance approval pending",
+    "jip41-community-subdao-s3: payee address missing",
+    "jip41-community-subdao-s3: USD settlement pricing rule unspecified",
+    "jip41-compute-subdao: governance approval pending",
+    "jip41-compute-subdao: payee address missing",
+    "jip41-compute-subdao: USD settlement pricing rule unspecified",
+    "jip41-security-subdao: governance approval pending",
+    "jip41-security-subdao: payee address missing",
+    "jip41-security-subdao: USD settlement pricing rule unspecified"
+  ],
+  "evidence": [
+    {
+      "id": "pinned.proposal.index",
+      "use": "archive",
+      "source_type": "onchain_proposal",
+      "description": "Captured Jito proposal name index",
+      "url": null,
+      "locator": "jtogvBNH3WBSWDYD5FJfQP2ZxNTuf82zL8GkEhPeaJx",
+      "slot": 480200828,
+      "artifact": "docs/evidence/jito-onchain-proposals.json",
+      "observed_at": "2026-12-11T12:22:52Z",
+      "retrieved_at": "2026-12-11T12:22:52Z",
+      "derived_from": [],
+      "content_sha256": "1ef7af09f79fdca305ceade43da56310aca484eb3db6ade7ce6fc6b32b21744c"
+    },
+    {
+      "id": "governance_forum.0e562b9f45dc5fcd553b84bf",
+      "use": "archive",
+      "source_type": "governance_forum",
+      "description": "Published forum post 2060 revision 2",
+      "url": null,
+      "locator": "https://forum.jito.network/posts/2060/revisions/2.json",
+      "slot": null,
+      "artifact": null,
+      "observed_at": "2026-11-23T20:49:40.798000Z",
+      "retrieved_at": "2026-12-11T15:13:22.806408Z",
+      "derived_from": [],
+      "content_sha256": null
+    },
+    {
+      "id": "jip41.forum",
+      "use": null,
+      "source_type": "governance_forum",
+      "description": "governance_forum",
+      "url": "https://forum.jito.network/t/jip-41-accelerate-jito-2027-subdao-strategy/1154",
+      "locator": null,
+      "slot": null,
+      "artifact": null,
+      "observed_at": "2026-11-23T20:47:09Z",
+      "retrieved_at": "2026-12-11T12:05:00Z",
+      "derived_from": [],
+      "content_sha256": null
+    },
+    {
+      "id": "jito.onchain_proposals",
+      "use": null,
+      "source_type": "onchain_proposal",
+      "description": "onchain_proposal",
+      "url": "https://solscan.io/account/jtogvBNH3WBSWDYD5FJfQP2ZxNTuf82zL8GkEhPeaJx",
+      "locator": "jtogvBNH3WBSWDYD5FJfQP2ZxNTuf82zL8GkEhPeaJx",
+      "slot": 480200828,
+      "artifact": "docs/evidence/jito-onchain-proposals.json",
+      "observed_at": "2026-12-11T12:30:00Z",
+      "retrieved_at": "2026-12-11T12:30:00Z",
+      "derived_from": [],
+      "content_sha256": null
+    },
+    {
+      "id": "onchain_transaction.8289724cf07ea1531fc599a9",
+      "use": "archive",
+      "source_type": "onchain_transaction",
+      "description": "Finalized post-balance of 9FhhAP1G6RZJ1cgfUC4D7883929ns68PmFkzh7nj16SU, latest indexed touch through slot 480199510",
+      "url": null,
+      "locator": "5BwYt9CrhfkBcWxgULjmkbqgNv555K9y8zCTU8Yz2jd8rLjGDwU326yCRkaL1iK96CSY8ssEwNLSeWYQqQV3zkjj",
+      "slot": 466313913,
+      "artifact": null,
+      "observed_at": "2026-11-07T00:39:56Z",
+      "retrieved_at": "2026-12-11T15:13:22.973223Z",
+      "derived_from": [],
+      "content_sha256": null
+    },
+    {
+      "id": "treasury.snapshot_2026_12_11",
+      "use": null,
+      "source_type": "onchain_account",
+      "description": "onchain_account",
+      "url": null,
+      "locator": "5eosrve6LktMZgVNszYzebgmmC7BjLK8NoWyRQtcmGTF",
+      "slot": 480199510,
+      "artifact": null,
+      "observed_at": "2026-12-11T12:18:07Z",
+      "retrieved_at": "2026-12-11T12:18:07Z",
+      "derived_from": [],
+      "content_sha256": null
+    },
+    {
+      "id": "bounty.vault_balance_2026_12_11",
+      "use": null,
+      "source_type": "onchain_account",
+      "description": "onchain_account",
+      "url": null,
+      "locator": "9FhhAP1G6RZJ1cgfUC4D7883929ns68PmFkzh7nj16SU",
+      "slot": 480199510,
+      "artifact": null,
+      "observed_at": "2026-12-11T12:20:00Z",
+      "retrieved_at": "2026-12-11T12:20:00Z",
+      "derived_from": [],
+      "content_sha256": null
+    }
+  ],
+  "trace": [
+    {
+      "run_id": "9e7021dddb0f44328096392d1109ccfd",
+      "evidence": [],
+      "seq": 1,
+      "elapsed_ms": 1422,
+      "phase": "planning",
+      "action": null,
+      "decision": null,
+      "call": null,
+      "observations": [],
+      "detail": "gpt-6.2-sol"
+    },
+    {
+      "run_id": "9e7021dddb0f44328096392d1109ccfd",
+      "evidence": [],
+      "seq": 2,
+      "elapsed_ms": 3390,
+      "phase": "selected",
+      "action": "proposal_index",
+      "decision": {
+        "action": "proposal_index",
+        "intent": "discover",
+        "references": []
+      },
+      "call": {
+        "model": "gpt-6.2-sol",
+        "response_id": "resp_011ff87e059a519f016b1c1602b63c87d2bc5c706175a02fab",
+        "latency_ms": 1968,
+        "usage": {
+          "input_tokens": 552,
+          "cached_tokens": 0,
+          "write_30m": 0,
+          "write_12h": 0,
+          "output_tokens": 21,
+          "reasoning_tokens": 0
+        },
+        "cost_usd": "0.001314"
+      },
+      "observations": [],
+      "detail": null
+    },
+    {
+      "run_id": "9e7021dddb0f44328096392d1109ccfd",
+      "evidence": [
+        {
+          "id": "pinned.proposal.index",
+          "use": "archive",
+          "source_type": "onchain_proposal",
+          "description": "Captured Jito proposal name index",
+          "url": null,
+          "locator": "jtogvBNH3WBSWDYD5FJfQP2ZxNTuf82zL8GkEhPeaJx",
+          "slot": 480200828,
+          "artifact": "docs/evidence/jito-onchain-proposals.json",
+          "observed_at": "2026-12-11T12:22:52Z",
+          "retrieved_at": "2026-12-11T12:22:52Z",
+          "derived_from": [],
+          "content_sha256": "1ef7af09f79fdca305ceade43da56310aca484eb3db6ade7ce6fc6b32b21744c"
+        }
+      ],
+      "seq": 3,
+      "elapsed_ms": 3390,
+      "phase": "observed",
+      "action": "proposal_index",
+      "decision": null,
+      "call": null,
+      "observations": [
+        {
+          "id": "o1",
+          "kind": "governance_search",
+          "text": "0 name matches for JIP-41 among 115 captured proposals; matches=[]",
+          "evidence_ids": [
+            "pinned.proposal.index"
+          ],
+          "asset": null,
+          "value": null
+        }
+      ],
+      "detail": null
+    },
+    {
+      "run_id": "9e7021dddb0f44328096392d1109ccfd",
+      "evidence": [],
+      "seq": 4,
+      "elapsed_ms": 3390,
+      "phase": "planning",
+      "action": null,
+      "decision": null,
+      "call": null,
+      "observations": [],
+      "detail": "gpt-6.2-sol"
+    },
+    {
+      "run_id": "9e7021dddb0f44328096392d1109ccfd",
+      "evidence": [],
+      "seq": 5,
+      "elapsed_ms": 6577,
+      "phase": "selected",
+      "action": "forum",
+      "decision": {
+        "action": "forum",
+        "intent": "discover",
+        "references": [
+          "o1"
+        ]
+      },
+      "call": {
+        "model": "gpt-6.2-sol",
+        "response_id": "resp_020be484eb0bf03b016b1c1604988487d2a5988687284fcdf4",
+        "latency_ms": 3186,
+        "usage": {
+          "input_tokens": 586,
+          "cached_tokens": 0,
+          "write_30m": 0,
+          "write_12h": 0,
+          "output_tokens": 23,
+          "reasoning_tokens": 0
+        },
+        "cost_usd": "0.001402"
+      },
+      "observations": [],
+      "detail": null
+    },
+    {
+      "run_id": "9e7021dddb0f44328096392d1109ccfd",
+      "evidence": [
+        {
+          "id": "governance_forum.0e562b9f45dc5fcd553b84bf",
+          "use": "archive",
+          "source_type": "governance_forum",
+          "description": "Published forum post 2060 revision 2",
+          "url": null,
+          "locator": "https://forum.jito.network/posts/2060/revisions/2.json",
+          "slot": null,
+          "artifact": null,
+          "observed_at": "2026-11-23T20:49:40.798000Z",
+          "retrieved_at": "2026-12-11T15:13:22.806408Z",
+          "derived_from": [],
+          "content_sha256": null
+        }
+      ],
+      "seq": 6,
+      "elapsed_ms": 6577,
+      "phase": "observed",
+      "action": "forum",
+      "decision": null,
+      "call": null,
+      "observations": [
+        {
+          "id": "o2",
+          "kind": "forum_mention",
+          "text": "key strategic areas. A Compute subDAO converts $1M of treasury JitoSOL into inference credits so that Jito’s developers and",
+          "evidence_ids": [
+            "governance_forum.0e562b9f45dc5fcd553b84bf"
+          ],
+          "asset": "JitoSOL",
+          "value": null
+        },
+        {
+          "id": "o3",
+          "kind": "forum_mention",
+          "text": "nd curate our bounty submissions. Security. JIP-5 authorised a 1M JTO bounty that has been effectively stewarded throughou",
+          "evidence_ids": [
+            "governance_forum.0e562b9f45dc5fcd553b84bf"
+          ],
+          "asset": "JTO",
+          "value": "1000000"
+        },
+        {
+          "id": "o4",
+          "kind": "forum_mention",
+          "text": "t that period, paying out security researchers for findings in JTO. This JIP formalises this structure into the constit",
+          "evidence_ids": [
+            "governance_forum.0e562b9f45dc5fcd553b84bf"
+          ],
+          "asset": "JTO",
+          "value": null
+        },
+        {
+          "id": "o5",
+          "kind": "forum_mention",
+          "text": "subDAOs. Governance subDAO (JIP-30). It was funded with $1M of JitoSOL (5,854 JitoSOL transferred) to build tools for parti",
+          "evidence_ids": [
+            "governance_forum.0e562b9f45dc5fcd553b84bf"
+          ],
+          "asset": "JitoSOL",
+          "value": null
+        },
+        {
+          "id": "o6",
+          "kind": "forum_mention",
+          "text": "Governance subDAO (JIP-30). It was funded with $1M of JitoSOL (5,854 JitoSOL transferred) to build tools for participation in Sol",
+          "evidence_ids": [
+            "governance_forum.0e562b9f45dc5fcd553b84bf"
+          ],
+          "asset": "JitoSOL",
+          "value": "5854"
+        },
+        {
+          "id": "o7",
+          "kind": "forum_mention",
+          "text": "tious approach to spend. The CSD (JIP-17, JIP-26). Funded with 5M JTO and 40,549 JitoSOL (JIP-17), extended with 50,000 Ji",
+          "evidence_ids": [
+            "governance_forum.0e562b9f45dc5fcd553b84bf"
+          ],
+          "asset": "JTO",
+          "value": "5000000"
+        },
+        {
+          "id": "o8",
+          "kind": "forum_mention",
+          "text": "ach to spend. The CSD (JIP-17, JIP-26). Funded with 5M JTO and 40,549 JitoSOL (JIP-17), extended with 50,000 JitoSOL (JIP-26). It ",
+          "evidence_ids": [
+            "governance_forum.0e562b9f45dc5fcd553b84bf"
+          ],
+          "asset": "JitoSOL",
+          "value": "40549"
+        },
+        {
+          "id": "o9",
+          "kind": "forum_mention",
+          "text": " Funded with 5M JTO and 40,549 JitoSOL (JIP-17), extended with 50,000 JitoSOL (JIP-26). It bought 13.48M JTO with 42,636 JitoSOL a",
+          "evidence_ids": [
+            "governance_forum.0e562b9f45dc5fcd553b84bf"
+          ],
+          "asset": "JitoSOL",
+          "value": "50000"
+        },
+        {
+          "id": "o10",
+          "kind": "forum_mention",
+          "text": "SOL (JIP-17), extended with 50,000 JitoSOL (JIP-26). It bought 13.48M JTO with 42,636 JitoSOL and burned every token bought (3",
+          "evidence_ids": [
+            "governance_forum.0e562b9f45dc5fcd553b84bf"
+          ],
+          "asset": "JTO",
+          "value": "13480000.00"
+        },
+        {
+          "id": "o11",
+          "kind": "forum_mention",
+          "text": "tended with 50,000 JitoSOL (JIP-26). It bought 13.48M JTO with 42,636 JitoSOL and burned every token bought (3.76M JTO in Dec 2025",
+          "evidence_ids": [
+            "governance_forum.0e562b9f45dc5fcd553b84bf"
+          ],
+          "asset": "JitoSOL",
+          "value": "42636"
+        },
+        {
+          "id": "o12",
+          "kind": "forum_mention",
+          "text": " 13.48M JTO with 42,636 JitoSOL and burned every token bought (3.76M JTO in Dec 2025, 9.71M in Feb 2026). It is currently act",
+          "evidence_ids": [
+            "governance_forum.0e562b9f45dc5fcd553b84bf"
+          ],
+          "asset": "JTO",
+          "value": "3760000.00"
+        },
+        {
+          "id": "o13",
+          "kind": "forum_mention",
+          "text": "l. Community subDAO, Season 1 (JIP-21). Authorised at $300k in JitoSOL and $100k in JTO. The treasury transferred 1,300 Jit",
+          "evidence_ids": [
+            "governance_forum.0e562b9f45dc5fcd553b84bf"
+          ],
+          "asset": "JitoSOL",
+          "value": null
+        },
+        {
+          "id": "o14",
+          "kind": "forum_mention",
+          "text": "Season 1 (JIP-21). Authorised at $300k in JitoSOL and $100k in JTO. The treasury transferred 1,300 JitoSOL and 56,850 J",
+          "evidence_ids": [
+            "governance_forum.0e562b9f45dc5fcd553b84bf"
+          ],
+          "asset": "JTO",
+          "value": null
+        },
+        {
+          "id": "o15",
+          "kind": "forum_mention",
+          "text": "at $300k in JitoSOL and $100k in JTO. The treasury transferred 1,300 JitoSOL and 56,850 JTO on 1 Sep 2025, about $428k at the pri",
+          "evidence_ids": [
+            "governance_forum.0e562b9f45dc5fcd553b84bf"
+          ],
+          "asset": "JitoSOL",
+          "value": "1300"
+        },
+        {
+          "id": "o16",
+          "kind": "forum_mention",
+          "text": "L and $100k in JTO. The treasury transferred 1,300 JitoSOL and 56,850 JTO on 1 Sep 2025, about $428k at the prices of that day",
+          "evidence_ids": [
+            "governance_forum.0e562b9f45dc5fcd553b84bf"
+          ],
+          "asset": "JTO",
+          "value": "56850"
+        },
+        {
+          "id": "o17",
+          "kind": "forum_mention",
+          "text": "ay. Community subDAO, Season 2 (JIP-32). Authorised at $1.5M ($1.125M JitoSOL, $375k JTO). The treasury transferred 6,502 JitoSOL ",
+          "evidence_ids": [
+            "governance_forum.0e562b9f45dc5fcd553b84bf"
+          ],
+          "asset": "JitoSOL",
+          "value": "1125000.000"
+        },
+        {
+          "id": "o18",
+          "kind": "forum_mention",
+          "text": "DAO, Season 2 (JIP-32). Authorised at $1.5M ($1.125M JitoSOL, $375k JTO). The treasury transferred 6,502 JitoSOL and 840,000",
+          "evidence_ids": [
+            "governance_forum.0e562b9f45dc5fcd553b84bf"
+          ],
+          "asset": "JTO",
+          "value": "375000"
+        },
+        {
+          "id": "o19",
+          "kind": "forum_mention",
+          "text": "t $1.5M ($1.125M JitoSOL, $375k JTO). The treasury transferred 6,502 JitoSOL and 840,000 JTO on 16 Jan 2026, about $1.51M at the ",
+          "evidence_ids": [
+            "governance_forum.0e562b9f45dc5fcd553b84bf"
+          ],
+          "asset": "JitoSOL",
+          "value": "6502"
+        },
+        {
+          "id": "o20",
+          "kind": "forum_mention",
+          "text": "itoSOL, $375k JTO). The treasury transferred 6,502 JitoSOL and 840,000 JTO on 16 Jan 2026, about $1.51M at the prices of that d",
+          "evidence_ids": [
+            "governance_forum.0e562b9f45dc5fcd553b84bf"
+          ],
+          "asset": "JTO",
+          "value": "840000"
+        },
+        {
+          "id": "o21",
+          "kind": "forum_mention",
+          "text": "unty submissions.Specification1. Compute subDAO Budget: $1M in JitoSOL from the DAO treasury, to purchase AI inference from",
+          "evidence_ids": [
+            "governance_forum.0e562b9f45dc5fcd553b84bf"
+          ],
+          "asset": "JitoSOL",
+          "value": null
+        },
+        {
+          "id": "o22",
+          "kind": "forum_mention",
+          "text": "xisting bug-bounty system as a DAO programme. Budget: $1.5M in JitoSOL for the term, covering the bounty and security infra",
+          "evidence_ids": [
+            "governance_forum.0e562b9f45dc5fcd553b84bf"
+          ],
+          "asset": "JitoSOL",
+          "value": null
+        },
+        {
+          "id": "o23",
+          "kind": "forum_mention",
+          "text": "e Constitution). The change is custody, funding and reporting. JTO Return: paying out bug bounties in JTO has proved to",
+          "evidence_ids": [
+            "governance_forum.0e562b9f45dc5fcd553b84bf"
+          ],
+          "asset": "JTO",
+          "value": null
+        },
+        {
+          "id": "o24",
+          "kind": "forum_mention",
+          "text": " funding and reporting. JTO Return: paying out bug bounties in JTO has proved to be difficult due to volatility, the ou",
+          "evidence_ids": [
+            "governance_forum.0e562b9f45dc5fcd553b84bf"
+          ],
+          "asset": "JTO",
+          "value": null
+        },
+        {
+          "id": "o25",
+          "kind": "forum_mention",
+          "text": " has proved to be difficult due to volatility, the outstanding JTO in the bounty treasury around 742k JTO today is retu",
+          "evidence_ids": [
+            "governance_forum.0e562b9f45dc5fcd553b84bf"
+          ],
+          "asset": "JTO",
+          "value": null
+        },
+        {
+          "id": "o26",
+          "kind": "forum_mention",
+          "text": " volatility, the outstanding JTO in the bounty treasury around 742k JTO today is returned to the Jito DAO community treasury",
+          "evidence_ids": [
+            "governance_forum.0e562b9f45dc5fcd553b84bf"
+          ],
+          "asset": "JTO",
+          "value": "742000"
+        },
+        {
+          "id": "o27",
+          "kind": "forum_mention",
+          "text": "mmunity subDAO, Season 3 Funded in full for the year at $1M in JitoSOL. Screenshot 2026-11-23 at 20.44.071126×568 39.3 KB J",
+          "evidence_ids": [
+            "governance_forum.0e562b9f45dc5fcd553b84bf"
+          ],
+          "asset": "JitoSOL",
+          "value": null
+        },
+        {
+          "id": "o28",
+          "kind": "forum_mention",
+          "text": "mplementation Path Trustless (on-chain): treasury transfers of JitoSOL to each subDAO’s multisig, by the governance instruc",
+          "evidence_ids": [
+            "governance_forum.0e562b9f45dc5fcd553b84bf"
+          ],
+          "asset": "JitoSOL",
+          "value": null
+        },
+        {
+          "id": "o29",
+          "kind": "forum_mention",
+          "text": "easury, insufficient funds requires a further JIP. Price risk. JitoSOL price depreciation reduced Season 1 and 2’s budget f",
+          "evidence_ids": [
+            "governance_forum.0e562b9f45dc5fcd553b84bf"
+          ],
+          "asset": "JitoSOL",
+          "value": null
+        },
+        {
+          "id": "o30",
+          "kind": "forum_mention",
+          "text": " for the Community subDAO. Mitigation: convert a proportion of JitoSOL into USDC, or other stablecoin via the multi-sigs, a",
+          "evidence_ids": [
+            "governance_forum.0e562b9f45dc5fcd553b84bf"
+          ],
+          "asset": "JitoSOL",
+          "value": null
+        },
+        {
+          "id": "o31",
+          "kind": "forum_mention",
+          "text": "unity subDAO. Mitigation: convert a proportion of JitoSOL into USDC, or other stablecoin via the multi-sigs, and the Com",
+          "evidence_ids": [
+            "governance_forum.0e562b9f45dc5fcd553b84bf"
+          ],
+          "asset": "USDC",
+          "value": null
+        },
+        {
+          "id": "o32",
+          "kind": "forum_mention",
+          "text": "(Article XI.3, XI.5, XI.6).Precedents cited JIP-5 (bug bounty, 1M JTO); JIP-17 and JIP-26 (CSD funding and extension); JIP",
+          "evidence_ids": [
+            "governance_forum.0e562b9f45dc5fcd553b84bf"
+          ],
+          "asset": "JTO",
+          "value": "1000000"
+        },
+        {
+          "id": "o33",
+          "kind": "pricing_search",
+          "text": "Forum fixing/price-rule keyword excerpts: []",
+          "evidence_ids": [
+            "governance_forum.0e562b9f45dc5fcd553b84bf"
+          ],
+          "asset": null,
+          "value": null
+        }
+      ],
+      "detail": null
+    },
+    {
+      "run_id": "9e7021dddb0f44328096392d1109ccfd",
+      "evidence": [],
+      "seq": 7,
+      "elapsed_ms": 6577,
+      "phase": "planning",
+      "action": null,
+      "decision": null,
+      "call": null,
+      "observations": [],
+      "detail": "gpt-6.2-sol"
+    },
+    {
+      "run_id": "9e7021dddb0f44328096392d1109ccfd",
+      "evidence": [],
+      "seq": 8,
+      "elapsed_ms": 7890,
+      "phase": "selected",
+      "action": "governance",
+      "decision": {
+        "action": "governance",
+        "intent": "discover",
+        "references": [
+          "o1",
+          "o21",
+          "o22",
+          "o28"
+        ]
+      },
+      "call": {
+        "model": "gpt-6.2-sol",
+        "response_id": "resp_00b3028825a87eab016b1c1607cdf887d2909e9f86c028d1ee",
+        "latency_ms": 1297,
+        "usage": {
+          "input_tokens": 2401,
+          "cached_tokens": 2131,
+          "write_30m": 0,
+          "write_12h": 0,
+          "output_tokens": 34,
+          "reasoning_tokens": 0
+        },
+        "cost_usd": "0.0010931"
+      },
+      "observations": [],
+      "detail": null
+    },
+    {
+      "run_id": "9e7021dddb0f44328096392d1109ccfd",
+      "evidence": [
+        {
+          "id": "jip41.forum",
+          "use": null,
+          "source_type": "governance_forum",
+          "description": "governance_forum",
+          "url": "https://forum.jito.network/t/jip-41-accelerate-jito-2027-subdao-strategy/1154",
+          "locator": null,
+          "slot": null,
+          "artifact": null,
+          "observed_at": "2026-11-23T20:47:09Z",
+          "retrieved_at": "2026-12-11T12:05:00Z",
+          "derived_from": [],
+          "content_sha256": null
+        },
+        {
+          "id": "jito.onchain_proposals",
+          "use": null,
+          "source_type": "onchain_proposal",
+          "description": "onchain_proposal",
+          "url": "https://solscan.io/account/jtogvBNH3WBSWDYD5FJfQP2ZxNTuf82zL8GkEhPeaJx",
+          "locator": "jtogvBNH3WBSWDYD5FJfQP2ZxNTuf82zL8GkEhPeaJx",
+          "slot": 480200828,
+          "artifact": "docs/evidence/jito-onchain-proposals.json",
+          "observed_at": "2026-12-11T12:30:00Z",
+          "retrieved_at": "2026-12-11T12:30:00Z",
+          "derived_from": [],
+          "content_sha256": null
+        }
+      ],
+      "seq": 9,
+      "elapsed_ms": 7890,
+      "phase": "observed",
+      "action": "governance",
+      "decision": null,
+      "call": null,
+      "observations": [
+        {
+          "id": "o34",
+          "kind": "governance_terms",
+          "text": "jip41-compute-subdao: proposed; 1000000 usd, settlement JitoSOL, pricing unspecified, payee unresolved",
+          "evidence_ids": [
+            "jip41.forum",
+            "jito.onchain_proposals"
+          ],
+          "asset": null,
+          "value": null
+        },
+        {
+          "id": "o35",
+          "kind": "governance_terms",
+          "text": "jip41-security-subdao: proposed; 1500000 usd, settlement JitoSOL, pricing unspecified, payee unresolved",
+          "evidence_ids": [
+            "jip41.forum",
+            "jito.onchain_proposals"
+          ],
+          "asset": null,
+          "value": null
+        },
+        {
+          "id": "o36",
+          "kind": "governance_terms",
+          "text": "jip41-community-subdao-s3: proposed; 1000000 usd, settlement JitoSOL, pricing unspecified, payee unresolved",
+          "evidence_ids": [
+            "jip41.forum",
+            "jito.onchain_proposals"
+          ],
+          "asset": null,
+          "value": null
+        }
+      ],
+      "detail": null
+    },
+    {
+      "run_id": "9e7021dddb0f44328096392d1109ccfd",
+      "evidence": [],
+      "seq": 10,
+      "elapsed_ms": 7890,
+      "phase": "planning",
+      "action": null,
+      "decision": null,
+      "call": null,
+      "observations": [],
+      "detail": "gpt-6.2-sol"
+    },
+    {
+      "run_id": "9e7021dddb0f44328096392d1109ccfd",
+      "evidence": [],
+      "seq": 11,
+      "elapsed_ms": 9500,
+      "phase": "selected",
+      "action": "external_vault",
+      "decision": {
+        "action": "external_vault",
+        "intent": "discover",
+        "references": [
+          "o1",
+          "o34",
+          "o35",
+          "o36"
+        ]
+      },
+      "call": {
+        "model": "gpt-6.2-sol",
+        "response_id": "resp_0064c4970d6c8c67016b1c1609166087d2a2b8bd3ef5c55100",
+        "latency_ms": 1609,
+        "usage": {
+          "input_tokens": 2529,
+          "cached_tokens": 2259,
+          "write_30m": 0,
+          "write_12h": 0,
+          "output_tokens": 34,
+          "reasoning_tokens": 0
+        },
+        "cost_usd": "0.0011059"
+      },
+      "observations": [],
+      "detail": null
+    },
+    {
+      "run_id": "9e7021dddb0f44328096392d1109ccfd",
+      "evidence": [
+        {
+          "id": "onchain_transaction.8289724cf07ea1531fc599a9",
+          "use": "archive",
+          "source_type": "onchain_transaction",
+          "description": "Finalized post-balance of 9FhhAP1G6RZJ1cgfUC4D7883929ns68PmFkzh7nj16SU, latest indexed touch through slot 480199510",
+          "url": null,
+          "locator": "5BwYt9CrhfkBcWxgULjmkbqgNv555K9y8zCTU8Yz2jd8rLjGDwU326yCRkaL1iK96CSY8ssEwNLSeWYQqQV3zkjj",
+          "slot": 466313913,
+          "artifact": null,
+          "observed_at": "2026-11-07T00:39:56Z",
+          "retrieved_at": "2026-12-11T15:13:22.973223Z",
+          "derived_from": [],
+          "content_sha256": null
+        }
+      ],
+      "seq": 12,
+      "elapsed_ms": 9500,
+      "phase": "observed",
+      "action": "external_vault",
+      "decision": null,
+      "call": null,
+      "observations": [
+        {
+          "id": "o37",
+          "kind": "external_balance",
+          "text": "Separate account 9FhhAP1G6RZJ1cgfUC4D7883929ns68PmFkzh7nj16SU; excluded from treasury funds",
+          "evidence_ids": [
+            "onchain_transaction.8289724cf07ea1531fc599a9"
+          ],
+          "asset": "JTO",
+          "value": "693249.050000000"
+        }
+      ],
+      "detail": null
+    },
+    {
+      "run_id": "9e7021dddb0f44328096392d1109ccfd",
+      "evidence": [],
+      "seq": 13,
+      "elapsed_ms": 9500,
+      "phase": "planning",
+      "action": null,
+      "decision": null,
+      "call": null,
+      "observations": [],
+      "detail": "gpt-6.2-sol"
+    },
+    {
+      "run_id": "9e7021dddb0f44328096392d1109ccfd",
+      "evidence": [],
+      "seq": 14,
+      "elapsed_ms": 10640,
+      "phase": "selected",
+      "action": "compare_balance:o26:o37",
+      "decision": {
+        "action": "compare_balance:o26:o37",
+        "intent": "cross_check",
+        "references": [
+          "o26",
+          "o37"
+        ]
+      },
+      "call": {
+        "model": "gpt-6.2-sol",
+        "response_id": "resp_0d8441cc80f489f2016b1c160ab7ec87d2b474c49ed3e1287a",
+        "latency_ms": 1125,
+        "usage": {
+          "input_tokens": 2711,
+          "cached_tokens": 2441,
+          "write_30m": 0,
+          "write_12h": 0,
+          "output_tokens": 32,
+          "reasoning_tokens": 0
+        },
+        "cost_usd": "0.0011041"
+      },
+      "observations": [],
+      "detail": null
+    },
+    {
+      "run_id": "9e7021dddb0f44328096392d1109ccfd",
+      "evidence": [
+        {
+          "id": "governance_forum.0e562b9f45dc5fcd553b84bf",
+          "use": "archive",
+          "source_type": "governance_forum",
+          "description": "Published forum post 2060 revision 2",
+          "url": null,
+          "locator": "https://forum.jito.network/posts/2060/revisions/2.json",
+          "slot": null,
+          "artifact": null,
+          "observed_at": "2026-11-23T20:49:40.798000Z",
+          "retrieved_at": "2026-12-11T15:13:22.806408Z",
+          "derived_from": [],
+          "content_sha256": null
+        },
+        {
+          "id": "onchain_transaction.8289724cf07ea1531fc599a9",
+          "use": "archive",
+          "source_type": "onchain_transaction",
+          "description": "Finalized post-balance of 9FhhAP1G6RZJ1cgfUC4D7883929ns68PmFkzh7nj16SU, latest indexed touch through slot 480199510",
+          "url": null,
+          "locator": "5BwYt9CrhfkBcWxgULjmkbqgNv555K9y8zCTU8Yz2jd8rLjGDwU326yCRkaL1iK96CSY8ssEwNLSeWYQqQV3zkjj",
+          "slot": 466313913,
+          "artifact": null,
+          "observed_at": "2026-11-07T00:39:56Z",
+          "retrieved_at": "2026-12-11T15:13:22.973223Z",
+          "derived_from": [],
+          "content_sha256": null
+        }
+      ],
+      "seq": 15,
+      "elapsed_ms": 10640,
+      "phase": "observed",
+      "action": "compare_balance:o26:o37",
+      "decision": null,
+      "call": null,
+      "observations": [
+        {
+          "id": "o38",
+          "kind": "comparison",
+          "text": "Forum excerpt “ volatility, the outstanding JTO in the bounty treasury around 742k JTO today is returned to the Jito DAO community treasury” mentions 742000 JTO. Separate account 9FhhAP1G6RZJ1cgfUC4D7883929ns68PmFkzh7nj16SU; excluded from treasury funds: 693249.050000000 JTO. Observed quantities differ.",
+          "evidence_ids": [
+            "governance_forum.0e562b9f45dc5fcd553b84bf",
+            "onchain_transaction.8289724cf07ea1531fc599a9"
+          ],
+          "asset": null,
+          "value": null
+        }
+      ],
+      "detail": null
+    },
+    {
+      "run_id": "9e7021dddb0f44328096392d1109ccfd",
+      "evidence": [],
+      "seq": 16,
+      "elapsed_ms": 10640,
+      "phase": "planning",
+      "action": null,
+      "decision": null,
+      "call": null,
+      "observations": [],
+      "detail": "gpt-6.2-astra"
+    },
+    {
+      "run_id": "9e7021dddb0f44328096392d1109ccfd",
+      "evidence": [],
+      "seq": 17,
+      "elapsed_ms": 13186,
+      "phase": "selected",
+      "action": "treasury",
+      "decision": {
+        "action": "treasury",
+        "intent": "discover",
+        "references": []
+      },
+      "call": {
+        "model": "gpt-6.2-astra",
+        "response_id": "resp_06e2d550e7713e10016b1c160bd80487d283f5d3e8fd51dd7b",
+        "latency_ms": 2546,
+        "usage": {
+          "input_tokens": 2696,
+          "cached_tokens": 2426,
+          "write_30m": 0,
+          "write_12h": 0,
+          "output_tokens": 21,
+          "reasoning_tokens": 0
+        },
+        "cost_usd": "0.0039704"
+      },
+      "observations": [],
+      "detail": null
+    },
+    {
+      "run_id": "9e7021dddb0f44328096392d1109ccfd",
+      "evidence": [
+        {
+          "id": "treasury.snapshot_2026_12_11",
+          "use": null,
+          "source_type": "onchain_account",
+          "description": "onchain_account",
+          "url": null,
+          "locator": "5eosrve6LktMZgVNszYzebgmmC7BjLK8NoWyRQtcmGTF",
+          "slot": 480199510,
+          "artifact": null,
+          "observed_at": "2026-12-11T12:18:07Z",
+          "retrieved_at": "2026-12-11T12:18:07Z",
+          "derived_from": [],
+          "content_sha256": null
+        }
+      ],
+      "seq": 18,
+      "elapsed_ms": 13186,
+      "phase": "observed",
+      "action": "treasury",
+      "decision": null,
+      "call": null,
+      "observations": [
+        {
+          "id": "o39",
+          "kind": "inventory",
+          "text": "5eosrve6LktMZgVNszYzebgmmC7BjLK8NoWyRQtcmGTF filtered holdings (base units) {'JTO': 210150608912257987, 'JitoSOL': 95176123886940, 'SOL': 12245570205814, 'USDC': 4000000}",
+          "evidence_ids": [
+            "treasury.snapshot_2026_12_11"
+          ],
+          "asset": null,
+          "value": null
+        }
+      ],
+      "detail": null
+    },
+    {
+      "run_id": "9e7021dddb0f44328096392d1109ccfd",
+      "evidence": [],
+      "seq": 19,
+      "elapsed_ms": 13186,
+      "phase": "planning",
+      "action": null,
+      "decision": null,
+      "call": null,
+      "observations": [],
+      "detail": "gpt-6.2-sol"
+    },
+    {
+      "run_id": "9e7021dddb0f44328096392d1109ccfd",
+      "evidence": [],
+      "seq": 20,
+      "elapsed_ms": 14625,
+      "phase": "selected",
+      "action": "funding",
+      "decision": {
+        "action": "funding",
+        "intent": "conclude",
+        "references": [
+          "o34",
+          "o35",
+          "o36",
+          "o39"
+        ]
+      },
+      "call": {
+        "model": "gpt-6.2-sol",
+        "response_id": "resp_096b6f8e0c1d21d3016b1c160e67d087d2a74727faac226bb3",
+        "latency_ms": 1438,
+        "usage": {
+          "input_tokens": 2793,
+          "cached_tokens": 2523,
+          "write_30m": 0,
+          "write_12h": 0,
+          "output_tokens": 34,
+          "reasoning_tokens": 0
+        },
+        "cost_usd": "0.0011323"
+      },
+      "observations": [],
+      "detail": null
+    },
+    {
+      "run_id": "9e7021dddb0f44328096392d1109ccfd",
+      "evidence": [
+        {
+          "id": "bounty.vault_balance_2026_12_11",
+          "use": null,
+          "source_type": "onchain_account",
+          "description": "onchain_account",
+          "url": null,
+          "locator": "9FhhAP1G6RZJ1cgfUC4D7883929ns68PmFkzh7nj16SU",
+          "slot": 480199510,
+          "artifact": null,
+          "observed_at": "2026-12-11T12:20:00Z",
+          "retrieved_at": "2026-12-11T12:20:00Z",
+          "derived_from": [],
+          "content_sha256": null
+        },
+        {
+          "id": "jip41.forum",
+          "use": null,
+          "source_type": "governance_forum",
+          "description": "governance_forum",
+          "url": "https://forum.jito.network/t/jip-41-accelerate-jito-2027-subdao-strategy/1154",
+          "locator": null,
+          "slot": null,
+          "artifact": null,
+          "observed_at": "2026-11-23T20:47:09Z",
+          "retrieved_at": "2026-12-11T12:05:00Z",
+          "derived_from": [],
+          "content_sha256": null
+        },
+        {
+          "id": "jito.onchain_proposals",
+          "use": null,
+          "source_type": "onchain_proposal",
+          "description": "onchain_proposal",
+          "url": "https://solscan.io/account/jtogvBNH3WBSWDYD5FJfQP2ZxNTuf82zL8GkEhPeaJx",
+          "locator": "jtogvBNH3WBSWDYD5FJfQP2ZxNTuf82zL8GkEhPeaJx",
+          "slot": 480200828,
+          "artifact": "docs/evidence/jito-onchain-proposals.json",
+          "observed_at": "2026-12-11T12:30:00Z",
+          "retrieved_at": "2026-12-11T12:30:00Z",
+          "derived_from": [],
+          "content_sha256": null
+        },
+        {
+          "id": "treasury.snapshot_2026_12_11",
+          "use": null,
+          "source_type": "onchain_account",
+          "description": "onchain_account",
+          "url": null,
+          "locator": "5eosrve6LktMZgVNszYzebgmmC7BjLK8NoWyRQtcmGTF",
+          "slot": 480199510,
+          "artifact": null,
+          "observed_at": "2026-12-11T12:18:07Z",
+          "retrieved_at": "2026-12-11T12:18:07Z",
+          "derived_from": [],
+          "content_sha256": null
+        }
+      ],
+      "seq": 21,
+      "elapsed_ms": 14625,
+      "phase": "observed",
+      "action": "funding",
+      "decision": null,
+      "call": null,
+      "observations": [
+        {
+          "id": "o40",
+          "kind": "funding_verdict",
+          "text": "undetermined; shortfalls [] base units; fee budget 300000 lamports. jip41-community-subdao-s3: governance approval pending | jip41-community-subdao-s3: payee address missing | jip41-community-subdao-s3: USD settlement pricing rule unspecified | jip41-compute-subdao: governance approval pending | jip41-compute-subdao: payee address missing | jip41-compute-subdao: USD settlement pricing rule unspecified | jip41-security-subdao: governance approval pending | jip41-security-subdao: payee address missing | jip41-security-subdao: USD settlement pricing rule unspecified",
+          "evidence_ids": [
+            "bounty.vault_balance_2026_12_11",
+            "jip41.forum",
+            "jito.onchain_proposals",
+            "treasury.snapshot_2026_12_11"
+          ],
+          "asset": null,
+          "value": null
+        }
+      ],
+      "detail": null
+    },
+    {
+      "run_id": "9e7021dddb0f44328096392d1109ccfd",
+      "evidence": [],
+      "seq": 22,
+      "elapsed_ms": 14625,
+      "phase": "planning",
+      "action": null,
+      "decision": null,
+      "call": null,
+      "observations": [],
+      "detail": "gpt-6.2-sol"
+    },
+    {
+      "run_id": "9e7021dddb0f44328096392d1109ccfd",
+      "evidence": [],
+      "seq": 23,
+      "elapsed_ms": 16343,
+      "phase": "selected",
+      "action": "finish",
+      "decision": {
+        "action": "finish",
+        "intent": "conclude",
+        "references": [
+          "o1",
+          "o38",
+          "o39",
+          "o40"
+        ]
+      },
+      "call": {
+        "model": "gpt-6.2-sol",
+        "response_id": "resp_093f91ebd38e0fd6016b1c160fd44087d2aa785a4c8c164301",
+        "latency_ms": 1718,
+        "usage": {
+          "input_tokens": 2945,
+          "cached_tokens": 2675,
+          "write_30m": 0,
+          "write_12h": 0,
+          "output_tokens": 33,
+          "reasoning_tokens": 0
+        },
+        "cost_usd": "0.0011375"
+      },
+      "observations": [],
+      "detail": null
+    },
+    {
+      "run_id": "9e7021dddb0f44328096392d1109ccfd",
+      "evidence": [],
+      "seq": 24,
+      "elapsed_ms": 16343,
+      "phase": "finished",
+      "action": null,
+      "decision": null,
+      "call": null,
+      "observations": [],
+      "detail": "blocked"
+    }
+  ],
+  "latency_ms": 16343,
+  "openai_cost_usd": "0.0122593",
+  "outstanding_reservation_usd": "0",
+  "request": {
+    "case_id": "jip41-subdao-strategy-2027",
+    "treasury": null,
+    "proposal": null,
+    "payment": null,
+    "policy": {
+      "id": "default",
+      "max_price_impact": "0.01",
+      "max_slippage_bps": 50,
+      "max_share_of_holding_sold": "0.25",
+      "reserves": [],
+      "spending_limits": [],
+      "min_post_payment_reserve_usd": "0",
+      "usd_buffer_for_usd_obligations": "0.10",
+      "max_quote_age_seconds": 120,
+      "max_observation_age_seconds": 900,
+      "max_market_deviation": "0.10",
+      "max_daily_volume_share": "0.001",
+      "max_pool_reserve_share": "0.001",
+      "fee_budget_lamports_per_operation": 100000,
+      "require_human_approval": true
+    },
+    "max_steps": 20,
+    "timeout_seconds": 180,
+    "max_cost_usd": "0.75"
+  },
+  "attempts": [
+    {
+      "obligation_ids": [
+        "jip41-community-subdao-s3",
+        "jip41-compute-subdao",
+        "jip41-security-subdao"
+      ],
+      "policy": {
+        "id": "default",
+        "max_price_impact": "0.01",
+        "max_slippage_bps": 50,
+        "max_share_of_holding_sold": "0.25",
+        "reserves": [],
+        "spending_limits": [],
+        "min_post_payment_reserve_usd": "0",
+        "usd_buffer_for_usd_obligations": "0.10",
+        "max_quote_age_seconds": 120,
+        "max_observation_age_seconds": 900,
+        "max_market_deviation": "0.10",
+        "max_daily_volume_share": "0.001",
+        "max_pool_reserve_share": "0.001",
+        "fee_budget_lamports_per_operation": 100000,
+        "require_human_approval": true
+      },
+      "computed_at": "2026-12-11T12:30:00Z",
+      "readiness": "undetermined",
+      "available": [
+        {
+          "asset": {
+            "symbol": "JTO",
+            "mint": "jtojtomepa8beP8AuQc6eXt5FriJwfFMwQx2v2f9mCL",
+            "decimals": 9,
+            "coingecko_id": "jito-governance-token"
+          },
+          "raw": 210150608912257987
+        },
+        {
+          "asset": {
+            "symbol": "JitoSOL",
+            "mint": "J1toso1uCk3RLmjorhTtrVwY9HJ7X8V9yYac6Y7kGCPn",
+            "decimals": 9,
+            "coingecko_id": "jito-staked-sol"
+          },
+          "raw": 95176123886940
+        },
+        {
+          "asset": {
+            "symbol": "SOL",
+            "mint": null,
+            "decimals": 9,
+            "coingecko_id": "solana"
+          },
+          "raw": 12245570205814
+        },
+        {
+          "asset": {
+            "symbol": "USDC",
+            "mint": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+            "decimals": 6,
+            "coingecko_id": "usd-coin"
+          },
+          "raw": 4000000
+        }
+      ],
+      "requirements": [],
+      "legs": [],
+      "fee_budget_lamports": 300000,
+      "shortfalls": [],
+      "constraint_shortfalls": [],
+      "findings": [
+        {
+          "rule": "evidence",
+          "passed": false,
+          "detail": "jip41-community-subdao-s3: governance approval pending"
+        },
+        {
+          "rule": "evidence",
+          "passed": false,
+          "detail": "jip41-community-subdao-s3: payee address missing"
+        },
+        {
+          "rule": "evidence",
+          "passed": false,
+          "detail": "jip41-community-subdao-s3: USD settlement pricing rule unspecified"
+        },
+        {
+          "rule": "evidence",
+          "passed": false,
+          "detail": "jip41-compute-subdao: governance approval pending"
+        },
+        {
+          "rule": "evidence",
+          "passed": false,
+          "detail": "jip41-compute-subdao: payee address missing"
+        },
+        {
+          "rule": "evidence",
+          "passed": false,
+          "detail": "jip41-compute-subdao: USD settlement pricing rule unspecified"
+        },
+        {
+          "rule": "evidence",
+          "passed": false,
+          "detail": "jip41-security-subdao: governance approval pending"
+        },
+        {
+          "rule": "evidence",
+          "passed": false,
+          "detail": "jip41-security-subdao: payee address missing"
+        },
+        {
+          "rule": "evidence",
+          "passed": false,
+          "detail": "jip41-security-subdao: USD settlement pricing rule unspecified"
+        }
+      ],
+      "assumptions": [
+        "Reserve 100000 lamports per payment and conversion; actual transaction fees require later verification."
+      ],
+      "evidence_ids": [
+        "bounty.vault_balance_2026_12_11",
+        "jip41.forum",
+        "jito.onchain_proposals",
+        "treasury.snapshot_2026_12_11"
+      ],
+      "executable": false
+    }
+  ],
+  "captured_quotes": [],
+  "plan": {
+    "obligation_ids": [
+      "jip41-community-subdao-s3",
+      "jip41-compute-subdao",
+      "jip41-security-subdao"
+    ],
+    "policy": {
+      "id": "default",
+      "max_price_impact": "0.01",
+      "max_slippage_bps": 50,
+      "max_share_of_holding_sold": "0.25",
+      "reserves": [],
+      "spending_limits": [],
+      "min_post_payment_reserve_usd": "0",
+      "usd_buffer_for_usd_obligations": "0.10",
+      "max_quote_age_seconds": 120,
+      "max_observation_age_seconds": 900,
+      "max_market_deviation": "0.10",
+      "max_daily_volume_share": "0.001",
+      "max_pool_reserve_share": "0.001",
+      "fee_budget_lamports_per_operation": 100000,
+      "require_human_approval": true
+    },
+    "computed_at": "2026-12-11T12:30:00Z",
+    "readiness": "undetermined",
+    "available": [
+      {
+        "asset": {
+          "symbol": "JTO",
+          "mint": "jtojtomepa8beP8AuQc6eXt5FriJwfFMwQx2v2f9mCL",
+          "decimals": 9,
+          "coingecko_id": "jito-governance-token"
+        },
+        "raw": 210150608912257987
+      },
+      {
+        "asset": {
+          "symbol": "JitoSOL",
+          "mint": "J1toso1uCk3RLmjorhTtrVwY9HJ7X8V9yYac6Y7kGCPn",
+          "decimals": 9,
+          "coingecko_id": "jito-staked-sol"
+        },
+        "raw": 95176123886940
+      },
+      {
+        "asset": {
+          "symbol": "SOL",
+          "mint": null,
+          "decimals": 9,
+          "coingecko_id": "solana"
+        },
+        "raw": 12245570205814
+      },
+      {
+        "asset": {
+          "symbol": "USDC",
+          "mint": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+          "decimals": 6,
+          "coingecko_id": "usd-coin"
+        },
+        "raw": 4000000
+      }
+    ],
+    "requirements": [],
+    "legs": [],
+    "fee_budget_lamports": 300000,
+    "shortfalls": [],
+    "constraint_shortfalls": [],
+    "findings": [
+      {
+        "rule": "evidence",
+        "passed": false,
+        "detail": "jip41-community-subdao-s3: governance approval pending"
+      },
+      {
+        "rule": "evidence",
+        "passed": false,
+        "detail": "jip41-community-subdao-s3: payee address missing"
+      },
+      {
+        "rule": "evidence",
+        "passed": false,
+        "detail": "jip41-community-subdao-s3: USD settlement pricing rule unspecified"
+      },
+      {
+        "rule": "evidence",
+        "passed": false,
+        "detail": "jip41-compute-subdao: governance approval pending"
+      },
+      {
+        "rule": "evidence",
+        "passed": false,
+        "detail": "jip41-compute-subdao: payee address missing"
+      },
+      {
+        "rule": "evidence",
+        "passed": false,
+        "detail": "jip41-compute-subdao: USD settlement pricing rule unspecified"
+      },
+      {
+        "rule": "evidence",
+        "passed": false,
+        "detail": "jip41-security-subdao: governance approval pending"
+      },
+      {
+        "rule": "evidence",
+        "passed": false,
+        "detail": "jip41-security-subdao: payee address missing"
+      },
+      {
+        "rule": "evidence",
+        "passed": false,
+        "detail": "jip41-security-subdao: USD settlement pricing rule unspecified"
+      }
+    ],
+    "assumptions": [
+      "Reserve 100000 lamports per payment and conversion; actual transaction fees require later verification."
+    ],
+    "evidence_ids": [
+      "bounty.vault_balance_2026_12_11",
+      "jip41.forum",
+      "jito.onchain_proposals",
+      "treasury.snapshot_2026_12_11"
+    ],
+    "executable": false
+  },
+  "funding_inputs": null,
+  "prepared": null,
+  "simulation": null
+}

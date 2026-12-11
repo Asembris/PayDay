@@ -1,0 +1,3079 @@
+{
+  "pricing": "https://developers.openai.com/api/docs/pricing",
+  "paid_nanousd": 635369300,
+  "held_nanousd": 0,
+  "calls": [
+    {
+      "id": "40b181e3aa324d0eb7af2c15fd8578b6",
+      "run": "ae272a63c69e46fda6987c0df54ba33b",
+      "model": "gpt-6.2-sol",
+      "reserved_nanousd": 27310000,
+      "paid_nanousd": 1264000,
+      "usage": {
+        "input_tokens": 477,
+        "cached_tokens": 0,
+        "write_30m": 0,
+        "write_12h": 0,
+        "output_tokens": 31,
+        "reasoning_tokens": 0
+      },
+      "response": "resp_099ef2056f053d02016b1c129ec38087d2bb8123a4a874d645"
+    },
+    {
+      "id": "6966d0ea81434d42b3f16a29dddcaff0",
+      "run": "ae272a63c69e46fda6987c0df54ba33b",
+      "model": "gpt-6.2-sol",
+      "reserved_nanousd": 27610000,
+      "paid_nanousd": 1196000,
+      "usage": {
+        "input_tokens": 488,
+        "cached_tokens": 0,
+        "write_30m": 0,
+        "write_12h": 0,
+        "output_tokens": 22,
+        "reasoning_tokens": 0
+      },
+      "response": "resp_0dd8e41240215b45016b1c12a077fc87d2bf18275b00f7b676"
+    },
+    {
+      "id": "9603534de21243e491f0b42e81783f4e",
+      "run": "ae272a63c69e46fda6987c0df54ba33b",
+      "model": "gpt-6.2-sol",
+      "reserved_nanousd": 28515000,
+      "paid_nanousd": 1340000,
+      "usage": {
+        "input_tokens": 555,
+        "cached_tokens": 0,
+        "write_30m": 0,
+        "write_12h": 0,
+        "output_tokens": 23,
+        "reasoning_tokens": 0
+      },
+      "response": "resp_0daa33a59becc675016b1c12a39e5087d2b0b5b67af94a964c"
+    },
+    {
+      "id": "992ed9a042134735b1062b132fccff93",
+      "run": "ae272a63c69e46fda6987c0df54ba33b",
+      "model": "gpt-6.2-sol",
+      "reserved_nanousd": 29375000,
+      "paid_nanousd": 1542000,
+      "usage": {
+        "input_tokens": 636,
+        "cached_tokens": 0,
+        "write_30m": 0,
+        "write_12h": 0,
+        "output_tokens": 27,
+        "reasoning_tokens": 0
+      },
+      "response": "resp_0995e8845fcffb25016b1c12a77e5487d283a70fdd5dd95060"
+    },
+    {
+      "id": "7e6987213c464b14a62cc6cd5e3ca1b8",
+      "run": "ae272a63c69e46fda6987c0df54ba33b",
+      "model": "gpt-6.2-sol",
+      "reserved_nanousd": 35570000,
+      "paid_nanousd": 2134000,
+      "usage": {
+        "input_tokens": 932,
+        "cached_tokens": 0,
+        "write_30m": 0,
+        "write_12h": 0,
+        "output_tokens": 27,
+        "reasoning_tokens": 0
+      },
+      "response": "resp_032b9c0ba9354f4b016b1c12a8d92887d28371c9ae3ab74f65"
+    },
+    {
+      "id": "ab09cfa4c3f64027b176ef665d03e9ce",
+      "run": "ae272a63c69e46fda6987c0df54ba33b",
+      "model": "gpt-6.2-astra",
+      "reserved_nanousd": 149400000,
+      "paid_nanousd": 9592000,
+      "usage": {
+        "input_tokens": 1064,
+        "cached_tokens": 0,
+        "write_30m": 0,
+        "write_12h": 0,
+        "output_tokens": 27,
+        "reasoning_tokens": 0
+      },
+      "response": "resp_08e6dea8190ad540016b1c12aa31a487d2abd031b853152358"
+    },
+    {
+      "id": "52fa232e359c4d1dbe2ebd0ad9967325",
+      "run": "ae272a63c69e46fda6987c0df54ba33b",
+      "model": "gpt-6.2-sol",
+      "reserved_nanousd": 38110000,
+      "paid_nanousd": 2550000,
+      "usage": {
+        "input_tokens": 1125,
+        "cached_tokens": 0,
+        "write_30m": 0,
+        "write_12h": 0,
+        "output_tokens": 30,
+        "reasoning_tokens": 0
+      },
+      "response": "resp_017e8cba905c4b13016b1c12ad0be487d2a37e5a497c9fd759"
+    },
+    {
+      "id": "a4793eabb3be490782c379e79599ebda",
+      "run": "ae272a63c69e46fda6987c0df54ba33b",
+      "model": "gpt-6.2-sol",
+      "reserved_nanousd": 38725000,
+      "paid_nanousd": 2676000,
+      "usage": {
+        "input_tokens": 1158,
+        "cached_tokens": 0,
+        "write_30m": 0,
+        "write_12h": 0,
+        "output_tokens": 36,
+        "reasoning_tokens": 0
+      },
+      "response": "resp_0b5f4789f4033250016b1c12ae709c87d280c1a1b83ca3101a"
+    },
+    {
+      "id": "a9064bf525e74b84a9fb37380b8e2fb8",
+      "run": "7a26b4dd39ba4793838c5d82dd7817c2",
+      "model": "gpt-6.2-sol",
+      "reserved_nanousd": 28690000,
+      "paid_nanousd": 1260000,
+      "usage": {
+        "input_tokens": 525,
+        "cached_tokens": 0,
+        "write_30m": 0,
+        "write_12h": 0,
+        "output_tokens": 21,
+        "reasoning_tokens": 0
+      },
+      "response": "resp_0ddd957655d6880d016b1c131f8d4887d2b314c89f435ac3ab"
+    },
+    {
+      "id": "ed89ca44a229424ba3527994c230e6bc",
+      "run": "98cbdef7a99842bea82efc0791571fa2",
+      "model": "gpt-6.2-sol",
+      "reserved_nanousd": 28480000,
+      "paid_nanousd": 1250000,
+      "usage": {
+        "input_tokens": 515,
+        "cached_tokens": 0,
+        "write_30m": 0,
+        "write_12h": 0,
+        "output_tokens": 22,
+        "reasoning_tokens": 0
+      },
+      "response": "resp_07e214f0bbc1ff08016b1c1320a58887d2b2bd29c5b3a8cee9"
+    },
+    {
+      "id": "972075cc66ab4536ad1ae9c1121e507f",
+      "run": "fbe8f43571614bf5822deb251e4d29b1",
+      "model": "gpt-6.2-sol",
+      "reserved_nanousd": 29010000,
+      "paid_nanousd": 1382000,
+      "usage": {
+        "input_tokens": 586,
+        "cached_tokens": 0,
+        "write_30m": 0,
+        "write_12h": 0,
+        "output_tokens": 21,
+        "reasoning_tokens": 0
+      },
+      "response": "resp_0e4ca93a6c794f7d016b1c13215e7087d2a8be54279562ce22"
+    },
+    {
+      "id": "dd999bae020e42e7bd6f80469e9d7f30",
+      "run": "335debaf47154ef3a60302723b498e28",
+      "model": "gpt-6.2-sol",
+      "reserved_nanousd": 29030000,
+      "paid_nanousd": 1382000,
+      "usage": {
+        "input_tokens": 586,
+        "cached_tokens": 0,
+        "write_30m": 0,
+        "write_12h": 0,
+        "output_tokens": 21,
+        "reasoning_tokens": 0
+      },
+      "response": "resp_0f2b06faaeaa7a9f016b1c13216bb487d2a8ec7adaf7f6293c"
+    },
+    {
+      "id": "4cd7ed46d9a64d0d91a9e9c6193f6fc8",
+      "run": "7a26b4dd39ba4793838c5d82dd7817c2",
+      "model": "gpt-6.2-sol",
+      "reserved_nanousd": 29260000,
+      "paid_nanousd": 1348000,
+      "usage": {
+        "input_tokens": 559,
+        "cached_tokens": 0,
+        "write_30m": 0,
+        "write_12h": 0,
+        "output_tokens": 23,
+        "reasoning_tokens": 0
+      },
+      "response": "resp_0fa0a79047d00247016b1c13217bc487d2ad42fd2ce9e0c00c"
+    },
+    {
+      "id": "3744abecf16643af86d4ceeb3f1425c3",
+      "run": "98cbdef7a99842bea82efc0791571fa2",
+      "model": "gpt-6.2-sol",
+      "reserved_nanousd": 29450000,
+      "paid_nanousd": 1404000,
+      "usage": {
+        "input_tokens": 587,
+        "cached_tokens": 0,
+        "write_30m": 0,
+        "write_12h": 0,
+        "output_tokens": 23,
+        "reasoning_tokens": 0
+      },
+      "response": "resp_0c10e1c345c52e72016b1c1321d1e087d2a3d233e16d49c964"
+    },
+    {
+      "id": "61a4873cf6b54581a113d9f97937e22d",
+      "run": "7a26b4dd39ba4793838c5d82dd7817c2",
+      "model": "gpt-6.2-sol",
+      "reserved_nanousd": 57815000,
+      "paid_nanousd": 6097500,
+      "usage": {
+        "input_tokens": 2374,
+        "cached_tokens": 0,
+        "write_30m": 2139,
+        "write_12h": 0,
+        "output_tokens": 28,
+        "reasoning_tokens": 0
+      },
+      "response": "resp_0c29efb98544992c016b1c1322c08887d2a23a55a0c4826678"
+    },
+    {
+      "id": "9c82423a4c5b4253a9ba1cbeeb8fbb5a",
+      "run": "fbe8f43571614bf5822deb251e4d29b1",
+      "model": "gpt-6.2-sol",
+      "reserved_nanousd": 30865000,
+      "paid_nanousd": 1696000,
+      "usage": {
+        "input_tokens": 728,
+        "cached_tokens": 0,
+        "write_30m": 0,
+        "write_12h": 0,
+        "output_tokens": 24,
+        "reasoning_tokens": 0
+      },
+      "response": "resp_080fe6bc5d1371ad016b1c1322e40c87d293ac0ff92f256f47"
+    },
+    {
+      "id": "e8781080760143db95969479c6967da6",
+      "run": "335debaf47154ef3a60302723b498e28",
+      "model": "gpt-6.2-sol",
+      "reserved_nanousd": 30880000,
+      "paid_nanousd": 1696000,
+      "usage": {
+        "input_tokens": 728,
+        "cached_tokens": 0,
+        "write_30m": 0,
+        "write_12h": 0,
+        "output_tokens": 24,
+        "reasoning_tokens": 0
+      },
+      "response": "resp_0a19ff4a847263bc016b1c1322fe0887d2b4390a5e89f26c9f"
+    },
+    {
+      "id": "41e90cf87eee46f0974d9536177e6f41",
+      "run": "98cbdef7a99842bea82efc0791571fa2",
+      "model": "gpt-6.2-sol",
+      "reserved_nanousd": 36170000,
+      "paid_nanousd": 2176000,
+      "usage": {
+        "input_tokens": 923,
+        "cached_tokens": 0,
+        "write_30m": 0,
+        "write_12h": 0,
+        "output_tokens": 33,
+        "reasoning_tokens": 0
+      },
+      "response": "resp_0975b15e517efee2016b1c13237c1087d2b92765543dc8c4e1"
+    },
+    {
+      "id": "0e35d65363504761afe8dfbf8dc2087c",
+      "run": "fbe8f43571614bf5822deb251e4d29b1",
+      "model": "gpt-6.2-sol",
+      "reserved_nanousd": 31950000,
+      "paid_nanousd": 1854000,
+      "usage": {
+        "input_tokens": 782,
+        "cached_tokens": 0,
+        "write_30m": 0,
+        "write_12h": 0,
+        "output_tokens": 29,
+        "reasoning_tokens": 0
+      },
+      "response": "resp_099975c257b6c729016b1c13245ddc87d294b6107d597c1d6a"
+    },
+    {
+      "id": "41c0d23a102f44ee9b5274ce75c93c69",
+      "run": "7a26b4dd39ba4793838c5d82dd7817c2",
+      "model": "gpt-6.2-sol",
+      "reserved_nanousd": 60125000,
+      "paid_nanousd": 6437500,
+      "usage": {
+        "input_tokens": 2502,
+        "cached_tokens": 0,
+        "write_30m": 2267,
+        "write_12h": 0,
+        "output_tokens": 30,
+        "reasoning_tokens": 0
+      },
+      "response": "resp_0674cb4d563331d8016b1c1324c45c87d2b2a1fbf57c8e7ecf"
+    },
+    {
+      "id": "7b74acbd2ab140b49c11ff1f08b64489",
+      "run": "335debaf47154ef3a60302723b498e28",
+      "model": "gpt-6.2-sol",
+      "reserved_nanousd": 31970000,
+      "paid_nanousd": 1826000,
+      "usage": {
+        "input_tokens": 783,
+        "cached_tokens": 0,
+        "write_30m": 0,
+        "write_12h": 0,
+        "output_tokens": 26,
+        "reasoning_tokens": 0
+      },
+      "response": "resp_0943e54c1031a0f8016b1c1325022887d2a264c0253789b372"
+    },
+    {
+      "id": "b32af9d72a744fb9a18e1480bc5ed1ef",
+      "run": "7a26b4dd39ba4793838c5d82dd7817c2",
+      "model": "gpt-6.2-sol",
+      "reserved_nanousd": 61290000,
+      "paid_nanousd": 6710000,
+      "usage": {
+        "input_tokens": 2599,
+        "cached_tokens": 0,
+        "write_30m": 2364,
+        "write_12h": 0,
+        "output_tokens": 33,
+        "reasoning_tokens": 0
+      },
+      "response": "resp_0deb004907378daf016b1c13262f7487d298b3af1f569dfe4b"
+    },
+    {
+      "id": "1de5deebb4034de09f489ee9e1cb75c5",
+      "run": "fbe8f43571614bf5822deb251e4d29b1",
+      "model": "gpt-6.2-sol",
+      "reserved_nanousd": 32630000,
+      "paid_nanousd": 1974000,
+      "usage": {
+        "input_tokens": 832,
+        "cached_tokens": 0,
+        "write_30m": 0,
+        "write_12h": 0,
+        "output_tokens": 31,
+        "reasoning_tokens": 0
+      },
+      "response": "resp_0eaec0a0a1231f90016b1c1326b20487d2842212276ad42cf7"
+    },
+    {
+      "id": "12db36a04cc645598d915c304089a574",
+      "run": "335debaf47154ef3a60302723b498e28",
+      "model": "gpt-6.2-sol",
+      "reserved_nanousd": 32650000,
+      "paid_nanousd": 1976000,
+      "usage": {
+        "input_tokens": 833,
+        "cached_tokens": 0,
+        "write_30m": 0,
+        "write_12h": 0,
+        "output_tokens": 31,
+        "reasoning_tokens": 0
+      },
+      "response": "resp_0217f5cb63702284016b1c1326c4c887d2b1944a4502f0579c"
+    },
+    {
+      "id": "1e02bbb3f64f4161a4342535f674e9c1",
+      "run": "98cbdef7a99842bea82efc0791571fa2",
+      "model": "gpt-6.2-sol",
+      "reserved_nanousd": 37255000,
+      "paid_nanousd": 2366000,
+      "usage": {
+        "input_tokens": 1013,
+        "cached_tokens": 0,
+        "write_30m": 0,
+        "write_12h": 0,
+        "output_tokens": 34,
+        "reasoning_tokens": 0
+      },
+      "response": "resp_0fde209037408e07016b1c1326e6c087d2906795046f8929ff"
+    },
+    {
+      "id": "cfdeb8751f814b35968c41d104852752",
+      "run": "7a26b4dd39ba4793838c5d82dd7817c2",
+      "model": "gpt-6.2-sol",
+      "reserved_nanousd": 64475000,
+      "paid_nanousd": 7070000,
+      "usage": {
+        "input_tokens": 2743,
+        "cached_tokens": 0,
+        "write_30m": 2508,
+        "write_12h": 0,
+        "output_tokens": 33,
+        "reasoning_tokens": 0
+      },
+      "response": "resp_0115b3c248351e75016b1c1327bf5887d28250261f18bd1c71"
+    },
+    {
+      "id": "01c02aa158b047848089d3bfabff8b64",
+      "run": "98cbdef7a99842bea82efc0791571fa2",
+      "model": "gpt-6.2-sol",
+      "reserved_nanousd": 48420000,
+      "paid_nanousd": 4635000,
+      "usage": {
+        "input_tokens": 1769,
+        "cached_tokens": 0,
+        "write_30m": 1534,
+        "write_12h": 0,
+        "output_tokens": 33,
+        "reasoning_tokens": 0
+      },
+      "response": "resp_00d855895181d9b0016b1c1328799087d2bd1167a867f3ba8e"
+    },
+    {
+      "id": "6000848d3a3848dab4e1ac7b84452a0c",
+      "run": "fbe8f43571614bf5822deb251e4d29b1",
+      "model": "gpt-6.2-sol",
+      "reserved_nanousd": 33415000,
+      "paid_nanousd": 2118000,
+      "usage": {
+        "input_tokens": 889,
+        "cached_tokens": 0,
+        "write_30m": 0,
+        "write_12h": 0,
+        "output_tokens": 34,
+        "reasoning_tokens": 0
+      },
+      "response": "resp_054034353d178450016b1c1328b51087d28d9eb1a4a6092fa4"
+    },
+    {
+      "id": "f41852f76bd241ccba57cfdbf899a03c",
+      "run": "335debaf47154ef3a60302723b498e28",
+      "model": "gpt-6.2-sol",
+      "reserved_nanousd": 33435000,
+      "paid_nanousd": 2120000,
+      "usage": {
+        "input_tokens": 890,
+        "cached_tokens": 0,
+        "write_30m": 0,
+        "write_12h": 0,
+        "output_tokens": 34,
+        "reasoning_tokens": 0
+      },
+      "response": "resp_02035eb5164a077c016b1c1328d0f087d2a55029b2a602de95"
+    },
+    {
+      "id": "87027550c777401a8a59bad70fddda1b",
+      "run": "fbe8f43571614bf5822deb251e4d29b1",
+      "model": "gpt-6.2-sol",
+      "reserved_nanousd": 34005000,
+      "paid_nanousd": 2172000,
+      "usage": {
+        "input_tokens": 931,
+        "cached_tokens": 0,
+        "write_30m": 0,
+        "write_12h": 0,
+        "output_tokens": 31,
+        "reasoning_tokens": 0
+      },
+      "response": "resp_0c845422f12f9a30016b1c1329d36c87d29ecb28276cd6405b"
+    },
+    {
+      "id": "80b9437c11b0464fbfe9af8c587eb999",
+      "run": "335debaf47154ef3a60302723b498e28",
+      "model": "gpt-6.2-sol",
+      "reserved_nanousd": 34025000,
+      "paid_nanousd": 2134000,
+      "usage": {
+        "input_tokens": 932,
+        "cached_tokens": 0,
+        "write_30m": 0,
+        "write_12h": 0,
+        "output_tokens": 27,
+        "reasoning_tokens": 0
+      },
+      "response": "resp_0c8f958e2c242d0b016b1c1329e6f887d2be64f400e06ed2f0"
+    },
+    {
+      "id": "0fc452b2c2804873b73022c2fb38809e",
+      "run": "98cbdef7a99842bea82efc0791571fa2",
+      "model": "gpt-6.2-sol",
+      "reserved_nanousd": 49220000,
+      "paid_nanousd": 4765000,
+      "usage": {
+        "input_tokens": 1833,
+        "cached_tokens": 0,
+        "write_30m": 1598,
+        "write_12h": 0,
+        "output_tokens": 30,
+        "reasoning_tokens": 0
+      },
+      "response": "resp_04f75aa90cf47bf6016b1c132a940c87d2af4f897d967bb8c7"
+    },
+    {
+      "id": "1b7a5dde3bec4a93951fdae2adc692d0",
+      "run": "335debaf47154ef3a60302723b498e28",
+      "model": "gpt-6.2-sol",
+      "reserved_nanousd": 34735000,
+      "paid_nanousd": 2242000,
+      "usage": {
+        "input_tokens": 971,
+        "cached_tokens": 0,
+        "write_30m": 0,
+        "write_12h": 0,
+        "output_tokens": 30,
+        "reasoning_tokens": 0
+      },
+      "response": "resp_02219508079e58c2016b1c132ae3e487d2a9936c10564328d7"
+    },
+    {
+      "id": "70fba30f761f4795879406360a95871d",
+      "run": "fbe8f43571614bf5822deb251e4d29b1",
+      "model": "gpt-6.2-sol",
+      "reserved_nanousd": 34815000,
+      "paid_nanousd": 2310000,
+      "usage": {
+        "input_tokens": 990,
+        "cached_tokens": 0,
+        "write_30m": 0,
+        "write_12h": 0,
+        "output_tokens": 33,
+        "reasoning_tokens": 0
+      },
+      "response": "resp_0cc19a2dd1c740ec016b1c132be3a887d2b327f86c04eb37e8"
+    },
+    {
+      "id": "afe63afc7d54439182caaf90756138e2",
+      "run": "98cbdef7a99842bea82efc0791571fa2",
+      "model": "gpt-6.2-sol",
+      "reserved_nanousd": 49865000,
+      "paid_nanousd": 4885000,
+      "usage": {
+        "input_tokens": 1869,
+        "cached_tokens": 0,
+        "write_30m": 1634,
+        "write_12h": 0,
+        "output_tokens": 33,
+        "reasoning_tokens": 0
+      },
+      "response": "resp_08302c9da505b7ae016b1c132c1e3c87d280307ec11ec97f74"
+    },
+    {
+      "id": "13da59f73b324be9b568236c5d6e9596",
+      "run": "335debaf47154ef3a60302723b498e28",
+      "model": "gpt-6.2-sol",
+      "reserved_nanousd": 35755000,
+      "paid_nanousd": 2370000,
+      "usage": {
+        "input_tokens": 1020,
+        "cached_tokens": 0,
+        "write_30m": 0,
+        "write_12h": 0,
+        "output_tokens": 33,
+        "reasoning_tokens": 0
+      },
+      "response": "resp_07b2a482a974fe39016b1c132c4b6487d283415b20ea129608"
+    },
+    {
+      "id": "4900bba9494443a2a0862fefd05e4aac",
+      "run": "335debaf47154ef3a60302723b498e28",
+      "model": "gpt-6.2-astra",
+      "reserved_nanousd": 146140000,
+      "paid_nanousd": 9760000,
+      "usage": {
+        "input_tokens": 1065,
+        "cached_tokens": 0,
+        "write_30m": 0,
+        "write_12h": 0,
+        "output_tokens": 31,
+        "reasoning_tokens": 0
+      },
+      "response": "resp_0eb585eab1f5e313016b1c132dc3c487d28f084408d24e7cc8"
+    },
+    {
+      "id": "5959b15078934038904a5ce3f0df6a31",
+      "run": "fbe8f43571614bf5822deb251e4d29b1",
+      "model": "gpt-6.2-sol",
+      "reserved_nanousd": 35390000,
+      "paid_nanousd": 2340000,
+      "usage": {
+        "input_tokens": 1020,
+        "cached_tokens": 0,
+        "write_30m": 0,
+        "write_12h": 0,
+        "output_tokens": 30,
+        "reasoning_tokens": 0
+      },
+      "response": "resp_0917f78c3541de76016b1c132e1e7887d2b2a6e1c0a7e99795"
+    },
+    {
+      "id": "3ff23eece3fb46ab9ef046d859144709",
+      "run": "fbe8f43571614bf5822deb251e4d29b1",
+      "model": "gpt-6.2-sol",
+      "reserved_nanousd": 36410000,
+      "paid_nanousd": 2468000,
+      "usage": {
+        "input_tokens": 1069,
+        "cached_tokens": 0,
+        "write_30m": 0,
+        "write_12h": 0,
+        "output_tokens": 33,
+        "reasoning_tokens": 0
+      },
+      "response": "resp_0f958a6d8b1c3c8b016b1c132f902487d2b2dc8217e0a8f171"
+    },
+    {
+      "id": "9b14a90622964d5faf51b7bf3b31d69a",
+      "run": "fbe8f43571614bf5822deb251e4d29b1",
+      "model": "gpt-6.2-astra",
+      "reserved_nanousd": 148760000,
+      "paid_nanousd": 10240000,
+      "usage": {
+        "input_tokens": 1115,
+        "cached_tokens": 0,
+        "write_30m": 0,
+        "write_12h": 0,
+        "output_tokens": 33,
+        "reasoning_tokens": 0
+      },
+      "response": "resp_0a245b76d6bbab0c016b1c1331084087d2b881dabb95c4d1c4"
+    },
+    {
+      "id": "41790380b5e84139820dde523cb94f72",
+      "run": "335debaf47154ef3a60302723b498e28",
+      "model": "gpt-6.2-sol",
+      "reserved_nanousd": 37205000,
+      "paid_nanousd": 2582000,
+      "usage": {
+        "input_tokens": 1116,
+        "cached_tokens": 0,
+        "write_30m": 0,
+        "write_12h": 0,
+        "output_tokens": 35,
+        "reasoning_tokens": 0
+      },
+      "response": "resp_03c81f49276ce181016b1c1331918487d2b1bdeca69dc688c3"
+    },
+    {
+      "id": "95c9aaa9f0e44a00a39a8cba3ae60967",
+      "run": "fbe8f43571614bf5822deb251e4d29b1",
+      "model": "gpt-6.2-sol",
+      "reserved_nanousd": 38305000,
+      "paid_nanousd": 2686000,
+      "usage": {
+        "input_tokens": 1173,
+        "cached_tokens": 0,
+        "write_30m": 0,
+        "write_12h": 0,
+        "output_tokens": 34,
+        "reasoning_tokens": 0
+      },
+      "response": "resp_0bd59f3173ae4423016b1c1333935087d2822e73feb9075819"
+    },
+    {
+      "id": "14a12895843e446b8967a6eb738e864e",
+      "run": "335debaf47154ef3a60302723b498e28",
+      "model": "gpt-6.2-sol",
+      "reserved_nanousd": 37875000,
+      "paid_nanousd": 2662000,
+      "usage": {
+        "input_tokens": 1166,
+        "cached_tokens": 0,
+        "write_30m": 0,
+        "write_12h": 0,
+        "output_tokens": 33,
+        "reasoning_tokens": 0
+      },
+      "response": "resp_0ec2b38425774b36016b1c1333fa0487d2884d744c18112e28"
+    },
+    {
+      "id": "8cfcbd39f17444d4a48a09fe2e084ec4",
+      "run": "fbe8f43571614bf5822deb251e4d29b1",
+      "model": "gpt-6.2-sol",
+      "reserved_nanousd": 38915000,
+      "paid_nanousd": 2762000,
+      "usage": {
+        "input_tokens": 1216,
+        "cached_tokens": 0,
+        "write_30m": 0,
+        "write_12h": 0,
+        "output_tokens": 33,
+        "reasoning_tokens": 0
+      },
+      "response": "resp_0be0aa34a53bc4a6016b1c1335064487d2a551f25e711ce0df"
+    },
+    {
+      "id": "c0257c4698a047d8a9039448e891fba2",
+      "run": "335debaf47154ef3a60302723b498e28",
+      "model": "gpt-6.2-sol",
+      "reserved_nanousd": 39175000,
+      "paid_nanousd": 2820000,
+      "usage": {
+        "input_tokens": 1235,
+        "cached_tokens": 0,
+        "write_30m": 0,
+        "write_12h": 0,
+        "output_tokens": 35,
+        "reasoning_tokens": 0
+      },
+      "response": "resp_09414bd7bfe21dd5016b1c13360cac87d280c108f2d52fce82"
+    },
+    {
+      "id": "dc98e656746f403d927f0e2a936bb5df",
+      "run": "fbe8f43571614bf5822deb251e4d29b1",
+      "model": "gpt-6.2-sol",
+      "reserved_nanousd": 39630000,
+      "paid_nanousd": 2828000,
+      "usage": {
+        "input_tokens": 1254,
+        "cached_tokens": 0,
+        "write_30m": 0,
+        "write_12h": 0,
+        "output_tokens": 32,
+        "reasoning_tokens": 0
+      },
+      "response": "resp_00b7030ff7656d7b016b1c1337306487d28a0fbaa7c05c3a8e"
+    },
+    {
+      "id": "d6e85388b1ad40f28e26464ef39ee60b",
+      "run": "335debaf47154ef3a60302723b498e28",
+      "model": "gpt-6.2-sol",
+      "reserved_nanousd": 39775000,
+      "paid_nanousd": 3377500,
+      "usage": {
+        "input_tokens": 1278,
+        "cached_tokens": 0,
+        "write_30m": 1043,
+        "write_12h": 0,
+        "output_tokens": 30,
+        "reasoning_tokens": 0
+      },
+      "response": "resp_0a53eadbc0cd7b27016b1c1337fa2c87d299c6f982b4e5e65c"
+    },
+    {
+      "id": "f3e6fd683904454b84558e75602b88c9",
+      "run": "fbe8f43571614bf5822deb251e4d29b1",
+      "model": "gpt-6.2-sol",
+      "reserved_nanousd": 40245000,
+      "paid_nanousd": 3430000,
+      "usage": {
+        "input_tokens": 1287,
+        "cached_tokens": 0,
+        "write_30m": 1052,
+        "write_12h": 0,
+        "output_tokens": 33,
+        "reasoning_tokens": 0
+      },
+      "response": "resp_0bd95dec893bc251016b1c1339cff487d2b25a6fdf2f23cafd"
+    },
+    {
+      "id": "75dbc527d6a74104b431919f2718582b",
+      "run": "335debaf47154ef3a60302723b498e28",
+      "model": "gpt-6.2-sol",
+      "reserved_nanousd": 40365000,
+      "paid_nanousd": 3455000,
+      "usage": {
+        "input_tokens": 1309,
+        "cached_tokens": 0,
+        "write_30m": 1074,
+        "write_12h": 0,
+        "output_tokens": 30,
+        "reasoning_tokens": 0
+      },
+      "response": "resp_0847876e26970916016b1c133a12d487d2b68daf6786caeef5"
+    },
+    {
+      "id": "e0eb39bdcf33488186edee0a88dc0443",
+      "run": "335debaf47154ef3a60302723b498e28",
+      "model": "gpt-6.2-sol",
+      "reserved_nanousd": 41460000,
+      "paid_nanousd": 3612500,
+      "usage": {
+        "input_tokens": 1372,
+        "cached_tokens": 0,
+        "write_30m": 1137,
+        "write_12h": 0,
+        "output_tokens": 30,
+        "reasoning_tokens": 0
+      },
+      "response": "resp_010bc7e6ab930d3c016b1c133d672487d2972a313c02488cf9"
+    },
+    {
+      "id": "08b1aef919c44776951141518deefe4a",
+      "run": "d5cf531ff3134439b4deaa40b264f4fc",
+      "model": "gpt-6.2-sol",
+      "reserved_nanousd": 30045000,
+      "paid_nanousd": 1452000,
+      "usage": {
+        "input_tokens": 621,
+        "cached_tokens": 0,
+        "write_30m": 0,
+        "write_12h": 0,
+        "output_tokens": 21,
+        "reasoning_tokens": 0
+      },
+      "response": "resp_0d6fcd43af7024f5016b1c139fb84c87d2bf2a41aa5989f8b5"
+    },
+    {
+      "id": "18d8ea4d1c2a4a108c7b29a3bc8f09f6",
+      "run": "d5cf531ff3134439b4deaa40b264f4fc",
+      "model": "gpt-6.2-sol",
+      "reserved_nanousd": 31900000,
+      "paid_nanousd": 1766000,
+      "usage": {
+        "input_tokens": 763,
+        "cached_tokens": 0,
+        "write_30m": 0,
+        "write_12h": 0,
+        "output_tokens": 24,
+        "reasoning_tokens": 0
+      },
+      "response": "resp_0a31fccf3416489a016b1c13a19e9087d2953f01d6c36a38d0"
+    },
+    {
+      "id": "4604d80d00774afdb4d464e05cb4101f",
+      "run": "baa0ea3c51e34778bab320a8222b9c30",
+      "model": "gpt-6.2-sol",
+      "reserved_nanousd": 29725000,
+      "paid_nanousd": 1340000,
+      "usage": {
+        "input_tokens": 560,
+        "cached_tokens": 0,
+        "write_30m": 0,
+        "write_12h": 0,
+        "output_tokens": 22,
+        "reasoning_tokens": 0
+      },
+      "response": "resp_0a2024e3111844c6016b1c13a2c09c87d2b2af81e66a0c7896"
+    },
+    {
+      "id": "ba23430561064853868f691f0163f2b4",
+      "run": "8acd101cb39c4d129088824c59056de7",
+      "model": "gpt-6.2-sol",
+      "reserved_nanousd": 29515000,
+      "paid_nanousd": 1320000,
+      "usage": {
+        "input_tokens": 550,
+        "cached_tokens": 0,
+        "write_30m": 0,
+        "write_12h": 0,
+        "output_tokens": 22,
+        "reasoning_tokens": 0
+      },
+      "response": "resp_0a57966abf589677016b1c13a2d9a487d2ac33098f3ba71d1d"
+    },
+    {
+      "id": "7b36fc2386604137b8c3901b4f6ab4f0",
+      "run": "b3b647725d704a4e9734f5f01bbf482f",
+      "model": "gpt-6.2-sol",
+      "reserved_nanousd": 30065000,
+      "paid_nanousd": 1452000,
+      "usage": {
+        "input_tokens": 621,
+        "cached_tokens": 0,
+        "write_30m": 0,
+        "write_12h": 0,
+        "output_tokens": 21,
+        "reasoning_tokens": 0
+      },
+      "response": "resp_009c969af4f854ce016b1c13a2dfec87d299c796441a0e6130"
+    },
+    {
+      "id": "259560fa789943b7a4af9fff3c54f8a1",
+      "run": "d5cf531ff3134439b4deaa40b264f4fc",
+      "model": "gpt-6.2-sol",
+      "reserved_nanousd": 32985000,
+      "paid_nanousd": 1894000,
+      "usage": {
+        "input_tokens": 817,
+        "cached_tokens": 0,
+        "write_30m": 0,
+        "write_12h": 0,
+        "output_tokens": 26,
+        "reasoning_tokens": 0
+      },
+      "response": "resp_08acf1bbc9ba63c1016b1c13a3232c87d2b4926716b542ccf3"
+    },
+    {
+      "id": "b313825a95a9436caf42b3f109a09192",
+      "run": "baa0ea3c51e34778bab320a8222b9c30",
+      "model": "gpt-6.2-sol",
+      "reserved_nanousd": 32040000,
+      "paid_nanousd": 1680000,
+      "usage": {
+        "input_tokens": 690,
+        "cached_tokens": 0,
+        "write_30m": 0,
+        "write_12h": 0,
+        "output_tokens": 30,
+        "reasoning_tokens": 0
+      },
+      "response": "resp_061027586ad2bcc8016b1c13a3cfc887d2b6aea3402ebfac7a"
+    },
+    {
+      "id": "4d50e40360fc475590764eb0d3fab228",
+      "run": "b3b647725d704a4e9734f5f01bbf482f",
+      "model": "gpt-6.2-sol",
+      "reserved_nanousd": 31915000,
+      "paid_nanousd": 1766000,
+      "usage": {
+        "input_tokens": 763,
+        "cached_tokens": 0,
+        "write_30m": 0,
+        "write_12h": 0,
+        "output_tokens": 24,
+        "reasoning_tokens": 0
+      },
+      "response": "resp_0e6e70e17711db1f016b1c13a466b087d29a0fc695b6ccb87b"
+    },
+    {
+      "id": "574606fc361b401bb240f1fadd59b9c0",
+      "run": "8acd101cb39c4d129088824c59056de7",
+      "model": "gpt-6.2-sol",
+      "reserved_nanousd": 30485000,
+      "paid_nanousd": 1484000,
+      "usage": {
+        "input_tokens": 622,
+        "cached_tokens": 0,
+        "write_30m": 0,
+        "write_12h": 0,
+        "output_tokens": 24,
+        "reasoning_tokens": 0
+      },
+      "response": "resp_0b18d32d92eaa238016b1c13a4a60487d28a75947ae9bb6f2e"
+    },
+    {
+      "id": "7d6b41f41b634e8a903ddcdeafbf8258",
+      "run": "baa0ea3c51e34778bab320a8222b9c30",
+      "model": "gpt-6.2-sol",
+      "reserved_nanousd": 32575000,
+      "paid_nanousd": 1764000,
+      "usage": {
+        "input_tokens": 722,
+        "cached_tokens": 0,
+        "write_30m": 0,
+        "write_12h": 0,
+        "output_tokens": 32,
+        "reasoning_tokens": 0
+      },
+      "response": "resp_02d431e91e68f20d016b1c13a512a087d28e1be551dad0a517"
+    },
+    {
+      "id": "e2e4bae634e74dec84489e71bb67ebba",
+      "run": "d5cf531ff3134439b4deaa40b264f4fc",
+      "model": "gpt-6.2-sol",
+      "reserved_nanousd": 33665000,
+      "paid_nanousd": 2044000,
+      "usage": {
+        "input_tokens": 867,
+        "cached_tokens": 0,
+        "write_30m": 0,
+        "write_12h": 0,
+        "output_tokens": 31,
+        "reasoning_tokens": 0
+      },
+      "response": "resp_0f34c80432e15dc9016b1c13a54eb487d2bedc3911977fd1e8"
+    },
+    {
+      "id": "6f87dea9fb2f4128a6d772222790f11f",
+      "run": "b3b647725d704a4e9734f5f01bbf482f",
+      "model": "gpt-6.2-sol",
+      "reserved_nanousd": 33005000,
+      "paid_nanousd": 1896000,
+      "usage": {
+        "input_tokens": 818,
+        "cached_tokens": 0,
+        "write_30m": 0,
+        "write_12h": 0,
+        "output_tokens": 26,
+        "reasoning_tokens": 0
+      },
+      "response": "resp_0f5fae3239163884016b1c13a580b487d2a0ca1c321197577c"
+    },
+    {
+      "id": "52be9c7c7a124e3882d129960710375b",
+      "run": "8acd101cb39c4d129088824c59056de7",
+      "model": "gpt-6.2-sol",
+      "reserved_nanousd": 31370000,
+      "paid_nanousd": 1682000,
+      "usage": {
+        "input_tokens": 706,
+        "cached_tokens": 0,
+        "write_30m": 0,
+        "write_12h": 0,
+        "output_tokens": 27,
+        "reasoning_tokens": 0
+      },
+      "response": "resp_084b9c96a0a45ebd016b1c13a64b4887d2b52c4c6c55369698"
+    },
+    {
+      "id": "1f9f4686c6df47adbc454b082ae20951",
+      "run": "baa0ea3c51e34778bab320a8222b9c30",
+      "model": "gpt-6.2-sol",
+      "reserved_nanousd": 61160000,
+      "paid_nanousd": 6537500,
+      "usage": {
+        "input_tokens": 2537,
+        "cached_tokens": 0,
+        "write_30m": 2267,
+        "write_12h": 0,
+        "output_tokens": 33,
+        "reasoning_tokens": 0
+      },
+      "response": "resp_03539d5d916f87b4016b1c13a6b5d887d29f33ae826067677d"
+    },
+    {
+      "id": "259b38d9a03345e9a05f71c9957d3ab7",
+      "run": "d5cf531ff3134439b4deaa40b264f4fc",
+      "model": "gpt-6.2-sol",
+      "reserved_nanousd": 34445000,
+      "paid_nanousd": 2188000,
+      "usage": {
+        "input_tokens": 924,
+        "cached_tokens": 0,
+        "write_30m": 0,
+        "write_12h": 0,
+        "output_tokens": 34,
+        "reasoning_tokens": 0
+      },
+      "response": "resp_0ded61aa53061a03016b1c13a7566087d2a54efbf9c7e1b7b9"
+    },
+    {
+      "id": "f38224ab2f03427b8a8c121216b2776c",
+      "run": "b3b647725d704a4e9734f5f01bbf482f",
+      "model": "gpt-6.2-sol",
+      "reserved_nanousd": 33685000,
+      "paid_nanousd": 2046000,
+      "usage": {
+        "input_tokens": 868,
+        "cached_tokens": 0,
+        "write_30m": 0,
+        "write_12h": 0,
+        "output_tokens": 31,
+        "reasoning_tokens": 0
+      },
+      "response": "resp_078919cbb6f8ed3e016b1c13a75fac87d2ab8d08fe97be90c2"
+    },
+    {
+      "id": "b02bae37e97048db99072db4c01b795a",
+      "run": "8acd101cb39c4d129088824c59056de7",
+      "model": "gpt-6.2-sol",
+      "reserved_nanousd": 32160000,
+      "paid_nanousd": 1840000,
+      "usage": {
+        "input_tokens": 770,
+        "cached_tokens": 0,
+        "write_30m": 0,
+        "write_12h": 0,
+        "output_tokens": 30,
+        "reasoning_tokens": 0
+      },
+      "response": "resp_0909366997900fbc016b1c13a7618087d286b4cfac4d827bd5"
+    },
+    {
+      "id": "95487d3c7e8f4cc7aa8ba2a58d5d2cc3",
+      "run": "baa0ea3c51e34778bab320a8222b9c30",
+      "model": "gpt-6.2-sol",
+      "reserved_nanousd": 62325000,
+      "paid_nanousd": 6780000,
+      "usage": {
+        "input_tokens": 2634,
+        "cached_tokens": 0,
+        "write_30m": 2364,
+        "write_12h": 0,
+        "output_tokens": 33,
+        "reasoning_tokens": 0
+      },
+      "response": "resp_044627535d33d10d016b1c13a7c12c87d2be8ad4edbd99030c"
+    },
+    {
+      "id": "0be3035007fe4a678523ab4e75178dbd",
+      "run": "d5cf531ff3134439b4deaa40b264f4fc",
+      "model": "gpt-6.2-sol",
+      "reserved_nanousd": 35035000,
+      "paid_nanousd": 2202000,
+      "usage": {
+        "input_tokens": 966,
+        "cached_tokens": 0,
+        "write_30m": 0,
+        "write_12h": 0,
+        "output_tokens": 27,
+        "reasoning_tokens": 0
+      },
+      "response": "resp_0643dcce9e81e221016b1c13a8a5b087d282f939a0684978f4"
+    },
+    {
+      "id": "a03a15d277504e1bb2482265d77edd34",
+      "run": "b3b647725d704a4e9734f5f01bbf482f",
+      "model": "gpt-6.2-sol",
+      "reserved_nanousd": 34465000,
+      "paid_nanousd": 2190000,
+      "usage": {
+        "input_tokens": 925,
+        "cached_tokens": 0,
+        "write_30m": 0,
+        "write_12h": 0,
+        "output_tokens": 34,
+        "reasoning_tokens": 0
+      },
+      "response": "resp_0ba4418df638a733016b1c13a8f33087d2871858ed25ff636b"
+    },
+    {
+      "id": "c2e0f886162e4e0fa3670685b72db160",
+      "run": "8acd101cb39c4d129088824c59056de7",
+      "model": "gpt-6.2-sol",
+      "reserved_nanousd": 32695000,
+      "paid_nanousd": 1954000,
+      "usage": {
+        "input_tokens": 802,
+        "cached_tokens": 0,
+        "write_30m": 0,
+        "write_12h": 0,
+        "output_tokens": 35,
+        "reasoning_tokens": 0
+      },
+      "response": "resp_003b46e55bff2164016b1c13a9066487d2bd5882cb29ded04e"
+    },
+    {
+      "id": "c85eee5044454cb7a31e542002f8b1da",
+      "run": "baa0ea3c51e34778bab320a8222b9c30",
+      "model": "gpt-6.2-sol",
+      "reserved_nanousd": 65410000,
+      "paid_nanousd": 7160000,
+      "usage": {
+        "input_tokens": 2774,
+        "cached_tokens": 0,
+        "write_30m": 2504,
+        "write_12h": 0,
+        "output_tokens": 36,
+        "reasoning_tokens": 0
+      },
+      "response": "resp_0dcea7baac13d670016b1c13a9650487d29c6041d968b8f4e4"
+    },
+    {
+      "id": "dbb7dc608ba04bc799b0c4b3cac88bb7",
+      "run": "d5cf531ff3134439b4deaa40b264f4fc",
+      "model": "gpt-6.2-sol",
+      "reserved_nanousd": 35740000,
+      "paid_nanousd": 2308000,
+      "usage": {
+        "input_tokens": 1004,
+        "cached_tokens": 0,
+        "write_30m": 0,
+        "write_12h": 0,
+        "output_tokens": 30,
+        "reasoning_tokens": 0
+      },
+      "response": "resp_0ba2d6f08847e4b7016b1c13a9dd0887d2a03220db513b9023"
+    },
+    {
+      "id": "1f94025d77a041c48b3d360497b9051b",
+      "run": "b3b647725d704a4e9734f5f01bbf482f",
+      "model": "gpt-6.2-sol",
+      "reserved_nanousd": 35055000,
+      "paid_nanousd": 2234000,
+      "usage": {
+        "input_tokens": 967,
+        "cached_tokens": 0,
+        "write_30m": 0,
+        "write_12h": 0,
+        "output_tokens": 30,
+        "reasoning_tokens": 0
+      },
+      "response": "resp_06f9bb6608fb5927016b1c13a9ed6487d28c8d32e7690949f2"
+    },
+    {
+      "id": "ebe73b110ec04269a4086ceb1278a919",
+      "run": "b3b647725d704a4e9734f5f01bbf482f",
+      "model": "gpt-6.2-sol",
+      "reserved_nanousd": 35765000,
+      "paid_nanousd": 2312000,
+      "usage": {
+        "input_tokens": 1006,
+        "cached_tokens": 0,
+        "write_30m": 0,
+        "write_12h": 0,
+        "output_tokens": 30,
+        "reasoning_tokens": 0
+      },
+      "response": "resp_0de1ead475b0d717016b1c13aaf0a487d28f1f86f99250302b"
+    },
+    {
+      "id": "21c381752070440fae884543114f8141",
+      "run": "b3b647725d704a4e9734f5f01bbf482f",
+      "model": "gpt-6.2-sol",
+      "reserved_nanousd": 36685000,
+      "paid_nanousd": 2432000,
+      "usage": {
+        "input_tokens": 1051,
+        "cached_tokens": 0,
+        "write_30m": 0,
+        "write_12h": 0,
+        "output_tokens": 33,
+        "reasoning_tokens": 0
+      },
+      "response": "resp_0686c7f6edf33131016b1c13acb58087d28eb952a1af1702fd"
+    },
+    {
+      "id": "8f5a55b3a4694745a0e906a8a14ced9b",
+      "run": "d5cf531ff3134439b4deaa40b264f4fc",
+      "model": "gpt-6.2-sol",
+      "reserved_nanousd": 36660000,
+      "paid_nanousd": 2398000,
+      "usage": {
+        "input_tokens": 1049,
+        "cached_tokens": 0,
+        "write_30m": 0,
+        "write_12h": 0,
+        "output_tokens": 30,
+        "reasoning_tokens": 0
+      },
+      "response": "resp_0ed29938427b35b1016b1c13ad3a4087d2ac203968a8c57614"
+    },
+    {
+      "id": "af567ff81c8c4062ac1f23acb283aed8",
+      "run": "b3b647725d704a4e9734f5f01bbf482f",
+      "model": "gpt-6.2-astra",
+      "reserved_nanousd": 150260000,
+      "paid_nanousd": 10056000,
+      "usage": {
+        "input_tokens": 1102,
+        "cached_tokens": 0,
+        "write_30m": 0,
+        "write_12h": 0,
+        "output_tokens": 31,
+        "reasoning_tokens": 0
+      },
+      "response": "resp_0bebe8c506bede3f016b1c13ae574c87d2aa7bd02deab20b21"
+    },
+    {
+      "id": "fd3fd756248c441e892f3353c792e81a",
+      "run": "d5cf531ff3134439b4deaa40b264f4fc",
+      "model": "gpt-6.2-astra",
+      "reserved_nanousd": 150160000,
+      "paid_nanousd": 10008000,
+      "usage": {
+        "input_tokens": 1096,
+        "cached_tokens": 0,
+        "write_30m": 0,
+        "write_12h": 0,
+        "output_tokens": 31,
+        "reasoning_tokens": 0
+      },
+      "response": "resp_023409e6186e9a9f016b1c13aee4f087d287d68d7bd4993045"
+    },
+    {
+      "id": "95e82c3a4a014f35af82a2a8b933bcc9",
+      "run": "b3b647725d704a4e9734f5f01bbf482f",
+      "model": "gpt-6.2-sol",
+      "reserved_nanousd": 38235000,
+      "paid_nanousd": 2656000,
+      "usage": {
+        "input_tokens": 1153,
+        "cached_tokens": 0,
+        "write_30m": 0,
+        "write_12h": 0,
+        "output_tokens": 35,
+        "reasoning_tokens": 0
+      },
+      "response": "resp_0ffd0019519c2720016b1c13b2ae4c87d281c63193abc97158"
+    },
+    {
+      "id": "61a255fe0c154204a2d56c300dcf31eb",
+      "run": "d5cf531ff3134439b4deaa40b264f4fc",
+      "model": "gpt-6.2-sol",
+      "reserved_nanousd": 38210000,
+      "paid_nanousd": 2644000,
+      "usage": {
+        "input_tokens": 1147,
+        "cached_tokens": 0,
+        "write_30m": 0,
+        "write_12h": 0,
+        "output_tokens": 35,
+        "reasoning_tokens": 0
+      },
+      "response": "resp_0743e8c2ab1fc617016b1c13b2e65c87d2945cf20db0c4eafd"
+    },
+    {
+      "id": "95d3dfad0e934e7898379e826ec4e765",
+      "run": "b3b647725d704a4e9734f5f01bbf482f",
+      "model": "gpt-6.2-sol",
+      "reserved_nanousd": 38905000,
+      "paid_nanousd": 2736000,
+      "usage": {
+        "input_tokens": 1203,
+        "cached_tokens": 0,
+        "write_30m": 0,
+        "write_12h": 0,
+        "output_tokens": 33,
+        "reasoning_tokens": 0
+      },
+      "response": "resp_0f5ced7b3356d2e2016b1c13b59b3c87d2ac2ace8f31b7183a"
+    },
+    {
+      "id": "187614b9511143aaa40d369ab1438620",
+      "run": "d5cf531ff3134439b4deaa40b264f4fc",
+      "model": "gpt-6.2-sol",
+      "reserved_nanousd": 38880000,
+      "paid_nanousd": 2724000,
+      "usage": {
+        "input_tokens": 1197,
+        "cached_tokens": 0,
+        "write_30m": 0,
+        "write_12h": 0,
+        "output_tokens": 33,
+        "reasoning_tokens": 0
+      },
+      "response": "resp_0a149923befc99b6016b1c13b59c8487d292b67c4aa9de346d"
+    },
+    {
+      "id": "36761283cae24fa79a7606bd2db07f94",
+      "run": "d5cf531ff3134439b4deaa40b264f4fc",
+      "model": "gpt-6.2-sol",
+      "reserved_nanousd": 40175000,
+      "paid_nanousd": 2880000,
+      "usage": {
+        "input_tokens": 1265,
+        "cached_tokens": 0,
+        "write_30m": 0,
+        "write_12h": 0,
+        "output_tokens": 35,
+        "reasoning_tokens": 0
+      },
+      "response": "resp_0738ed885a02bbd6016b1c13b7192887d285d0936accf6463d"
+    },
+    {
+      "id": "c5e64cd7e40d4105a1693835d882dd6e",
+      "run": "b3b647725d704a4e9734f5f01bbf482f",
+      "model": "gpt-6.2-sol",
+      "reserved_nanousd": 40205000,
+      "paid_nanousd": 2884000,
+      "usage": {
+        "input_tokens": 1272,
+        "cached_tokens": 0,
+        "write_30m": 0,
+        "write_12h": 0,
+        "output_tokens": 34,
+        "reasoning_tokens": 0
+      },
+      "response": "resp_0aeb370b52f4b0f3016b1c13b771c087d2a7e2e1a177d86bbe"
+    },
+    {
+      "id": "7cd6f14a1b0c4632936eb0b8b23fd3ae",
+      "run": "d5cf531ff3134439b4deaa40b264f4fc",
+      "model": "gpt-6.2-sol",
+      "reserved_nanousd": 40775000,
+      "paid_nanousd": 3475000,
+      "usage": {
+        "input_tokens": 1308,
+        "cached_tokens": 0,
+        "write_30m": 1038,
+        "write_12h": 0,
+        "output_tokens": 34,
+        "reasoning_tokens": 0
+      },
+      "response": "resp_0d3c46dd63c3eb75016b1c13b8d3d087d2a68e46a182bced15"
+    },
+    {
+      "id": "8e15e025b33546279e5c97a86ad4d7c8",
+      "run": "b3b647725d704a4e9734f5f01bbf482f",
+      "model": "gpt-6.2-sol",
+      "reserved_nanousd": 40815000,
+      "paid_nanousd": 3452500,
+      "usage": {
+        "input_tokens": 1315,
+        "cached_tokens": 0,
+        "write_30m": 1045,
+        "write_12h": 0,
+        "output_tokens": 30,
+        "reasoning_tokens": 0
+      },
+      "response": "resp_0948064535b44750016b1c13b93b7887d28bf20bdf740e2194"
+    },
+    {
+      "id": "6be8ebd4794644e0be0608245386256b",
+      "run": "d5cf531ff3134439b4deaa40b264f4fc",
+      "model": "gpt-6.2-sol",
+      "reserved_nanousd": 41275000,
+      "paid_nanousd": 3557500,
+      "usage": {
+        "input_tokens": 1345,
+        "cached_tokens": 0,
+        "write_30m": 1075,
+        "write_12h": 0,
+        "output_tokens": 33,
+        "reasoning_tokens": 0
+      },
+      "response": "resp_0266f83532280e7f016b1c13bad02c87d2adfd39552ab04617"
+    },
+    {
+      "id": "3371fb19da684a8aabd5ad9578ceca8f",
+      "run": "b3b647725d704a4e9734f5f01bbf482f",
+      "model": "gpt-6.2-sol",
+      "reserved_nanousd": 41365000,
+      "paid_nanousd": 3545000,
+      "usage": {
+        "input_tokens": 1344,
+        "cached_tokens": 0,
+        "write_30m": 1074,
+        "write_12h": 0,
+        "output_tokens": 32,
+        "reasoning_tokens": 0
+      },
+      "response": "resp_0d0e7cdb22ec0ae7016b1c13bb1af087d2861a503f29fadabd"
+    },
+    {
+      "id": "af53d4cdf7c742228e3d808d849625dc",
+      "run": "d5cf531ff3134439b4deaa40b264f4fc",
+      "model": "gpt-6.2-sol",
+      "reserved_nanousd": 42180000,
+      "paid_nanousd": 3635000,
+      "usage": {
+        "input_tokens": 1388,
+        "cached_tokens": 0,
+        "write_30m": 1118,
+        "write_12h": 0,
+        "output_tokens": 30,
+        "reasoning_tokens": 0
+      },
+      "response": "resp_082441060d1d9795016b1c13bbf0d887d28b5face3c572f6e9"
+    },
+    {
+      "id": "13073504efa04c448d9366a5b394950c",
+      "run": "5f08cceb52854114960bff96145c1a45",
+      "model": "gpt-6.2-sol",
+      "reserved_nanousd": 29395000,
+      "paid_nanousd": 1284000,
+      "usage": {
+        "input_tokens": 542,
+        "cached_tokens": 0,
+        "write_30m": 0,
+        "write_12h": 0,
+        "output_tokens": 20,
+        "reasoning_tokens": 0
+      },
+      "response": "resp_0137f55dd6c0f389016b1c1406d1fc87d2bab1822de900a2ee"
+    },
+    {
+      "id": "cec079f17b85473d91e4306d7ccd813c",
+      "run": "5f08cceb52854114960bff96145c1a45",
+      "model": "gpt-6.2-sol",
+      "reserved_nanousd": 36150000,
+      "paid_nanousd": 2090000,
+      "usage": {
+        "input_tokens": 880,
+        "cached_tokens": 0,
+        "write_30m": 0,
+        "write_12h": 0,
+        "output_tokens": 33,
+        "reasoning_tokens": 0
+      },
+      "response": "resp_07664e77ae79fca9016b1c14085e1c87d2a5ada929ecbcad12"
+    },
+    {
+      "id": "e435d23a3f8a4f81b632142454b9f53c",
+      "run": "68bdf435359f4c7bb38fe57408564bed",
+      "model": "gpt-6.2-sol",
+      "reserved_nanousd": 30045000,
+      "paid_nanousd": 1452000,
+      "usage": {
+        "input_tokens": 621,
+        "cached_tokens": 0,
+        "write_30m": 0,
+        "write_12h": 0,
+        "output_tokens": 21,
+        "reasoning_tokens": 0
+      },
+      "response": "resp_0e9ee4b7aa3d4bb9016b1c1408d36087d2862e44295595725c"
+    },
+    {
+      "id": "604984014f2040c79b595aa3ccaa30de",
+      "run": "b682433b4cb646028a9fd60c72ab7ec6",
+      "model": "gpt-6.2-sol",
+      "reserved_nanousd": 30065000,
+      "paid_nanousd": 1452000,
+      "usage": {
+        "input_tokens": 621,
+        "cached_tokens": 0,
+        "write_30m": 0,
+        "write_12h": 0,
+        "output_tokens": 21,
+        "reasoning_tokens": 0
+      },
+      "response": "resp_08181de6e8aa9251016b1c1408d24c87d2860d745de0c047e6"
+    },
+    {
+      "id": "93056b9effdb4507816a7110ffafe5ce",
+      "run": "c175b4f4f11946b0b24307bfd7e739a1",
+      "model": "gpt-6.2-sol",
+      "reserved_nanousd": 29605000,
+      "paid_nanousd": 1314000,
+      "usage": {
+        "input_tokens": 552,
+        "cached_tokens": 0,
+        "write_30m": 0,
+        "write_12h": 0,
+        "output_tokens": 21,
+        "reasoning_tokens": 0
+      },
+      "response": "resp_00743da13065248d016b1c14092fa087d2ae702c77076c1d9d"
+    },
+    {
+      "id": "e51faedb843942f687c5e2414e0cd2c2",
+      "run": "5f08cceb52854114960bff96145c1a45",
+      "model": "gpt-6.2-sol",
+      "reserved_nanousd": 37225000,
+      "paid_nanousd": 2280000,
+      "usage": {
+        "input_tokens": 970,
+        "cached_tokens": 0,
+        "write_30m": 0,
+        "write_12h": 0,
+        "output_tokens": 34,
+        "reasoning_tokens": 0
+      },
+      "response": "resp_03e30a94abe949bd016b1c1409d79087d2a219cf1f8df66e2d"
+    },
+    {
+      "id": "16da4af1b2e64d4e982903754bafe840",
+      "run": "b682433b4cb646028a9fd60c72ab7ec6",
+      "model": "gpt-6.2-sol",
+      "reserved_nanousd": 31920000,
+      "paid_nanousd": 1766000,
+      "usage": {
+        "input_tokens": 763,
+        "cached_tokens": 0,
+        "write_30m": 0,
+        "write_12h": 0,
+        "output_tokens": 24,
+        "reasoning_tokens": 0
+      },
+      "response": "resp_0a5f6caa40aa7905016b1c140a9aac87d2a3d1dd34e674e4fc"
+    },
+    {
+      "id": "5067f3d584544ecd9afb52e5b0bf7ca7",
+      "run": "68bdf435359f4c7bb38fe57408564bed",
+      "model": "gpt-6.2-sol",
+      "reserved_nanousd": 31895000,
+      "paid_nanousd": 1766000,
+      "usage": {
+        "input_tokens": 763,
+        "cached_tokens": 0,
+        "write_30m": 0,
+        "write_12h": 0,
+        "output_tokens": 24,
+        "reasoning_tokens": 0
+      },
+      "response": "resp_0aa6cdd1746602b4016b1c140aadd887d296d16a5ec832fa18"
+    },
+    {
+      "id": "f330aa7358d849c985067b61eb71e5b0",
+      "run": "c175b4f4f11946b0b24307bfd7e739a1",
+      "model": "gpt-6.2-sol",
+      "reserved_nanousd": 30175000,
+      "paid_nanousd": 1402000,
+      "usage": {
+        "input_tokens": 586,
+        "cached_tokens": 0,
+        "write_30m": 0,
+        "write_12h": 0,
+        "output_tokens": 23,
+        "reasoning_tokens": 0
+      },
+      "response": "resp_0b2c481f960bb2f3016b1c140acc4487d2880f03a927f986ee"
+    },
+    {
+      "id": "3e4a822e462145c4b058c5782a9f5cda",
+      "run": "5f08cceb52854114960bff96145c1a45",
+      "model": "gpt-6.2-astra",
+      "reserved_nanousd": 194320000,
+      "paid_nanousd": 18040000,
+      "usage": {
+        "input_tokens": 1734,
+        "cached_tokens": 0,
+        "write_30m": 1464,
+        "write_12h": 0,
+        "output_tokens": 31,
+        "reasoning_tokens": 0
+      },
+      "response": "resp_0e2b1c8a83757991016b1c140b9ea487d2b55998f10f28219e"
+    },
+    {
+      "id": "68e8514ea21f462a8558b74afd2b36d7",
+      "run": "b682433b4cb646028a9fd60c72ab7ec6",
+      "model": "gpt-6.2-sol",
+      "reserved_nanousd": 33010000,
+      "paid_nanousd": 1926000,
+      "usage": {
+        "input_tokens": 818,
+        "cached_tokens": 0,
+        "write_30m": 0,
+        "write_12h": 0,
+        "output_tokens": 29,
+        "reasoning_tokens": 0
+      },
+      "response": "resp_069be9aea2cdc9b0016b1c140bf5e487d29890949115622eaf"
+    },
+    {
+      "id": "aa07a026d1a845378abbd03c15b6a8a8",
+      "run": "68bdf435359f4c7bb38fe57408564bed",
+      "model": "gpt-6.2-sol",
+      "reserved_nanousd": 32980000,
+      "paid_nanousd": 1894000,
+      "usage": {
+        "input_tokens": 817,
+        "cached_tokens": 0,
+        "write_30m": 0,
+        "write_12h": 0,
+        "output_tokens": 26,
+        "reasoning_tokens": 0
+      },
+      "response": "resp_0efd866296a2e496016b1c140bf6e087d2ba8c7f89cac77146"
+    },
+    {
+      "id": "e6437c2c1c4c403c8c82ce730f34a840",
+      "run": "c175b4f4f11946b0b24307bfd7e739a1",
+      "model": "gpt-6.2-sol",
+      "reserved_nanousd": 58730000,
+      "paid_nanousd": 6207500,
+      "usage": {
+        "input_tokens": 2401,
+        "cached_tokens": 0,
+        "write_30m": 2131,
+        "write_12h": 0,
+        "output_tokens": 34,
+        "reasoning_tokens": 0
+      },
+      "response": "resp_04eeb19766087a30016b1c140c53c887d28ec03dcdbff10863"
+    },
+    {
+      "id": "49fa05e70cab47328a45bc46686f7a65",
+      "run": "c175b4f4f11946b0b24307bfd7e739a1",
+      "model": "gpt-6.2-sol",
+      "reserved_nanousd": 61040000,
+      "paid_nanousd": 6537500,
+      "usage": {
+        "input_tokens": 2529,
+        "cached_tokens": 0,
+        "write_30m": 2259,
+        "write_12h": 0,
+        "output_tokens": 35,
+        "reasoning_tokens": 0
+      },
+      "response": "resp_0186ba3b2135d239016b1c140da76087d28a4cb564ece7743b"
+    },
+    {
+      "id": "25e55770a1ef4fd3ae6138fa6b7d343a",
+      "run": "68bdf435359f4c7bb38fe57408564bed",
+      "model": "gpt-6.2-sol",
+      "reserved_nanousd": 33660000,
+      "paid_nanousd": 2044000,
+      "usage": {
+        "input_tokens": 867,
+        "cached_tokens": 0,
+        "write_30m": 0,
+        "write_12h": 0,
+        "output_tokens": 31,
+        "reasoning_tokens": 0
+      },
+      "response": "resp_0102e5d64c638af8016b1c140e1e3487d2bb9483e3caa9ca0b"
+    },
+    {
+      "id": "72bcd4b04e484f48942f868cc91ec429",
+      "run": "b682433b4cb646028a9fd60c72ab7ec6",
+      "model": "gpt-6.2-sol",
+      "reserved_nanousd": 33690000,
+      "paid_nanousd": 2046000,
+      "usage": {
+        "input_tokens": 868,
+        "cached_tokens": 0,
+        "write_30m": 0,
+        "write_12h": 0,
+        "output_tokens": 31,
+        "reasoning_tokens": 0
+      },
+      "response": "resp_07ed61bc8d952bdd016b1c140e1fa087d296ba558d92118302"
+    },
+    {
+      "id": "a800f3de19c6469cb40d9e17f2f06b5a",
+      "run": "5f08cceb52854114960bff96145c1a45",
+      "model": "gpt-6.2-sol",
+      "reserved_nanousd": 49515000,
+      "paid_nanousd": 4705000,
+      "usage": {
+        "input_tokens": 1804,
+        "cached_tokens": 0,
+        "write_30m": 1534,
+        "write_12h": 0,
+        "output_tokens": 33,
+        "reasoning_tokens": 0
+      },
+      "response": "resp_0b5ffcfe16e83aec016b1c140ebc7087d28365b5f8c9d3937b"
+    },
+    {
+      "id": "6579d11712374aba9fed61286d895d65",
+      "run": "c175b4f4f11946b0b24307bfd7e739a1",
+      "model": "gpt-6.2-sol",
+      "reserved_nanousd": 64210000,
+      "paid_nanousd": 6962500,
+      "usage": {
+        "input_tokens": 2711,
+        "cached_tokens": 0,
+        "write_30m": 2441,
+        "write_12h": 0,
+        "output_tokens": 32,
+        "reasoning_tokens": 0
+      },
+      "response": "resp_0d5cc49b2d929648016b1c140f238c87d28a97a7acefea51ac"
+    },
+    {
+      "id": "829845caa90d4af59cef05a3be549f51",
+      "run": "5f08cceb52854114960bff96145c1a45",
+      "model": "gpt-6.2-sol",
+      "reserved_nanousd": 50315000,
+      "paid_nanousd": 4865000,
+      "usage": {
+        "input_tokens": 1868,
+        "cached_tokens": 0,
+        "write_30m": 1598,
+        "write_12h": 0,
+        "output_tokens": 33,
+        "reasoning_tokens": 0
+      },
+      "response": "resp_060140a7e66910af016b1c14101c0487d29c282703f2b0b9eb"
+    },
+    {
+      "id": "8c84435ce17a4253bb36f52da55a3725",
+      "run": "b682433b4cb646028a9fd60c72ab7ec6",
+      "model": "gpt-6.2-sol",
+      "reserved_nanousd": 34475000,
+      "paid_nanousd": 2190000,
+      "usage": {
+        "input_tokens": 925,
+        "cached_tokens": 0,
+        "write_30m": 0,
+        "write_12h": 0,
+        "output_tokens": 34,
+        "reasoning_tokens": 0
+      },
+      "response": "resp_0f19045c7685b9ac016b1c141037b887d29d62991a695f147d"
+    },
+    {
+      "id": "b51b5c7fae0e4487b7ddf24a33b30138",
+      "run": "c175b4f4f11946b0b24307bfd7e739a1",
+      "model": "gpt-6.2-astra",
+      "reserved_nanousd": 255020000,
+      "paid_nanousd": 27620000,
+      "usage": {
+        "input_tokens": 2696,
+        "cached_tokens": 0,
+        "write_30m": 2426,
+        "write_12h": 0,
+        "output_tokens": 30,
+        "reasoning_tokens": 0
+      },
+      "response": "resp_006196dd1069d513016b1c1410308087d29b078af2d683d34c"
+    },
+    {
+      "id": "92c6b080460f472db4178134a57167a2",
+      "run": "5f08cceb52854114960bff96145c1a45",
+      "model": "gpt-6.2-sol",
+      "reserved_nanousd": 50960000,
+      "paid_nanousd": 4955000,
+      "usage": {
+        "input_tokens": 1904,
+        "cached_tokens": 0,
+        "write_30m": 1634,
+        "write_12h": 0,
+        "output_tokens": 33,
+        "reasoning_tokens": 0
+      },
+      "response": "resp_05e26c2293bcb144016b1c1411748887d2879f57996651760f"
+    },
+    {
+      "id": "bbf35b3001204acaa00b88f6ec267f95",
+      "run": "68bdf435359f4c7bb38fe57408564bed",
+      "model": "gpt-6.2-sol",
+      "reserved_nanousd": 34445000,
+      "paid_nanousd": 2188000,
+      "usage": {
+        "input_tokens": 924,
+        "cached_tokens": 0,
+        "write_30m": 0,
+        "write_12h": 0,
+        "output_tokens": 34,
+        "reasoning_tokens": 0
+      },
+      "response": "resp_00c6cab4e39872e5016b1c14118d4887d29e78eff9b03f2e09"
+    },
+    {
+      "id": "048c3b8bc51e42e39b8ad88b91b16e66",
+      "run": "b682433b4cb646028a9fd60c72ab7ec6",
+      "model": "gpt-6.2-sol",
+      "reserved_nanousd": 35065000,
+      "paid_nanousd": 2264000,
+      "usage": {
+        "input_tokens": 967,
+        "cached_tokens": 0,
+        "write_30m": 0,
+        "write_12h": 0,
+        "output_tokens": 33,
+        "reasoning_tokens": 0
+      },
+      "response": "resp_00df1f53af211dce016b1c1412219c87d29c4bae3507264d5c"
+    },
+    {
+      "id": "c36532ed26ce4b6aaba729dd0a8bb8d5",
+      "run": "68bdf435359f4c7bb38fe57408564bed",
+      "model": "gpt-6.2-sol",
+      "reserved_nanousd": 35035000,
+      "paid_nanousd": 2232000,
+      "usage": {
+        "input_tokens": 966,
+        "cached_tokens": 0,
+        "write_30m": 0,
+        "write_12h": 0,
+        "output_tokens": 30,
+        "reasoning_tokens": 0
+      },
+      "response": "resp_05eb9f4b2ac74b98016b1c1412b28087d2b3844d050e1ed26a"
+    },
+    {
+      "id": "80dd0e71ffaf4e0ab5a7e0985503a8d1",
+      "run": "c175b4f4f11946b0b24307bfd7e739a1",
+      "model": "gpt-6.2-sol",
+      "reserved_nanousd": 64910000,
+      "paid_nanousd": 7177500,
+      "usage": {
+        "input_tokens": 2793,
+        "cached_tokens": 0,
+        "write_30m": 2523,
+        "write_12h": 0,
+        "output_tokens": 33,
+        "reasoning_tokens": 0
+      },
+      "response": "resp_033fea6f5d9151fd016b1c1412b40c87d2b8e4fcf2e1e03172"
+    },
+    {
+      "id": "7be544f4faee42a9875bd570588b8dce",
+      "run": "b682433b4cb646028a9fd60c72ab7ec6",
+      "model": "gpt-6.2-sol",
+      "reserved_nanousd": 35775000,
+      "paid_nanousd": 2302000,
+      "usage": {
+        "input_tokens": 1006,
+        "cached_tokens": 0,
+        "write_30m": 0,
+        "write_12h": 0,
+        "output_tokens": 29,
+        "reasoning_tokens": 0
+      },
+      "response": "resp_0e5902f2461dd828016b1c1414108c87d284c2869413e0e2b1"
+    },
+    {
+      "id": "236cb2538cab4f9593274cda476e3f9e",
+      "run": "68bdf435359f4c7bb38fe57408564bed",
+      "model": "gpt-6.2-sol",
+      "reserved_nanousd": 35740000,
+      "paid_nanousd": 2298000,
+      "usage": {
+        "input_tokens": 1004,
+        "cached_tokens": 0,
+        "write_30m": 0,
+        "write_12h": 0,
+        "output_tokens": 29,
+        "reasoning_tokens": 0
+      },
+      "response": "resp_08b65b2f9d16fee1016b1c1413d4c087d281d9bbf6be77838e"
+    },
+    {
+      "id": "ec5aa92655a24af6bf4471614489901b",
+      "run": "c175b4f4f11946b0b24307bfd7e739a1",
+      "model": "gpt-6.2-sol",
+      "reserved_nanousd": 68215000,
+      "paid_nanousd": 7557500,
+      "usage": {
+        "input_tokens": 2945,
+        "cached_tokens": 0,
+        "write_30m": 2675,
+        "write_12h": 0,
+        "output_tokens": 33,
+        "reasoning_tokens": 0
+      },
+      "response": "resp_0d76aa5b89b6dc09016b1c1414042087d2a714bff212dc67aa"
+    },
+    {
+      "id": "7ac650fa0ba247a091b1c2e482454959",
+      "run": "68bdf435359f4c7bb38fe57408564bed",
+      "model": "gpt-6.2-sol",
+      "reserved_nanousd": 36540000,
+      "paid_nanousd": 2382000,
+      "usage": {
+        "input_tokens": 1041,
+        "cached_tokens": 0,
+        "write_30m": 0,
+        "write_12h": 0,
+        "output_tokens": 30,
+        "reasoning_tokens": 0
+      },
+      "response": "resp_04e078c7c69d3a37016b1c14154fd887d2a24b928085183de7"
+    },
+    {
+      "id": "5c487c163b794fe28523312edfe97b0f",
+      "run": "b682433b4cb646028a9fd60c72ab7ec6",
+      "model": "gpt-6.2-sol",
+      "reserved_nanousd": 36575000,
+      "paid_nanousd": 2386000,
+      "usage": {
+        "input_tokens": 1043,
+        "cached_tokens": 0,
+        "write_30m": 0,
+        "write_12h": 0,
+        "output_tokens": 30,
+        "reasoning_tokens": 0
+      },
+      "response": "resp_03b8a81da50e7b2e016b1c1415984c87d2a3c05949756a98b0"
+    },
+    {
+      "id": "36e1ff51e0b94dd49b8c05f336177c9e",
+      "run": "68bdf435359f4c7bb38fe57408564bed",
+      "model": "gpt-6.2-astra",
+      "reserved_nanousd": 150160000,
+      "paid_nanousd": 10136000,
+      "usage": {
+        "input_tokens": 1097,
+        "cached_tokens": 0,
+        "write_30m": 0,
+        "write_12h": 0,
+        "output_tokens": 34,
+        "reasoning_tokens": 0
+      },
+      "response": "resp_02a4b94d5c57187a016b1c1416f60087d2b905062f02959744"
+    },
+    {
+      "id": "3518461e7dff439ab2dca240786f0ff1",
+      "run": "b682433b4cb646028a9fd60c72ab7ec6",
+      "model": "gpt-6.2-astra",
+      "reserved_nanousd": 150300000,
+      "paid_nanousd": 10152000,
+      "usage": {
+        "input_tokens": 1099,
+        "cached_tokens": 0,
+        "write_30m": 0,
+        "write_12h": 0,
+        "output_tokens": 34,
+        "reasoning_tokens": 0
+      },
+      "response": "resp_0e739cfe72344f26016b1c1417667087d2930c65653e66852e"
+    },
+    {
+      "id": "7f98717f3b554ec4bc3789a424018c2c",
+      "run": "68bdf435359f4c7bb38fe57408564bed",
+      "model": "gpt-6.2-sol",
+      "reserved_nanousd": 38200000,
+      "paid_nanousd": 2646000,
+      "usage": {
+        "input_tokens": 1148,
+        "cached_tokens": 0,
+        "write_30m": 0,
+        "write_12h": 0,
+        "output_tokens": 35,
+        "reasoning_tokens": 0
+      },
+      "response": "resp_06865d937584b68a016b1c141b0ae487d295e5a5a9cbad5411"
+    },
+    {
+      "id": "ceb2dbbd6f1a405e84111b81d91ee684",
+      "run": "b682433b4cb646028a9fd60c72ab7ec6",
+      "model": "gpt-6.2-sol",
+      "reserved_nanousd": 38235000,
+      "paid_nanousd": 2650000,
+      "usage": {
+        "input_tokens": 1150,
+        "cached_tokens": 0,
+        "write_30m": 0,
+        "write_12h": 0,
+        "output_tokens": 35,
+        "reasoning_tokens": 0
+      },
+      "response": "resp_005dc4247c665838016b1c141b6d8487d29bf390598451b030"
+    },
+    {
+      "id": "2d9a8484d4eb43498699986a73fc33a4",
+      "run": "68bdf435359f4c7bb38fe57408564bed",
+      "model": "gpt-6.2-sol",
+      "reserved_nanousd": 38785000,
+      "paid_nanousd": 2716000,
+      "usage": {
+        "input_tokens": 1193,
+        "cached_tokens": 0,
+        "write_30m": 0,
+        "write_12h": 0,
+        "output_tokens": 33,
+        "reasoning_tokens": 0
+      },
+      "response": "resp_0951f488532bdce2016b1c141d87b487d2b235318235617d1c"
+    },
+    {
+      "id": "99834e2c8d02496cbb6c050559ef9a21",
+      "run": "b682433b4cb646028a9fd60c72ab7ec6",
+      "model": "gpt-6.2-sol",
+      "reserved_nanousd": 38820000,
+      "paid_nanousd": 2720000,
+      "usage": {
+        "input_tokens": 1195,
+        "cached_tokens": 0,
+        "write_30m": 0,
+        "write_12h": 0,
+        "output_tokens": 33,
+        "reasoning_tokens": 0
+      },
+      "response": "resp_0222ca28f50279a3016b1c141d8ef887d2af73362df6532ea3"
+    },
+    {
+      "id": "16e5ca1a52e0463fa5ada2929e339e32",
+      "run": "b682433b4cb646028a9fd60c72ab7ec6",
+      "model": "gpt-6.2-sol",
+      "reserved_nanousd": 40120000,
+      "paid_nanousd": 2868000,
+      "usage": {
+        "input_tokens": 1264,
+        "cached_tokens": 0,
+        "write_30m": 0,
+        "write_12h": 0,
+        "output_tokens": 34,
+        "reasoning_tokens": 0
+      },
+      "response": "resp_0581685c4941c602016b1c141f476487d2a45cf2523d637c5f"
+    },
+    {
+      "id": "97486b470a1742549d8cda0dae14685a",
+      "run": "68bdf435359f4c7bb38fe57408564bed",
+      "model": "gpt-6.2-sol",
+      "reserved_nanousd": 40080000,
+      "paid_nanousd": 2862000,
+      "usage": {
+        "input_tokens": 1261,
+        "cached_tokens": 0,
+        "write_30m": 0,
+        "write_12h": 0,
+        "output_tokens": 34,
+        "reasoning_tokens": 0
+      },
+      "response": "resp_0f909693e417e916016b1c141fa5a487d2ab5f2fe401aeee23"
+    },
+    {
+      "id": "77a61e47d91c48a3b3aad18bf539a0b0",
+      "run": "68bdf435359f4c7bb38fe57408564bed",
+      "model": "gpt-6.2-sol",
+      "reserved_nanousd": 40690000,
+      "paid_nanousd": 3425000,
+      "usage": {
+        "input_tokens": 1304,
+        "cached_tokens": 0,
+        "write_30m": 1034,
+        "write_12h": 0,
+        "output_tokens": 30,
+        "reasoning_tokens": 0
+      },
+      "response": "resp_0d7deb9f3efdb4ff016b1c14217e7487d2ae20af39685cb2ad"
+    },
+    {
+      "id": "339a20c7230b42b8bdbba87ccdd439bf",
+      "run": "b682433b4cb646028a9fd60c72ab7ec6",
+      "model": "gpt-6.2-sol",
+      "reserved_nanousd": 40730000,
+      "paid_nanousd": 3462500,
+      "usage": {
+        "input_tokens": 1307,
+        "cached_tokens": 0,
+        "write_30m": 1037,
+        "write_12h": 0,
+        "output_tokens": 33,
+        "reasoning_tokens": 0
+      },
+      "response": "resp_0ee9e86e0c85c334016b1c1421b7c487d29e78e0c3ff84d8db"
+    },
+    {
+      "id": "72678a6369bb4c1a84ce41f2f76bcf95",
+      "run": "68bdf435359f4c7bb38fe57408564bed",
+      "model": "gpt-6.2-sol",
+      "reserved_nanousd": 41825000,
+      "paid_nanousd": 3620000,
+      "usage": {
+        "input_tokens": 1362,
+        "cached_tokens": 0,
+        "write_30m": 1092,
+        "write_12h": 0,
+        "output_tokens": 35,
+        "reasoning_tokens": 0
+      },
+      "response": "resp_03194e2b734f8e35016b1c1423321887d28ca31dde8b7c154c"
+    },
+    {
+      "id": "78dd5d401bf94914a3e5c1b1375bd419",
+      "run": "b682433b4cb646028a9fd60c72ab7ec6",
+      "model": "gpt-6.2-sol",
+      "reserved_nanousd": 41870000,
+      "paid_nanousd": 3630000,
+      "usage": {
+        "input_tokens": 1366,
+        "cached_tokens": 0,
+        "write_30m": 1096,
+        "write_12h": 0,
+        "output_tokens": 35,
+        "reasoning_tokens": 0
+      },
+      "response": "resp_052f3cd9038a9205016b1c14248ea087d29786bc84a6579c20"
+    },
+    {
+      "id": "6cbb2edcb7d4462daffe406bb399a361",
+      "run": "b682433b4cb646028a9fd60c72ab7ec6",
+      "model": "gpt-6.2-sol",
+      "reserved_nanousd": 42470000,
+      "paid_nanousd": 3717500,
+      "usage": {
+        "input_tokens": 1409,
+        "cached_tokens": 0,
+        "write_30m": 1139,
+        "write_12h": 0,
+        "output_tokens": 33,
+        "reasoning_tokens": 0
+      },
+      "response": "resp_0766adfbc42937ee016b1c14266a3087d2a8da746b4328f097"
+    },
+    {
+      "id": "a48b0eb5b843410db77260a5b712b0a8",
+      "run": "68bdf435359f4c7bb38fe57408564bed",
+      "model": "gpt-6.2-sol",
+      "reserved_nanousd": 42425000,
+      "paid_nanousd": 3707500,
+      "usage": {
+        "input_tokens": 1405,
+        "cached_tokens": 0,
+        "write_30m": 1135,
+        "write_12h": 0,
+        "output_tokens": 33,
+        "reasoning_tokens": 0
+      },
+      "response": "resp_03c09ea1509c3176016b1c1426f6dc87d2bff989bc54040c48"
+    },
+    {
+      "id": "9cbe749772d74db29b4335700093c69e",
+      "run": "68bdf435359f4c7bb38fe57408564bed",
+      "model": "gpt-6.2-sol",
+      "reserved_nanousd": 43290000,
+      "paid_nanousd": 3817500,
+      "usage": {
+        "input_tokens": 1449,
+        "cached_tokens": 0,
+        "write_30m": 1179,
+        "write_12h": 0,
+        "output_tokens": 33,
+        "reasoning_tokens": 0
+      },
+      "response": "resp_0ddd4aad42b786ba016b1c142844e087d2b989b2c642a55deb"
+    },
+    {
+      "id": "8055ed6ec537466bb74ce418c50c90d7",
+      "run": "b682433b4cb646028a9fd60c72ab7ec6",
+      "model": "gpt-6.2-sol",
+      "reserved_nanousd": 43340000,
+      "paid_nanousd": 3800000,
+      "usage": {
+        "input_tokens": 1454,
+        "cached_tokens": 0,
+        "write_30m": 1184,
+        "write_12h": 0,
+        "output_tokens": 30,
+        "reasoning_tokens": 0
+      },
+      "response": "resp_0d632df9445a4f61016b1c142872e487d2b9a5bd409b303b96"
+    },
+    {
+      "id": "395f358d1be849d993695458d6bc2d1a",
+      "run": "68bdf435359f4c7bb38fe57408564bed",
+      "model": "gpt-6.2-sol",
+      "reserved_nanousd": 43805000,
+      "paid_nanousd": 3855000,
+      "usage": {
+        "input_tokens": 1476,
+        "cached_tokens": 0,
+        "write_30m": 1206,
+        "write_12h": 0,
+        "output_tokens": 30,
+        "reasoning_tokens": 0
+      },
+      "response": "resp_093236dc56d0bb14016b1c142abc3887d2b79075f44ee1f1da"
+    },
+    {
+      "id": "9d436c1d661c483bb93bb2fd54f42a55",
+      "run": "68bdf435359f4c7bb38fe57408564bed",
+      "model": "gpt-6.2-sol",
+      "reserved_nanousd": 45275000,
+      "paid_nanousd": 4145000,
+      "usage": {
+        "input_tokens": 1568,
+        "cached_tokens": 0,
+        "write_30m": 1298,
+        "write_12h": 0,
+        "output_tokens": 36,
+        "reasoning_tokens": 0
+      },
+      "response": "resp_080ed40d03e48321016b1c142db3f887d2adb58bd274a6bbc9"
+    },
+    {
+      "id": "b875b43afb0b497ab6a847357398605d",
+      "run": "live-test-8653903728fd4bd390ed213e16e06b65",
+      "model": "gpt-6.2-sol",
+      "reserved_nanousd": 25825000,
+      "paid_nanousd": 932000,
+      "usage": {
+        "input_tokens": 361,
+        "cached_tokens": 0,
+        "write_30m": 0,
+        "write_12h": 0,
+        "output_tokens": 21,
+        "reasoning_tokens": 0
+      },
+      "response": "resp_0c98a43062c71b62016b1c15c2a04887d2887da808fe49567f"
+    },
+    {
+      "id": "aff96f1457824b5985ae23039ec1bb52",
+      "run": "787eb5c7d4d34519b8842f7f2565baf1",
+      "model": "gpt-6.2-sol",
+      "reserved_nanousd": 29395000,
+      "paid_nanousd": 1304000,
+      "usage": {
+        "input_tokens": 542,
+        "cached_tokens": 0,
+        "write_30m": 0,
+        "write_12h": 0,
+        "output_tokens": 22,
+        "reasoning_tokens": 0
+      },
+      "response": "resp_0c4ff53f255ced4f016b1c15e7fc5c87d2a121e6ab66cf2ec2"
+    },
+    {
+      "id": "09a1c5b7cb474fd99e5bf0341ad9267e",
+      "run": "787eb5c7d4d34519b8842f7f2565baf1",
+      "model": "gpt-6.2-sol",
+      "reserved_nanousd": 30365000,
+      "paid_nanousd": 1458000,
+      "usage": {
+        "input_tokens": 614,
+        "cached_tokens": 0,
+        "write_30m": 0,
+        "write_12h": 0,
+        "output_tokens": 23,
+        "reasoning_tokens": 0
+      },
+      "response": "resp_0069ddb5609c4273016b1c15e930dc87d28f4c5aac17dec6e0"
+    },
+    {
+      "id": "04f9122adc8e4a9eb69201ff6e228a23",
+      "run": "787eb5c7d4d34519b8842f7f2565baf1",
+      "model": "gpt-6.2-sol",
+      "reserved_nanousd": 37085000,
+      "paid_nanousd": 2230000,
+      "usage": {
+        "input_tokens": 950,
+        "cached_tokens": 0,
+        "write_30m": 0,
+        "write_12h": 0,
+        "output_tokens": 33,
+        "reasoning_tokens": 0
+      },
+      "response": "resp_04084f48d9cc6dc7016b1c15ecb21c87d292dde2f268f8336c"
+    },
+    {
+      "id": "c3727cde221049edb80ac1e1c534de2c",
+      "run": "787eb5c7d4d34519b8842f7f2565baf1",
+      "model": "gpt-6.2-sol",
+      "reserved_nanousd": 38170000,
+      "paid_nanousd": 2420000,
+      "usage": {
+        "input_tokens": 1040,
+        "cached_tokens": 0,
+        "write_30m": 0,
+        "write_12h": 0,
+        "output_tokens": 34,
+        "reasoning_tokens": 0
+      },
+      "response": "resp_06cf9e349fdcee15016b1c15ee62a087d294040083bc9c8d64"
+    },
+    {
+      "id": "1ef8a281859e4a969834a6c426a11e08",
+      "run": "787eb5c7d4d34519b8842f7f2565baf1",
+      "model": "gpt-6.2-astra",
+      "reserved_nanousd": 198100000,
+      "paid_nanousd": 18580000,
+      "usage": {
+        "input_tokens": 1804,
+        "cached_tokens": 0,
+        "write_30m": 1534,
+        "write_12h": 0,
+        "output_tokens": 27,
+        "reasoning_tokens": 0
+      },
+      "response": "resp_093d66cad0141aea016b1c15efcd8887d283dc21de6a6df8c8"
+    },
+    {
+      "id": "e334b7a6cfc24c9b924ac5f0d5810823",
+      "run": "787eb5c7d4d34519b8842f7f2565baf1",
+      "model": "gpt-6.2-sol",
+      "reserved_nanousd": 50315000,
+      "paid_nanousd": 4835000,
+      "usage": {
+        "input_tokens": 1868,
+        "cached_tokens": 0,
+        "write_30m": 1598,
+        "write_12h": 0,
+        "output_tokens": 30,
+        "reasoning_tokens": 0
+      },
+      "response": "resp_0218b4cc597324a7016b1c15fc3d2487d2958775ac8aa9003f"
+    },
+    {
+      "id": "12fbf296184e48dc910f8013c7a48558",
+      "run": "787eb5c7d4d34519b8842f7f2565baf1",
+      "model": "gpt-6.2-sol",
+      "reserved_nanousd": 50960000,
+      "paid_nanousd": 4955000,
+      "usage": {
+        "input_tokens": 1904,
+        "cached_tokens": 0,
+        "write_30m": 1634,
+        "write_12h": 0,
+        "output_tokens": 33,
+        "reasoning_tokens": 0
+      },
+      "response": "resp_014316158c09472b016b1c15fde06087d290f523f577e5f199"
+    },
+    {
+      "id": "e9e487bb6deb4bce83d86f09268536d8",
+      "run": "9e7021dddb0f44328096392d1109ccfd",
+      "model": "gpt-6.2-sol",
+      "reserved_nanousd": 29605000,
+      "paid_nanousd": 1314000,
+      "usage": {
+        "input_tokens": 552,
+        "cached_tokens": 0,
+        "write_30m": 0,
+        "write_12h": 0,
+        "output_tokens": 21,
+        "reasoning_tokens": 0
+      },
+      "response": "resp_011ff87e059a519f016b1c1602b63c87d2bc5c706175a02fab"
+    },
+    {
+      "id": "8387d7c9d62a4cea8808c7569ed487e0",
+      "run": "9e7021dddb0f44328096392d1109ccfd",
+      "model": "gpt-6.2-sol",
+      "reserved_nanousd": 30175000,
+      "paid_nanousd": 1402000,
+      "usage": {
+        "input_tokens": 586,
+        "cached_tokens": 0,
+        "write_30m": 0,
+        "write_12h": 0,
+        "output_tokens": 23,
+        "reasoning_tokens": 0
+      },
+      "response": "resp_020be484eb0bf03b016b1c1604988487d2a5988687284fcdf4"
+    },
+    {
+      "id": "e2b91f4ca2384d799de6950519d9a395",
+      "run": "9e7021dddb0f44328096392d1109ccfd",
+      "model": "gpt-6.2-sol",
+      "reserved_nanousd": 58730000,
+      "paid_nanousd": 1093100,
+      "usage": {
+        "input_tokens": 2401,
+        "cached_tokens": 2131,
+        "write_30m": 0,
+        "write_12h": 0,
+        "output_tokens": 34,
+        "reasoning_tokens": 0
+      },
+      "response": "resp_00b3028825a87eab016b1c1607cdf887d2909e9f86c028d1ee"
+    },
+    {
+      "id": "30c9e36997b3456c91a19210dc16f970",
+      "run": "9e7021dddb0f44328096392d1109ccfd",
+      "model": "gpt-6.2-sol",
+      "reserved_nanousd": 61040000,
+      "paid_nanousd": 1105900,
+      "usage": {
+        "input_tokens": 2529,
+        "cached_tokens": 2259,
+        "write_30m": 0,
+        "write_12h": 0,
+        "output_tokens": 34,
+        "reasoning_tokens": 0
+      },
+      "response": "resp_0064c4970d6c8c67016b1c1609166087d2a2b8bd3ef5c55100"
+    },
+    {
+      "id": "b720e559cb2644bd8e21d5fcb03c33fd",
+      "run": "9e7021dddb0f44328096392d1109ccfd",
+      "model": "gpt-6.2-sol",
+      "reserved_nanousd": 64210000,
+      "paid_nanousd": 1104100,
+      "usage": {
+        "input_tokens": 2711,
+        "cached_tokens": 2441,
+        "write_30m": 0,
+        "write_12h": 0,
+        "output_tokens": 32,
+        "reasoning_tokens": 0
+      },
+      "response": "resp_0d8441cc80f489f2016b1c160ab7ec87d2b474c49ed3e1287a"
+    },
+    {
+      "id": "fe0d071d858b41db833518043d7c71b3",
+      "run": "9e7021dddb0f44328096392d1109ccfd",
+      "model": "gpt-6.2-astra",
+      "reserved_nanousd": 255020000,
+      "paid_nanousd": 3970400,
+      "usage": {
+        "input_tokens": 2696,
+        "cached_tokens": 2426,
+        "write_30m": 0,
+        "write_12h": 0,
+        "output_tokens": 21,
+        "reasoning_tokens": 0
+      },
+      "response": "resp_06e2d550e7713e10016b1c160bd80487d283f5d3e8fd51dd7b"
+    },
+    {
+      "id": "02e0da47366d412da8faf841ca505d59",
+      "run": "9e7021dddb0f44328096392d1109ccfd",
+      "model": "gpt-6.2-sol",
+      "reserved_nanousd": 64910000,
+      "paid_nanousd": 1132300,
+      "usage": {
+        "input_tokens": 2793,
+        "cached_tokens": 2523,
+        "write_30m": 0,
+        "write_12h": 0,
+        "output_tokens": 34,
+        "reasoning_tokens": 0
+      },
+      "response": "resp_096b6f8e0c1d21d3016b1c160e67d087d2a74727faac226bb3"
+    },
+    {
+      "id": "67aad50a6887499fa7dc83b80d5879f4",
+      "run": "9e7021dddb0f44328096392d1109ccfd",
+      "model": "gpt-6.2-sol",
+      "reserved_nanousd": 68215000,
+      "paid_nanousd": 1137500,
+      "usage": {
+        "input_tokens": 2945,
+        "cached_tokens": 2675,
+        "write_30m": 0,
+        "write_12h": 0,
+        "output_tokens": 33,
+        "reasoning_tokens": 0
+      },
+      "response": "resp_093f91ebd38e0fd6016b1c160fd44087d2aa785a4c8c164301"
+    },
+    {
+      "id": "516b3656d4d24682be5fb07102c8d955",
+      "run": "5064ace610e44829a9bfdb83bfb3839b",
+      "model": "gpt-6.2-sol",
+      "reserved_nanousd": 30065000,
+      "paid_nanousd": 1452000,
+      "usage": {
+        "input_tokens": 621,
+        "cached_tokens": 0,
+        "write_30m": 0,
+        "write_12h": 0,
+        "output_tokens": 21,
+        "reasoning_tokens": 0
+      },
+      "response": "resp_0f914659a5db0e10016b1c1616b39087d28d0a89034d385eb4"
+    },
+    {
+      "id": "d2be8c576a8642d9a4e802c3811246b8",
+      "run": "5064ace610e44829a9bfdb83bfb3839b",
+      "model": "gpt-6.2-sol",
+      "reserved_nanousd": 31920000,
+      "paid_nanousd": 1766000,
+      "usage": {
+        "input_tokens": 763,
+        "cached_tokens": 0,
+        "write_30m": 0,
+        "write_12h": 0,
+        "output_tokens": 24,
+        "reasoning_tokens": 0
+      },
+      "response": "resp_0d279dbc3a7adf9f016b1c1618b6f487d2bb310942bf7667ed"
+    },
+    {
+      "id": "2e307b7996a647e5baadbc513a7a6819",
+      "run": "5064ace610e44829a9bfdb83bfb3839b",
+      "model": "gpt-6.2-sol",
+      "reserved_nanousd": 33010000,
+      "paid_nanousd": 1926000,
+      "usage": {
+        "input_tokens": 818,
+        "cached_tokens": 0,
+        "write_30m": 0,
+        "write_12h": 0,
+        "output_tokens": 29,
+        "reasoning_tokens": 0
+      },
+      "response": "resp_0439148592c2fb6f016b1c161a3e7487d2aba3495d44c43961"
+    },
+    {
+      "id": "b0af49470f2149dea17310d0179d0053",
+      "run": "5064ace610e44829a9bfdb83bfb3839b",
+      "model": "gpt-6.2-sol",
+      "reserved_nanousd": 33685000,
+      "paid_nanousd": 2046000,
+      "usage": {
+        "input_tokens": 868,
+        "cached_tokens": 0,
+        "write_30m": 0,
+        "write_12h": 0,
+        "output_tokens": 31,
+        "reasoning_tokens": 0
+      },
+      "response": "resp_0f23c051eea23b02016b1c161c6c8087d29af44b93bea8e947"
+    },
+    {
+      "id": "f444bb8003054c1985d45c1da11fe1a1",
+      "run": "5064ace610e44829a9bfdb83bfb3839b",
+      "model": "gpt-6.2-sol",
+      "reserved_nanousd": 34470000,
+      "paid_nanousd": 2190000,
+      "usage": {
+        "input_tokens": 925,
+        "cached_tokens": 0,
+        "write_30m": 0,
+        "write_12h": 0,
+        "output_tokens": 34,
+        "reasoning_tokens": 0
+      },
+      "response": "resp_087e1baecc4ed073016b1c161eb62087d2bcd286681d2036d4"
+    },
+    {
+      "id": "392b17e36937481c9d569500b5f50b39",
+      "run": "5064ace610e44829a9bfdb83bfb3839b",
+      "model": "gpt-6.2-sol",
+      "reserved_nanousd": 35060000,
+      "paid_nanousd": 2234000,
+      "usage": {
+        "input_tokens": 967,
+        "cached_tokens": 0,
+        "write_30m": 0,
+        "write_12h": 0,
+        "output_tokens": 30,
+        "reasoning_tokens": 0
+      },
+      "response": "resp_00afabfa4809b3e4016b1c1620065887d29b9d02fedcd42812"
+    },
+    {
+      "id": "15c96fdd2b9f498b8f6874b44151e40c",
+      "run": "5064ace610e44829a9bfdb83bfb3839b",
+      "model": "gpt-6.2-sol",
+      "reserved_nanousd": 35770000,
+      "paid_nanousd": 2302000,
+      "usage": {
+        "input_tokens": 1006,
+        "cached_tokens": 0,
+        "write_30m": 0,
+        "write_12h": 0,
+        "output_tokens": 29,
+        "reasoning_tokens": 0
+      },
+      "response": "resp_064bacc8d45f1702016b1c16212c2087d2991044cec6ada7b3"
+    },
+    {
+      "id": "c83e2f02041544cfb37206d5050a8544",
+      "run": "5064ace610e44829a9bfdb83bfb3839b",
+      "model": "gpt-6.2-sol",
+      "reserved_nanousd": 36570000,
+      "paid_nanousd": 2386000,
+      "usage": {
+        "input_tokens": 1043,
+        "cached_tokens": 0,
+        "write_30m": 0,
+        "write_12h": 0,
+        "output_tokens": 30,
+        "reasoning_tokens": 0
+      },
+      "response": "resp_03cfd9ed8aaa3b76016b1c1623250c87d2b0f2815cae7604ec"
+    },
+    {
+      "id": "f234f6cea79a4c689ecc9eaf3a21f941",
+      "run": "5064ace610e44829a9bfdb83bfb3839b",
+      "model": "gpt-6.2-astra",
+      "reserved_nanousd": 150280000,
+      "paid_nanousd": 10040000,
+      "usage": {
+        "input_tokens": 1100,
+        "cached_tokens": 0,
+        "write_30m": 0,
+        "write_12h": 0,
+        "output_tokens": 31,
+        "reasoning_tokens": 0
+      },
+      "response": "resp_0e15449d3a6d96f2016b1c1624bce087d2b1864f43a5588c98"
+    },
+    {
+      "id": "559c7c7a879a4c4aa1f635ff97824624",
+      "run": "461b1e7b1770403caff865ab40d6c58e",
+      "model": "gpt-6.2-sol",
+      "reserved_nanousd": 29125000,
+      "paid_nanousd": 1288000,
+      "usage": {
+        "input_tokens": 534,
+        "cached_tokens": 0,
+        "write_30m": 0,
+        "write_12h": 0,
+        "output_tokens": 22,
+        "reasoning_tokens": 0
+      },
+      "response": "resp_042f0c830d35807b016b1c1628bf1c87d29f416a1e4a1923a6"
+    },
+    {
+      "id": "4f165572cf4e4fa69b86a0618ae0316f",
+      "run": "5064ace610e44829a9bfdb83bfb3839b",
+      "model": "gpt-6.2-sol",
+      "reserved_nanousd": 38235000,
+      "paid_nanousd": 2652000,
+      "usage": {
+        "input_tokens": 1151,
+        "cached_tokens": 0,
+        "write_30m": 0,
+        "write_12h": 0,
+        "output_tokens": 35,
+        "reasoning_tokens": 0
+      },
+      "response": "resp_03369f26eef65944016b1c16290c5487d29cce4ab3635db0fa"
+    },
+    {
+      "id": "933d0ecdaa994bbc95935df8fdd22263",
+      "run": "461b1e7b1770403caff865ab40d6c58e",
+      "model": "gpt-6.2-sol",
+      "reserved_nanousd": 30060000,
+      "paid_nanousd": 1456000,
+      "usage": {
+        "input_tokens": 608,
+        "cached_tokens": 0,
+        "write_30m": 0,
+        "write_12h": 0,
+        "output_tokens": 24,
+        "reasoning_tokens": 0
+      },
+      "response": "resp_0da39ec2c04b9452016b1c162a0bf487d29318ea1e72b94037"
+    },
+    {
+      "id": "c7eadaba7491461cbd382599a5b5cda4",
+      "run": "461b1e7b1770403caff865ab40d6c58e",
+      "model": "gpt-6.2-sol",
+      "reserved_nanousd": 30875000,
+      "paid_nanousd": 1618000,
+      "usage": {
+        "input_tokens": 674,
+        "cached_tokens": 0,
+        "write_30m": 0,
+        "write_12h": 0,
+        "output_tokens": 27,
+        "reasoning_tokens": 0
+      },
+      "response": "resp_01efe6ab3a672789016b1c162b40a087d2b1fb5220a1cb0de3"
+    },
+    {
+      "id": "c6a0823da2cc40acb9089fbb766deb11",
+      "run": "5064ace610e44829a9bfdb83bfb3839b",
+      "model": "gpt-6.2-sol",
+      "reserved_nanousd": 38905000,
+      "paid_nanousd": 2732000,
+      "usage": {
+        "input_tokens": 1201,
+        "cached_tokens": 0,
+        "write_30m": 0,
+        "write_12h": 0,
+        "output_tokens": 33,
+        "reasoning_tokens": 0
+      },
+      "response": "resp_03efb963136f172a016b1c162bf7fc87d2a1dc7bad6ae2dce2"
+    },
+    {
+      "id": "3faffa495b0d4c2aa90ee1a7ab136254",
+      "run": "461b1e7b1770403caff865ab40d6c58e",
+      "model": "gpt-6.2-sol",
+      "reserved_nanousd": 32110000,
+      "paid_nanousd": 1796000,
+      "usage": {
+        "input_tokens": 733,
+        "cached_tokens": 0,
+        "write_30m": 0,
+        "write_12h": 0,
+        "output_tokens": 33,
+        "reasoning_tokens": 0
+      },
+      "response": "resp_0c96daaf226ce84b016b1c162ca7fc87d280a9ba2ba50ff8a0"
+    },
+    {
+      "id": "8e4c60e998ee40acb33c74d397979bdd",
+      "run": "5064ace610e44829a9bfdb83bfb3839b",
+      "model": "gpt-6.2-sol",
+      "reserved_nanousd": 40205000,
+      "paid_nanousd": 2890000,
+      "usage": {
+        "input_tokens": 1270,
+        "cached_tokens": 0,
+        "write_30m": 0,
+        "write_12h": 0,
+        "output_tokens": 35,
+        "reasoning_tokens": 0
+      },
+      "response": "resp_06275e57420b1b1e016b1c162e5fa087d29cead523f53e4fba"
+    },
+    {
+      "id": "5f84100b6af442e3be7f124a8c71a2d9",
+      "run": "5064ace610e44829a9bfdb83bfb3839b",
+      "model": "gpt-6.2-sol",
+      "reserved_nanousd": 40805000,
+      "paid_nanousd": 3477500,
+      "usage": {
+        "input_tokens": 1313,
+        "cached_tokens": 0,
+        "write_30m": 1043,
+        "write_12h": 0,
+        "output_tokens": 33,
+        "reasoning_tokens": 0
+      },
+      "response": "resp_0a9ff764edffae5f016b1c162fffac87d29fbe0e5dcd7e493a"
+    },
+    {
+      "id": "18dc1f157c54416c8538791bde2c1acd",
+      "run": "5cafcd757566427bb6c299706f73010c",
+      "model": "gpt-6.2-sol",
+      "reserved_nanousd": 29145000,
+      "paid_nanousd": 1288000,
+      "usage": {
+        "input_tokens": 534,
+        "cached_tokens": 0,
+        "write_30m": 0,
+        "write_12h": 0,
+        "output_tokens": 22,
+        "reasoning_tokens": 0
+      },
+      "response": "resp_06ec7d7872b3b675016b1c16313dc487d286ded8ecec90539b"
+    },
+    {
+      "id": "b238a22fae0c4befabc657f3d6a66a76",
+      "run": "5064ace610e44829a9bfdb83bfb3839b",
+      "model": "gpt-6.2-sol",
+      "reserved_nanousd": 41395000,
+      "paid_nanousd": 3555000,
+      "usage": {
+        "input_tokens": 1344,
+        "cached_tokens": 0,
+        "write_30m": 1074,
+        "write_12h": 0,
+        "output_tokens": 33,
+        "reasoning_tokens": 0
+      },
+      "response": "resp_04873e6615b1c872016b1c1631bdb487d2832c77cef9239566"
+    },
+    {
+      "id": "69d9e2f6f75d48c19856bdbff1164073",
+      "run": "5cafcd757566427bb6c299706f73010c",
+      "model": "gpt-6.2-sol",
+      "reserved_nanousd": 29910000,
+      "paid_nanousd": 1394000,
+      "usage": {
+        "input_tokens": 577,
+        "cached_tokens": 0,
+        "write_30m": 0,
+        "write_12h": 0,
+        "output_tokens": 24,
+        "reasoning_tokens": 0
+      },
+      "response": "resp_0a0c909971e85c86016b1c1633ca9487d288c7791e74ddc750"
+    },
+    {
+      "id": "4ab6eb9d1248492db2f72af88df6e80f",
+      "run": "5cafcd757566427bb6c299706f73010c",
+      "model": "gpt-6.2-sol",
+      "reserved_nanousd": 30820000,
+      "paid_nanousd": 1574000,
+      "usage": {
+        "input_tokens": 652,
+        "cached_tokens": 0,
+        "write_30m": 0,
+        "write_12h": 0,
+        "output_tokens": 27,
+        "reasoning_tokens": 0
+      },
+      "response": "resp_0f0bf8d22342d548016b1c16353ebc87d2b9a2ff66daa7c917"
+    },
+    {
+      "id": "b491a10b940f46048556efe2e4355fc6",
+      "run": "5cafcd757566427bb6c299706f73010c",
+      "model": "gpt-6.2-sol",
+      "reserved_nanousd": 32705000,
+      "paid_nanousd": 1794000,
+      "usage": {
+        "input_tokens": 747,
+        "cached_tokens": 0,
+        "write_30m": 0,
+        "write_12h": 0,
+        "output_tokens": 30,
+        "reasoning_tokens": 0
+      },
+      "response": "resp_0747482bbc3f473e016b1c1636abc887d291d3b7bd26708570"
+    },
+    {
+      "id": "85633b876ffe4feeaa902b3af203c5f1",
+      "run": "ae0fc884a77a4ccc82c92053fd78fc7a",
+      "model": "gpt-6.2-sol",
+      "reserved_nanousd": 30045000,
+      "paid_nanousd": 1452000,
+      "usage": {
+        "input_tokens": 621,
+        "cached_tokens": 0,
+        "write_30m": 0,
+        "write_12h": 0,
+        "output_tokens": 21,
+        "reasoning_tokens": 0
+      },
+      "response": "resp_087b2d33feed8fd6016b1c163733d887d2908d9b1b108e4e94"
+    },
+    {
+      "id": "fcdcc445d67c4aa386eaf8cb2caa7747",
+      "run": "ae0fc884a77a4ccc82c92053fd78fc7a",
+      "model": "gpt-6.2-sol",
+      "reserved_nanousd": 31895000,
+      "paid_nanousd": 1766000,
+      "usage": {
+        "input_tokens": 763,
+        "cached_tokens": 0,
+        "write_30m": 0,
+        "write_12h": 0,
+        "output_tokens": 24,
+        "reasoning_tokens": 0
+      },
+      "response": "resp_010cb53a1a4bebc4016b1c1638fdd087d2b78ad4d6b518afda"
+    },
+    {
+      "id": "d8ceb02c67ec4b449be531623933b7ee",
+      "run": "ae0fc884a77a4ccc82c92053fd78fc7a",
+      "model": "gpt-6.2-sol",
+      "reserved_nanousd": 32980000,
+      "paid_nanousd": 1924000,
+      "usage": {
+        "input_tokens": 817,
+        "cached_tokens": 0,
+        "write_30m": 0,
+        "write_12h": 0,
+        "output_tokens": 29,
+        "reasoning_tokens": 0
+      },
+      "response": "resp_00d1a409eb2c1b92016b1c163b094c87d2a1c578032b0ddf8c"
+    },
+    {
+      "id": "41d41e6be2024cff834dbf6adf9d6587",
+      "run": "ae0fc884a77a4ccc82c92053fd78fc7a",
+      "model": "gpt-6.2-sol",
+      "reserved_nanousd": 33655000,
+      "paid_nanousd": 2044000,
+      "usage": {
+        "input_tokens": 867,
+        "cached_tokens": 0,
+        "write_30m": 0,
+        "write_12h": 0,
+        "output_tokens": 31,
+        "reasoning_tokens": 0
+      },
+      "response": "resp_09681b8a3f564e33016b1c163d9b6487d28b6db8d89327c537"
+    },
+    {
+      "id": "e10b489db66646f8a3c19067a7949675",
+      "run": "ae0fc884a77a4ccc82c92053fd78fc7a",
+      "model": "gpt-6.2-sol",
+      "reserved_nanousd": 34440000,
+      "paid_nanousd": 2188000,
+      "usage": {
+        "input_tokens": 924,
+        "cached_tokens": 0,
+        "write_30m": 0,
+        "write_12h": 0,
+        "output_tokens": 34,
+        "reasoning_tokens": 0
+      },
+      "response": "resp_04246c9afeb7ce06016b1c163fd10487d2af426fd701e75b98"
+    },
+    {
+      "id": "3299ff97b2d642108e31eea496b45610",
+      "run": "ae0fc884a77a4ccc82c92053fd78fc7a",
+      "model": "gpt-6.2-sol",
+      "reserved_nanousd": 35030000,
+      "paid_nanousd": 2242000,
+      "usage": {
+        "input_tokens": 966,
+        "cached_tokens": 0,
+        "write_30m": 0,
+        "write_12h": 0,
+        "output_tokens": 31,
+        "reasoning_tokens": 0
+      },
+      "response": "resp_0ea5427ffc981363016b1c16410fe887d297f3bd17f508cafe"
+    },
+    {
+      "id": "5fcdc55ed66b40458073b12d343033cc",
+      "run": "ae0fc884a77a4ccc82c92053fd78fc7a",
+      "model": "gpt-6.2-sol",
+      "reserved_nanousd": 35840000,
+      "paid_nanousd": 2380000,
+      "usage": {
+        "input_tokens": 1025,
+        "cached_tokens": 0,
+        "write_30m": 0,
+        "write_12h": 0,
+        "output_tokens": 33,
+        "reasoning_tokens": 0
+      },
+      "response": "resp_0bf0612665703372016b1c1643276487d2912e9495119ca5d5"
+    },
+    {
+      "id": "d4b40a27f2cc4a128ab975fff14a3f5e",
+      "run": "ae0fc884a77a4ccc82c92053fd78fc7a",
+      "model": "gpt-6.2-sol",
+      "reserved_nanousd": 36415000,
+      "paid_nanousd": 2410000,
+      "usage": {
+        "input_tokens": 1055,
+        "cached_tokens": 0,
+        "write_30m": 0,
+        "write_12h": 0,
+        "output_tokens": 30,
+        "reasoning_tokens": 0
+      },
+      "response": "resp_0d2984de8624b551016b1c1644542087d2bca4f4511fd75c7f"
+    },
+    {
+      "id": "f701f35b1e8f43c0aa054524533ea888",
+      "run": "ae0fc884a77a4ccc82c92053fd78fc7a",
+      "model": "gpt-6.2-sol",
+      "reserved_nanousd": 37215000,
+      "paid_nanousd": 2484000,
+      "usage": {
+        "input_tokens": 1092,
+        "cached_tokens": 0,
+        "write_30m": 0,
+        "write_12h": 0,
+        "output_tokens": 30,
+        "reasoning_tokens": 0
+      },
+      "response": "resp_0aca651bc4fa219c016b1c16460cf087d29839aa99dbe0ad34"
+    },
+    {
+      "id": "9f76bdee3a094f2eb012d8054c66f49e",
+      "run": "ae0fc884a77a4ccc82c92053fd78fc7a",
+      "model": "gpt-6.2-astra",
+      "reserved_nanousd": 152860000,
+      "paid_nanousd": 10472000,
+      "usage": {
+        "input_tokens": 1149,
+        "cached_tokens": 0,
+        "write_30m": 0,
+        "write_12h": 0,
+        "output_tokens": 32,
+        "reasoning_tokens": 0
+      },
+      "response": "resp_06fb59da8773b020016b1c1648200487d2abe02d0aa762a33b"
+    },
+    {
+      "id": "727629d0b24a4d6c8d99a1aa55a07773",
+      "run": "ae0fc884a77a4ccc82c92053fd78fc7a",
+      "model": "gpt-6.2-sol",
+      "reserved_nanousd": 38875000,
+      "paid_nanousd": 2728000,
+      "usage": {
+        "input_tokens": 1199,
+        "cached_tokens": 0,
+        "write_30m": 0,
+        "write_12h": 0,
+        "output_tokens": 33,
+        "reasoning_tokens": 0
+      },
+      "response": "resp_0004c5087fae3aa9016b1c164bbc3087d2a5e0a712c82a3b93"
+    },
+    {
+      "id": "87ea7f7d64594665942378f34138b892",
+      "run": "ae0fc884a77a4ccc82c92053fd78fc7a",
+      "model": "gpt-6.2-sol",
+      "reserved_nanousd": 40170000,
+      "paid_nanousd": 2854000,
+      "usage": {
+        "input_tokens": 1267,
+        "cached_tokens": 0,
+        "write_30m": 0,
+        "write_12h": 0,
+        "output_tokens": 32,
+        "reasoning_tokens": 0
+      },
+      "response": "resp_089a1bbaa00ad250016b1c164d6f3087d29253e9a65b3c34c0"
+    },
+    {
+      "id": "c1fb2ab8490a4b01bf04b64efcd4cb56",
+      "run": "ae0fc884a77a4ccc82c92053fd78fc7a",
+      "model": "gpt-6.2-sol",
+      "reserved_nanousd": 40770000,
+      "paid_nanousd": 3480000,
+      "usage": {
+        "input_tokens": 1310,
+        "cached_tokens": 0,
+        "write_30m": 1040,
+        "write_12h": 0,
+        "output_tokens": 34,
+        "reasoning_tokens": 0
+      },
+      "response": "resp_051ac2b27ffdbaf7016b1c164f0a5487d2a9a5430f258c7d0f"
+    },
+    {
+      "id": "c66375c07a7d416bb91a091f9c0f83c9",
+      "run": "ae0fc884a77a4ccc82c92053fd78fc7a",
+      "model": "gpt-6.2-sol",
+      "reserved_nanousd": 41270000,
+      "paid_nanousd": 3562500,
+      "usage": {
+        "input_tokens": 1347,
+        "cached_tokens": 0,
+        "write_30m": 1077,
+        "write_12h": 0,
+        "output_tokens": 33,
+        "reasoning_tokens": 0
+      },
+      "response": "resp_0159c6bd452b4f22016b1c1651a62c87d281a2ff737a77857e"
+    },
+    {
+      "id": "580feab8cdbc47a5a5036e7baf83fadd",
+      "run": "ae0fc884a77a4ccc82c92053fd78fc7a",
+      "model": "gpt-6.2-sol",
+      "reserved_nanousd": 42060000,
+      "paid_nanousd": 3690000,
+      "usage": {
+        "input_tokens": 1386,
+        "cached_tokens": 0,
+        "write_30m": 1116,
+        "write_12h": 0,
+        "output_tokens": 36,
+        "reasoning_tokens": 0
+      },
+      "response": "resp_0d7a659ba7706b76016b1c165353b887d2bbd478b130c37f51"
+    }
+  ]
+}
