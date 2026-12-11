@@ -396,8 +396,11 @@ jobs:
       - name: pip-audit (every locked Python package, hashes required)
         working-directory: backend
         run: |
-          uv export --locked --all-groups --no-emit-project --format requirements-txt --quiet > "$RUNNER_TEMP/requirements.txt"
-          uvx pip-audit==2.10.1 --strict --require-hashes --disable-pip -r "$RUNNER_TEMP/requirements.txt"
+          # Written with --output-file: redirected stdout would carry FORCE_COLOR escape codes.
+          uv export --locked --all-groups --no-emit-project --no-header --format requirements-txt \
+            --quiet --output-file "$RUNNER_TEMP/requirements.txt"
+          uvx pip-audit==2.10.1 --strict --require-hashes --disable-pip --progress-spinner off \
+            -r "$RUNNER_TEMP/requirements.txt"
       - name: npm audit (high and critical, including dev tooling)
         working-directory: frontend
         run: npm audit --audit-level=high
