@@ -273,12 +273,12 @@ def simulation_material(t: Toolkit, audit: bool, add: AddClaim) -> bool:
                 for k in ("preTokenBalances", "postTokenBalances")
             },
             quote=[
-                (
-                    q.quote.input.asset.symbol,
-                    q.quote.input.asset.mint,
-                    q.quote.min_output.raw,
-                    q.quote.observed_at,
-                    q.quote.context_slot,
+                dict(
+                    input=q.quote.input.model_dump(mode="json"),
+                    minimum_output=q.quote.min_output.model_dump(mode="json"),
+                    observed_at=q.quote.observed_at,
+                    context_slot=q.quote.context_slot,
+                    capture_sha256=q.capture.response_sha256,
                 )
                 for q in x.quotes
                 if any(leg.quote_evidence_id == q.evidence.id for leg in plan.legs)

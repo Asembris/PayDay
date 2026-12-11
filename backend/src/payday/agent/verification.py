@@ -95,7 +95,11 @@ def verify(
         Rejection(
             claim_id=k,
             reason=codes[k],
-            correction=REASONS[codes[k]],
+            correction=(
+                "Remove the execution claim and report the supported obligation at its cutoff."
+                if codes[k] == "execution" and t.case
+                else REASONS[codes[k]]
+            ),
             rejected_claim=submitted.get(k),
         )
         for k in sorted(codes)

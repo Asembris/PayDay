@@ -93,7 +93,11 @@ def test_deterministic_veto_even_if_model_accepts(payment, claim_id, changes):
     assert review.rejected[0].rejected_claim.id == claim_id
     assert not review.model_rejected
     packet = next(e for e in model.contexts[0]["exhibits"] if e["id"] == "source.receipt")
-    assert json.loads(packet["content"])["token_rows"]["postTokenBalances"]
+    receipt = json.loads(packet["content"])
+    assert receipt["token_rows"]["postTokenBalances"]
+    quote = receipt["quote"][0]
+    assert quote["input"]["asset"]["mint"] != quote["minimum_output"]["asset"]["mint"]
+    assert quote["minimum_output"]["asset"] == receipt["asset"]
 
 
 def test_unmodified_receipts_reconcile_and_missing_outcome_rejected(payment):
