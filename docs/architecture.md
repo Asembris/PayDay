@@ -33,7 +33,7 @@
        │ Tx (read)     │ history, range│ v3 (read)     │ structured output
 ```
 
-## Agent loop (target, M5–M6)
+## Agent loop (M5–M6)
 
 ```
              ┌──────────────────────────────────────────────┐
@@ -50,8 +50,7 @@
 - The **planner** decides which tool to call next from what is still unknown or contradictory.
 - **Tools** are deterministic and typed: governance decoder, holdings, prices, Jupiter quotes,
   the funding engine (M3), unsigned-transaction builder and simulator (M4).
-- The planned M6 **verifier** (`OPENAI_VERIFIER_MODEL`) checks each claim maps to evidence and recomputes
-  numbers through tools. Failures send the agent back with a specific question.
+- The M6 **verifier** sends source exhibits and the candidate report to an independent Astra call. It also reruns the funding calculation and reconciles bank receipts. Rejections return to the planner for at most two revisions. [Verification contract and results](verification.md)
 - **Bounds**: fixed iteration and tool-call budgets; exhaustion yields `undetermined`, never a guess.
 - The M5 planner chooses an action and cites observations. Financial results come from the tools. See the [investigation trace and API](adaptive-agent.md).
 

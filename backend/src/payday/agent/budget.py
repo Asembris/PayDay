@@ -14,7 +14,9 @@ from payday.config import REPO_ROOT
 from payday.contracts.common import Frozen
 
 NANO = 10**9
-CAP = 5 * NANO
+# All new calls share the additional M6 allowance, including planner and evaluation calls.
+M5_PAID = 635369300
+CAP = M5_PAID + 2 * NANO
 LEDGER = REPO_ROOT / ".payday" / "m5-usage.sqlite3"
 # Standard short context, nanodollars per token. See docs/adaptive-agent.md.
 RATES = {
@@ -57,6 +59,8 @@ class Ledger:
         if path is None:
             path = Path(os.environ.get("PAYDAY_M5_LEDGER", str(LEDGER)))
             seed = MANIFEST
+        if seed == MANIFEST and not MANIFEST.is_file():
+            raise AgentLimitError("Missing M5 expenditure baseline")
         self.path = path
         path.parent.mkdir(parents=True, exist_ok=True)
         with closing(sqlite3.connect(path)) as db:
@@ -64,10 +68,19 @@ class Ledger:
                 "CREATE TABLE IF NOT EXISTS calls(id TEXT PRIMARY KEY, run TEXT, model TEXT, reserved INTEGER, paid INTEGER, usage TEXT, response TEXT)"
             )
 
-            if seed is not None and seed.is_file():
+            seeds = [seed] if seed else []
+            if seed == MANIFEST:
+                seeds.append(REPO_ROOT / "data/verification/expenditure.json")
+            for manifest in seeds:
+                if not manifest.is_file():
+                    if seed == MANIFEST:
+                        raise AgentLimitError("Missing release expenditure manifest")
+                    continue
                 # Carry development expenditure into a fresh deployment. Matching calls are
                 # already present on the original host; repeated imports are idempotent.
-                records = json.loads(seed.read_bytes())["calls"]
+                records = json.loads(manifest.read_bytes())["calls"]
+                if manifest == MANIFEST and sum(row["paid_nanousd"] for row in records) != M5_PAID:
+                    raise AgentLimitError("Invalid M5 expenditure baseline")
                 with db:
                     for row in records:
                         usage = row["usage"]

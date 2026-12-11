@@ -39,7 +39,9 @@ def _worker(channel: Connection, req: Investigation, run: str, start: float) -> 
             client.event_hooks["request"].append(guard)
             tools = Toolkit(req, Providers(client, settings))
             planner = Planner(client, settings, ledger)
-            result = investigate(req, tools, planner, ledger, run, lambda e: channel.send(e), start)
+            result = investigate(
+                req, tools, planner, ledger, run, lambda e: channel.send(e), start, reviewer=planner
+            )
             channel.send(result)
     except Exception as exc:
         channel.send(
@@ -90,6 +92,8 @@ def run_events(req: Investigation) -> Iterator[Event | InvestigationResult]:
     yield terminal
     yield InvestigationResult(
         run_id=run,
+        verification_status="escalated",
+        reviews=tuple(e.review for e in trace if e.review),
         request=req,
         status="blocked",
         blockers=(reason,),
