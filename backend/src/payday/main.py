@@ -2,9 +2,12 @@
 
 from __future__ import annotations
 
+import os
+from pathlib import Path
 from typing import Any
 
 from fastapi import FastAPI, HTTPException
+from fastapi.staticfiles import StaticFiles
 
 from payday import __version__
 from payday.agent.api import LiveRequestSizeLimit
@@ -78,3 +81,15 @@ def audit_case(case_id: str) -> dict[str, Any]:
 def funding_case(case_id: str) -> FundingPlan:
     case = _case(case_id)
     return evaluate(case.inputs, case.mode, TreasuryPolicy(id="default"))
+
+
+def mount_frontend(target: FastAPI, directory: Path) -> None:
+    """Serve the built frontend from the API origin. Registered last, so ``/api`` routes win."""
+    if not (directory / "index.html").is_file():
+        raise RuntimeError(f"PAYDAY_STATIC_DIR has no index.html: {directory}")
+    target.mount("/", StaticFiles(directory=directory, html=True), name="frontend")
+
+
+# The production image sets this; local development keeps the Vite dev server and its proxy.
+if static_dir := os.environ.get("PAYDAY_STATIC_DIR"):
+    mount_frontend(app, Path(static_dir))

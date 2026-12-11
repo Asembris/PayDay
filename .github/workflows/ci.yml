@@ -1,56 +1,535 @@
 name: ci
 
-# Offline checks only: no secrets are configured or required. Live API tests self-skip.
+# Payday CI/CD and release assurance. Offline by construction: no secrets are configured or
+# required, no paid API is ever called, and live tests self-skip. Every third-party action is
+# pinned to a verified commit SHA; downloaded scanners are pinned to release checksums.
 on:
   push:
     branches: [main, "feat/**"]
   pull_request:
+  workflow_dispatch:
 
-permissions:
-  contents: read
+permissions: {}
 
 concurrency:
-  group: ci-${{ github.ref }}
+  group: ci-${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
   cancel-in-progress: true
 
+env:
+  FORCE_COLOR: "1"
+  UV_VERSION: "0.9.18"
+  NODE_VERSION: "24"
+  PLAYWRIGHT_VERSION: "1.66.0"
+  LHCI_VERSION: "0.17.0"
+
 jobs:
+  # ── Quality ──────────────────────────────────────────────────────────────────────────
   backend:
+    name: Backend · lint, types, tests, coverage
     runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
     defaults:
       run:
         working-directory: backend
     steps:
-      - uses: actions/checkout@v4
-      - uses: astral-sh/setup-uv@v6
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
+          persist-credentials: false
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+        with:
+          version: ${{ env.UV_VERSION }}
           enable-cache: true
           cache-dependency-glob: backend/uv.lock
-      - name: Install
+      - name: Install (locked)
         run: uv sync --locked
-      - name: Lint
-        run: uv run ruff check . && uv run ruff format --check .
-      - name: Type check
+      - name: Ruff lint
+        run: uv run ruff check --output-format=github .
+      - name: Ruff format
+        run: uv run ruff format --check .
+      - name: Mypy (strict)
         run: uv run mypy src
-      - name: Test (offline)
-        run: uv run pytest -q
+      - name: Pytest (offline) with branch coverage
+        run: >-
+          uv run pytest -q --junitxml=reports/junit.xml
+          --cov --cov-report=xml:reports/coverage.xml --cov-report=term:skip-covered
+      - name: Summary
+        if: always()
+        run: |
+          uv run --no-sync python - <<'PY' >> "$GITHUB_STEP_SUMMARY"
+          import xml.etree.ElementTree as ET
+          from pathlib import Path
+          print("### Backend tests")
+          if Path("reports/junit.xml").exists():
+              s = ET.parse("reports/junit.xml").getroot().find("testsuite")
+              total, fail, err, skip = (int(s.get(k, 0)) for k in ("tests", "failures", "errors", "skipped"))
+              print(f"\n{total - fail - err - skip} passed · {fail + err} failed · {skip} skipped (live, opt-in)")
+          if Path("reports/coverage.xml").exists():
+              c = ET.parse("reports/coverage.xml").getroot()
+              print(f"\nLine coverage **{float(c.get('line-rate')):.1%}** · branch coverage **{float(c.get('branch-rate')):.1%}** (reported, not gated)")
+          PY
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: always()
+        with:
+          name: backend-reports
+          path: backend/reports/
+          retention-days: 14
+          if-no-files-found: ignore
 
   frontend:
+    name: Frontend · types, tests, coverage, build, bundle budget
     runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
     defaults:
       run:
         working-directory: frontend
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
-          node-version: 24
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: ${{ env.NODE_VERSION }}
           cache: npm
           cache-dependency-path: frontend/package-lock.json
-      - name: Install
-        run: npm ci
-      - name: Type check
+      - name: Install (locked)
+        run: npm ci --no-audit --no-fund
+      - name: Type check (app and E2E)
         run: npm run typecheck
-      - name: Test
-        run: npm test
-      - name: Build
+      - name: Unit tests with V8 coverage
+        run: npm run test:coverage
+      - name: Production build
         run: npm run build
+      - name: Bundle-size budget
+        run: npm run size
+      - name: Coverage summary
+        if: always()
+        run: node scripts/ci-summary.mjs coverage >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: always()
+        with:
+          name: frontend-coverage
+          path: frontend/coverage/
+          retention-days: 14
+          if-no-files-found: ignore
+
+  # ── Full stack ───────────────────────────────────────────────────────────────────────
+  e2e:
+    name: E2E · Playwright on real offline backend
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+        with:
+          version: ${{ env.UV_VERSION }}
+          enable-cache: true
+          cache-dependency-glob: backend/uv.lock
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+      - name: Install backend (runtime only)
+        working-directory: backend
+        run: uv sync --locked --no-dev
+      - name: Install frontend
+        working-directory: frontend
+        run: npm ci --no-audit --no-fund
+      - name: Cache Playwright browsers
+        id: browsers
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: ~/.cache/ms-playwright
+          key: playwright-${{ runner.os }}-${{ env.PLAYWRIGHT_VERSION }}
+      - name: Install Chromium
+        working-directory: frontend
+        env:
+          CACHED: ${{ steps.browsers.outputs.cache-hit }}
+        run: |
+          if [ "$CACHED" = "true" ]; then
+            npx playwright install-deps chromium
+          else
+            npx playwright install --with-deps chromium
+          fi
+      - name: Production build
+        working-directory: frontend
+        run: npm run build
+      - name: Playwright (120 s global limit)
+        working-directory: frontend
+        run: npm run e2e
+        env:
+          CI: "true"
+      - name: Summary
+        if: always()
+        working-directory: frontend
+        run: node scripts/ci-summary.mjs e2e >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: failure()
+        with:
+          name: playwright-report
+          path: |
+            frontend/playwright-report/
+            frontend/test-results/
+          retention-days: 14
+
+  lighthouse:
+    name: Lighthouse · production build
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+        with:
+          version: ${{ env.UV_VERSION }}
+          enable-cache: true
+          cache-dependency-glob: backend/uv.lock
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+      - name: Install and build
+        run: |
+          (cd backend && uv sync --locked --no-dev)
+          (cd frontend && npm ci --no-audit --no-fund && npm run build)
+      - name: Start offline backend serving the bundle
+        working-directory: backend
+        env:
+          PAYDAY_STATIC_DIR: ../frontend/dist
+          PAYDAY_M5_LEDGER: ${{ runner.temp }}/m5-usage.sqlite3
+        run: |
+          nohup uv run --no-sync uvicorn payday.main:app --host 127.0.0.1 --port 8765 > "$RUNNER_TEMP/uvicorn.log" 2>&1 &
+          for _ in $(seq 1 30); do curl -sf http://127.0.0.1:8765/api/health && exit 0; sleep 1; done
+          cat "$RUNNER_TEMP/uvicorn.log"; exit 1
+      - name: Lighthouse CI
+        working-directory: frontend
+        run: npx --yes "@lhci/cli@${LHCI_VERSION}" autorun --config=lighthouserc.json
+      - name: Summary
+        if: always()
+        working-directory: frontend
+        run: '[ -f .lighthouseci/manifest.json ] && node scripts/lighthouse-summary.mjs || true'
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: always()
+        with:
+          name: lighthouse
+          path: frontend/.lighthouseci/
+          retention-days: 14
+          if-no-files-found: ignore
+
+  assurance:
+    name: Payday Offline Assurance
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+    defaults:
+      run:
+        working-directory: backend
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+        with:
+          version: ${{ env.UV_VERSION }}
+          enable-cache: true
+          cache-dependency-glob: backend/uv.lock
+      - name: Install (runtime only)
+        run: uv sync --locked --no-dev
+      - name: Reproduce financial, adversarial, authorization and simulation claims
+        run: >-
+          uv run --no-sync python scripts/offline_assurance.py
+          --markdown "$GITHUB_STEP_SUMMARY" --json reports/assurance.json
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: always()
+        with:
+          name: offline-assurance
+          path: backend/reports/assurance.json
+          retention-days: 30
+          if-no-files-found: ignore
+
+  container:
+    name: Container · build, runtime smoke, Trivy
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: read
+    env:
+      TRIVY_VERSION: "0.77.0"
+      TRIVY_SHA256: c9504e6ff8184b91e8e7266c84ad8538f76347f1e5488e07cb083855883cd9a6
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Validate Compose file
+        run: docker compose config --quiet
+      - uses: docker/setup-buildx-action@f87e5991a6d7451dcb8d9637bfbc97413f497069 # v4.4.1
+      - name: Build image
+        uses: docker/build-push-action@c3c9e263c25d99ce0380d002d59b67737d91b0dc # v7.4.0
+        with:
+          context: .
+          load: true
+          push: false
+          tags: payday:ci
+          cache-from: type=gha,scope=payday
+          cache-to: type=gha,scope=payday,mode=max
+      - name: Runtime smoke (health, origin, auth, non-root, read-only, persistent ledger)
+        run: bash .github/scripts/container-smoke.sh payday:ci
+      - name: Install Trivy (checksum verified)
+        run: |
+          curl -sSfL -o "$RUNNER_TEMP/trivy.tgz" \
+            "https://github.com/aquasecurity/trivy/releases/download/v${TRIVY_VERSION}/trivy_${TRIVY_VERSION}_Linux-64bit.tar.gz"
+          echo "${TRIVY_SHA256}  $RUNNER_TEMP/trivy.tgz" | sha256sum --check --strict
+          tar -xzf "$RUNNER_TEMP/trivy.tgz" -C "$RUNNER_TEMP" trivy
+      - name: Week key for the vulnerability database cache
+        id: week
+        run: echo "key=$(date -u +%G-%V)" >> "$GITHUB_OUTPUT"
+      - uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: ~/.cache/trivy
+          key: trivy-db-${{ steps.week.outputs.key }}
+      - name: Trivy image (fail on fixable HIGH/CRITICAL)
+        run: |
+          "$RUNNER_TEMP/trivy" image --scanners vuln --severity HIGH,CRITICAL --ignore-unfixed \
+            --exit-code 1 --no-progress payday:ci
+      - name: Trivy Dockerfile misconfiguration
+        run: |
+          "$RUNNER_TEMP/trivy" config --severity HIGH,CRITICAL --exit-code 1 --skip-check-update .
+      - name: Summary
+        if: always()
+        run: |
+          [ -x "$RUNNER_TEMP/trivy" ] || exit 0
+          "$RUNNER_TEMP/trivy" image --scanners vuln --skip-db-update --format json --quiet payday:ci > "$RUNNER_TEMP/trivy.json" || exit 0
+          python3 - "$RUNNER_TEMP/trivy.json" <<'PY' >> "$GITHUB_STEP_SUMMARY"
+          import collections, json, subprocess, sys
+          data = json.load(open(sys.argv[1]))
+          counts = collections.Counter()
+          for result in data.get("Results", []):
+              for v in result.get("Vulnerabilities") or []:
+                  counts[(v["Severity"], "fixable" if v.get("FixedVersion") else "no fix")] += 1
+          size = subprocess.run(["docker", "image", "inspect", "-f", "{{.Size}}", "payday:ci"], capture_output=True, text=True).stdout.strip()
+          print("### Container image\n")
+          print(f"Size {int(size) / 1e6:.0f} MB · non-root uid 10001 · read-only root · persistent `/var/lib/payday` volume\n")
+          print("| Severity | Fixable (gated) | No upstream fix (reported) |\n| --- | ---: | ---: |")
+          for sev in ("CRITICAL", "HIGH", "MEDIUM", "LOW"):
+              print(f"| {sev} | {counts[(sev, 'fixable')]} | {counts[(sev, 'no fix')]} |")
+          PY
+
+  # ── Security ─────────────────────────────────────────────────────────────────────────
+  secrets:
+    name: Secrets · gitleaks full history
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: read
+    env:
+      GITLEAKS_VERSION: "8.30.1"
+      GITLEAKS_SHA256: 551f6fc83ea457d62a0d98237cbad105af8d557003051f41f3e7ca7b3f2470eb
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Install gitleaks (checksum verified)
+        run: |
+          curl -sSfL -o "$RUNNER_TEMP/gitleaks.tgz" \
+            "https://github.com/gitleaks/gitleaks/releases/download/v${GITLEAKS_VERSION}/gitleaks_${GITLEAKS_VERSION}_linux_x64.tar.gz"
+          echo "${GITLEAKS_SHA256}  $RUNNER_TEMP/gitleaks.tgz" | sha256sum --check --strict
+          tar -xzf "$RUNNER_TEMP/gitleaks.tgz" -C "$RUNNER_TEMP" gitleaks
+      - name: Scan every commit
+        run: |
+          "$RUNNER_TEMP/gitleaks" git . --config .gitleaks.toml --redact --no-banner \
+            --report-format sarif --report-path "$RUNNER_TEMP/gitleaks.sarif"
+      - name: Summary
+        if: always()
+        env:
+          STATUS: ${{ job.status }}
+        run: |
+          commits=$(git rev-list --all --count)
+          if [ "$STATUS" = "success" ]; then verdict="no leaks"; else verdict="**leaks found**, see the job log (values redacted)"; fi
+          printf '### Secret scanning\n\ngitleaks %s scanned %s commits: %s.\n\n' "$GITLEAKS_VERSION" "$commits" "$verdict" >> "$GITHUB_STEP_SUMMARY"
+
+  dependencies:
+    name: Dependencies · pip-audit, npm audit
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+        with:
+          version: ${{ env.UV_VERSION }}
+          enable-cache: true
+          cache-dependency-glob: backend/uv.lock
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+      - name: pip-audit (every locked Python package, hashes required)
+        working-directory: backend
+        run: |
+          # Written with --output-file: redirected stdout would carry FORCE_COLOR escape codes.
+          uv export --locked --all-groups --no-emit-project --no-header --format requirements-txt \
+            --quiet --output-file "$RUNNER_TEMP/requirements.txt"
+          uvx pip-audit==2.10.1 --strict --require-hashes --disable-pip --progress-spinner off \
+            -r "$RUNNER_TEMP/requirements.txt"
+      - name: npm audit (high and critical, including dev tooling)
+        working-directory: frontend
+        run: npm audit --audit-level=high
+
+  workflows:
+    name: Workflows · actionlint, zizmor
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: read
+    env:
+      ACTIONLINT_VERSION: "1.7.12"
+      ACTIONLINT_SHA256: 8aca8db96f1b94770f1b0d72b6dddcb1ebb8123cb3712530b08cc387b349a3d8
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+        with:
+          version: ${{ env.UV_VERSION }}
+      - name: actionlint (checksum verified, with shellcheck)
+        run: |
+          curl -sSfL -o "$RUNNER_TEMP/actionlint.tgz" \
+            "https://github.com/rhysd/actionlint/releases/download/v${ACTIONLINT_VERSION}/actionlint_${ACTIONLINT_VERSION}_linux_amd64.tar.gz"
+          echo "${ACTIONLINT_SHA256}  $RUNNER_TEMP/actionlint.tgz" | sha256sum --check --strict
+          tar -xzf "$RUNNER_TEMP/actionlint.tgz" -C "$RUNNER_TEMP" actionlint
+          "$RUNNER_TEMP/actionlint" -color
+      - name: zizmor (offline audits)
+        run: uvx zizmor==1.33.1 --offline --format github .github/workflows
+
+  sast:
+    name: SAST · Bandit
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+        with:
+          version: ${{ env.UV_VERSION }}
+      - name: Bandit (fail on medium or higher severity)
+        run: |
+          uvx --from "bandit[toml,sarif]==1.9.4" bandit -r backend/src backend/scripts \
+            -c backend/pyproject.toml -f sarif -o "$RUNNER_TEMP/bandit.sarif" --exit-zero
+          uvx --from "bandit[toml]==1.9.4" bandit -r backend/src backend/scripts \
+            -c backend/pyproject.toml --severity-level medium -q
+      - name: Summary
+        if: always()
+        run: |
+          [ -f "$RUNNER_TEMP/bandit.sarif" ] || exit 0
+          python3 - "$RUNNER_TEMP/bandit.sarif" <<'PY' >> "$GITHUB_STEP_SUMMARY"
+          import collections, json, sys
+          results = json.load(open(sys.argv[1]))["runs"][0]["results"]
+          sev = collections.Counter(r["properties"]["issue_severity"] for r in results)
+          rules = collections.Counter(r["ruleId"] for r in results)
+          print("### Bandit\n")
+          print(f"High {sev['HIGH']} · Medium {sev['MEDIUM']} · Low {sev['LOW']} (medium and above fail)\n")
+          print("Low-severity rules: " + ", ".join(f"`{k}` ×{v}" for k, v in rules.most_common()) + "\n")
+          PY
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: always()
+        with:
+          name: bandit-sarif
+          path: ${{ runner.temp }}/bandit.sarif
+          retention-days: 14
+          if-no-files-found: ignore
+
+  codeql:
+    name: CodeQL · ${{ matrix.language }}
+    # Code scanning is free for public repositories; private ones need GitHub Code Security.
+    # Set the repository variable CODEQL_ENABLED=true once it is available. Bandit always runs.
+    if: ${{ !github.event.repository.private || vars.CODEQL_ENABLED == 'true' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: read
+      security-events: write # upload CodeQL results to code scanning
+    strategy:
+      fail-fast: false
+      matrix:
+        language: [python, javascript-typescript]
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: github/codeql-action/init@819595899d1cfe1cc8699600736abce75d59edb3 # v4.39.6
+        with:
+          languages: ${{ matrix.language }}
+          build-mode: none
+          queries: security-extended
+      - uses: github/codeql-action/analyze@819595899d1cfe1cc8699600736abce75d59edb3 # v4.39.6
+        with:
+          category: /language:${{ matrix.language }}
+
+  # ── Release gate ─────────────────────────────────────────────────────────────────────
+  release-gate:
+    name: Release gate
+    if: always()
+    needs: [backend, frontend, e2e, lighthouse, assurance, container, secrets, dependencies, workflows, sast, codeql]
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    permissions: {}
+    steps:
+      - name: Evaluate every required job
+        env:
+          NEEDS: ${{ toJSON(needs) }}
+          PRIVATE: ${{ github.event.repository.private }}
+          CODEQL_ENABLED: ${{ vars.CODEQL_ENABLED }}
+        run: |
+          python3 - <<'PY'
+          import json, os
+          needs = json.loads(os.environ["NEEDS"])
+          codeql_expected = os.environ["PRIVATE"] != "true" or os.environ["CODEQL_ENABLED"] == "true"
+          labels = {
+              "backend": "Backend lint, types, tests, coverage",
+              "frontend": "Frontend types, tests, build, bundle budget",
+              "e2e": "Playwright full-stack E2E + axe",
+              "lighthouse": "Lighthouse accessibility, best practices, SEO",
+              "assurance": "Payday Offline Assurance",
+              "container": "Container build, smoke, Trivy",
+              "secrets": "gitleaks full history",
+              "dependencies": "pip-audit, npm audit",
+              "workflows": "actionlint, zizmor",
+              "sast": "Bandit",
+              "codeql": "CodeQL (Python, TypeScript)",
+          }
+          icon = {"success": "✅", "failure": "❌", "cancelled": "⛔", "skipped": "⏭️"}
+          rows, blocking = [], []
+          for job, label in labels.items():
+              result = needs[job]["result"]
+              allowed = result == "success" or (job == "codeql" and result == "skipped" and not codeql_expected)
+              note = "not eligible: private repository without Code Security; Bandit covers SAST" if job == "codeql" and result == "skipped" else ""
+              rows.append(f"| {label} | {icon.get(result, result)} {result} | {note} |")
+              if not allowed:
+                  blocking.append(job)
+          verdict = "🚀 **Release gate passed**" if not blocking else f"🛑 **Release gate failed**: {', '.join(blocking)}"
+          summary = "\n".join(["## Payday release gate", "", verdict, "", "| Check | Result | Note |", "| --- | --- | --- |", *rows, "",
+                               "Offline pipeline: no secrets, no paid API calls, every action pinned to a commit SHA.", ""])
+          with open(os.environ["GITHUB_STEP_SUMMARY"], "a", encoding="utf8") as fh:
+              fh.write(summary)
+          print(summary)
+          raise SystemExit(1 if blocking else 0)
+          PY

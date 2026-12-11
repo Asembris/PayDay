@@ -1,0 +1,20 @@
+# Only what the image needs; secrets and local state never enter the build context.
+**
+!Dockerfile
+!backend/pyproject.toml
+!backend/uv.lock
+!backend/.python-version
+!backend/src/**
+!frontend/package.json
+!frontend/package-lock.json
+!frontend/index.html
+!frontend/tsconfig*.json
+!frontend/vite.config.ts
+!frontend/public/**
+!frontend/src/**
+!data/**
+!docs/evidence/**
+**/__pycache__
+**/*.pyc
+**/.env
+**/.env.*

@@ -36,3 +36,10 @@ Thumbs.db
 .payday/
 *.log
 .claude/
+
+# Test and audit reports
+coverage/
+coverage.xml
+frontend/test-results/
+frontend/playwright-report/
+.lighthouseci/
