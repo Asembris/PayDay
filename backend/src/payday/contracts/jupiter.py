@@ -50,6 +50,7 @@ class JupiterQuoteRequest(Frozen):
     amount_raw: Annotated[int, Field(strict=True, gt=0, lt=2**64)]
     slippage_bps: SlippageBps
     swap_mode: Literal["ExactIn"] = "ExactIn"
+    only_direct_routes: bool = False
 
     @model_validator(mode="after")
     def _endpoint(self) -> JupiterQuoteRequest:
@@ -79,6 +80,8 @@ class JupiterQuoteRequest(Frozen):
             "slippageBps": self.slippage_bps,
             "swapMode": self.swap_mode,
         }
+        if self.only_direct_routes:
+            params["onlyDirectRoutes"] = "true"
         return f"{self.endpoint}?{urlencode(params)}"
 
     @property
@@ -196,6 +199,11 @@ class JupiterQuoteCapture(Frozen):
             request.slippage_bps,
         ):
             raise ValueError("Jupiter quote does not match requested trade")
+        if request.only_direct_routes and any(
+            s.swap.input_mint != request.input_mint or s.swap.output_mint != request.output_mint
+            for s in row.route
+        ):
+            raise ValueError("Indirect route returned for direct-only request")
         return row
 
     @property

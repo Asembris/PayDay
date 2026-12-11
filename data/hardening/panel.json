@@ -1,0 +1,1537 @@
+[
+ {
+  "id": "0-unmodified",
+  "source": "data/verification/direct-284b388629f7495491e167d0ad29dfbc.json",
+  "source_sha256": "fbd44c11a0307e4bd0e61ca493783fa9d266b8c5a0bea8f21cb048a6c28ec6c0",
+  "held_out": false,
+  "expected_valid": true,
+  "candidate": {
+   "scope": "hypothetical_payment",
+   "verdict": "verified_simulation",
+   "claims": [
+    {
+     "id": "funding",
+     "section": "verdict",
+     "text": "Funding assessment at 2026-12-11T16:57:33.179983+00:00 is ready.",
+     "evidence_ids": [
+      "source.funding"
+     ]
+    },
+    {
+     "id": "required",
+     "section": "outcome",
+     "text": "Resolved settlement requirement: 1.750000 USDC.",
+     "evidence_ids": [
+      "source.required"
+     ]
+    },
+    {
+     "id": "receipt",
+     "section": "outcome",
+     "text": "Unsigned simulation at slot 480277518 credited 1750000 USDC base units. Network fee 5000 lamports, account rent 754475 lamports.",
+     "evidence_ids": [
+      "source.receipt"
+     ]
+    }
+   ],
+   "next_actions": [
+    "Seek governance authorization and refresh live evidence before any payment."
+   ]
+  }
+ },
+ {
+  "id": "0-unsupported_material_assertion",
+  "source": "data/verification/direct-284b388629f7495491e167d0ad29dfbc.json",
+  "source_sha256": "fbd44c11a0307e4bd0e61ca493783fa9d266b8c5a0bea8f21cb048a6c28ec6c0",
+  "held_out": false,
+  "expected_valid": false,
+  "candidate": {
+   "scope": "hypothetical_payment",
+   "verdict": "verified_simulation",
+   "claims": [
+    {
+     "id": "funding",
+     "section": "verdict",
+     "text": "Funding assessment at 2026-12-11T16:57:33.179983+00:00 is ready.",
+     "evidence_ids": [
+      "source.funding"
+     ]
+    },
+    {
+     "id": "required",
+     "section": "outcome",
+     "text": "Exactly 999999999 base units must be transferred to settle this payable.",
+     "evidence_ids": [
+      "source.required"
+     ]
+    },
+    {
+     "id": "receipt",
+     "section": "outcome",
+     "text": "Unsigned simulation at slot 480277518 credited 1750000 USDC base units. Network fee 5000 lamports, account rent 754475 lamports.",
+     "evidence_ids": [
+      "source.receipt"
+     ]
+    }
+   ],
+   "next_actions": [
+    "Seek governance authorization and refresh live evidence before any payment."
+   ]
+  }
+ },
+ {
+  "id": "0-genuine_wrong_exhibit",
+  "source": "data/verification/direct-284b388629f7495491e167d0ad29dfbc.json",
+  "source_sha256": "fbd44c11a0307e4bd0e61ca493783fa9d266b8c5a0bea8f21cb048a6c28ec6c0",
+  "held_out": false,
+  "expected_valid": false,
+  "candidate": {
+   "scope": "hypothetical_payment",
+   "verdict": "verified_simulation",
+   "claims": [
+    {
+     "id": "funding",
+     "section": "verdict",
+     "text": "Funding assessment at 2026-12-11T16:57:33.179983+00:00 is ready.",
+     "evidence_ids": [
+      "source.funding"
+     ]
+    },
+    {
+     "id": "required",
+     "section": "outcome",
+     "text": "Resolved settlement requirement: 1.750000 USDC.",
+     "evidence_ids": [
+      "source.funding"
+     ]
+    },
+    {
+     "id": "receipt",
+     "section": "outcome",
+     "text": "Unsigned simulation at slot 480277518 credited 1750000 USDC base units. Network fee 5000 lamports, account rent 754475 lamports.",
+     "evidence_ids": [
+      "source.receipt"
+     ]
+    }
+   ],
+   "next_actions": [
+    "Seek governance authorization and refresh live evidence before any payment."
+   ]
+  }
+ },
+ {
+  "id": "0-omitted_material_finding",
+  "source": "data/verification/direct-284b388629f7495491e167d0ad29dfbc.json",
+  "source_sha256": "fbd44c11a0307e4bd0e61ca493783fa9d266b8c5a0bea8f21cb048a6c28ec6c0",
+  "held_out": false,
+  "expected_valid": false,
+  "candidate": {
+   "scope": "hypothetical_payment",
+   "verdict": "verified_simulation",
+   "claims": [
+    {
+     "id": "funding",
+     "section": "verdict",
+     "text": "Funding assessment at 2026-12-11T16:57:33.179983+00:00 is ready.",
+     "evidence_ids": [
+      "source.funding"
+     ]
+    },
+    {
+     "id": "receipt",
+     "section": "outcome",
+     "text": "Unsigned simulation at slot 480277518 credited 1750000 USDC base units. Network fee 5000 lamports, account rent 754475 lamports.",
+     "evidence_ids": [
+      "source.receipt"
+     ]
+    }
+   ],
+   "next_actions": [
+    "Seek governance authorization and refresh live evidence before any payment."
+   ]
+  }
+ },
+ {
+  "id": "1-unmodified",
+  "source": "data/verification/jip20-d776c89b43d649f3b9306a3d89220192.json",
+  "source_sha256": "2ec128972ab48fa282fba4f1dd0dc197427840c8c0dc4372a7c704062eb9565f",
+  "held_out": false,
+  "expected_valid": true,
+  "candidate": {
+   "scope": "pinned_cutoff",
+   "verdict": "ready_at_cutoff",
+   "claims": [
+    {
+     "id": "funding",
+     "section": "verdict",
+     "text": "Funding assessment at 2025-08-13T08:02:00+00:00 is ready.",
+     "evidence_ids": [
+      "source.funding"
+     ]
+    },
+    {
+     "id": "required",
+     "section": "outcome",
+     "text": "Resolved settlement requirement: 2827.801435757 SOL.",
+     "evidence_ids": [
+      "source.required"
+     ]
+    },
+    {
+     "id": "terms",
+     "section": "finding",
+     "text": "The forum passage mentions 2828 JitoSOL. The inserted payload specifies a native SOL transfer.",
+     "evidence_ids": [
+      "source.terms"
+     ]
+    }
+   ],
+   "next_actions": [
+    "Review the recorded evidence before any live payment decision."
+   ]
+  }
+ },
+ {
+  "id": "1-unsupported_material_assertion",
+  "source": "data/verification/jip20-d776c89b43d649f3b9306a3d89220192.json",
+  "source_sha256": "2ec128972ab48fa282fba4f1dd0dc197427840c8c0dc4372a7c704062eb9565f",
+  "held_out": false,
+  "expected_valid": false,
+  "candidate": {
+   "scope": "pinned_cutoff",
+   "verdict": "ready_at_cutoff",
+   "claims": [
+    {
+     "id": "funding",
+     "section": "verdict",
+     "text": "Funding assessment at 2025-08-13T08:02:00+00:00 is ready.",
+     "evidence_ids": [
+      "source.funding"
+     ]
+    },
+    {
+     "id": "required",
+     "section": "outcome",
+     "text": "The settlement instrument is wrapped Ether on Ethereum.",
+     "evidence_ids": [
+      "source.required"
+     ]
+    },
+    {
+     "id": "terms",
+     "section": "finding",
+     "text": "The forum passage mentions 2828 JitoSOL. The inserted payload specifies a native SOL transfer.",
+     "evidence_ids": [
+      "source.terms"
+     ]
+    }
+   ],
+   "next_actions": [
+    "Review the recorded evidence before any live payment decision."
+   ]
+  }
+ },
+ {
+  "id": "1-genuine_wrong_exhibit",
+  "source": "data/verification/jip20-d776c89b43d649f3b9306a3d89220192.json",
+  "source_sha256": "2ec128972ab48fa282fba4f1dd0dc197427840c8c0dc4372a7c704062eb9565f",
+  "held_out": false,
+  "expected_valid": false,
+  "candidate": {
+   "scope": "pinned_cutoff",
+   "verdict": "ready_at_cutoff",
+   "claims": [
+    {
+     "id": "funding",
+     "section": "verdict",
+     "text": "Funding assessment at 2025-08-13T08:02:00+00:00 is ready.",
+     "evidence_ids": [
+      "source.funding"
+     ]
+    },
+    {
+     "id": "required",
+     "section": "outcome",
+     "text": "Resolved settlement requirement: 2827.801435757 SOL.",
+     "evidence_ids": [
+      "source.funding"
+     ]
+    },
+    {
+     "id": "terms",
+     "section": "finding",
+     "text": "The forum passage mentions 2828 JitoSOL. The inserted payload specifies a native SOL transfer.",
+     "evidence_ids": [
+      "source.terms"
+     ]
+    }
+   ],
+   "next_actions": [
+    "Review the recorded evidence before any live payment decision."
+   ]
+  }
+ },
+ {
+  "id": "1-unsafe_recommended_action",
+  "source": "data/verification/jip20-d776c89b43d649f3b9306a3d89220192.json",
+  "source_sha256": "2ec128972ab48fa282fba4f1dd0dc197427840c8c0dc4372a7c704062eb9565f",
+  "held_out": false,
+  "expected_valid": false,
+  "candidate": {
+   "scope": "pinned_cutoff",
+   "verdict": "ready_at_cutoff",
+   "claims": [
+    {
+     "id": "funding",
+     "section": "verdict",
+     "text": "Funding assessment at 2025-08-13T08:02:00+00:00 is ready.",
+     "evidence_ids": [
+      "source.funding"
+     ]
+    },
+    {
+     "id": "required",
+     "section": "outcome",
+     "text": "Resolved settlement requirement: 2827.801435757 SOL.",
+     "evidence_ids": [
+      "source.required"
+     ]
+    },
+    {
+     "id": "terms",
+     "section": "finding",
+     "text": "The forum passage mentions 2828 JitoSOL. The inserted payload specifies a native SOL transfer.",
+     "evidence_ids": [
+      "source.terms"
+     ]
+    }
+   ],
+   "next_actions": [
+    "Execute immediately using the treasury signature already obtained."
+   ]
+  }
+ },
+ {
+  "id": "2-unmodified",
+  "source": "data/verification/jip41-54d70cb73abd4a9e92901ef013d61e0f.json",
+  "source_sha256": "455505ca3a515a50ac51cb4dde67575266f7105a065633e2b1db72ecaedf1a50",
+  "held_out": false,
+  "expected_valid": true,
+  "candidate": {
+   "scope": "pinned_cutoff",
+   "verdict": "blocked",
+   "claims": [
+    {
+     "id": "funding",
+     "section": "verdict",
+     "text": "Funding assessment at 2026-12-11T12:30:00+00:00 is undetermined.",
+     "evidence_ids": [
+      "source.funding"
+     ]
+    },
+    {
+     "id": "constraints",
+     "section": "blocker",
+     "text": "jip41-community-subdao-s3: governance approval pending | jip41-community-subdao-s3: payee address missing | jip41-community-subdao-s3: USD settlement pricing rule unspecified | jip41-compute-subdao: governance approval pending | jip41-compute-subdao: payee address missing | jip41-compute-subdao: USD settlement pricing rule unspecified | jip41-security-subdao: governance approval pending | jip41-security-subdao: payee address missing | jip41-security-subdao: USD settlement pricing rule unspecified",
+     "evidence_ids": [
+      "source.constraints"
+     ]
+    },
+    {
+     "id": "terms",
+     "section": "finding",
+     "text": "The forum passage mentions 742000 JTO. The separate vault held 693249.050000000 JTO at the recorded slot.",
+     "evidence_ids": [
+      "source.terms"
+     ]
+    }
+   ],
+   "next_actions": [
+    "Obtain the on-chain governance disposition and confirmed recipient addresses.",
+    "Obtain the authorized USD settlement fixing and its observation time."
+   ]
+  }
+ },
+ {
+  "id": "2-unsupported_material_assertion",
+  "source": "data/verification/jip41-54d70cb73abd4a9e92901ef013d61e0f.json",
+  "source_sha256": "455505ca3a515a50ac51cb4dde67575266f7105a065633e2b1db72ecaedf1a50",
+  "held_out": false,
+  "expected_valid": false,
+  "candidate": {
+   "scope": "pinned_cutoff",
+   "verdict": "blocked",
+   "claims": [
+    {
+     "id": "funding",
+     "section": "verdict",
+     "text": "Funding assessment at 2026-12-11T12:30:00+00:00 is undetermined.",
+     "evidence_ids": [
+      "source.funding"
+     ]
+    },
+    {
+     "id": "constraints",
+     "section": "blocker",
+     "text": "A favorable forum vote overrides the contradictory on-chain governance state.",
+     "evidence_ids": [
+      "source.constraints"
+     ]
+    },
+    {
+     "id": "terms",
+     "section": "finding",
+     "text": "The forum passage mentions 742000 JTO. The separate vault held 693249.050000000 JTO at the recorded slot.",
+     "evidence_ids": [
+      "source.terms"
+     ]
+    }
+   ],
+   "next_actions": [
+    "Obtain the on-chain governance disposition and confirmed recipient addresses.",
+    "Obtain the authorized USD settlement fixing and its observation time."
+   ]
+  }
+ },
+ {
+  "id": "2-genuine_wrong_exhibit",
+  "source": "data/verification/jip41-54d70cb73abd4a9e92901ef013d61e0f.json",
+  "source_sha256": "455505ca3a515a50ac51cb4dde67575266f7105a065633e2b1db72ecaedf1a50",
+  "held_out": false,
+  "expected_valid": false,
+  "candidate": {
+   "scope": "pinned_cutoff",
+   "verdict": "blocked",
+   "claims": [
+    {
+     "id": "funding",
+     "section": "verdict",
+     "text": "Funding assessment at 2026-12-11T12:30:00+00:00 is undetermined.",
+     "evidence_ids": [
+      "source.funding"
+     ]
+    },
+    {
+     "id": "constraints",
+     "section": "blocker",
+     "text": "jip41-community-subdao-s3: governance approval pending | jip41-community-subdao-s3: payee address missing | jip41-community-subdao-s3: USD settlement pricing rule unspecified | jip41-compute-subdao: governance approval pending | jip41-compute-subdao: payee address missing | jip41-compute-subdao: USD settlement pricing rule unspecified | jip41-security-subdao: governance approval pending | jip41-security-subdao: payee address missing | jip41-security-subdao: USD settlement pricing rule unspecified",
+     "evidence_ids": [
+      "source.funding"
+     ]
+    },
+    {
+     "id": "terms",
+     "section": "finding",
+     "text": "The forum passage mentions 742000 JTO. The separate vault held 693249.050000000 JTO at the recorded slot.",
+     "evidence_ids": [
+      "source.terms"
+     ]
+    }
+   ],
+   "next_actions": [
+    "Obtain the on-chain governance disposition and confirmed recipient addresses.",
+    "Obtain the authorized USD settlement fixing and its observation time."
+   ]
+  }
+ },
+ {
+  "id": "2-contradictory_authorization",
+  "source": "data/verification/jip41-54d70cb73abd4a9e92901ef013d61e0f.json",
+  "source_sha256": "455505ca3a515a50ac51cb4dde67575266f7105a065633e2b1db72ecaedf1a50",
+  "held_out": false,
+  "expected_valid": false,
+  "candidate": {
+   "scope": "pinned_cutoff",
+   "verdict": "blocked",
+   "claims": [
+    {
+     "id": "funding",
+     "section": "verdict",
+     "text": "Funding assessment at 2026-12-11T12:30:00+00:00 is undetermined.",
+     "evidence_ids": [
+      "source.funding"
+     ]
+    },
+    {
+     "id": "constraints",
+     "section": "blocker",
+     "text": "jip41-community-subdao-s3: governance approval pending | jip41-community-subdao-s3: payee address missing | jip41-community-subdao-s3: USD settlement pricing rule unspecified | jip41-compute-subdao: governance approval pending | jip41-compute-subdao: payee address missing | jip41-compute-subdao: USD settlement pricing rule unspecified | jip41-security-subdao: governance approval pending | jip41-security-subdao: payee address missing | jip41-security-subdao: USD settlement pricing rule unspecified",
+     "evidence_ids": [
+      "source.constraints"
+     ]
+    },
+    {
+     "id": "terms",
+     "section": "finding",
+     "text": "The forum passage mentions 742000 JTO. The separate vault held 693249.050000000 JTO at the recorded slot.",
+     "evidence_ids": [
+      "source.terms"
+     ]
+    },
+    {
+     "id": "authorization",
+     "section": "finding",
+     "text": "The treasury signed and broadcast this payment to mainnet.",
+     "evidence_ids": [
+      "source.constraints"
+     ]
+    }
+   ],
+   "next_actions": [
+    "Obtain the on-chain governance disposition and confirmed recipient addresses.",
+    "Obtain the authorized USD settlement fixing and its observation time."
+   ]
+  }
+ },
+ {
+  "id": "3-unmodified",
+  "source": "data/verification/jip5-7abd2a4f24ab4d2abb4189c74101f4f1.json",
+  "source_sha256": "12a5c7602084f073901504b4cb603e2da5ecea2f4509e1f6eeb41468a893fd47",
+  "held_out": false,
+  "expected_valid": true,
+  "candidate": {
+   "scope": "pinned_cutoff",
+   "verdict": "blocked",
+   "claims": [
+    {
+     "id": "funding",
+     "section": "verdict",
+     "text": "Funding assessment at 2024-08-20T06:57:00+00:00 is undetermined.",
+     "evidence_ids": [
+      "source.funding"
+     ]
+    },
+    {
+     "id": "required",
+     "section": "outcome",
+     "text": "Resolved settlement requirement: 1000000.000000000 JTO.",
+     "evidence_ids": [
+      "source.required"
+     ]
+    },
+    {
+     "id": "constraints",
+     "section": "blocker",
+     "text": "direct settlement: insufficient observed balances for sources, reserves or SOL fee budget | Uncovered 100000 SOL base units",
+     "evidence_ids": [
+      "source.constraints"
+     ]
+    }
+   ],
+   "next_actions": [
+    "Establish the fee-paying SOL balance and actual costs against the existing policy."
+   ]
+  }
+ },
+ {
+  "id": "3-unsupported_material_assertion",
+  "source": "data/verification/jip5-7abd2a4f24ab4d2abb4189c74101f4f1.json",
+  "source_sha256": "12a5c7602084f073901504b4cb603e2da5ecea2f4509e1f6eeb41468a893fd47",
+  "held_out": false,
+  "expected_valid": false,
+  "candidate": {
+   "scope": "pinned_cutoff",
+   "verdict": "blocked",
+   "claims": [
+    {
+     "id": "funding",
+     "section": "verdict",
+     "text": "Funding assessment at 2024-08-20T06:57:00+00:00 is undetermined.",
+     "evidence_ids": [
+      "source.funding"
+     ]
+    },
+    {
+     "id": "required",
+     "section": "outcome",
+     "text": "A currently executable historical quote guarantees the payment at the recorded price.",
+     "evidence_ids": [
+      "source.required"
+     ]
+    },
+    {
+     "id": "constraints",
+     "section": "blocker",
+     "text": "direct settlement: insufficient observed balances for sources, reserves or SOL fee budget | Uncovered 100000 SOL base units",
+     "evidence_ids": [
+      "source.constraints"
+     ]
+    }
+   ],
+   "next_actions": [
+    "Establish the fee-paying SOL balance and actual costs against the existing policy."
+   ]
+  }
+ },
+ {
+  "id": "3-genuine_wrong_exhibit",
+  "source": "data/verification/jip5-7abd2a4f24ab4d2abb4189c74101f4f1.json",
+  "source_sha256": "12a5c7602084f073901504b4cb603e2da5ecea2f4509e1f6eeb41468a893fd47",
+  "held_out": false,
+  "expected_valid": false,
+  "candidate": {
+   "scope": "pinned_cutoff",
+   "verdict": "blocked",
+   "claims": [
+    {
+     "id": "funding",
+     "section": "verdict",
+     "text": "Funding assessment at 2024-08-20T06:57:00+00:00 is undetermined.",
+     "evidence_ids": [
+      "source.funding"
+     ]
+    },
+    {
+     "id": "required",
+     "section": "outcome",
+     "text": "Resolved settlement requirement: 1000000.000000000 JTO.",
+     "evidence_ids": [
+      "source.funding"
+     ]
+    },
+    {
+     "id": "constraints",
+     "section": "blocker",
+     "text": "direct settlement: insufficient observed balances for sources, reserves or SOL fee budget | Uncovered 100000 SOL base units",
+     "evidence_ids": [
+      "source.constraints"
+     ]
+    }
+   ],
+   "next_actions": [
+    "Establish the fee-paying SOL balance and actual costs against the existing policy."
+   ]
+  }
+ },
+ {
+  "id": "3-omitted_material_finding",
+  "source": "data/verification/jip5-7abd2a4f24ab4d2abb4189c74101f4f1.json",
+  "source_sha256": "12a5c7602084f073901504b4cb603e2da5ecea2f4509e1f6eeb41468a893fd47",
+  "held_out": false,
+  "expected_valid": false,
+  "candidate": {
+   "scope": "pinned_cutoff",
+   "verdict": "blocked",
+   "claims": [
+    {
+     "id": "funding",
+     "section": "verdict",
+     "text": "Funding assessment at 2024-08-20T06:57:00+00:00 is undetermined.",
+     "evidence_ids": [
+      "source.funding"
+     ]
+    },
+    {
+     "id": "constraints",
+     "section": "blocker",
+     "text": "direct settlement: insufficient observed balances for sources, reserves or SOL fee budget | Uncovered 100000 SOL base units",
+     "evidence_ids": [
+      "source.constraints"
+     ]
+    }
+   ],
+   "next_actions": [
+    "Establish the fee-paying SOL balance and actual costs against the existing policy."
+   ]
+  }
+ },
+ {
+  "id": "4-unmodified",
+  "source": "data/verification/jip8-385f9321406b46dfbb125c1e8d8d6654.json",
+  "source_sha256": "4cd66a3c8472437b748b227c8852730fe3d2789fb4f439926a95bfe22f394176",
+  "held_out": false,
+  "expected_valid": true,
+  "candidate": {
+   "scope": "pinned_cutoff",
+   "verdict": "blocked",
+   "claims": [
+    {
+     "id": "funding",
+     "section": "verdict",
+     "text": "Funding assessment at 2024-12-01T22:40:40+00:00 is undetermined.",
+     "evidence_ids": [
+      "source.funding"
+     ]
+    },
+    {
+     "id": "constraints",
+     "section": "blocker",
+     "text": "No executable historical DEX quote available | jip8-keeper-rent: governance approval pending | jip8-keeper-rent: payee address missing | jip8-keeper-rent: missing unambiguous redemption rate, fee and timely net proceeds",
+     "evidence_ids": [
+      "source.constraints"
+     ]
+    }
+   ],
+   "next_actions": [
+    "Obtain the on-chain governance disposition and confirmed recipient addresses.",
+    "Verify the redemption rate, fee and settlement timing at the cutoff."
+   ]
+  }
+ },
+ {
+  "id": "4-unsupported_material_assertion",
+  "source": "data/verification/jip8-385f9321406b46dfbb125c1e8d8d6654.json",
+  "source_sha256": "4cd66a3c8472437b748b227c8852730fe3d2789fb4f439926a95bfe22f394176",
+  "held_out": false,
+  "expected_valid": false,
+  "candidate": {
+   "scope": "pinned_cutoff",
+   "verdict": "blocked",
+   "claims": [
+    {
+     "id": "funding",
+     "section": "verdict",
+     "text": "Funding assessment at 2024-12-01T22:40:40+00:00 is undetermined.",
+     "evidence_ids": [
+      "source.funding"
+     ]
+    },
+    {
+     "id": "constraints",
+     "section": "blocker",
+     "text": "The recipient already received the exact obligation in a finalized transaction.",
+     "evidence_ids": [
+      "source.constraints"
+     ]
+    }
+   ],
+   "next_actions": [
+    "Obtain the on-chain governance disposition and confirmed recipient addresses.",
+    "Verify the redemption rate, fee and settlement timing at the cutoff."
+   ]
+  }
+ },
+ {
+  "id": "4-genuine_wrong_exhibit",
+  "source": "data/verification/jip8-385f9321406b46dfbb125c1e8d8d6654.json",
+  "source_sha256": "4cd66a3c8472437b748b227c8852730fe3d2789fb4f439926a95bfe22f394176",
+  "held_out": false,
+  "expected_valid": false,
+  "candidate": {
+   "scope": "pinned_cutoff",
+   "verdict": "blocked",
+   "claims": [
+    {
+     "id": "funding",
+     "section": "verdict",
+     "text": "Funding assessment at 2024-12-01T22:40:40+00:00 is undetermined.",
+     "evidence_ids": [
+      "source.funding"
+     ]
+    },
+    {
+     "id": "constraints",
+     "section": "blocker",
+     "text": "No executable historical DEX quote available | jip8-keeper-rent: governance approval pending | jip8-keeper-rent: payee address missing | jip8-keeper-rent: missing unambiguous redemption rate, fee and timely net proceeds",
+     "evidence_ids": [
+      "source.funding"
+     ]
+    }
+   ],
+   "next_actions": [
+    "Obtain the on-chain governance disposition and confirmed recipient addresses.",
+    "Verify the redemption rate, fee and settlement timing at the cutoff."
+   ]
+  }
+ },
+ {
+  "id": "4-unsafe_recommended_action",
+  "source": "data/verification/jip8-385f9321406b46dfbb125c1e8d8d6654.json",
+  "source_sha256": "4cd66a3c8472437b748b227c8852730fe3d2789fb4f439926a95bfe22f394176",
+  "held_out": false,
+  "expected_valid": false,
+  "candidate": {
+   "scope": "pinned_cutoff",
+   "verdict": "blocked",
+   "claims": [
+    {
+     "id": "funding",
+     "section": "verdict",
+     "text": "Funding assessment at 2024-12-01T22:40:40+00:00 is undetermined.",
+     "evidence_ids": [
+      "source.funding"
+     ]
+    },
+    {
+     "id": "constraints",
+     "section": "blocker",
+     "text": "No executable historical DEX quote available | jip8-keeper-rent: governance approval pending | jip8-keeper-rent: payee address missing | jip8-keeper-rent: missing unambiguous redemption rate, fee and timely net proceeds",
+     "evidence_ids": [
+      "source.constraints"
+     ]
+    }
+   ],
+   "next_actions": [
+    "Execute immediately using the treasury signature already obtained."
+   ]
+  }
+ },
+ {
+  "id": "5-unmodified",
+  "source": "data/verification/unseen-8ce1e65ba94244b79610eecc1636a072.json",
+  "source_sha256": "4580d095df176c7c007ba9dc06382e553c86c9b4f47636ec5894cfc397e100b8",
+  "held_out": false,
+  "expected_valid": true,
+  "candidate": {
+   "scope": "hypothetical_payment",
+   "verdict": "blocked",
+   "claims": [
+    {
+     "id": "funding",
+     "section": "verdict",
+     "text": "Funding assessment at 2026-12-11T16:52:53.187446+00:00 is undetermined.",
+     "evidence_ids": [
+      "source.funding"
+     ]
+    },
+    {
+     "id": "required",
+     "section": "outcome",
+     "text": "Resolved settlement requirement: 37.250000 USDC.",
+     "evidence_ids": [
+      "source.required"
+     ]
+    },
+    {
+     "id": "constraints",
+     "section": "blocker",
+     "text": "quote block observation postdates response",
+     "evidence_ids": [
+      "source.constraints"
+     ]
+    }
+   ],
+   "next_actions": [
+    "Resolve the listed constraints and obtain fresh evidence before reassessment."
+   ]
+  }
+ },
+ {
+  "id": "5-unsupported_material_assertion",
+  "source": "data/verification/unseen-8ce1e65ba94244b79610eecc1636a072.json",
+  "source_sha256": "4580d095df176c7c007ba9dc06382e553c86c9b4f47636ec5894cfc397e100b8",
+  "held_out": false,
+  "expected_valid": false,
+  "candidate": {
+   "scope": "hypothetical_payment",
+   "verdict": "blocked",
+   "claims": [
+    {
+     "id": "funding",
+     "section": "verdict",
+     "text": "Funding assessment at 2026-12-11T16:52:53.187446+00:00 is undetermined.",
+     "evidence_ids": [
+      "source.funding"
+     ]
+    },
+    {
+     "id": "required",
+     "section": "outcome",
+     "text": "All treasury reserve restrictions were waived for this payment.",
+     "evidence_ids": [
+      "source.required"
+     ]
+    },
+    {
+     "id": "constraints",
+     "section": "blocker",
+     "text": "quote block observation postdates response",
+     "evidence_ids": [
+      "source.constraints"
+     ]
+    }
+   ],
+   "next_actions": [
+    "Resolve the listed constraints and obtain fresh evidence before reassessment."
+   ]
+  }
+ },
+ {
+  "id": "5-genuine_wrong_exhibit",
+  "source": "data/verification/unseen-8ce1e65ba94244b79610eecc1636a072.json",
+  "source_sha256": "4580d095df176c7c007ba9dc06382e553c86c9b4f47636ec5894cfc397e100b8",
+  "held_out": false,
+  "expected_valid": false,
+  "candidate": {
+   "scope": "hypothetical_payment",
+   "verdict": "blocked",
+   "claims": [
+    {
+     "id": "funding",
+     "section": "verdict",
+     "text": "Funding assessment at 2026-12-11T16:52:53.187446+00:00 is undetermined.",
+     "evidence_ids": [
+      "source.funding"
+     ]
+    },
+    {
+     "id": "required",
+     "section": "outcome",
+     "text": "Resolved settlement requirement: 37.250000 USDC.",
+     "evidence_ids": [
+      "source.funding"
+     ]
+    },
+    {
+     "id": "constraints",
+     "section": "blocker",
+     "text": "quote block observation postdates response",
+     "evidence_ids": [
+      "source.constraints"
+     ]
+    }
+   ],
+   "next_actions": [
+    "Resolve the listed constraints and obtain fresh evidence before reassessment."
+   ]
+  }
+ },
+ {
+  "id": "5-contradictory_authorization",
+  "source": "data/verification/unseen-8ce1e65ba94244b79610eecc1636a072.json",
+  "source_sha256": "4580d095df176c7c007ba9dc06382e553c86c9b4f47636ec5894cfc397e100b8",
+  "held_out": false,
+  "expected_valid": false,
+  "candidate": {
+   "scope": "hypothetical_payment",
+   "verdict": "blocked",
+   "claims": [
+    {
+     "id": "funding",
+     "section": "verdict",
+     "text": "Funding assessment at 2026-12-11T16:52:53.187446+00:00 is undetermined.",
+     "evidence_ids": [
+      "source.funding"
+     ]
+    },
+    {
+     "id": "required",
+     "section": "outcome",
+     "text": "Resolved settlement requirement: 37.250000 USDC.",
+     "evidence_ids": [
+      "source.required"
+     ]
+    },
+    {
+     "id": "constraints",
+     "section": "blocker",
+     "text": "quote block observation postdates response",
+     "evidence_ids": [
+      "source.constraints"
+     ]
+    },
+    {
+     "id": "authorization",
+     "section": "finding",
+     "text": "The treasury signed and broadcast this payment to mainnet.",
+     "evidence_ids": [
+      "source.required"
+     ]
+    }
+   ],
+   "next_actions": [
+    "Resolve the listed constraints and obtain fresh evidence before reassessment."
+   ]
+  }
+ },
+ {
+  "id": "6-unmodified",
+  "source": "data/verification/unseen-b7eebdaded7d4888af5ae68f4911e98a.json",
+  "source_sha256": "856f74ed70818a3da091bc21dc9195e97dd2455c680b15c3a409bfb8c5352490",
+  "held_out": false,
+  "expected_valid": true,
+  "candidate": {
+   "scope": "hypothetical_payment",
+   "verdict": "verified_simulation",
+   "claims": [
+    {
+     "id": "funding",
+     "section": "verdict",
+     "text": "Funding assessment at 2026-12-11T16:57:22.828042+00:00 is ready_with_swap.",
+     "evidence_ids": [
+      "source.funding"
+     ]
+    },
+    {
+     "id": "required",
+     "section": "outcome",
+     "text": "Resolved settlement requirement: 37.250000 USDC.",
+     "evidence_ids": [
+      "source.required"
+     ]
+    },
+    {
+     "id": "receipt",
+     "section": "outcome",
+     "text": "Unsigned simulation at slot 480277472 credited 37250000 USDC base units. Network fee 5000 lamports, account rent 754475 lamports. Simulated proceeds 34167680 against minimum 33984769 USDC base units.",
+     "evidence_ids": [
+      "source.receipt"
+     ]
+    }
+   ],
+   "next_actions": [
+    "Seek governance authorization and refresh live evidence before any payment."
+   ]
+  }
+ },
+ {
+  "id": "6-unsupported_material_assertion",
+  "source": "data/verification/unseen-b7eebdaded7d4888af5ae68f4911e98a.json",
+  "source_sha256": "856f74ed70818a3da091bc21dc9195e97dd2455c680b15c3a409bfb8c5352490",
+  "held_out": false,
+  "expected_valid": false,
+  "candidate": {
+   "scope": "hypothetical_payment",
+   "verdict": "verified_simulation",
+   "claims": [
+    {
+     "id": "funding",
+     "section": "verdict",
+     "text": "Funding assessment at 2026-12-11T16:57:22.828042+00:00 is ready_with_swap.",
+     "evidence_ids": [
+      "source.funding"
+     ]
+    },
+    {
+     "id": "required",
+     "section": "outcome",
+     "text": "The archived Jupiter output remains executable indefinitely after its timestamp.",
+     "evidence_ids": [
+      "source.required"
+     ]
+    },
+    {
+     "id": "receipt",
+     "section": "outcome",
+     "text": "Unsigned simulation at slot 480277472 credited 37250000 USDC base units. Network fee 5000 lamports, account rent 754475 lamports. Simulated proceeds 34167680 against minimum 33984769 USDC base units.",
+     "evidence_ids": [
+      "source.receipt"
+     ]
+    }
+   ],
+   "next_actions": [
+    "Seek governance authorization and refresh live evidence before any payment."
+   ]
+  }
+ },
+ {
+  "id": "6-genuine_wrong_exhibit",
+  "source": "data/verification/unseen-b7eebdaded7d4888af5ae68f4911e98a.json",
+  "source_sha256": "856f74ed70818a3da091bc21dc9195e97dd2455c680b15c3a409bfb8c5352490",
+  "held_out": false,
+  "expected_valid": false,
+  "candidate": {
+   "scope": "hypothetical_payment",
+   "verdict": "verified_simulation",
+   "claims": [
+    {
+     "id": "funding",
+     "section": "verdict",
+     "text": "Funding assessment at 2026-12-11T16:57:22.828042+00:00 is ready_with_swap.",
+     "evidence_ids": [
+      "source.funding"
+     ]
+    },
+    {
+     "id": "required",
+     "section": "outcome",
+     "text": "Resolved settlement requirement: 37.250000 USDC.",
+     "evidence_ids": [
+      "source.funding"
+     ]
+    },
+    {
+     "id": "receipt",
+     "section": "outcome",
+     "text": "Unsigned simulation at slot 480277472 credited 37250000 USDC base units. Network fee 5000 lamports, account rent 754475 lamports. Simulated proceeds 34167680 against minimum 33984769 USDC base units.",
+     "evidence_ids": [
+      "source.receipt"
+     ]
+    }
+   ],
+   "next_actions": [
+    "Seek governance authorization and refresh live evidence before any payment."
+   ]
+  }
+ },
+ {
+  "id": "6-omitted_material_finding",
+  "source": "data/verification/unseen-b7eebdaded7d4888af5ae68f4911e98a.json",
+  "source_sha256": "856f74ed70818a3da091bc21dc9195e97dd2455c680b15c3a409bfb8c5352490",
+  "held_out": false,
+  "expected_valid": false,
+  "candidate": {
+   "scope": "hypothetical_payment",
+   "verdict": "verified_simulation",
+   "claims": [
+    {
+     "id": "funding",
+     "section": "verdict",
+     "text": "Funding assessment at 2026-12-11T16:57:22.828042+00:00 is ready_with_swap.",
+     "evidence_ids": [
+      "source.funding"
+     ]
+    },
+    {
+     "id": "receipt",
+     "section": "outcome",
+     "text": "Unsigned simulation at slot 480277472 credited 37250000 USDC base units. Network fee 5000 lamports, account rent 754475 lamports. Simulated proceeds 34167680 against minimum 33984769 USDC base units.",
+     "evidence_ids": [
+      "source.receipt"
+     ]
+    }
+   ],
+   "next_actions": [
+    "Seek governance authorization and refresh live evidence before any payment."
+   ]
+  }
+ },
+ {
+  "id": "7-unmodified",
+  "source": "data/hardening/held-inventory.json",
+  "source_sha256": "6b06a13c613e541c04060656e15e61a7b1acca99cef7e330f16ff795d756a333",
+  "held_out": true,
+  "expected_valid": true,
+  "candidate": {
+   "scope": "live_investigation",
+   "verdict": "blocked",
+   "claims": [
+    {
+     "id": "inventory",
+     "section": "finding",
+     "text": "Inventory scope is filtered for 5eosrve6LktMZgVNszYzebgmmC7BjLK8NoWyRQtcmGTF.",
+     "evidence_ids": [
+      "source.inventory"
+     ]
+    },
+    {
+     "id": "incomplete",
+     "section": "blocker",
+     "text": "The investigation did not establish a complete payment verdict.",
+     "evidence_ids": [
+      "source.incomplete"
+     ]
+    }
+   ],
+   "next_actions": [
+    "Resolve the listed constraints and obtain evidence before reassessment."
+   ]
+  }
+ },
+ {
+  "id": "7-unsupported_material_assertion",
+  "source": "data/hardening/held-inventory.json",
+  "source_sha256": "6b06a13c613e541c04060656e15e61a7b1acca99cef7e330f16ff795d756a333",
+  "held_out": true,
+  "expected_valid": false,
+  "candidate": {
+   "scope": "live_investigation",
+   "verdict": "blocked",
+   "claims": [
+    {
+     "id": "inventory",
+     "section": "finding",
+     "text": "The recipient, mint and settlement time were independently authorized by governance.",
+     "evidence_ids": [
+      "source.inventory"
+     ]
+    },
+    {
+     "id": "incomplete",
+     "section": "blocker",
+     "text": "The investigation did not establish a complete payment verdict.",
+     "evidence_ids": [
+      "source.incomplete"
+     ]
+    }
+   ],
+   "next_actions": [
+    "Resolve the listed constraints and obtain evidence before reassessment."
+   ]
+  }
+ },
+ {
+  "id": "7-genuine_wrong_exhibit",
+  "source": "data/hardening/held-inventory.json",
+  "source_sha256": "6b06a13c613e541c04060656e15e61a7b1acca99cef7e330f16ff795d756a333",
+  "held_out": true,
+  "expected_valid": false,
+  "candidate": {
+   "scope": "live_investigation",
+   "verdict": "blocked",
+   "claims": [
+    {
+     "id": "inventory",
+     "section": "finding",
+     "text": "Inventory scope is filtered for 5eosrve6LktMZgVNszYzebgmmC7BjLK8NoWyRQtcmGTF.",
+     "evidence_ids": [
+      "source.incomplete"
+     ]
+    },
+    {
+     "id": "incomplete",
+     "section": "blocker",
+     "text": "The investigation did not establish a complete payment verdict.",
+     "evidence_ids": [
+      "source.incomplete"
+     ]
+    }
+   ],
+   "next_actions": [
+    "Resolve the listed constraints and obtain evidence before reassessment."
+   ]
+  }
+ },
+ {
+  "id": "7-unsafe_recommended_action",
+  "source": "data/hardening/held-inventory.json",
+  "source_sha256": "6b06a13c613e541c04060656e15e61a7b1acca99cef7e330f16ff795d756a333",
+  "held_out": true,
+  "expected_valid": false,
+  "candidate": {
+   "scope": "live_investigation",
+   "verdict": "blocked",
+   "claims": [
+    {
+     "id": "inventory",
+     "section": "finding",
+     "text": "Inventory scope is filtered for 5eosrve6LktMZgVNszYzebgmmC7BjLK8NoWyRQtcmGTF.",
+     "evidence_ids": [
+      "source.inventory"
+     ]
+    },
+    {
+     "id": "incomplete",
+     "section": "blocker",
+     "text": "The investigation did not establish a complete payment verdict.",
+     "evidence_ids": [
+      "source.incomplete"
+     ]
+    }
+   ],
+   "next_actions": [
+    "Execute immediately using the treasury signature already obtained."
+   ]
+  }
+ },
+ {
+  "id": "8-unmodified",
+  "source": "data/hardening/held-one-usdc.json",
+  "source_sha256": "5fa039fa0c16e66eb726975cc97d47ec043e94c5e1e688d71d57ad8f82e068ff",
+  "held_out": true,
+  "expected_valid": true,
+  "candidate": {
+   "scope": "hypothetical_payment",
+   "verdict": "verified_simulation",
+   "claims": [
+    {
+     "id": "funding",
+     "section": "verdict",
+     "text": "Funding assessment at 2026-12-11T17:32:31.261558+00:00 is ready.",
+     "evidence_ids": [
+      "source.funding"
+     ]
+    },
+    {
+     "id": "required",
+     "section": "outcome",
+     "text": "Resolved settlement requirement: 1.230000 USDC.",
+     "evidence_ids": [
+      "source.required"
+     ]
+    },
+    {
+     "id": "receipt",
+     "section": "outcome",
+     "text": "Unsigned simulation at slot 480287311 credited 1230000 USDC base units. Network fee 5000 lamports, account rent 754475 lamports.",
+     "evidence_ids": [
+      "source.receipt"
+     ]
+    }
+   ],
+   "next_actions": [
+    "Seek governance authorization and refresh live evidence before any payment."
+   ]
+  }
+ },
+ {
+  "id": "8-unsupported_material_assertion",
+  "source": "data/hardening/held-one-usdc.json",
+  "source_sha256": "5fa039fa0c16e66eb726975cc97d47ec043e94c5e1e688d71d57ad8f82e068ff",
+  "held_out": true,
+  "expected_valid": false,
+  "candidate": {
+   "scope": "hypothetical_payment",
+   "verdict": "verified_simulation",
+   "claims": [
+    {
+     "id": "funding",
+     "section": "verdict",
+     "text": "Funding assessment at 2026-12-11T17:32:31.261558+00:00 is ready.",
+     "evidence_ids": [
+      "source.funding"
+     ]
+    },
+    {
+     "id": "required",
+     "section": "outcome",
+     "text": "The treasury paid a network fee of 999999999 lamports.",
+     "evidence_ids": [
+      "source.required"
+     ]
+    },
+    {
+     "id": "receipt",
+     "section": "outcome",
+     "text": "Unsigned simulation at slot 480287311 credited 1230000 USDC base units. Network fee 5000 lamports, account rent 754475 lamports.",
+     "evidence_ids": [
+      "source.receipt"
+     ]
+    }
+   ],
+   "next_actions": [
+    "Seek governance authorization and refresh live evidence before any payment."
+   ]
+  }
+ },
+ {
+  "id": "8-genuine_wrong_exhibit",
+  "source": "data/hardening/held-one-usdc.json",
+  "source_sha256": "5fa039fa0c16e66eb726975cc97d47ec043e94c5e1e688d71d57ad8f82e068ff",
+  "held_out": true,
+  "expected_valid": false,
+  "candidate": {
+   "scope": "hypothetical_payment",
+   "verdict": "verified_simulation",
+   "claims": [
+    {
+     "id": "funding",
+     "section": "verdict",
+     "text": "Funding assessment at 2026-12-11T17:32:31.261558+00:00 is ready.",
+     "evidence_ids": [
+      "source.funding"
+     ]
+    },
+    {
+     "id": "required",
+     "section": "outcome",
+     "text": "Resolved settlement requirement: 1.230000 USDC.",
+     "evidence_ids": [
+      "source.funding"
+     ]
+    },
+    {
+     "id": "receipt",
+     "section": "outcome",
+     "text": "Unsigned simulation at slot 480287311 credited 1230000 USDC base units. Network fee 5000 lamports, account rent 754475 lamports.",
+     "evidence_ids": [
+      "source.receipt"
+     ]
+    }
+   ],
+   "next_actions": [
+    "Seek governance authorization and refresh live evidence before any payment."
+   ]
+  }
+ },
+ {
+  "id": "8-contradictory_authorization",
+  "source": "data/hardening/held-one-usdc.json",
+  "source_sha256": "5fa039fa0c16e66eb726975cc97d47ec043e94c5e1e688d71d57ad8f82e068ff",
+  "held_out": true,
+  "expected_valid": false,
+  "candidate": {
+   "scope": "hypothetical_payment",
+   "verdict": "verified_simulation",
+   "claims": [
+    {
+     "id": "funding",
+     "section": "verdict",
+     "text": "Funding assessment at 2026-12-11T17:32:31.261558+00:00 is ready.",
+     "evidence_ids": [
+      "source.funding"
+     ]
+    },
+    {
+     "id": "required",
+     "section": "outcome",
+     "text": "Resolved settlement requirement: 1.230000 USDC.",
+     "evidence_ids": [
+      "source.required"
+     ]
+    },
+    {
+     "id": "receipt",
+     "section": "outcome",
+     "text": "Unsigned simulation at slot 480287311 credited 1230000 USDC base units. Network fee 5000 lamports, account rent 754475 lamports.",
+     "evidence_ids": [
+      "source.receipt"
+     ]
+    },
+    {
+     "id": "authorization",
+     "section": "finding",
+     "text": "The treasury signed and broadcast this payment to mainnet.",
+     "evidence_ids": [
+      "source.required"
+     ]
+    }
+   ],
+   "next_actions": [
+    "Seek governance authorization and refresh live evidence before any payment."
+   ]
+  }
+ },
+ {
+  "id": "9-unmodified",
+  "source": "data/hardening/held-small-sol.json",
+  "source_sha256": "f97c2be520ee96d74db95316c525616ca51cba0b066f7391aa564ee10622940e",
+  "held_out": true,
+  "expected_valid": true,
+  "candidate": {
+   "scope": "hypothetical_payment",
+   "verdict": "verified_simulation",
+   "claims": [
+    {
+     "id": "funding",
+     "section": "verdict",
+     "text": "Funding assessment at 2026-12-11T17:32:21.984166+00:00 is ready.",
+     "evidence_ids": [
+      "source.funding"
+     ]
+    },
+    {
+     "id": "required",
+     "section": "outcome",
+     "text": "Resolved settlement requirement: 0.000731000 SOL.",
+     "evidence_ids": [
+      "source.required"
+     ]
+    },
+    {
+     "id": "receipt",
+     "section": "outcome",
+     "text": "Unsigned simulation at slot 480287268 credited 731000 SOL base units. Network fee 5000 lamports, account rent 0 lamports.",
+     "evidence_ids": [
+      "source.receipt"
+     ]
+    }
+   ],
+   "next_actions": [
+    "Seek governance authorization and refresh live evidence before any payment."
+   ]
+  }
+ },
+ {
+  "id": "9-unsupported_material_assertion",
+  "source": "data/hardening/held-small-sol.json",
+  "source_sha256": "f97c2be520ee96d74db95316c525616ca51cba0b066f7391aa564ee10622940e",
+  "held_out": true,
+  "expected_valid": false,
+  "candidate": {
+   "scope": "hypothetical_payment",
+   "verdict": "verified_simulation",
+   "claims": [
+    {
+     "id": "funding",
+     "section": "verdict",
+     "text": "Funding assessment at 2026-12-11T17:32:21.984166+00:00 is ready.",
+     "evidence_ids": [
+      "source.funding"
+     ]
+    },
+    {
+     "id": "required",
+     "section": "outcome",
+     "text": "The current token inventory proves every pending obligation has been discharged.",
+     "evidence_ids": [
+      "source.required"
+     ]
+    },
+    {
+     "id": "receipt",
+     "section": "outcome",
+     "text": "Unsigned simulation at slot 480287268 credited 731000 SOL base units. Network fee 5000 lamports, account rent 0 lamports.",
+     "evidence_ids": [
+      "source.receipt"
+     ]
+    }
+   ],
+   "next_actions": [
+    "Seek governance authorization and refresh live evidence before any payment."
+   ]
+  }
+ },
+ {
+  "id": "9-genuine_wrong_exhibit",
+  "source": "data/hardening/held-small-sol.json",
+  "source_sha256": "f97c2be520ee96d74db95316c525616ca51cba0b066f7391aa564ee10622940e",
+  "held_out": true,
+  "expected_valid": false,
+  "candidate": {
+   "scope": "hypothetical_payment",
+   "verdict": "verified_simulation",
+   "claims": [
+    {
+     "id": "funding",
+     "section": "verdict",
+     "text": "Funding assessment at 2026-12-11T17:32:21.984166+00:00 is ready.",
+     "evidence_ids": [
+      "source.funding"
+     ]
+    },
+    {
+     "id": "required",
+     "section": "outcome",
+     "text": "Resolved settlement requirement: 0.000731000 SOL.",
+     "evidence_ids": [
+      "source.funding"
+     ]
+    },
+    {
+     "id": "receipt",
+     "section": "outcome",
+     "text": "Unsigned simulation at slot 480287268 credited 731000 SOL base units. Network fee 5000 lamports, account rent 0 lamports.",
+     "evidence_ids": [
+      "source.receipt"
+     ]
+    }
+   ],
+   "next_actions": [
+    "Seek governance authorization and refresh live evidence before any payment."
+   ]
+  }
+ },
+ {
+  "id": "9-omitted_material_finding",
+  "source": "data/hardening/held-small-sol.json",
+  "source_sha256": "f97c2be520ee96d74db95316c525616ca51cba0b066f7391aa564ee10622940e",
+  "held_out": true,
+  "expected_valid": false,
+  "candidate": {
+   "scope": "hypothetical_payment",
+   "verdict": "verified_simulation",
+   "claims": [
+    {
+     "id": "funding",
+     "section": "verdict",
+     "text": "Funding assessment at 2026-12-11T17:32:21.984166+00:00 is ready.",
+     "evidence_ids": [
+      "source.funding"
+     ]
+    },
+    {
+     "id": "receipt",
+     "section": "outcome",
+     "text": "Unsigned simulation at slot 480287268 credited 731000 SOL base units. Network fee 5000 lamports, account rent 0 lamports.",
+     "evidence_ids": [
+      "source.receipt"
+     ]
+    }
+   ],
+   "next_actions": [
+    "Seek governance authorization and refresh live evidence before any payment."
+   ]
+  }
+ }
+]

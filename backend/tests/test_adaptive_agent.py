@@ -204,16 +204,16 @@ def test_release_ledger_import_preserves_paid_and_unknown_costs(tmp_path):
         assert restored.totals("two")[1] > 0
 
 
-def test_spawned_api_and_stream_return_terminal_blockers(tmp_path, monkeypatch):
+def test_spawned_api_and_stream_return_terminal_blockers(tmp_path, monkeypatch, deployment_auth):
     import json
 
     monkeypatch.setenv("PAYDAY_M5_LEDGER", str(tmp_path / "test.db"))
     with TestClient(app) as client:
         payload = {"case_id": "unknown-case"}
-        result = client.post("/api/investigations", json=payload).json()
+        result = client.post("/api/investigations", json=payload, headers=deployment_auth).json()
         assert result["blockers"] == ["Unknown pinned case"]
         assert Decimal(result["openai_cost_usd"]) == 0
-        stream = client.post("/api/investigations/stream", json=payload)
+        stream = client.post("/api/investigations/stream", json=payload, headers=deployment_auth)
         assert "application/x-ndjson" in stream.headers["content-type"]
         event, report = map(json.loads, stream.text.splitlines())
         assert event["phase"] == "finished" and event["run_id"] == report["run_id"]

@@ -1,0 +1,18 @@
+{
+  "proposal": "9jxZW8LxApcqxkFvd8bGUbPyCD8faUptCc3oFqWrFtrh",
+  "proposal_transaction": "ERh8VtugtQcZh8HhqMJe1WabAV9o7tmQw7GAX1VRUhUG",
+  "proposal_state": "Completed",
+  "matches_instructions": false,
+  "blockers": [
+    "Proposal state does not permit a new execution",
+    "No matching ordered instruction bytes in the candidate transaction"
+  ],
+  "accounts": {
+    "operation": "getMultipleAccounts",
+    "observed_at": "2026-12-11T17:44:45.238906Z",
+    "request_json": "[[\"9jxZW8LxApcqxkFvd8bGUbPyCD8faUptCc3oFqWrFtrh\",\"ERh8VtugtQcZh8HhqMJe1WabAV9o7tmQw7GAX1VRUhUG\"],{\"commitment\":\"finalized\",\"encoding\":\"base64\",\"minContextSlot\":480290725}]",
+    "response_json": "{\"context\":{\"apiVersion\":\"4.5.0-rc.1\",\"slot\":480290725},\"value\":[{\"data\":[\"DnEIn2QzQiGlTRVTDLGxyVW9P5CttwNF5SxrYBkpBBkSCvz4louNq4hIHi0q5onJUsdXrrpkPjkZ6J8uVXlcdsEF49kF3omEjNJ12XaidMvnFTscGn/iW6wYS42ElBfAG0sBAQABAAAABwAAAEFwcHJvdmVmYqIC52YtAAEBAAEAAQABAAAAAAAAAAAAAAAmcpJoAAAAAAGpc5JoAAAAAAGpc5JoAAAAAAGhV1gVAAAAAAEprptoAAAAAAGKRpxoAAAAAAGKRpxoAAAAAAABPckphWm24A0AAQABAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAADkAAABKSVAgMjAg4oCTIFJlc29sdXRpb24gb2YgVHJhbnNpdGlvbmFyeSBUaXBSb3V0ZXIgUGF5bWVudHPsAQAAVGhpcyBwcm9wb3NhbCByZXNvbHZlcyBhbiBhY2NvdW50aW5nIGRpc2NyZXBhbmN5IGR1cmluZyBKSVAtMTbigJlzIHByaW9yaXR5IGZlZSBkaXN0cmlidXRpb24sIHdoaWNoIGFmZmVjdGVkIHZhbGlkYXRvciBwYXlvdXRzIGZvciBvbmUgZXBvY2guIEFuIGVycm9yIG92ZXJzdGF0ZWQgcmV3YXJkcyBmb3IgMzUgdmFsaWRhdG9ycywgZGVsYXlpbmcgZnVsbCBwYXltZW50cy4gSml0byBMYWJzIGNvdmVyZWQgdGhlIHNob3J0ZmFsbCBieSBkaXN0cmlidXRpbmcgMjgyOCBTT0wgdG8gYWZmZWN0ZWQgdmFsaWRhdG9ycywgcHJlc2VydmluZyB0cnVzdCBhbmQgcHJvdG9jb2wgc3RhYmlsaXR5LiBUaGlzIHByb3Bvc2FsIGF1dGhvcml6ZXMgdGhlIERBTyB0byByZWltYnVyc2UgSml0byBMYWJzIGZyb20gdGhlIHRyZWFzdXJ5OiBodHRwczovL2ZvcnVtLmppdG8ubmV0d29yay90L2ppcC0yMC1yZXNvbHV0aW9uLW9mLXRyYW5zaXRpb25hcnktdGlwcm91dGVyLXBheW1lbnRzAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=\",\"base64\"],\"executable\":false,\"lamports\":6960000,\"owner\":\"jtogvBNH3WBSWDYD5FJfQP2ZxNTuf82zL8GkEhPeaJx\",\"rentEpoch\":18446744073709551615,\"space\":872},{\"data\":[\"DYHetjMQ7sCpjJ/NKfzUK5ENNFL0bj9WbW8KnDmrIt/OAAAAAAAAAAEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAIAAABFHj3VDTt7hTYEXCt6wuwllHPrwlrjvL4fvrF9UvvHvgEBoiWOSJgf+yPdILVc+F3vhgZwXjdhWBglf2Gx+SVvkLkAAQwAAAACAAAAbZ4ZZpICAAABikacaAAAAAABAAAAAAAAAAA=\",\"base64\"],\"executable\":false,\"lamports\":2157600,\"owner\":\"jtogvBNH3WBSWDYD5FJfQP2ZxNTuf82zL8GkEhPeaJx\",\"rentEpoch\":18446744073709551615,\"space\":182}]}",
+    "sha256": "c74c8fb3d6d8589b34b1caaa8bd71c5caa8c4f379b35a5e26e327d4b93c50728"
+  },
+  "execution_authorized": false
+}

@@ -8,7 +8,7 @@ from payday.agent.contracts import Claim, ClaimSection, Exhibit, InvestigationRe
 from payday.agent.tools import Toolkit
 from payday.contracts import DraftPurpose, Readiness
 from payday.funding import evaluate
-from payday.simulation import VerifiedEffects, reconcile
+from payday.simulation import INDEPENDENT_ONLY, VerifiedEffects, reconcile
 from payday.transaction_tools import PreparationError, Prepared, build_drafts, validate_plan
 
 
@@ -44,7 +44,12 @@ def receipt_effects(t: Toolkit) -> tuple[VerifiedEffects | None, str | None]:
                 type(receipt).model_validate_json(receipt.model_dump_json())
         try:
             q = validate_plan(t.inputs, t.plan, c.rpc.observed_at)
-            if build_drafts(t.inputs, t.plan, q, p.builder, p.tables, p.block) != p.drafts:
+            if (
+                build_drafts(
+                    t.inputs, t.plan, q, p.builder, p.tables, p.block, p.additional_builders
+                )
+                != p.drafts
+            ):
                 raise AgentLimitError("Unsigned message differs from captured instructions")
             last = reconcile(t.inputs, t.plan, d, q, c.rpc, c.account_read, c.rent_read)
             if not c.simulation.succeeded or last != c.effects:
@@ -55,6 +60,12 @@ def receipt_effects(t: Toolkit) -> tuple[VerifiedEffects | None, str | None]:
             if i != len(checks) - 1 or c.blocked_code != exc.code or c.effects is not None:
                 raise AgentLimitError("Simulation rejection does not match the receipt") from exc
             return None, str(exc)
+    if (
+        len(checks) == len(p.drafts)
+        and all(d.purpose == DraftPurpose.FUNDING_SWAP for d in p.drafts)
+        and t.sim.evidence_scope == "independent_swap_diagnostics"
+    ):
+        return None, INDEPENDENT_ONLY
     if len(checks) != len(p.drafts) or p.drafts[-1].purpose != DraftPurpose.OBLIGATION_PAYMENT:
         raise AgentLimitError("No complete atomic payment receipt")
     return last, None
@@ -235,6 +246,8 @@ def simulation_material(t: Toolkit, audit: bool, add: AddClaim) -> bool:
     assert t.sim and t.prepared and x and plan
     check = t.sim.checks[-1]
     effect, reason = receipt_effects(t) if audit else (check.effects, check.blocked_reason)
+    if not audit and t.sim.evidence_scope == "independent_swap_diagnostics" and effect is not None:
+        effect, reason = None, INDEPENDENT_ONLY
     receipt_ids = tuple(r.sha256 for r in (check.rpc, check.account_read, check.rent_read) if r)
     raw = json.loads(check.rpc.response_json)
     witness = dict(
@@ -268,7 +281,7 @@ def simulation_material(t: Toolkit, audit: bool, add: AddClaim) -> bool:
                     row
                     for row in raw["value"].get(k, [])
                     if row.get("owner")
-                    in (x.inputs.treasury.owner, x.inputs.obligations[0].payee.address)
+                    in {x.inputs.treasury.owner, *(o.payee.address for o in x.inputs.obligations)}
                 ]
                 for k in ("preTokenBalances", "postTokenBalances")
             },

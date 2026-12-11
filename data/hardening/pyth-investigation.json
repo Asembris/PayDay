@@ -1,0 +1,231 @@
+{
+  "run_id": "0f06f1e2c8bd4f9cb7909ff41c4e60bf",
+  "verification_status": "escalated",
+  "reviews": [],
+  "verification_evidence": [],
+  "report": null,
+  "status": "blocked",
+  "blockers": [
+    "unsupported_governance_program: pytGY6tWRgGinSCvRLnSv4fHfBTMoiDGiCsesmHWM6U. Supported: jtogvBNH3WBSWDYD5FJfQP2ZxNTuf82zL8GkEhPeaJx",
+    "Independent verification incomplete"
+  ],
+  "evidence": [],
+  "trace": [
+    {
+      "run_id": "0f06f1e2c8bd4f9cb7909ff41c4e60bf",
+      "evidence": [],
+      "seq": 1,
+      "elapsed_ms": 1407,
+      "phase": "planning",
+      "review": null,
+      "action": null,
+      "decision": null,
+      "call": null,
+      "observations": [],
+      "detail": "gpt-6.2-sol"
+    },
+    {
+      "run_id": "0f06f1e2c8bd4f9cb7909ff41c4e60bf",
+      "evidence": [],
+      "seq": 2,
+      "elapsed_ms": 3985,
+      "phase": "selected",
+      "review": null,
+      "action": "governance",
+      "decision": {
+        "action": "governance",
+        "intent": "discover",
+        "references": []
+      },
+      "call": {
+        "model": "gpt-6.2-sol",
+        "response_id": "resp_025b8d3afba21007016b1c3246ac5087d2874dba4fc5414ae6",
+        "latency_ms": 2577,
+        "usage": {
+          "input_tokens": 588,
+          "cached_tokens": 0,
+          "write_30m": 0,
+          "write_12h": 0,
+          "output_tokens": 22,
+          "reasoning_tokens": 0
+        },
+        "cost_usd": "0.001396"
+      },
+      "observations": [],
+      "detail": null
+    },
+    {
+      "run_id": "0f06f1e2c8bd4f9cb7909ff41c4e60bf",
+      "evidence": [],
+      "seq": 3,
+      "elapsed_ms": 4141,
+      "phase": "blocked",
+      "review": null,
+      "action": "governance",
+      "decision": null,
+      "call": null,
+      "observations": [
+        {
+          "id": "o1",
+          "kind": "tool_rejection",
+          "text": "unsupported_governance_program: pytGY6tWRgGinSCvRLnSv4fHfBTMoiDGiCsesmHWM6U. Supported: jtogvBNH3WBSWDYD5FJfQP2ZxNTuf82zL8GkEhPeaJx",
+          "evidence_ids": [],
+          "asset": null,
+          "value": null
+        }
+      ],
+      "detail": "unsupported_governance_program: pytGY6tWRgGinSCvRLnSv4fHfBTMoiDGiCsesmHWM6U. Supported: jtogvBNH3WBSWDYD5FJfQP2ZxNTuf82zL8GkEhPeaJx"
+    },
+    {
+      "run_id": "0f06f1e2c8bd4f9cb7909ff41c4e60bf",
+      "evidence": [],
+      "seq": 4,
+      "elapsed_ms": 4141,
+      "phase": "planning",
+      "review": null,
+      "action": null,
+      "decision": null,
+      "call": null,
+      "observations": [],
+      "detail": "gpt-6.2-sol"
+    },
+    {
+      "run_id": "0f06f1e2c8bd4f9cb7909ff41c4e60bf",
+      "evidence": [],
+      "seq": 5,
+      "elapsed_ms": 6610,
+      "phase": "selected",
+      "review": null,
+      "action": "diagnose",
+      "decision": {
+        "action": "diagnose",
+        "intent": "recover",
+        "references": [
+          "o1"
+        ]
+      },
+      "call": {
+        "model": "gpt-6.2-sol",
+        "response_id": "resp_0994c1b477f959d6016b1c32488e6c87d29cc580ed0a6fbcaa",
+        "latency_ms": 2468,
+        "usage": {
+          "input_tokens": 743,
+          "cached_tokens": 0,
+          "write_30m": 0,
+          "write_12h": 0,
+          "output_tokens": 24,
+          "reasoning_tokens": 0
+        },
+        "cost_usd": "0.001726"
+      },
+      "observations": [],
+      "detail": null
+    },
+    {
+      "run_id": "0f06f1e2c8bd4f9cb7909ff41c4e60bf",
+      "evidence": [],
+      "seq": 6,
+      "elapsed_ms": 6610,
+      "phase": "observed",
+      "review": null,
+      "action": "diagnose",
+      "decision": null,
+      "call": null,
+      "observations": [],
+      "detail": null
+    },
+    {
+      "run_id": "0f06f1e2c8bd4f9cb7909ff41c4e60bf",
+      "evidence": [],
+      "seq": 7,
+      "elapsed_ms": 6610,
+      "phase": "planning",
+      "review": null,
+      "action": null,
+      "decision": null,
+      "call": null,
+      "observations": [],
+      "detail": "gpt-6.2-astra"
+    },
+    {
+      "run_id": "0f06f1e2c8bd4f9cb7909ff41c4e60bf",
+      "evidence": [],
+      "seq": 8,
+      "elapsed_ms": 10844,
+      "phase": "selected",
+      "review": null,
+      "action": "escalate",
+      "decision": {
+        "action": "escalate",
+        "intent": "escalate",
+        "references": [
+          "o1"
+        ]
+      },
+      "call": {
+        "model": "gpt-6.2-astra",
+        "response_id": "resp_05c6b6fc0047cbec016b1c324c8cf487d287f041c8370b7706",
+        "latency_ms": 4234,
+        "usage": {
+          "input_tokens": 743,
+          "cached_tokens": 0,
+          "write_30m": 0,
+          "write_12h": 0,
+          "output_tokens": 27,
+          "reasoning_tokens": 0
+        },
+        "cost_usd": "0.007024"
+      },
+      "observations": [],
+      "detail": null
+    },
+    {
+      "run_id": "0f06f1e2c8bd4f9cb7909ff41c4e60bf",
+      "evidence": [],
+      "seq": 9,
+      "elapsed_ms": 10844,
+      "phase": "finished",
+      "review": null,
+      "action": null,
+      "decision": null,
+      "call": null,
+      "observations": [],
+      "detail": "blocked"
+    }
+  ],
+  "latency_ms": 10844,
+  "openai_cost_usd": "0.010146",
+  "outstanding_reservation_usd": "0",
+  "request": {
+    "case_id": null,
+    "treasury": null,
+    "proposal": "2qkHmHEi7r5Cz5tG2u2VNtTbD5XFmZGfdQicDhXFqAKo",
+    "payment": null,
+    "policy": {
+      "id": "default",
+      "max_price_impact": "0.01",
+      "max_slippage_bps": 50,
+      "max_share_of_holding_sold": "0.25",
+      "reserves": [],
+      "spending_limits": [],
+      "min_post_payment_reserve_usd": "0",
+      "usd_buffer_for_usd_obligations": "0.10",
+      "max_quote_age_seconds": 120,
+      "max_observation_age_seconds": 900,
+      "max_market_deviation": "0.10",
+      "max_daily_volume_share": "0.001",
+      "max_pool_reserve_share": "0.001",
+      "fee_budget_lamports_per_operation": 100000,
+      "require_human_approval": true
+    },
+    "max_steps": 5,
+    "timeout_seconds": 180,
+    "max_cost_usd": "0.2"
+  },
+  "attempts": [],
+  "captured_quotes": [],
+  "plan": null,
+  "funding_inputs": null,
+  "prepared": null,
+  "simulation": null
+}

@@ -1,4 +1,4 @@
-"""Prepare a single treasury payment, optionally funded by one SPL ExactIn swap."""
+"""Prepare atomic fixed treasury payments with bounded SPL ExactIn funding swaps."""
 
 import base64
 import hashlib
@@ -31,6 +31,7 @@ from payday.funding_market import FundingInputs
 from payday.integrations.assets import ASSETS, SPL, SYSTEM
 from payday.integrations.provider import Providers
 from payday.integrations.tiprouter import TREASURY
+from payday.money import to_base_units
 
 ATA = "ATokenGPvbdGVxr1b2hvZbsiqW5xWH25efTNsLJA8knL"
 JUP = "JUP6LkbZbjS1jKKwapdHNy74zcZ3tLUZoi5QNyVTaV4"
@@ -151,6 +152,7 @@ class Prepared(Frozen):
     block: Receipt
     tables: Receipt | None
     builder: Receipt | None
+    additional_builders: tuple[Receipt, ...] = ()
     drafts: tuple[Draft, ...]
 
 
@@ -172,7 +174,11 @@ def trace(
 
 
 def payment_instructions(x: FundingInputs, plan: FundingPlan) -> tuple[InstructionTrace, ...]:
-    o = x.inputs.obligations[0]
+    return tuple(ix for n in range(len(x.inputs.obligations)) for ix in _payment(x, plan, n))
+
+
+def _payment(x: FundingInputs, plan: FundingPlan, index: int) -> tuple[InstructionTrace, ...]:
+    o = x.inputs.obligations[index]
     payer = x.inputs.treasury.owner
     payee = o.payee.address
     assert payee is not None
@@ -184,7 +190,7 @@ def payment_instructions(x: FundingInputs, plan: FundingPlan) -> tuple[Instructi
             trace(
                 SYSTEM,
                 [(payer, True, True), (payee, False, True)],
-                struct.pack("<IQ", 2, req.raw),
+                struct.pack("<IQ", 2, to_base_units(o.amount, req.asset.decimals)),
                 refs,
             ),
         )
@@ -208,13 +214,30 @@ def payment_instructions(x: FundingInputs, plan: FundingPlan) -> tuple[Instructi
     transfer = trace(
         SPL,
         [(src, False, True), (mint, False, False), (dst, False, True), (payer, True, False)],
-        struct.pack("<BQB", 12, req.raw, req.asset.decimals),
+        struct.pack("<BQB", 12, to_base_units(o.amount, req.asset.decimals), req.asset.decimals),
         refs,
     )
     return create, transfer
 
 
-def validate_plan(x: FundingInputs, plan: FundingPlan, now: datetime) -> QuoteRead | None:
+type SelectedQuotes = QuoteRead | tuple[QuoteRead, ...] | None
+
+
+def quote_list(read: SelectedQuotes) -> tuple[QuoteRead, ...]:
+    if isinstance(read, QuoteRead):
+        return (read,)
+    return read or ()
+
+
+def evidence_slot(x: FundingInputs, reads: tuple[QuoteRead, ...]) -> int:
+    return max(
+        [r.slot or 0 for r in x.inputs.evidence]
+        + [r.slot or 0 for m in x.markets for r in m.refs]
+        + [q.quote.context_slot for q in reads]
+    )
+
+
+def validate_plan(x: FundingInputs, plan: FundingPlan, now: datetime) -> SelectedQuotes:
     require(
         not x.inputs.staking_redemptions
         and not any(o.denomination_asset for o in x.inputs.obligations),
@@ -247,19 +270,28 @@ def validate_plan(x: FundingInputs, plan: FundingPlan, now: datetime) -> QuoteRe
         ),
     )
     require(
-        len(x.inputs.obligations) == 1 and len(plan.requirements) == 1,
+        len(plan.requirements) == 1 and len(x.inputs.obligations) <= 8,
         "portfolio_unsupported",
-        "Preparation supports one resolved payment per atomic transaction",
+        "Up to eight fixed payments in a common settlement asset are supported",
     )
-    o = x.inputs.obligations[0]
+    target = plan.requirements[0]
+    for o in x.inputs.obligations:
+        require(
+            o.denomination == Denomination.TOKEN
+            and o.status.value in ("approved", "hypothetical")
+            and o.payee.address is not None
+            and o.settlement_asset == target.asset
+            and target.asset != ASSETS["PYUSD"],
+            "payment_unsupported",
+            "Expected an outstanding fixed SOL or classic SPL payment to a named recipient",
+        )
+        require(o.due_at is None or now <= o.due_at, "deadline", "Payment deadline elapsed")
     require(
-        o.denomination == Denomination.TOKEN
-        and o.payee.address is not None
-        and o.settlement_asset != ASSETS["PYUSD"],
-        "payment_unsupported",
-        "A fixed SOL or classic SPL payment to an identified recipient is required",
+        sum(to_base_units(o.amount, target.asset.decimals) for o in x.inputs.obligations)
+        == target.raw,
+        "payment_amount",
+        "Individual payments do not reconcile to the funding requirement",
     )
-    require(o.due_at is None or now <= o.due_at, "deadline", "Payment deadline elapsed")
     refs = {r.id: r for r in x.inputs.evidence}
     require(
         bool(x.inputs.treasury.holdings)
@@ -268,12 +300,17 @@ def validate_plan(x: FundingInputs, plan: FundingPlan, now: datetime) -> QuoteRe
         "Transaction preparation requires live owner balances",
     )
     swaps = [leg for leg in plan.legs if leg.action == LegAction.SWAP]
-    require(len(swaps) <= 1, "swap_count", "Only a single atomic funding swap is supported")
-    read = None
-    if swaps:
-        matches = [q for q in x.quotes if q.evidence.id == swaps[0].quote_evidence_id]
+    require(
+        len(swaps) <= 4 and len({leg.source.asset for leg in swaps}) == len(swaps),
+        "swap_count",
+        "At most four distinct funding sources are supported",
+    )
+    selected = []
+    for leg in swaps:
+        matches = [q for q in x.quotes if q.evidence.id == leg.quote_evidence_id]
         require(len(matches) == 1, "quote_ambiguous", "Selected leg needs one intact Jupiter quote")
         read = QuoteRead.model_validate_json(matches[0].model_dump_json())
+        selected.append(read)
         q = read.quote
         require(
             q.is_fresh(now, x.policy.max_quote_age_seconds) and read.checked_at <= now,
@@ -316,7 +353,7 @@ def validate_plan(x: FundingInputs, plan: FundingPlan, now: datetime) -> QuoteRe
                 "source_ata_balance",
                 f"Treasury ATA {key} lacks {leg.source.raw} {leg.source.asset.symbol} base units",
             )
-    return read
+    return tuple(selected) if len(selected) > 1 else (selected[0] if selected else None)
 
 
 def rpc_receipt(api: Providers, method: str, params: list[Any]) -> Receipt:
@@ -472,10 +509,11 @@ def swap_instructions(
 def build_drafts(
     x: FundingInputs,
     plan: FundingPlan,
-    read: QuoteRead | None,
+    read: SelectedQuotes,
     builder: Receipt | None,
     tables: Receipt | None,
     block: Receipt,
+    additional_builders: tuple[Receipt, ...] = (),
 ) -> tuple[Draft, ...]:
     payer = x.inputs.treasury.owner
     o = x.inputs.obligations[0]
@@ -484,9 +522,27 @@ def build_drafts(
     luts = []
     by_table: dict[str, list[str]] = {}
     prefix: tuple[InstructionTrace, ...] = ()
-    if read and builder:
-        prefix = swap_instructions(x, read, builder)
-        keys = json.loads(builder.response_json)["addressLookupTableAddresses"]
+    reads = quote_list(read)
+    builders = ((builder,) if builder else ()) + additional_builders
+    require(
+        len(reads) == len(builders),
+        "builder_missing",
+        "Every selected quote requires exactly one builder receipt",
+    )
+    instructions_by_swap = [
+        swap_instructions(x, q, b) for q, b in zip(reads, builders, strict=True)
+    ]
+    keys = list(
+        dict.fromkeys(
+            k for b in builders for k in json.loads(b.response_json)["addressLookupTableAddresses"]
+        )
+    )
+    if builders:
+        # Only one compute-unit-limit instruction may appear in a message.
+        limits = [ix for group in instructions_by_swap for ix in group if ix.program_id == BUDGET]
+        prefix = tuple(limits[:1]) + tuple(
+            ix for group in instructions_by_swap for ix in group if ix.program_id != BUDGET
+        )
         if keys:
             require(tables is not None, "lookup_table", "Missing lookup table evidence")
             assert tables
@@ -514,18 +570,30 @@ def build_drafts(
                 )
                 luts.append(AddressLookupTableAccount(pk(address), decoded.addresses))
                 by_table[address] = [str(a) for a in decoded.addresses]
-    elif read or builder:
-        raise PreparationError("builder_missing", "Selected swap requires an instruction receipt")
     payment = payment_instructions(x, plan)
     # The prefix is diagnostic. Only the combined message proves dependent settlement.
     groups = [(DraftPurpose.OBLIGATION_PAYMENT, (*prefix, *payment), o.id)]
-    if read:
-        groups.insert(0, (DraftPurpose.FUNDING_SWAP, prefix, read.evidence.id))
-    drafts = []
-    for purpose, instructions, ref in groups:
-        msg = MessageV0.try_compile(
+    if len(reads) == 1:
+        groups.insert(0, (DraftPurpose.FUNDING_SWAP, prefix, reads[0].evidence.id))
+
+    def compile_message(instructions: tuple[InstructionTrace, ...]) -> MessageV0:
+        return MessageV0.try_compile(
             pk(payer), [i.instruction() for i in instructions], luts, recent
         )
+
+    if len(reads) > 1:
+        try:
+            fits = 65 + len(to_bytes_versioned(compile_message(groups[0][1]))) <= 1232
+        except CompileError:
+            fits = False
+        if not fits:
+            groups = [
+                (DraftPurpose.FUNDING_SWAP, group, q.evidence.id)
+                for group, q in zip(instructions_by_swap, reads, strict=True)
+            ]
+    drafts = []
+    for purpose, instructions, ref in groups:
+        msg = compile_message(instructions)
         require(
             msg.header.num_required_signatures == 1 and str(msg.account_keys[0]) == payer,
             "required_signers",
@@ -534,7 +602,9 @@ def build_drafts(
         payload = to_bytes_versioned(msg)
         wire = bytes([1]) + bytes(64) + payload
         require(
-            len(wire) <= 1232, "transaction_size", "Atomic transaction exceeds Solana packet size"
+            len(wire) <= 1232,
+            "transaction_size",
+            "Atomic transaction exceeds Solana packet size; sequential effects unverified",
         )
         all_keys = [str(key) for key in msg.account_keys]
         for field in ("writable_indexes", "readonly_indexes"):
@@ -585,20 +655,32 @@ def prepare(api: Providers, x: FundingInputs, plan: FundingPlan) -> Prepared:
 
 def _prepare(api: Providers, x: FundingInputs, plan: FundingPlan) -> Prepared:
     read = validate_plan(x, plan, datetime.now(UTC))
-    slot = max([e.slot or 0 for e in x.inputs.evidence] + [read.quote.context_slot if read else 0])
+    reads = quote_list(read)
+    slot = evidence_slot(x, reads)
     config = {"commitment": "confirmed", "minContextSlot": slot}
-    builder = tables = None
-    if read:
-        request, response = api.swap_instructions(read, x.inputs.treasury.owner)
-        builder = Receipt.capture("Jupiter /swap/v1/swap-instructions", request, response)
-        swap_instructions(x, read, builder)
-        keys = json.loads(response)["addressLookupTableAddresses"]
-        require(len(keys) <= 16, "lookup_table", "Too many address lookup tables")
-        if keys:
-            tables = rpc_receipt(
-                api, "getMultipleAccounts", [keys, {**config, "encoding": "base64"}]
-            )
+    builders = []
+    keys = []
+    tables = None
+    for q in reads:
+        request, response = api.swap_instructions(q, x.inputs.treasury.owner)
+        receipt = Receipt.capture("Jupiter /swap/v1/swap-instructions", request, response)
+        swap_instructions(x, q, receipt)
+        builders.append(receipt)
+        keys.extend(json.loads(response)["addressLookupTableAddresses"])
+    keys = list(dict.fromkeys(keys))
+    require(len(keys) <= 16, "lookup_table", "Too many address lookup tables")
+    if keys:
+        tables = rpc_receipt(api, "getMultipleAccounts", [keys, {**config, "encoding": "base64"}])
+    builder = builders[0] if builders else None
+    extra = tuple(builders[1:])
     block = rpc_receipt(api, "getLatestBlockhash", [config])
-    drafts = build_drafts(x, plan, read, builder, tables, block)
+    drafts = build_drafts(x, plan, read, builder, tables, block, extra)
     validate_plan(x, plan, datetime.now(UTC))
-    return Prepared(plan=plan, block=block, builder=builder, tables=tables, drafts=drafts)
+    return Prepared(
+        plan=plan,
+        block=block,
+        builder=builder,
+        additional_builders=extra,
+        tables=tables,
+        drafts=drafts,
+    )

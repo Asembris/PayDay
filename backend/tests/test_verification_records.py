@@ -64,12 +64,20 @@ def test_adversarial_results_and_fresh_release_budget(tmp_path):
     assert Decimal(sum(row["paid_nanousd"] for row in costs["calls"])) / NANO < 2
 
 
-def test_stream_delivers_rejection_correction_and_final_verified_report(monkeypatch):
+def test_stream_delivers_rejection_correction_and_final_verified_report(
+    monkeypatch, deployment_auth
+):
     p = next(ROOT.glob("intentionally-mutated-revision-*.json"))
     r = InvestigationResult.model_validate_json(p.read_bytes())
-    monkeypatch.setattr(api, "run_events", lambda req: iter((*r.trace, r)))
+    monkeypatch.setattr(
+        api, "run_events", lambda req, deployment, lease: (item for item in (*r.trace, r))
+    )
     with TestClient(app) as client:
-        res = client.post("/api/investigations/stream", json=r.request.model_dump(mode="json"))
+        res = client.post(
+            "/api/investigations/stream",
+            json=r.request.model_dump(mode="json"),
+            headers=deployment_auth,
+        )
     *events, final = map(json.loads, res.text.splitlines())
     reviews = [e["review"] for e in events if e["phase"] == "reviewed"]
     assert (

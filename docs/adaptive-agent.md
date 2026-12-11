@@ -22,6 +22,8 @@ The successful hypothetical run started with 4 USDC. After a native SOL quote pa
 
 ## API and reproduction
 
+Authenticated live POSTs require a provisioned deployment ledger. Free recordings and deployment configuration are documented in the [M6.5 runbook](backend-hardening.md).
+
 POST one target to `/api/investigations` to receive an `InvestigationResult`. POST the same request to `/api/investigations/stream` to receive newline-delimited JSON. Each progress event carries a run ID, sequence number, elapsed milliseconds and phase. Tool results carry observations and evidence IDs. Planner selections carry model, response ID, token categories, latency and cost. The final line contains the terminal result, blockers, trace and available financial artifacts. The OpenAPI document is served at `/openapi.json`.
 
 ```json
@@ -51,6 +53,6 @@ Across development, acceptance and the live test, **192 Responses calls** used *
 
 Each call reserves a conservative upper bound for text input at the highest applicable cache-write rate and all 512 permitted output tokens. The database enforces the run limit and the cumulative $5 ceiling atomically. On an ambiguous response the reservation stays charged against the available budget. Model, tier, pricing envelope and cache classifications are validated before settlement. The default run permits 20 planner decisions, 180 seconds and $0.75. Hard maxima are 24 decisions, 300 seconds and 96 provider exchanges including retries. The worker can be terminated at the wall-clock deadline. A malformed decision can be retried once within those bounds.
 
-All serving workers must share one persistent SQLite ledger at `.payday/m5-usage.sqlite3`, or the server-selected `PAYDAY_M5_LEDGER` path. Fresh ledgers import the committed release expenditure. Independent replicas with separate databases cannot coordinate an additional global spend ceiling.
+Development commands use the persistent ledger at `.payday/m5-usage.sqlite3` or the `PAYDAY_M5_LEDGER` override. The HTTP service uses its separately authorized deployment ledger. [Deployment budgets](backend-hardening.md)
 
 Pinned investigations expose cutoff-safe case inputs, primary revision extracts, archived transfer payloads and slot-bounded account observations. The source packets can be recaptured with `uv run python -m payday.agent.sources`. Evaluation outcomes, authored case notes and live market or simulation actions are excluded from the replay planner. Evidence supports readiness at the recorded cutoff. Future authority, route availability and actual payment still require new evidence.

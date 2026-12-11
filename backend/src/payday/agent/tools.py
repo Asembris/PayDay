@@ -32,7 +32,7 @@ from payday.integrations.assets import ASSETS, MINTS, SOL
 from payday.integrations.governance import ProposalRead, current_proposal
 from payday.integrations.provider import Providers
 from payday.integrations.treasury import Inventory, inventory
-from payday.simulation import SimulationReport, simulate
+from payday.simulation import INDEPENDENT_ONLY, SimulationReport, simulate
 from payday.transaction_tools import Prepared, ata, prepare
 
 
@@ -389,7 +389,11 @@ class Toolkit:
                     (ref,),
                 )
             else:
-                self.failure = f"{check.blocked_code}: {check.blocked_reason}"
+                self.failure = (
+                    f"{check.blocked_code}: {check.blocked_reason}"
+                    if check.blocked_code
+                    else INDEPENDENT_ONLY
+                )
                 self.add("simulation_rejection", self.failure, (ref,))
         elif action == "diagnose":
             self.diagnose()

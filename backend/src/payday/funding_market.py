@@ -23,6 +23,7 @@ from payday.integrations.market import (
     WEEK,
     HistoricalMarket,
     SpotMarket,
+    consistent_quote,
     historical_market,
     quote,
     spot,
@@ -74,7 +75,25 @@ class FundingMarket(Frozen):
             PriceSource.JUPITER: ("/price/v3", "ids", mint),
         }
         for p in prices:
-            locator = urlsplit(refs[p.evidence_id].locator or "")
+            ref = refs[p.evidence_id]
+            cross = self.current.executable_cross
+            if p.source == PriceSource.JUPITER and cross:
+                q = cross.read
+                if (
+                    q.quote.input.asset != self.asset
+                    or ref.locator != q.capture.request.url
+                    or ref.content_sha256 != q.capture.response_sha256
+                    or ref.slot != q.quote.context_slot
+                    or p.usd_price != cross.usd
+                    or ref.observed_at != q.evidence.observed_at
+                    or ref.retrieved_at != q.evidence.retrieved_at
+                    or ref.derived_from != (q.evidence.id, cross.counter_evidence.id)
+                ):
+                    raise ValueError(
+                        "Cross-price differs from its captured Jupiter quote or USD basis"
+                    )
+                continue
+            locator = urlsplit(ref.locator or "")
             path, key, expected = paths[p.source]
             if locator.path != path or parse_qs(locator.query).get(key) != [expected]:
                 raise ValueError("Market evidence locator does not identify the priced asset")
@@ -88,7 +107,10 @@ class FundingMarket(Frozen):
             or self.pool_evidence.description
             != f"CoinGecko observed pool {self.pool_address} total reserve USD {self.pool_reserve_usd}"
             or self.history.as_of != self.history.evidence.observed_at
-            or any(r.source_type != SourceType.MARKET_API for r in self.refs)
+            or any(
+                r.source_type != SourceType.MARKET_API
+                for r in (*self.current.evidence, self.history.evidence, self.pool_evidence)
+            )
         ):
             raise ValueError("Market series or pool evidence mismatch")
         upper = int(self.history.as_of.timestamp()) * 1000
@@ -103,7 +125,13 @@ class FundingMarket(Frozen):
 
     @property
     def refs(self) -> tuple[Evidence, ...]:
-        return (*self.current.evidence, self.history.evidence, self.pool_evidence)
+        cross = self.current.executable_cross
+        return (
+            *self.current.evidence,
+            self.history.evidence,
+            self.pool_evidence,
+            *((cross.read.evidence, cross.counter_evidence) if cross else ()),
+        )
 
     @property
     def spot_usd(self) -> Decimal:
@@ -126,6 +154,14 @@ class FundingMarket(Frozen):
             for r in self.refs
         ):
             return "stale or future market evidence"
+        cross = self.current.executable_cross
+        if cross and (
+            cross.read.checked_at > cutoff
+            or not cross.read.quote.is_fresh(cutoff, policy.max_quote_age_seconds)
+            or cross.read.quote.price_impact > policy.max_price_impact
+            or cross.read.quote.slippage_bps > policy.max_slippage_bps
+        ):
+            return "executable cross-price exceeds freshness or market policy"
         if self.high > self.low * (1 + policy.max_market_deviation):
             return "spot, on-chain, Jupiter and seven-day TWAP exceed deviation limit"
         return None
@@ -139,8 +175,10 @@ class FundingMarket(Frozen):
             )
 
 
-def capture_market(api: Providers, asset: Asset) -> FundingMarket:
-    current = spot(api, asset)
+def capture_market(api: Providers, asset: Asset, *, quote_valuation: bool = False) -> FundingMarket:
+    current = (
+        spot(api, asset, quote_valuation=quote_valuation) if quote_valuation else spot(api, asset)
+    )
     history = historical_market(api, asset, datetime.now(UTC))
     mint = asset.mint or WSOL
     path = f"/onchain/networks/solana/tokens/{mint}/pools"
@@ -192,6 +230,9 @@ def funding_quotes(
     gap: TokenAmount,
     sources: tuple[tuple[FundingMarket, TokenAmount], ...],
     policy: TreasuryPolicy,
+    *,
+    direct_sources: frozenset[Asset] = frozenset(),
+    require_consistent_time: bool = False,
 ) -> tuple[QuoteRead, ...]:
     """Capture bounded full, split and capacity-limited alternatives for a residual payment.
 
@@ -224,8 +265,17 @@ def funding_quotes(
                     requests.append((src.asset, raw))
     if len(requests) > 12:
         raise ValueError("Funding quote request bound exceeded")
+    reader = consistent_quote if require_consistent_time else quote
     return tuple(
-        quote(api, asset, target.asset, raw, policy.max_slippage_bps, policy.max_quote_age_seconds)
+        reader(
+            api,
+            asset,
+            target.asset,
+            raw,
+            policy.max_slippage_bps,
+            policy.max_quote_age_seconds,
+            **({"only_direct_routes": True} if asset in direct_sources else {}),
+        )
         for asset, raw in requests
     )
 
