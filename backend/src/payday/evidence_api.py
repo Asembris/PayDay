@@ -11,11 +11,19 @@ from fastapi import APIRouter, Depends, HTTPException, Query, Request
 from fastapi.responses import JSONResponse
 from pydantic import BaseModel, ConfigDict, Field
 
+from payday.agent.api import recorded
 from payday.config import get_settings
 from payday.contracts import Asset
 from payday.contracts.common import SolanaAddress, UtcDatetime
 from payday.contracts.conversion import HistoricalQuoteUnavailable
 from payday.contracts.jupiter import QuoteRead
+from payday.governance_export import (
+    AuthorizationPreflight,
+    GovernanceExport,
+    authority_read,
+    check_candidate,
+    export_instructions,
+)
 from payday.integrations.assets import asset_by_symbol
 from payday.integrations.governance import (
     ExecutionRead,
@@ -40,6 +48,7 @@ from payday.integrations.provider import ProviderError, Providers
 from payday.integrations.scope import ScopeErrorResponse, UnsupportedScopeError
 from payday.integrations.spl_governance import JITO_GOVERNANCE_PROGRAM
 from payday.integrations.treasury import Inventory, historical_inventory, inventory
+from payday.transaction_tools import PreparationError
 
 router = APIRouter(prefix="/api/evidence", tags=["Evidence"])
 
@@ -194,3 +203,39 @@ def execution(
     api: API,
 ) -> ExecutionRead:
     return executed_transfers(api, proposal, signature, query.slot, program=query.program)
+
+
+def export_recorded_payment(record_id: str, api: Providers) -> GovernanceExport:
+    result = recorded(record_id)
+    if not result.funding_inputs or not result.prepared or not result.simulation:
+        raise HTTPException(422, "Recorded investigation lacks a simulated fixed payment")
+    try:
+        return export_instructions(
+            result.funding_inputs, result.prepared, result.simulation, authority_read(api)
+        )
+    except PreparationError as exc:
+        raise HTTPException(422, {"code": exc.code, "detail": str(exc)}) from exc
+
+
+@router.get("/live/governance/exports/{record_id}")
+def governance_export(
+    record_id: str, query: Annotated[Params, Query()], api: API
+) -> GovernanceExport:
+    """Export observed fixed terms with a newly read authority account pair."""
+    return export_recorded_payment(record_id, api)
+
+
+class CandidateParams(Params):
+    option: int = Field(default=0, ge=0, le=255)
+    index: int = Field(default=0, ge=0, le=65535)
+
+
+@router.get("/live/governance/exports/{record_id}/proposals/{proposal}")
+def governance_preflight(
+    record_id: str, proposal: SolanaAddress, query: Annotated[CandidateParams, Query()], api: API
+) -> AuthorizationPreflight:
+    packet = export_recorded_payment(record_id, api)
+    try:
+        return check_candidate(api, packet, proposal, query.option, query.index)
+    except PreparationError as exc:
+        raise HTTPException(422, {"code": exc.code, "detail": str(exc)}) from exc

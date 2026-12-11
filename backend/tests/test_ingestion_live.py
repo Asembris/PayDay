@@ -179,3 +179,19 @@ def test_unsigned_live_funding_and_policy_rejection(api):
         )
     else:
         assert capped.blocked_code == "fee_budget"
+
+
+def test_live_jito_authority_and_candidate_disposition(api):
+    from payday.agent.contracts import InvestigationResult
+    from payday.agent.sources import read_sources
+    from payday.config import REPO_ROOT
+    from payday.governance_export import authority_read, check_candidate, export_instructions
+
+    r = InvestigationResult.model_validate_json(
+        (REPO_ROOT / "data/hardening/held-one-usdc.json").read_bytes()
+    )
+    packet = export_instructions(r.funding_inputs, r.prepared, r.simulation, authority_read(api))
+    case = load_cases()["jip20-tiprouter-reimbursement-2025"].inputs
+    payload = read_sources("jip20-tiprouter-reimbursement-2025", case.as_of).payload
+    check = check_candidate(api, packet, payload.proposal, payload.option, payload.index)
+    assert not check.execution_authorized and not check.matches_instructions and check.blockers

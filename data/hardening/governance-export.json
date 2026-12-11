@@ -1,0 +1,102 @@
+{
+  "program": "jtogvBNH3WBSWDYD5FJfQP2ZxNTuf82zL8GkEhPeaJx",
+  "governance": "8cEhMTswovtkzQKWZx7h66bL2ZKF8fBADyzfL6MPt4PK",
+  "treasury": "5eosrve6LktMZgVNszYzebgmmC7BjLK8NoWyRQtcmGTF",
+  "realm": "jjCAwuuNpJCNMLAanpwgJZ6cdXzLPXe2GfD6TaDQBXt",
+  "governance_bump": 255,
+  "treasury_bump": 253,
+  "finalized_slot": 480290725,
+  "authority_read": {
+    "operation": "getMultipleAccounts",
+    "observed_at": "2026-12-11T17:44:45.185905Z",
+    "request_json": "[[\"8cEhMTswovtkzQKWZx7h66bL2ZKF8fBADyzfL6MPt4PK\",\"5eosrve6LktMZgVNszYzebgmmC7BjLK8NoWyRQtcmGTF\"],{\"commitment\":\"finalized\",\"encoding\":\"base64\"}]",
+    "response_json": "{\"context\":{\"apiVersion\":\"4.5.0-rc.1\",\"slot\":480290725},\"value\":[{\"data\":[\"EgryGfAVVkEe2bs2pivyMHBETuszEPwRJUePHzZu0b1fKAFWVXXdpuAHaH+2+VChl+xhZKbgyT+n+7FgocKMHIIAAAAAAAEAoDGpX+MAAAAAAACAlwYAAgAzADMBAAAAAAAAAAECAKMCAAoAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAACAAAAAAAAAAA=\",\"base64\"],\"executable\":false,\"lamports\":2533440,\"owner\":\"jtogvBNH3WBSWDYD5FJfQP2ZxNTuf82zL8GkEhPeaJx\",\"rentEpoch\":18446744073709551615,\"space\":236},{\"data\":[\"\",\"base64\"],\"executable\":false,\"lamports\":12245570205814,\"owner\":\"11111111111111111111111111111111\",\"rentEpoch\":18446744073709551615,\"space\":0}]}",
+    "sha256": "5a784bf59e26d4ba41e0bed7d7b51ca3f9c0dac66ba53e0a23489ef787cd2c20"
+  },
+  "hypothetical": true,
+  "simulation_slot": 480287311,
+  "simulated_at": "2026-12-11T17:32:33.319840Z",
+  "simulation_sha256": "1ccc320e3657fc9642f83584130a3ca59c80d80ac9ca1c8cbcf3c4e016e296cf",
+  "draft_id": "32079807aa8a342336a6fc942d83c58865049f420976ecc39c22e46b50e67d7e",
+  "instructions": [
+    {
+      "instruction": {
+        "program_id": "ATokenGPvbdGVxr1b2hvZbsiqW5xWH25efTNsLJA8knL",
+        "accounts": [
+          {
+            "pubkey": "5eosrve6LktMZgVNszYzebgmmC7BjLK8NoWyRQtcmGTF",
+            "is_signer": true,
+            "is_writable": true
+          },
+          {
+            "pubkey": "59ZsCDzsyexj4AXert8xenjp4318G1G92ZaPpE7Ri4Mc",
+            "is_signer": false,
+            "is_writable": true
+          },
+          {
+            "pubkey": "BuxGAw2bxBAWUynBQvjvSetB98nJtaY4yTDs3BSMXGGg",
+            "is_signer": false,
+            "is_writable": false
+          },
+          {
+            "pubkey": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+            "is_signer": false,
+            "is_writable": false
+          },
+          {
+            "pubkey": "11111111111111111111111111111111",
+            "is_signer": false,
+            "is_writable": false
+          },
+          {
+            "pubkey": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA",
+            "is_signer": false,
+            "is_writable": false
+          }
+        ],
+        "data": "AQ==",
+        "evidence_ids": [
+          "user.payment"
+        ]
+      },
+      "borsh_base64": "jJclj04kifG7PRApFI4NgwtaE5na/xCEBI572Nvp+FkGAAAARR491Q07e4U2BFwresLsJZRz68Ja47y+H76xfVL7x74BAT2gjiJGJd4y/nW0WKLxUJtEB2PSeurnfmzPkAQ4a45/AAGiJY5ImB/7I90gtVz4Xe+GBnBeN2FYGCV/YbH5JW+QuQAAxvp6877brTo9ZfNqq8l0MbG75MLS9uDkfKYCA0UvXWEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAG3fbh12Whk9nL4UbO63msHLSF7V9bN5E6jPWFfv8AqQAAAQAAAAE=",
+      "sha256": "b9ba3e4b59c9c8ec11bcf24adc3ca6ea9effc9523fa8b71c242bb52db5035f1c"
+    },
+    {
+      "instruction": {
+        "program_id": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA",
+        "accounts": [
+          {
+            "pubkey": "w1fXWhce663u5t53QK7yXcyxKEH3tLTVcob7VDZcJdY",
+            "is_signer": false,
+            "is_writable": true
+          },
+          {
+            "pubkey": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+            "is_signer": false,
+            "is_writable": false
+          },
+          {
+            "pubkey": "59ZsCDzsyexj4AXert8xenjp4318G1G92ZaPpE7Ri4Mc",
+            "is_signer": false,
+            "is_writable": true
+          },
+          {
+            "pubkey": "5eosrve6LktMZgVNszYzebgmmC7BjLK8NoWyRQtcmGTF",
+            "is_signer": true,
+            "is_writable": false
+          }
+        ],
+        "data": "DLDEEgAAAAAABg==",
+        "evidence_ids": [
+          "user.payment"
+        ]
+      },
+      "borsh_base64": "Bt324ddloZPZy+FGzut5rBy0he1fWzeROoz1hX7/AKkEAAAADdYdYFttuH1RoLUbtUDpVLlIerJrgtRF/XP+2htQyKMAAcb6evO+2606PWXzaqvJdDGxu+TC0vbg5HymAgNFL11hAAA9oI4iRiXeMv51tFii8VCbRAdj0nrq535sz5AEOGuOfwABRR491Q07e4U2BFwresLsJZRz68Ja47y+H76xfVL7x74BAAoAAAAMsMQSAAAAAAAG",
+      "sha256": "2a510ed1f2884ad5edcc6e267c2b74a43040649da3276d68dec6fe257d1c7971"
+    }
+  ],
+  "compatibility": "fixed_instructions_pda_signers_verified",
+  "approval": "prospective_no_matching_proposal_checked",
+  "executed": false
+}
