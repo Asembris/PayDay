@@ -1,0 +1,55 @@
+"""FastAPI entrypoint. Read-only: no endpoint can sign, send or simulate a transaction."""
+
+from __future__ import annotations
+
+from typing import Any
+
+from fastapi import FastAPI, HTTPException
+
+from payday import __version__
+from payday.agent.graph import run_audit
+from payday.cases import load_cases
+from payday.contracts import DemoCase
+
+app = FastAPI(title="Payday", version=__version__)
+
+
+@app.get("/api/health")
+def health() -> dict[str, str]:
+    return {"status": "ok", "version": __version__}
+
+
+@app.get("/api/cases")
+def list_cases() -> list[dict[str, Any]]:
+    return [
+        {
+            "id": c.id,
+            "title": c.title,
+            "mode": c.mode,
+            "as_of": c.as_of,
+            "obligations": len(c.obligations),
+        }
+        for c in load_cases().values()
+    ]
+
+
+def _case(case_id: str) -> DemoCase:
+    case = load_cases().get(case_id)
+    if case is None:
+        raise HTTPException(status_code=404, detail="unknown case")
+    return case
+
+
+@app.get("/api/cases/{case_id}", response_model=DemoCase)
+def get_case(case_id: str) -> DemoCase:
+    return _case(case_id)
+
+
+@app.get("/api/cases/{case_id}/audit")
+def audit_case(case_id: str) -> dict[str, Any]:
+    result = run_audit(_case(case_id))
+    return {
+        "case_id": case_id,
+        "open_obligation_ids": result.get("open_obligation_ids", []),
+        "issues": result.get("issues", []),
+    }
