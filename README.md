@@ -14,6 +14,10 @@ Built for the CoinGecko × Superteam Long Tail hackathon, AI Agents track.
 
 ## Status
 
+M4 prepares unsigned funding and payment messages and verifies their simulated mainnet balance
+changes. The [transaction simulation report](docs/transaction-simulation.md) includes a funded
+payment and a payment blocked by account creation costs.
+
 M3 evaluates all four governance cases and compares policy-compliant funding alternatives.
 The recorded live example funds a hypothetical USDC payment using treasury holdings and captured
 Jupiter routes. See the [funding engine and reproducible results](docs/funding-engine.md).
