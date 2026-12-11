@@ -35,17 +35,27 @@ export function useInView<T extends Element>(margin = "0px 0px -10% 0px") {
       setSeen(true);
       return;
     }
+    let settle = 0;
+    // A page that is still loading is short enough to show its footer at once. Only count a sighting
+    // once the reader has scrolled, or when the element is still in view after the page has settled.
     const io = new IntersectionObserver(
       (entries) => {
-        if (entries.some((e) => e.isIntersecting)) {
+        window.clearTimeout(settle);
+        if (!entries.some((e) => e.isIntersecting)) return;
+        if (window.scrollY > 24) {
           setSeen(true);
           io.disconnect();
+        } else {
+          settle = window.setTimeout(() => setSeen(true), 2500);
         }
       },
       { rootMargin: margin },
     );
     io.observe(el);
-    return () => io.disconnect();
+    return () => {
+      window.clearTimeout(settle);
+      io.disconnect();
+    };
   }, [margin, seen]);
   return { ref, seen };
 }

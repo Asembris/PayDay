@@ -1,3 +1,4 @@
+import type React from "react";
 import {
   useCallback,
   useEffect,
@@ -7,6 +8,7 @@ import {
   type ReactNode,
 } from "react";
 import { useReducedMotion } from "../lib/useAsync";
+import { Medallion, useInView, WaveRule } from "./Engraving";
 import { href, type Route } from "../lib/router";
 
 const NAV: { route: Route; label: string }[] = [
@@ -251,26 +253,84 @@ export function Shell({
       <main id="main" tabIndex={-1}>
         {children}
       </main>
-      <footer className="colophon">
-        <div>
-          <p className="colophon-title">
-            <Mark size={20} /> Payday
-          </p>
-          <p>
-            An autonomous payment-readiness agent for Solana DAO treasuries.
-            Built for the CoinGecko × Superteam Long Tail hackathon, AI Agents
-            track.
-          </p>
-        </div>
-        <div>
-          <CoinGeckoCredit />
-          <p>
-            Treasury and simulation reads via Helius RPC. Executable routes via
-            Jupiter. Planner and verifier models via OpenAI. Every figure links
-            to its source.
-          </p>
-        </div>
-      </footer>
+      <Colophon />
     </div>
+  );
+}
+
+const SOURCES: { name: string; role: string }[] = [
+  { name: "Helius RPC", role: "Treasury balances, governance accounts and the bank simulation" },
+  { name: "Jupiter", role: "Executable routes and quotes, never the size of a sale" },
+  { name: "OpenAI", role: "Sol, the planner, and Astra, the independent verifier" },
+];
+
+/** The closing plate: a dark engraving that bookends the intro, drawn in when it scrolls into view. */
+function Colophon() {
+  const { ref, seen } = useInView<HTMLElement>("0px 0px -15% 0px");
+  const reduced = useReducedMotion();
+  return (
+    <footer className="colophon" ref={ref} data-inview={seen || undefined}>
+      <WaveRule strands={7} className="colophon-rule" />
+      <Medallion lobes={11} className="colophon-watermark" />
+      <div className="colophon-grid">
+        <div className="colophon-brand colophon-col" style={{ "--c": 0 } as React.CSSProperties}>
+          <p className="colophon-word">
+            <Mark size={42} />
+            Payday
+          </p>
+          <p className="colophon-pitch">Before a treasury pays, Payday proves it can.</p>
+          <p>
+            An autonomous payment-readiness agent for Solana DAO treasuries. It reads, prices, routes and simulates, and an
+            independent model checks every claim. It never holds a key, never signs and never broadcasts.
+          </p>
+        </div>
+        <nav className="colophon-col" aria-label="Footer" style={{ "--c": 1 } as React.CSSProperties}>
+          <p className="colophon-label">Explore</p>
+          <ul className="colophon-links">
+            {NAV.map((n) => (
+              <li key={n.label}>
+                <a href={href(n.route)}>{n.label}</a>
+              </li>
+            ))}
+          </ul>
+        </nav>
+        <div className="colophon-col" style={{ "--c": 2 } as React.CSSProperties}>
+          <p className="colophon-label">Data and models</p>
+          <div className="colophon-gecko">
+            <CoinGeckoCredit />
+            <p>Aggregate and on-chain prices, 24h volume, pool reserves and the hourly history behind every sale ceiling.</p>
+          </div>
+          <dl className="colophon-sources">
+            {SOURCES.map((x) => (
+              <div key={x.name}>
+                <dt>{x.name}</dt>
+                <dd>{x.role}</dd>
+              </div>
+            ))}
+          </dl>
+        </div>
+        <div className="colophon-col" style={{ "--c": 3 } as React.CSSProperties}>
+          <p className="colophon-label">Built for</p>
+          <p>The CoinGecko × Superteam Long Tail hackathon, AI Agents track.</p>
+          <a className="colophon-repo" href="https://github.com/Asembris/PayDay" target="_blank" rel="noreferrer">
+            Source and recorded evidence on GitHub
+          </a>
+        </div>
+      </div>
+      <div className="colophon-base">
+        <p>Every figure links to its source, and every outcome carries its provenance stamp.</p>
+        <button
+          type="button"
+          className="to-top"
+          onClick={() => {
+            window.scrollTo({ top: 0, behavior: reduced ? "auto" : "smooth" });
+            document.getElementById("main")?.focus({ preventScroll: true });
+          }}
+        >
+          <Mark size={20} />
+          Back to top
+        </button>
+      </div>
+    </footer>
   );
 }
