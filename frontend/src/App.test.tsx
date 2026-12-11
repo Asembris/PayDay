@@ -1,5 +1,5 @@
 import { render, screen } from "@testing-library/react";
-import { afterEach, expect, test, vi } from "vitest";
+import { afterEach, beforeEach, expect, test, vi } from "vitest";
 import { App } from "./App";
 
 const responses: Record<string, unknown> = {
@@ -11,13 +11,27 @@ const responses: Record<string, unknown> = {
   "/api/cases/b/audit": { case_id: "b", open_obligation_ids: ["y"], issues: [] },
 };
 
-afterEach(() => vi.unstubAllGlobals());
+beforeEach(() => {
+  sessionStorage.setItem("payday.intro.seen", "1");
+  window.location.hash = "";
+});
 
-test("lists cases with their audit status", async () => {
+afterEach(() => {
+  vi.unstubAllGlobals();
+  sessionStorage.clear();
+});
+
+function serve(table: Record<string, unknown>) {
   vi.stubGlobal(
     "fetch",
-    vi.fn(async (url: string) => new Response(JSON.stringify(responses[url]), { status: 200 })),
+    vi.fn(async (url: string) =>
+      url in table ? new Response(JSON.stringify(table[url]), { status: 200 }) : new Response("", { status: 404 }),
+    ),
   );
+}
+
+test("lists cases with their audit status", async () => {
+  serve(responses);
   render(<App />);
   expect(await screen.findByText("JIP-41 case")).toBeInTheDocument();
   expect(await screen.findByText(/1 blocking issues/)).toBeInTheDocument();
@@ -27,5 +41,31 @@ test("lists cases with their audit status", async () => {
 test("reports an unreachable backend", async () => {
   vi.stubGlobal("fetch", vi.fn(async () => new Response("", { status: 503 })));
   render(<App />);
-  expect(await screen.findByRole("alert")).toHaveTextContent("503");
+  const alerts = await screen.findAllByRole("alert");
+  expect(alerts.some((a) => a.textContent?.includes("503"))).toBe(true);
+});
+
+test("credits CoinGecko on every page", async () => {
+  serve(responses);
+  render(<App />);
+  const credits = await screen.findAllByRole("link", { name: /powered by CoinGecko API/ });
+  expect(credits[0]).toHaveAttribute("href", "https://www.coingecko.com/en/api");
+});
+
+test("plays the intro once per session and can be skipped", async () => {
+  sessionStorage.clear();
+  serve(responses);
+  render(<App />);
+  const skip = screen.getByRole("button", { name: "Skip intro" });
+  expect(skip).toHaveFocus();
+  skip.click();
+  expect(sessionStorage.getItem("payday.intro.seen")).toBe("1");
+  await vi.waitFor(() => expect(screen.queryByRole("dialog", { name: /opening sequence/ })).not.toBeInTheDocument());
+});
+
+test("navigates to a view by hash", async () => {
+  serve(responses);
+  window.location.hash = "#/verification";
+  render(<App />);
+  expect(await screen.findByRole("heading", { level: 1, name: /second model agrees/ })).toBeInTheDocument();
 });
