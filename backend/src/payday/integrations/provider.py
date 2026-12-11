@@ -1,0 +1,125 @@
+"""Read-only provider transport. Provider errors never include credentialed URLs or bodies."""
+
+from __future__ import annotations
+
+import hashlib
+import json
+import time
+from collections.abc import Callable
+from datetime import UTC, datetime
+from decimal import Decimal
+from email.utils import parsedate_to_datetime
+from typing import Any
+
+import httpx
+
+from payday.config import Settings
+from payday.contracts import Evidence, SourceType
+
+
+class ProviderError(RuntimeError):
+    pass
+
+
+def evidence(
+    kind: SourceType, locator: str, description: str, observed: datetime, slot: int | None = None
+) -> Evidence:
+    identity = f"{kind}:{locator}:{observed.isoformat()}:{slot}:{description}"
+    return Evidence(
+        id=f"{kind.value}.{hashlib.sha256(identity.encode()).hexdigest()[:24]}",
+        source_type=kind,
+        locator=locator,
+        description=description,
+        slot=slot,
+        observed_at=observed,
+        retrieved_at=datetime.now(UTC),
+    )
+
+
+def retry_delay(header: str | None, attempt: int) -> float:
+    if header is None:
+        return float(0.25 * 2**attempt)
+    try:
+        delay = (
+            float(header)
+            if header.isdigit()
+            else (parsedate_to_datetime(header) - datetime.now(UTC)).total_seconds()
+        )
+    except (TypeError, ValueError, OverflowError):
+        return float(0.25 * 2**attempt)
+    if delay > 5:
+        raise ProviderError("Provider requested a longer cooldown")
+    return max(0.0, delay)
+
+
+class Providers:
+    def __init__(
+        self, client: httpx.Client, settings: Settings, sleep: Callable[[float], None] = time.sleep
+    ):
+        self.client = client
+        self.settings = settings
+        self.sleep = sleep
+
+    def _read(self, method: str, url: str, **kwargs: Any) -> Any:
+        for attempt in range(3):
+            delay = None
+            try:
+                response = self.client.request(method, url, **kwargs)
+            except httpx.TransportError:
+                pass
+            else:
+                if response.status_code == 200:
+                    try:
+                        data = json.loads(response.content, parse_float=Decimal)
+                    except ValueError:
+                        raise ProviderError("Invalid upstream JSON") from None
+                    if method == "GET" or not isinstance(data, dict) or not data.get("error"):
+                        return data
+                    if data["error"].get("code") not in (-32429, 429, -32005):
+                        raise ProviderError("RPC rejected read")
+                elif response.status_code not in (408, 429, 500, 502, 503, 504):
+                    raise ProviderError(f"Provider returned HTTP {response.status_code}")
+                delay = response.headers.get("Retry-After")
+            if attempt < 2:
+                self.sleep(retry_delay(delay, attempt))
+        raise ProviderError("Provider temporarily unavailable after three attempts")
+
+    def rpc(self, method: str, params: list[Any]) -> Any:
+        if method not in {
+            "getBalance",
+            "getTokenAccountsByOwner",
+            "getBlockTime",
+            "getTransactionsForAddress",
+            "getTransaction",
+            "getAccountInfo",
+            "getProgramAccounts",
+        }:
+            raise ValueError("Unsupported RPC read")
+        if not self.settings.helius_api_key:
+            raise ProviderError("Helius is not configured")
+        data = self._read(
+            "POST",
+            "https://mainnet.helius-rpc.com/",
+            headers={"x-api-key": self.settings.helius_api_key.get_secret_value()},
+            json={"jsonrpc": "2.0", "id": 1, "method": method, "params": params},
+        )
+        if not isinstance(data, dict) or "result" not in data:
+            raise ProviderError("Missing RPC result")
+        return data["result"]
+
+    def coingecko(self, path: str, **params: str) -> Any:
+        key = self.settings.coingecko_api_key
+        if not key:
+            raise ProviderError("CoinGecko is not configured")
+        return self._read(
+            "GET",
+            self.settings.coingecko_base_url + path,
+            headers={"x-cg-pro-api-key": key.get_secret_value()},
+            params=params,
+        )
+
+    def jupiter(self, path: str, **params: str) -> Any:
+        return self._read("GET", self.settings.jupiter_base_url + path, params=params)
+
+    def forum(self, path: str) -> Any:
+        return self._read("GET", "https://forum.jito.network" + path)
