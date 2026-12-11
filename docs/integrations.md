@@ -37,7 +37,7 @@ Reads go through Helius mainnet RPC ([`integrations/provider.py`](../backend/src
 | `getLatestBlockhash`, `getMinimumBalanceForRentExemption` | Unsigned v0 message assembly and exact rent accounting for recipient token accounts. |
 | `simulateTransaction` with `sigVerify: false`, `replaceRecentBlockhash: true` and a minimum context slot | Runs the unsigned funding and payment message against mainnet state. Payday reconciles pre/post SOL and token balances, minimum swap output, fees and rent at the bank slot. |
 
-Beyond RPC, Payday compiles versioned messages with verified address lookup tables, Jupiter `swap-instructions`, idempotent associated token account creation and `TransferChecked` ([`transaction_tools.py`](../backend/src/payday/transaction_tools.py)). It rederives the Jito governance and native treasury PDAs from finalized account bytes and exports payment instructions in SPL Governance `InstructionData` format ([governance preparation](backend-hardening.md#governance-preparation--pass-within-supported-scope)).
+Beyond RPC, Payday compiles versioned messages with verified address lookup tables, Jupiter `swap-instructions`, idempotent associated token account creation and `TransferChecked` ([`transaction_tools.py`](../backend/src/payday/transaction_tools.py)). It rederives the Jito governance and native treasury PDAs from finalized account bytes and exports only directly funded fixed transfers in SPL Governance `InstructionData` format ([governance preparation](backend-hardening.md#governance-preparation--pass-within-supported-scope)).
 
 ### Why simulation matters
 

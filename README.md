@@ -30,7 +30,9 @@ DAOs vote on payments in one language and settle them in another. A proposal say
 
 **Payday is an autonomous agent that answers one question before anyone signs:** can this treasury pay what it owes, in the asset it owes, within its own policy, and what is still unknown?
 
-It reads governance and balances on Solana, prices them with CoinGecko, finds executable Jupiter routes, builds the unsigned payment, runs it against mainnet state, and has a second model check every claim against the evidence. It never holds a key, never signs, never broadcasts.
+Payday proves payment readiness under the conditions it observes. Prices, routes and balances can change before execution, so readiness carries no execution guarantee.
+
+It reads governance and balances on Solana, prices them with CoinGecko, finds executable Jupiter routes, builds the unsigned payment, simulates it against mainnet state, and has a second model check every claim against the evidence. It never holds a key, never signs, never broadcasts.
 
 **Built for** DAO delegates deciding how to vote, treasury stewards planning conversions, and multisig signers checking a payment before they approve it.
 
@@ -39,11 +41,11 @@ It reads governance and balances on Solana, prices them with CoinGecko, finds ex
 | | Result | Label |
 | --- | --- | --- |
 | **Atomic settlement** | Two swaps and two payments in one v0 message at slot 480,294,699. 312.593594396 JTO and 0.658705394 JitoSOL became 98.513969 USDC (floor 98.017307); recipients gained exactly 60 and 40 USDC. | Hypothetical · Simulated |
-| **Autonomous recovery** | A 100 USDC objective: the planner's first route was rejected by the draft builder, so it retired it, read new markets, funded through JitoSOL and verified the payment. 14 decisions, 32.9 s, $0.0416. | Hypothetical · Recorded |
+| **Autonomous recovery** | A 100 USDC objective: the planner's first route was rejected by the draft builder, so it retired it, read new markets, funded through JitoSOL and verified the payment in simulation. 14 decisions, 32.9 s, $0.0416. | Hypothetical · Recorded |
 | **Knowing when to stop** | The same objective under a tighter fee allowance: swap simulated fine, but 759,475 lamports of fee and rent exceeded the 200,000 allowance. Verdict withheld with `fee_budget`. | Hypothetical · Simulated |
 | **Planted lies** | Six reports, each with one falsified claim, all rejected. The honest control was released. | Recorded |
 | **Frozen 40-report panel** | Deterministic plus model review: 10/10 valid released, 30/30 mutated rejected. The model alone caught 19/30, which is why both ship. | Recorded |
-| **Real governance** | Four Jito proposals replayed at their cutoffs. Surfaced unprompted: JIP-20's forum says JitoSOL, its payload pays native SOL; JIP-41's vault held 693,249.05 JTO against roughly 742,000 mentioned. | Historical |
+| **Real governance** | Historical replays covered JIP-5, JIP-8 and JIP-20. The agent found that JIP-20's forum mentions JitoSOL while its payload pays native SOL. A separate investigation recorded on December 11, 2026 found 693,249.05 JTO in JIP-41's vault against roughly 742,000 mentioned in the forum. | Historical · Recorded |
 
 Every figure links to a committed artifact in the [evidence ledger](docs/claims.md), and the [offline assurance runner](docs/ci.md#payday-offline-assurance) recomputes the financial and verification claims with the network blocked. The five labels mean different things and Payday never blurs them:
 
@@ -200,7 +202,7 @@ Solana is where Payday finds the obligation, the money and the proof.
 - **Holdings at a slot.** Native SOL, SPL Token and Token-2022 balances, finalized, with history bounded by slot so a 2024 replay sees 2024 balances.
 - **Unsigned v0 messages.** Jupiter swap instructions, address lookup tables, idempotent token-account creation and `TransferChecked`, compiled with the treasury as fee payer and no signature.
 - **`simulateTransaction` as proof.** `sigVerify: false` and `replaceRecentBlockhash: true` against mainnet state. Payday reconciles every pre/post balance, the swap floor, the 5,000-lamport fee and the rent for new accounts. Without this, the fee-limited payment above would have looked fundable.
-- **Governance-ready output.** The governance and native-treasury PDAs are rederived from finalized bytes, and payments export in SPL Governance `InstructionData` format, checked against a candidate proposal's stored bytes.
+- **Governance instruction export.** Payday exports only fixed transfers funded directly from existing treasury balances. Swap-funded payments are unsupported. It rederives the governance and native-treasury PDAs from finalized bytes and checks the SPL Governance `InstructionData` against a candidate proposal's stored bytes.
 
 Every RPC method and its purpose: [CoinGecko and Solana in detail](docs/integrations.md#solana).
 
