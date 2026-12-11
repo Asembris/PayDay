@@ -87,6 +87,30 @@ class DeploymentLedger(Ledger):
             raise
         return db
 
+    def admit_read(self) -> str:
+        """Share provider admission limits across workers and survive restarts."""
+        with closing(self.connect()) as db, db:
+            db.execute("BEGIN IMMEDIATE")
+            db.execute(
+                "CREATE TABLE IF NOT EXISTS provider_reads(id TEXT PRIMARY KEY, started REAL, active INTEGER)"
+            )
+            now = time()
+            # A crashed reader retains its concurrency slot for five minutes.
+            db.execute("DELETE FROM provider_reads WHERE started < ?", (now - 300,))
+            recent, active = db.execute(
+                "SELECT count(CASE WHEN started>? THEN 1 END),coalesce(sum(active),0) FROM provider_reads",
+                (now - 60,),
+            ).fetchone()
+            if recent >= 30 or active >= 4:
+                raise AdmissionLimitError("Provider request limit reached")
+            key = uuid4().hex
+            db.execute("INSERT INTO provider_reads VALUES(?,?,1)", (key, now))
+            return key
+
+    def release_read(self, key: str) -> None:
+        with closing(self.connect()) as db, db:
+            db.execute("UPDATE provider_reads SET active=0 WHERE id=?", (key,))
+
     def reserve(self, run: str, model: str, body: bytes, max_output: int, run_usd: Decimal) -> str:
         try:
             return super().reserve(run, model, body, max_output, min(run_usd, RUN_CAP))

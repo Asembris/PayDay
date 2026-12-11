@@ -1,0 +1,74 @@
+/* Overview hero: the headline rises, then the lede, actions and key follow; the seal is struck
+   alongside. Everything waits while the intro still covers the page. */
+
+.hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.08fr);
+  gap: clamp(2rem, 5vw, 5rem);
+  align-items: center;
+  min-height: min(calc(100vh - 6rem), 56rem);
+  padding-bottom: clamp(1rem, 3vw, 2.5rem);
+}
+
+.hero-copy {
+  display: grid;
+  gap: 1.6rem;
+  justify-items: start;
+}
+
+.hero .display {
+  font-size: clamp(2.8rem, 5vw, 4.9rem);
+  line-height: 0.98;
+  letter-spacing: -0.028em;
+  max-width: 13.5ch;
+}
+
+.hero .rise-word {
+  animation-duration: 1100ms;
+  animation-delay: calc(200ms + var(--i) * 70ms);
+}
+
+.hero-lede {
+  max-width: 50ch;
+  font-size: clamp(1.04rem, 1.2vw, 1.15rem);
+  line-height: 1.62;
+  animation: plate-in 800ms var(--ease-out) 750ms both;
+}
+
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.7rem;
+  animation: plate-in 800ms var(--ease-out) 900ms both;
+}
+
+.hero-key {
+  display: grid;
+  gap: 0.2rem;
+  width: 100%;
+  animation: plate-in 800ms var(--ease-out) 1050ms both;
+}
+
+/* Hold the whole choreography while the intro is still playing over the page. */
+.app[data-intro] .hero *,
+.app[data-intro] .hero {
+  animation-play-state: paused !important;
+}
+
+@media (max-width: 1080px) {
+  .hero {
+    grid-template-columns: minmax(0, 1fr);
+    min-height: 0;
+  }
+  .hero .display {
+    max-width: 14ch;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-lede,
+  .hero-actions,
+  .hero-key {
+    animation: none;
+  }
+}

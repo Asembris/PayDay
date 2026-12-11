@@ -1,0 +1,252 @@
+/* The docket as a timeline: pins on a dated axis, one card per proposal beneath. */
+
+.docket-tl {
+  display: grid;
+  gap: 1.6rem;
+}
+
+.tl-axis {
+  position: relative;
+  height: 4.2rem;
+  margin: 0 1.2rem;
+}
+
+.tl-line {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 2.4rem;
+  height: 1px;
+  background: var(--rule-strong);
+  transform: scaleX(0);
+  transform-origin: 0 50%;
+}
+
+.docket-tl[data-inview] .tl-line {
+  animation: split-in 1.4s var(--ease-in-out) 100ms forwards;
+  transform: none;
+}
+
+.tl-year {
+  position: absolute;
+  top: 2.8rem;
+  transform: translateX(-50%);
+  font-size: 0.74rem;
+  font-variant-numeric: tabular-nums;
+  color: var(--ink-3);
+}
+
+.tl-year::before {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: -0.65rem;
+  width: 1px;
+  height: 0.45rem;
+  background: var(--rule-strong);
+}
+
+.tl-pin {
+  position: absolute;
+  top: 2.4rem;
+  width: 0.9rem;
+  height: 0.9rem;
+  margin: -0.45rem 0 0 -0.45rem;
+  border-radius: 50%;
+  background: var(--paper);
+  border: 2px solid var(--sepia);
+  opacity: 0;
+  transform: translateY(-10px) scale(0.6);
+  transition:
+    box-shadow 260ms var(--ease-out),
+    background-color 220ms ease;
+}
+
+.tl-pin[data-mode="live"] {
+  border-color: var(--plate);
+}
+
+.docket-tl[data-inview] .tl-pin {
+  animation: pin-drop 700ms cubic-bezier(0.34, 1.56, 0.64, 1) calc(600ms + var(--i) * 150ms) forwards;
+}
+
+@keyframes pin-drop {
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.tl-pin[data-hover] {
+  background: var(--sepia);
+  box-shadow:
+    0 0 0 3px var(--paper),
+    0 0 0 4px var(--sepia);
+}
+
+.tl-pin[data-mode="live"][data-hover] {
+  box-shadow:
+    0 0 0 3px var(--paper),
+    0 0 0 4px var(--plate);
+}
+
+.tl-pin[data-mode="live"][data-hover] {
+  background: var(--plate);
+}
+
+.tl-pin-label {
+  position: absolute;
+  bottom: 1.1rem;
+  left: 50%;
+  transform: translateX(-50%);
+  white-space: nowrap;
+  font-family: var(--display);
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.tl-cards {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+.tl-card {
+  position: relative;
+  display: grid;
+  align-content: start;
+  gap: 0.7rem;
+  padding: 1.15rem 1.15rem 1.1rem;
+  border: 1px solid var(--rule);
+  border-top: 3px solid var(--sepia);
+  border-radius: var(--radius);
+  background: var(--sheet);
+  opacity: 0;
+  transform: translateY(14px);
+  transition:
+    transform 320ms var(--ease-out),
+    box-shadow 320ms ease,
+    border-color 220ms ease;
+}
+
+.tl-card[data-mode="live"] {
+  border-top-color: var(--plate);
+}
+
+.docket-tl[data-inview] .tl-card {
+  animation: card-rise 800ms var(--ease-out) calc(450ms + var(--i) * 120ms) forwards;
+}
+
+@keyframes card-rise {
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .tl-card:hover {
+    box-shadow: 0 18px 34px -26px rgba(20, 35, 43, 0.55);
+  }
+}
+
+.tl-card-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.tl-jip {
+  font-family: var(--display);
+  font-size: 1.7rem;
+  font-weight: 600;
+  line-height: 1;
+}
+
+.tl-name {
+  color: var(--ink);
+  font-weight: 550;
+  line-height: 1.35;
+  text-decoration: none;
+  min-height: 2.7em;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .tl-name:hover {
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+  }
+}
+
+.tl-date {
+  font-size: 0.82rem;
+  color: var(--ink-3);
+}
+
+.tl-verdict {
+  padding: 0.6rem 0;
+  border-top: 1px solid var(--rule);
+  border-bottom: 1px solid var(--rule);
+}
+
+.tl-verdict .verdict-large {
+  font-size: 1.25rem;
+}
+
+.tl-audit {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.86rem;
+  color: var(--ink-2);
+}
+
+.tl-audit[data-issues] {
+  color: var(--cancel);
+}
+
+.tl-pips {
+  display: inline-flex;
+  gap: 2px;
+}
+
+.tl-pips span {
+  width: 2px;
+  height: 0.85rem;
+  background: var(--cancel);
+  transform: rotate(18deg);
+}
+
+.tl-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem 1rem;
+  font-size: 0.86rem;
+}
+
+@media (max-width: 1080px) {
+  .tl-cards {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 640px) {
+  .tl-cards {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .tl-pin-label {
+    font-size: 0.78rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tl-line,
+  .tl-pin,
+  .tl-card {
+    opacity: 1;
+    transform: none;
+    animation: none !important;
+  }
+}

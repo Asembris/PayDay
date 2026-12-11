@@ -1,0 +1,17 @@
+.live-desk {
+  border-block: 1px solid var(--rule);
+  margin-block: 0 1rem;
+  padding: .65rem 0;
+  color: var(--plate-ink);
+}
+.live-desk summary { cursor: pointer; font-family: var(--display); font-size: 1.15rem; }
+.live-desk form { display: flex; align-items: end; flex-wrap: wrap; gap: .8rem; padding-block: 1rem; }
+.live-desk label { display: grid; gap: .35rem; color: var(--ink-2); font-size: .85rem; max-width: 100%; }
+.live-desk input, .live-desk select, .live-desk button {
+  border: 1px solid var(--rule-strong); border-radius: var(--radius); padding: .55rem .7rem;
+  background: var(--sheet); color: var(--ink); font: inherit; max-width: 100%; min-width: 0;
+}
+.live-desk button { cursor: pointer; }
+.live-desk button[type=submit] { color: var(--sheet); background: var(--plate); }
+.live-desk button:disabled { opacity: .65; cursor: wait; }
+.live-desk .claims { color: var(--ink); }

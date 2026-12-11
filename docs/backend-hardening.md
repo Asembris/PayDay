@@ -65,3 +65,14 @@ Configure `PAYDAY_DEPLOYMENT_LEDGER` with that path, `PAYDAY_DEPLOYMENT_ID` with
 The configurable lifetime allowance is greater than zero and at most $5. Each run is capped at the lower of its request and $0.75. All processes share two active leases and six admissions per rolling minute. Requests are limited to 16 KiB. Every paid call requires an active lease and an atomic pre-call reservation. Ambiguous charges retain their reservations. The server opens an existing ledger in read/write mode, verifies its identity and never creates a replacement at startup. Missing authorization returns 401, an oversized body 413, an excessive run budget 422, admission limits 429 and unavailable persistence 503.
 
 The supported deployment is a trusted backend with all workers on the same durable local database and reliable SQLite locking. Independent volumes, stale backup restores and exposed browser bearer tokens fall outside that operating model. The CLI development ledger and all three release manifests remain separate from the deployment allowance.
+
+
+### Judge access in the product UI
+
+Serve the production frontend and `/api` from the same HTTPS origin. Configure the deployment ledger and service token above, then set `PAYDAY_JUDGE_INVITATION` in the backend process environment to a separate cryptographically random invitation of at least 32 characters. Share only the invitation with judges. Redact authorization and invitation headers in proxy logs. Configure the reverse proxy to preserve the HTTPS scheme, trust forwarded headers only from that proxy and disable buffering for the investigation stream.
+
+In **Investigations → Open the live investigation desk**, enter the invitation. **Enable provider reads** unlocks Overview and Markets for the tab without a model call. **Start live run** explicitly authorizes a fresh investigation, capped at $0.50 and 180 seconds under the deployment lifetime ceiling. The judge can investigate a treasury, a governance proposal or a hypothetical payment due in 24 hours. Activity, recovery observations, review decisions and the terminal report appear as they arrive. A disconnected stream requires an explicit new run. Refreshing the page drops the invitation. Rotate the backend invitation to revoke access.
+
+All provider-backed evidence routes require authorization. Their separate SQLite quota allows 30 reads per rolling minute and four concurrent reads across workers. A crashed reader's slot expires after five minutes. The recorded catalog, receipts, funding replays and case files remain publicly readable. Local development also supports HTTP on loopback. Keep deployment configuration out of frontend build variables.
+
+The product reads financial JSON and NDJSON as text and preserves out-of-range integer tokens as decimal strings before JavaScript numeric conversion. Committed response bytes and embedded quote payloads retain their original representation.

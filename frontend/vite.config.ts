@@ -5,5 +5,12 @@ import { defineConfig } from "vitest/config";
 export default defineConfig({
   plugins: [react()],
   server: { proxy: { "/api": "http://127.0.0.1:8000" } },
+  build: {
+    rolldownOptions: {
+      // three.js changes far less often than the app, so it ships as its own long-lived chunk.
+      output: { codeSplitting: { groups: [{ name: "three", test: /node_modules[\\/]three[\\/]/ }] } },
+    },
+    chunkSizeWarningLimit: 700,
+  },
   test: { environment: "jsdom", globals: true, setupFiles: ["./src/setupTests.ts"] },
 });

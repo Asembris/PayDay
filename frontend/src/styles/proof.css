@@ -1,0 +1,201 @@
+/* How a payment is proven: five stations on an engraved double thread. */
+
+.proof-track {
+  position: relative;
+}
+
+.proof-track {
+  --pg: clamp(0.8rem, 1.6vw, 1.4rem);
+}
+
+/* spans exactly from the first station's centre to the last one's */
+.proof-thread {
+  position: absolute;
+  left: 2.5rem;
+  top: 1.85rem;
+  width: calc((100% - 4 * var(--pg)) / 5 * 4 + 4 * var(--pg));
+  height: 2.6rem;
+  overflow: visible;
+  pointer-events: none;
+}
+
+.proof-thread path {
+  fill: none;
+  stroke: var(--plate);
+  stroke-width: 0.9;
+  opacity: 0.55;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+}
+
+.proof-thread path + path {
+  stroke: var(--foil);
+}
+
+.proof[data-inview] .proof-thread path {
+  animation: engrave 2.2s var(--ease-in-out) 200ms forwards;
+}
+
+.proof[data-inview] .proof-thread path + path {
+  animation-delay: 380ms;
+}
+
+.proof-path {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: var(--pg);
+}
+
+.proof-step {
+  display: grid;
+}
+
+.proof-card {
+  display: grid;
+  align-content: start;
+  gap: 0.45rem;
+  padding: 0.2rem 0.3rem 1rem;
+  color: var(--ink-2);
+  text-decoration: none;
+  border-radius: var(--radius);
+  opacity: 0;
+  transform: translateY(12px);
+  transition:
+    transform 320ms var(--ease-out),
+    opacity 600ms ease;
+}
+
+.proof[data-inview] .proof-card {
+  opacity: 1;
+  transform: none;
+  transition:
+    transform 900ms var(--ease-out) calc(300ms + var(--i) * 140ms),
+    opacity 700ms ease calc(300ms + var(--i) * 140ms);
+}
+
+.proof-node {
+  width: 4.4rem;
+  height: 4.4rem;
+  margin-bottom: 0.5rem;
+  overflow: visible;
+  background: var(--paper);
+  border-radius: 50%;
+  transition: transform 700ms var(--ease-out);
+}
+
+.proof-node circle,
+.proof-node path {
+  fill: none;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+}
+
+.proof-node circle {
+  stroke: var(--foil);
+  stroke-width: 1;
+}
+
+.proof-node path {
+  stroke: var(--plate);
+  stroke-width: 0.55;
+}
+
+.proof[data-inview] .proof-node circle,
+.proof[data-inview] .proof-node path {
+  animation: engrave 1.4s var(--ease-in-out) calc(450ms + var(--i) * 160ms) forwards;
+}
+
+.proof-node text {
+  font-family: var(--display);
+  font-size: 13px;
+  font-weight: 600;
+  fill: var(--ink);
+}
+
+.proof-verb {
+  font-family: var(--display);
+  font-size: clamp(1.4rem, 2vw, 1.75rem);
+  line-height: 1;
+  color: var(--ink);
+}
+
+.proof-source {
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--plate-ink);
+}
+
+.proof-text {
+  font-size: 0.9rem;
+  line-height: 1.5;
+}
+
+.proof-fact {
+  min-height: 1.3em;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--foil-ink);
+}
+
+.proof-link {
+  width: fit-content;
+  margin-top: 0.2rem;
+  font-size: 0.86rem;
+  color: var(--plate-ink);
+  background: linear-gradient(currentColor, currentColor) 0 100% / 100% 1px no-repeat;
+  transition: background-size 280ms var(--ease-out);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .proof-card:hover {
+    transform: translateY(-4px);
+    color: var(--ink);
+  }
+  .proof-card:hover .proof-node {
+    transform: rotate(72deg);
+  }
+  .proof-card:hover .proof-link {
+    background-size: 0% 1px;
+    background-position: 100% 100%;
+  }
+}
+
+.proof-card:active {
+  transform: scale(0.98);
+}
+
+@media (max-width: 1080px) {
+  .proof-path {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0;
+  }
+  .proof-thread {
+    display: none;
+  }
+  .proof-card {
+    grid-template-columns: 4.4rem minmax(0, 1fr);
+    column-gap: 1rem;
+    padding: 1rem 0;
+    border-bottom: 1px solid var(--rule);
+  }
+  .proof-node {
+    grid-row: 1 / span 6;
+    margin: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .proof-card,
+  .proof[data-inview] .proof-card {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+  .proof-thread path,
+  .proof-node circle,
+  .proof-node path {
+    stroke-dashoffset: 0;
+    animation: none !important;
+  }
+}
