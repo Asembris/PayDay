@@ -9,7 +9,8 @@
     "typecheck": "tsc -b --noEmit && tsc -p e2e/tsconfig.json",
     "test": "vitest run",
     "test:coverage": "vitest run --coverage",
-    "e2e": "playwright test"
+    "e2e": "playwright test",
+    "size": "node scripts/bundle-budget.mjs"
   },
   "dependencies": {
     "@fontsource-variable/bodoni-moda": "5.3.1",
