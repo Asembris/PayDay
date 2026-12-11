@@ -1,5 +1,7 @@
+import { LiveInvestigation } from "../components/LiveInvestigation";
 import type React from "react";
-import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { useCallback, useEffect, useId, useMemo, useRef, useState } from "react";
+import { finalSettlement } from "../lib/settlement";
 import { api } from "../api/client";
 import type { Claim, InvestigationResult, Review } from "../api/types";
 import { Cite, pick } from "../components/Evidence";
@@ -49,12 +51,13 @@ export default function Investigations({ id }: { id?: string }) {
     <div className="view investigations">
       <ViewHead title="Investigations" lobes={7}>
         <p className="lede">
-          Each run is a recorded LangGraph investigation on mainnet data,
+          The archive holds LangGraph investigations on mainnet data,
           replayed at the pace it happened. The planner chooses one tool at a
           time. Rejections are kept, not hidden, and an independent model
           reviews the report before it is released.
         </p>
       </ViewHead>
+      <LiveInvestigation report={result => <Outcome result={result} />} />
       <div className="inv-layout">
         <nav className="inv-index" aria-label="Recorded investigations">
           {catalog.status === "loading" && <Loading what="recordings" />}
@@ -360,6 +363,7 @@ function Replay({ id, result }: { id: string; result: InvestigationResult }) {
       <header className="replay-head">
         <div>
           <p className="replay-stamps">
+            {!meta.provenance.includes("recorded") && <Stamp kind="recorded" />}
             {meta.provenance.map((p) => (
               <Stamp key={p} kind={p} />
             ))}
@@ -725,12 +729,11 @@ function claimEvidence(result: InvestigationResult, claim: Claim) {
 }
 
 function Outcome({ result }: { result: InvestigationResult }) {
-  const check =
-    result.simulation?.checks.find((c) => c.effects) ??
-    result.simulation?.checks[0];
+  const title = useId();
+  const check = finalSettlement(result);
   return (
-    <section className="outcome" aria-labelledby="outcome-title">
-      <h3 id="outcome-title" className="outcome-title">
+    <section className="outcome" aria-labelledby={title}>
+      <h3 id={title} className="outcome-title">
         The released report
       </h3>
       {result.report ? (
@@ -763,8 +766,7 @@ function Outcome({ result }: { result: InvestigationResult }) {
         </>
       ) : (
         <p>
-          This run predates the M6 report format. Its trace, plan and receipts
-          are shown as recorded.
+          No independently verified report was released for this run.
         </p>
       )}
 
@@ -774,8 +776,8 @@ function Outcome({ result }: { result: InvestigationResult }) {
           <ul>
             {result.blockers.map((b, i) => (
               <li key={i}>
-                {b.code && <strong>{sentence(String(b.code))}. </strong>}
-                {String(b.detail ?? b.reason ?? b.message ?? JSON.stringify(b))}
+                {typeof b !== "string" && b.code && <strong>{sentence(String(b.code))}. </strong>}
+                {typeof b === "string" ? b : String(b.detail ?? b.reason ?? b.message ?? JSON.stringify(b))}
               </li>
             ))}
           </ul>
@@ -799,9 +801,9 @@ function Outcome({ result }: { result: InvestigationResult }) {
           <EffectsTable check={check} />
         </div>
       )}
-      {check && !check.effects && check.blocked_reason && (
+      {result.simulation && !check && (
         <p className="detail-block">
-          Simulation withheld: {check.blocked_reason}
+          Payment unverified. {result.simulation.checks.at(-1)?.blocked_reason ?? "No authoritative atomic payment receipt."}
         </p>
       )}
     </section>

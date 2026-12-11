@@ -1,3 +1,6 @@
+import { validateOutcome } from "../lib/settlement";
+import { judgeHeaders } from "./live";
+import { parseWire } from "./json";
 import type {
   AdversarialPanel,
   CaseAudit,
@@ -12,7 +15,7 @@ import type {
 } from "./types";
 
 async function getJson<T>(path: string, signal?: AbortSignal): Promise<T> {
-  const res = await fetch(path, { headers: { Accept: "application/json" }, signal });
+  const res = await fetch(path, { headers: { Accept: "application/json", ...(path.startsWith("/api/evidence/") ? judgeHeaders() : {}) }, redirect: "error", signal });
   if (!res.ok) {
     let detail = "";
     try {
@@ -23,7 +26,7 @@ async function getJson<T>(path: string, signal?: AbortSignal): Promise<T> {
     }
     throw new Error(`${path} failed with ${res.status}${detail}`);
   }
-  return (await res.json()) as T;
+  return parseWire<T>(await res.text());
 }
 
 const enc = encodeURIComponent;
@@ -86,13 +89,17 @@ export const api = {
   case: (id: string) => once<DemoCase>(`/api/cases/${enc(id)}`),
   caseFunding: (id: string) => once<FundingPlan>(`/api/cases/${enc(id)}/funding`),
   recordedCatalog: () => once<string[]>("/api/investigations/recorded"),
-  recorded: (id: string) => once<InvestigationResult>(`/api/investigations/recorded/${enc(id)}`),
+  recorded: (id: string) => once<InvestigationResult>(`/api/investigations/recorded/${enc(id)}`).then(validateOutcome),
   fundingCapture: () => once<FundingCapture>("/api/records/funding/capture"),
   fundingPlan: (params: PolicyParams, signal?: AbortSignal) =>
     getJson<FundingPlan>(`/api/records/funding/plan?${new URLSearchParams(params as Record<string, string>)}`, signal),
   multiswap: () => once<MultiswapRecord>("/api/records/artifacts/multiswap"),
   multiswapBlocked: () => once<{ funding: FundingCapture; plan: FundingPlan }>("/api/records/artifacts/multiswap-blocked"),
   adversarial: () => once<AdversarialPanel>("/api/records/artifacts/adversarial"),
-  liveTreasury: (owner = JITO_TREASURY) => liveRead<Inventory>(`/api/evidence/live/treasuries/${enc(owner)}`),
+  liveTreasury: (owner = JITO_TREASURY, refresh = false) => {
+    const path = `/api/evidence/live/treasuries/${enc(owner)}`;
+    if (refresh) live.delete(path);
+    return liveRead<Inventory>(path);
+  },
   liveMarket: (symbol: string) => liveRead<SpotMarket>(`/api/evidence/live/markets/${enc(symbol)}`),
 };

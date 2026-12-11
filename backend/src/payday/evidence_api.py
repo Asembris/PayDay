@@ -8,7 +8,7 @@ from datetime import datetime
 from decimal import DecimalException
 from typing import Annotated
 
-from fastapi import APIRouter, Depends, HTTPException, Query, Request
+from fastapi import APIRouter, Depends, HTTPException, Query, Request, Response
 from fastapi.responses import JSONResponse
 from pydantic import BaseModel, ConfigDict, Field
 
@@ -63,7 +63,8 @@ def scope_error(_request: Request, exc: Exception) -> JSONResponse:
     )
 
 
-def providers(request: Request) -> Iterator[Providers]:
+def providers(request: Request, response: Response) -> Iterator[Providers]:
+    response.headers["Cache-Control"] = "private, no-store"
     try:
         auth = live_authorization(request, request.headers.get("authorization"))
         ledger = DeploymentLedger(Deployment.authorized(auth))
