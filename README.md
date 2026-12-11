@@ -14,6 +14,8 @@ Built for the CoinGecko × Superteam Long Tail hackathon, AI Agents track.
 
 ## Status
 
+M7.5 adds a parallel, offline CI pipeline behind a release gate. It covers quality and coverage, full-stack Playwright with accessibility checks, Lighthouse, bundle budgets, a hardened container with Trivy, secret, dependency and workflow scanning, SAST and a Payday Offline Assurance job that reproduces the financial, adversarial, authorization and simulation claims. [Pipeline, measurements and limitations](docs/ci.md)
+
 M6.5 verifies atomic multi-source payments, exports fixed Jito governance instructions and gates live investigations behind an isolated deployment budget. [Measured results, recordings and deployment setup](docs/backend-hardening.md)
 
 M6 independently verifies investigation reports with Astra and deterministic rechecks. Rejected claims return to the planner for up to two revisions. See the [verification results and recorded corrections](docs/verification.md).
@@ -64,6 +66,12 @@ uv run uvicorn payday.main:app --reload     # http://127.0.0.1:8000/api/health
 
 cd ../frontend && npm ci && npm run dev     # http://localhost:5173 (proxies /api)
 npm test && npm run typecheck
+```
+
+Production-like container (one origin, non-root, persistent SQLite volume, no keys needed for recorded evidence):
+
+```bash
+docker compose up --build -d     # http://127.0.0.1:8000
 ```
 
 Behind TLS-inspecting networks: `UV_NATIVE_TLS=1 uv sync`. The backend verifies certificates
