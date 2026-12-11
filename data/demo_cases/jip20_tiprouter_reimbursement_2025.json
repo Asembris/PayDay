@@ -1,51 +1,140 @@
 {
   "id": "jip20-tiprouter-reimbursement-2025",
   "title": "JIP-20: 2,827.80 SOL TipRouter reimbursement (historical replay)",
-  "summary": "Replays the treasury immediately before JIP-20's payload executed. The proposal text names the amount both in SOL and in JitoSOL; the executed payload was a native SOL transfer that consumed ~91% of the treasury's native SOL.",
+  "summary": "Replays the moment after JIP-20's vote concluded and before its payload executed. The proposal text names the settlement asset inconsistently.",
   "mode": "replay",
-  "as_of": "2025-08-13T08:02:00Z",
-  "obligations": [
-    {
-      "id": "jip20-reimbursement",
-      "title": "Reimburse Jito Labs for interim validator settlements",
-      "source_reference": "JIP-20",
-      "status": "executed",
-      "payee": {"label": "Jito Labs (recipient in proposal payload)", "address": "BuxGAw2bxBAWUynBQvjvSetB98nJtaY4yTDs3BSMXGGg"},
-      "denomination": "token",
-      "amount": "2827.801435757",
-      "settlement_asset": {"symbol": "SOL", "mint": null, "decimals": 9, "coingecko_id": "solana"},
-      "pricing_rule": "not_applicable",
-      "due_condition": "at execution of the passed proposal",
-      "executed_at": "2025-08-13T08:02:18Z",
-      "execution_signature": "4PKKZcYooRebEoxiK6T17oB2Q99pbHBMsduCUtCNJYPecsRV9bR36tHXba9af1PHQmG5eZEAgeHkbPofDeywKYAm",
-      "evidence_ids": ["jip20.forum", "jip20.proposal", "jip20.execution"],
-      "notes": [
-        "The forum text says '2828 SOL' in the specification and '2828 JitoSOL' in Outcomes and Cost Summary. The on-chain payload is authoritative: a System Program transfer of 2,827,801,435,757 lamports."
-      ]
-    }
-  ],
-  "treasury": {
-    "owner": "5eosrve6LktMZgVNszYzebgmmC7BjLK8NoWyRQtcmGTF",
-    "label": "Jito DAO native treasury (SPL Governance)",
-    "as_of": "2025-08-13T08:02:18Z",
-    "slot": 359739428,
-    "holdings": [
+  "inputs": {
+    "as_of": "2025-08-13T08:02:00Z",
+    "obligations": [
       {
-        "owner": "5eosrve6LktMZgVNszYzebgmmC7BjLK8NoWyRQtcmGTF",
-        "token_account": null,
-        "amount": {"asset": {"symbol": "SOL", "mint": null, "decimals": 9, "coingecko_id": "solana"}, "raw": 3102565276948},
-        "evidence_ids": ["jip20.execution"]
+        "id": "jip20-reimbursement",
+        "title": "Reimburse Jito Labs for interim validator settlements",
+        "source_reference": "JIP-20",
+        "status": "approved",
+        "payee": {
+          "label": "Jito Labs (recipient in proposal payload)",
+          "address": "BuxGAw2bxBAWUynBQvjvSetB98nJtaY4yTDs3BSMXGGg"
+        },
+        "denomination": "token",
+        "amount": "2827.801435757",
+        "settlement_asset": {
+          "symbol": "SOL",
+          "mint": null,
+          "decimals": 9,
+          "coingecko_id": "solana"
+        },
+        "pricing_rule": "not_applicable",
+        "due_condition": "at execution of the passed proposal",
+        "evidence_ids": [
+          "jip20.forum",
+          "jip20.vote",
+          "jip20.payload"
+        ],
+        "notes": [
+          "The forum text says '2828 SOL' in the specification and '2828 JitoSOL' in Outcomes and Cost Summary. The on-chain proposal payload, fixed before voting, is a System Program transfer of 2,827,801,435,757 lamports of native SOL."
+        ]
       }
     ],
-    "excluded_note": "Only native SOL is evidenced (pre-balance in the execution transaction). JitoSOL and other token balances at that slot are not reconstructed."
+    "treasury": {
+      "owner": "5eosrve6LktMZgVNszYzebgmmC7BjLK8NoWyRQtcmGTF",
+      "label": "Jito DAO native treasury (SPL Governance)",
+      "as_of": "2025-08-13T08:02:00Z",
+      "slot": 359739350,
+      "holdings": [
+        {
+          "owner": "5eosrve6LktMZgVNszYzebgmmC7BjLK8NoWyRQtcmGTF",
+          "token_account": null,
+          "amount": {
+            "asset": {
+              "symbol": "SOL",
+              "mint": null,
+              "decimals": 9,
+              "coingecko_id": "solana"
+            },
+            "raw": 3102565276948
+          },
+          "evidence_ids": [
+            "jip20.treasury_sol_balance"
+          ]
+        }
+      ],
+      "excluded_note": "PARTIAL: only native SOL is reconstructed. JitoSOL, JTO and other token balances at as_of are not included, so this snapshot cannot support whole-treasury conclusions.",
+      "completeness": "partial"
+    },
+    "evidence": [
+      {
+        "id": "jip20.forum",
+        "source_type": "governance_forum",
+        "description": "JIP-20 text: reimburse 2828 SOL (exact 2827.8014357570005) to Jito Labs; Outcomes/Cost Summary say JitoSOL",
+        "url": "https://forum.jito.network/t/jip-20-resolution-of-transitionary-tiprouter-payments/837",
+        "observed_at": "2025-07-18T23:18:33Z",
+        "retrieved_at": "2026-12-11T12:00:00Z"
+      },
+      {
+        "id": "jip20.vote",
+        "source_type": "onchain_proposal",
+        "description": "On-chain proposal 'JIP 20 - Resolution of Transitionary TipRouter Payments': vote concluded with Approve 12,779,516 JTO vs deny 0 (voting opened 2025-08-05T21:12Z).",
+        "locator": "9jxZW8LxApcqxkFvd8bGUbPyCD8faUptCc3oFqWrFtrh",
+        "observed_at": "2025-08-12T21:12:09Z",
+        "retrieved_at": "2026-12-11T12:00:00Z"
+      },
+      {
+        "id": "jip20.payload",
+        "source_type": "onchain_proposal",
+        "description": "Proposal transaction payload: System Program transfer of 2,827,801,435,757 lamports (native SOL) from treasury 5eosrve... to BuxGAw2.... Created with the proposal in tx 5AJtGj9s775k... before voting.",
+        "locator": "ERh8VtugtQcZh8HhqMJe1WabAV9o7tmQw7GAX1VRUhUG",
+        "slot": 358110152,
+        "observed_at": "2025-08-05T21:05:43Z",
+        "retrieved_at": "2026-12-11T12:00:00Z"
+      },
+      {
+        "id": "jip20.treasury_sol_balance",
+        "source_type": "onchain_account",
+        "description": "Treasury native SOL balance 3,102.565276948 SOL after its last transaction before as_of (slot 359,739,350 at 2025-08-13T08:01:47Z).",
+        "locator": "5eosrve6LktMZgVNszYzebgmmC7BjLK8NoWyRQtcmGTF",
+        "slot": 359739350,
+        "observed_at": "2025-08-13T08:01:47Z",
+        "retrieved_at": "2026-12-11T12:00:00Z"
+      }
+    ],
+    "notes": [
+      "Holdings are PARTIAL: only native SOL is reconstructed."
+    ]
   },
-  "evidence": [
-    {"id": "jip20.forum", "source_type": "governance_forum", "description": "JIP-20 text: reimburse 2828 SOL (exact 2827.8014357570005) to Jito Labs; Outcomes/Cost Summary say JitoSOL", "url": "https://forum.jito.network/t/jip-20-resolution-of-transitionary-tiprouter-payments/837", "observed_at": "2025-07-18T23:18:33Z", "retrieved_at": "2026-12-11T12:00:00Z"},
-    {"id": "jip20.proposal", "source_type": "onchain_proposal", "description": "On-chain proposal 'JIP 20 - Resolution of Transitionary TipRouter Payments': state Completed, Approve 12,779,516 JTO vs deny 0, voting 2025-08-05T21:12Z to 2025-08-12T21:12Z, 1/1 transactions executed", "locator": "9jxZW8LxApcqxkFvd8bGUbPyCD8faUptCc3oFqWrFtrh", "observed_at": "2025-08-13T08:02:18Z", "retrieved_at": "2026-12-11T12:18:00Z"},
-    {"id": "jip20.execution", "source_type": "onchain_transaction", "description": "Execution: treasury 5eosrve... native SOL 3,102.565276948 -> 274.763841191; recipient BuxGAw... +2,827.801435757 SOL", "url": "https://solscan.io/tx/4PKKZcYooRebEoxiK6T17oB2Q99pbHBMsduCUtCNJYPecsRV9bR36tHXba9af1PHQmG5eZEAgeHkbPofDeywKYAm", "locator": "4PKKZcYooRebEoxiK6T17oB2Q99pbHBMsduCUtCNJYPecsRV9bR36tHXba9af1PHQmG5eZEAgeHkbPofDeywKYAm", "slot": 359739428, "observed_at": "2025-08-13T08:02:18Z", "retrieved_at": "2026-12-11T12:25:00Z"}
-  ],
-  "findings": [
-    "The payment consumed 91.14% of the treasury's native SOL (2,827.80 of 3,102.57 SOL).",
-    "Settlement-asset ambiguity (SOL vs JitoSOL) in the proposal text is exactly the class of discrepancy Payday must surface before execution."
-  ]
+  "ground_truth": {
+    "outcomes": [
+      {
+        "obligation_id": "jip20-reimbursement",
+        "executed_at": "2025-08-13T08:02:18Z",
+        "execution_signature": "4PKKZcYooRebEoxiK6T17oB2Q99pbHBMsduCUtCNJYPecsRV9bR36tHXba9af1PHQmG5eZEAgeHkbPofDeywKYAm",
+        "settled_asset": {
+          "symbol": "SOL",
+          "mint": null,
+          "decimals": 9,
+          "coingecko_id": "solana"
+        },
+        "settled_amount": "2827.801435757",
+        "evidence_ids": [
+          "truth.jip20.execution"
+        ]
+      }
+    ],
+    "evidence": [
+      {
+        "id": "truth.jip20.execution",
+        "source_type": "onchain_transaction",
+        "description": "Execution: treasury 5eosrve... native SOL 3,102.565276948 -> 274.763841191; recipient BuxGAw... +2,827.801435757 SOL",
+        "url": "https://solscan.io/tx/4PKKZcYooRebEoxiK6T17oB2Q99pbHBMsduCUtCNJYPecsRV9bR36tHXba9af1PHQmG5eZEAgeHkbPofDeywKYAm",
+        "locator": "4PKKZcYooRebEoxiK6T17oB2Q99pbHBMsduCUtCNJYPecsRV9bR36tHXba9af1PHQmG5eZEAgeHkbPofDeywKYAm",
+        "slot": 359739428,
+        "observed_at": "2025-08-13T08:02:18Z",
+        "retrieved_at": "2026-12-11T12:25:00Z"
+      }
+    ],
+    "findings": [
+      "Proposal reached state Completed; 1/1 transactions executed in native SOL, matching the payload rather than the 'JitoSOL' wording.",
+      "The payment consumed 91.14% of the treasury's native SOL (2,827.80 of 3,102.57 SOL).",
+      "Settlement-asset ambiguity (SOL vs JitoSOL) in the proposal text is exactly the class of discrepancy Payday must surface before execution."
+    ]
+  }
 }

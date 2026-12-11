@@ -32,6 +32,7 @@ export interface CaseSummary {
   mode: CaseMode;
   as_of: string;
   obligations: number;
+  has_ground_truth: boolean;
 }
 
 export interface AuditIssue {

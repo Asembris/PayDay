@@ -15,7 +15,7 @@ def test_list_and_get_cases() -> None:
     one = client.get(f"/api/cases/{cases[0]['id']}")
     assert one.status_code == 200
     # Decimals are serialised as strings so no precision is lost in transit.
-    assert isinstance(one.json()["obligations"][0]["amount"], str)
+    assert isinstance(one.json()["inputs"]["obligations"][0]["amount"], str)
 
 
 def test_unknown_case_404() -> None:

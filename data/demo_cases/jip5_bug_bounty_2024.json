@@ -1,52 +1,142 @@
 {
   "id": "jip5-bug-bounty-2024",
   "title": "JIP-5: 1,000,000 JTO bug-bounty funding (historical replay)",
-  "summary": "Replays the Jito DAO treasury moments before JIP-5's payload executed. The obligation is a fixed token quantity of the DAO's own governance token, so readiness depends only on JTO on hand.",
+  "summary": "Replays the moment after JIP-5's vote concluded and before its payload executed. The obligation is a fixed quantity of the DAO's governance token.",
   "mode": "replay",
-  "as_of": "2024-08-20T06:57:00Z",
-  "obligations": [
-    {
-      "id": "jip5-bounty-funding",
-      "title": "Fund the Jito bug-bounty multisig with 1,000,000 JTO",
-      "source_reference": "JIP-5",
-      "status": "executed",
-      "payee": {"label": "Bug-bounty 3-of-5 multisig (Jito Foundation + Asymmetric Research)", "address": "8efsnNmmVTV76LufQmBGejrLshBVPKW8RvVmCQT3NcjG"},
-      "denomination": "token",
-      "amount": "1000000",
-      "settlement_asset": {"symbol": "JTO", "mint": "jtojtomepa8beP8AuQc6eXt5FriJwfFMwQx2v2f9mCL", "decimals": 9, "coingecko_id": "jito-governance-token"},
-      "pricing_rule": "not_applicable",
-      "due_condition": "at execution of the passed proposal",
-      "executed_at": "2024-08-20T06:57:27Z",
-      "execution_signature": "5kg76x867BMcPwvCZLCfSGCDhruxzFperAAko9AX4Yq7NSVBKB1CBAZ9fQ7a4BfPv4dnG9ZYYrScrBBAESx3HaGz",
-      "evidence_ids": ["jip5.forum", "jip5.proposal", "jip5.execution"],
-      "notes": [
-        "Payee is the multisig's JTO token account; its owner is 6gPfHGqtcxWZxFnJiNc9CqhuQY38K52bt2U7KZhMBMKs.",
-        "Individual bounties are USD-denominated and paid in JTO at a 7-day TWAP (forum terms); the DAO-level obligation was the fixed 1M JTO transfer."
-      ]
-    }
-  ],
-  "treasury": {
-    "owner": "5eosrve6LktMZgVNszYzebgmmC7BjLK8NoWyRQtcmGTF",
-    "label": "Jito DAO native treasury (SPL Governance)",
-    "as_of": "2024-08-20T06:57:27Z",
-    "slot": 284702012,
-    "holdings": [
+  "inputs": {
+    "as_of": "2024-08-20T06:57:00Z",
+    "obligations": [
       {
-        "owner": "5eosrve6LktMZgVNszYzebgmmC7BjLK8NoWyRQtcmGTF",
-        "token_account": "2Ch9AWnbAaummLkWTTtNgTAvrFq8YMATUaaN77TB2Y6C",
-        "amount": {"asset": {"symbol": "JTO", "mint": "jtojtomepa8beP8AuQc6eXt5FriJwfFMwQx2v2f9mCL", "decimals": 9, "coingecko_id": "jito-governance-token"}, "raw": 233357148000000000},
-        "evidence_ids": ["jip5.execution"]
+        "id": "jip5-bounty-funding",
+        "title": "Fund the Jito bug-bounty multisig with 1,000,000 JTO",
+        "source_reference": "JIP-5",
+        "status": "approved",
+        "payee": {
+          "label": "Bug-bounty 3-of-5 multisig (Jito Foundation + Asymmetric Research)",
+          "address": "8efsnNmmVTV76LufQmBGejrLshBVPKW8RvVmCQT3NcjG"
+        },
+        "denomination": "token",
+        "amount": "1000000",
+        "settlement_asset": {
+          "symbol": "JTO",
+          "mint": "jtojtomepa8beP8AuQc6eXt5FriJwfFMwQx2v2f9mCL",
+          "decimals": 9,
+          "coingecko_id": "jito-governance-token"
+        },
+        "pricing_rule": "not_applicable",
+        "due_condition": "at execution of the passed proposal",
+        "evidence_ids": [
+          "jip5.forum",
+          "jip5.vote",
+          "jip5.payload"
+        ],
+        "notes": [
+          "Payee is the multisig's JTO token account; its owner is 6gPfHGqtcxWZxFnJiNc9CqhuQY38K52bt2U7KZhMBMKs.",
+          "Individual bounties are USD-denominated and paid in JTO at a 7-day TWAP (forum terms); the DAO-level obligation was the fixed 1M JTO transfer."
+        ]
       }
     ],
-    "excluded_note": "Only the JTO balance is evidenced (pre-balance in the execution transaction). Other assets held at that slot are not reconstructed."
+    "treasury": {
+      "owner": "5eosrve6LktMZgVNszYzebgmmC7BjLK8NoWyRQtcmGTF",
+      "label": "Jito DAO native treasury (SPL Governance)",
+      "as_of": "2024-08-20T06:57:00Z",
+      "slot": null,
+      "holdings": [
+        {
+          "owner": "5eosrve6LktMZgVNszYzebgmmC7BjLK8NoWyRQtcmGTF",
+          "token_account": "2Ch9AWnbAaummLkWTTtNgTAvrFq8YMATUaaN77TB2Y6C",
+          "amount": {
+            "asset": {
+              "symbol": "JTO",
+              "mint": "jtojtomepa8beP8AuQc6eXt5FriJwfFMwQx2v2f9mCL",
+              "decimals": 9,
+              "coingecko_id": "jito-governance-token"
+            },
+            "raw": 233357148000000000
+          },
+          "evidence_ids": [
+            "jip5.treasury_jto_balance"
+          ]
+        }
+      ],
+      "excluded_note": "PARTIAL: only the JTO balance is reconstructed. SOL, JitoSOL and other assets held at as_of are not included, so this snapshot cannot support whole-treasury conclusions.",
+      "completeness": "partial"
+    },
+    "evidence": [
+      {
+        "id": "jip5.forum",
+        "source_type": "governance_forum",
+        "description": "JIP-5 proposal text: 1M JTO to a 3-of-5 multisig; bounties USD-denominated, paid in JTO at 7-day TWAP",
+        "url": "https://forum.jito.network/t/jip-5-bug-bounty-program/340",
+        "observed_at": "2024-07-12T21:26:47Z",
+        "retrieved_at": "2026-12-11T12:00:00Z"
+      },
+      {
+        "id": "jip5.vote",
+        "source_type": "onchain_proposal",
+        "description": "On-chain proposal 'JIP-5: Bug Bounty Program': vote concluded with Approve 10,640,114 JTO vs deny 752 JTO (voting opened 2024-08-14T21:28Z).",
+        "locator": "4EGs4zsLDYNSyDyKVTTBQN4gHbNvBFPLQEQ2mBMdmkG9",
+        "observed_at": "2024-08-19T21:28:48Z",
+        "retrieved_at": "2026-12-11T12:00:00Z"
+      },
+      {
+        "id": "jip5.payload",
+        "source_type": "onchain_proposal",
+        "description": "Proposal transaction payload: SPL Token transfer of 1,000,000 JTO (raw 1,000,000,000,000,000) from treasury token account 2Ch9AW... to 8efsnN.... Created with the proposal in tx 4hh1N4XLLqGQ... before voting.",
+        "locator": "GRM92MuuqMSm9aAWFx929kq7NRTs1QvdngfEqZQXy7VU",
+        "slot": 283609148,
+        "observed_at": "2024-08-14T19:34:25Z",
+        "retrieved_at": "2026-12-11T12:00:00Z"
+      },
+      {
+        "id": "jip5.treasury_jto_balance",
+        "source_type": "onchain_account",
+        "description": "Treasury JTO token account balance 233,357,148 JTO, unchanged from its last transaction on 2024-06-15 (slot 272,021,463) through as_of.",
+        "locator": "2Ch9AWnbAaummLkWTTtNgTAvrFq8YMATUaaN77TB2Y6C",
+        "slot": 272021463,
+        "observed_at": "2024-06-15T16:19:56Z",
+        "retrieved_at": "2026-12-11T12:00:00Z"
+      }
+    ],
+    "notes": [
+      "Holdings are PARTIAL: only JTO is reconstructed."
+    ]
   },
-  "evidence": [
-    {"id": "jip5.forum", "source_type": "governance_forum", "description": "JIP-5 proposal text: 1M JTO to a 3-of-5 multisig; bounties USD-denominated, paid in JTO at 7-day TWAP", "url": "https://forum.jito.network/t/jip-5-bug-bounty-program/340", "observed_at": "2024-07-12T21:26:47Z", "retrieved_at": "2026-12-11T12:00:00Z"},
-    {"id": "jip5.proposal", "source_type": "onchain_proposal", "description": "On-chain proposal 'JIP-5: Bug Bounty Program': state Completed, Approve 10,640,114 JTO vs deny 752 JTO, voting 2024-08-14T21:28Z to 2024-08-19T21:28Z, 1/1 transactions executed", "locator": "4EGs4zsLDYNSyDyKVTTBQN4gHbNvBFPLQEQ2mBMdmkG9", "observed_at": "2024-08-20T06:57:27Z", "retrieved_at": "2026-12-11T12:18:00Z"},
-    {"id": "jip5.execution", "source_type": "onchain_transaction", "description": "Execution: SPL transfer of 1,000,000 JTO from treasury token account 2Ch9AW... (pre 233,357,148 JTO, post 232,357,148 JTO) to 8efsnN...", "url": "https://solscan.io/tx/5kg76x867BMcPwvCZLCfSGCDhruxzFperAAko9AX4Yq7NSVBKB1CBAZ9fQ7a4BfPv4dnG9ZYYrScrBBAESx3HaGz", "locator": "5kg76x867BMcPwvCZLCfSGCDhruxzFperAAko9AX4Yq7NSVBKB1CBAZ9fQ7a4BfPv4dnG9ZYYrScrBBAESx3HaGz", "slot": 284702012, "observed_at": "2024-08-20T06:57:27Z", "retrieved_at": "2026-12-11T12:20:00Z"}
-  ],
-  "findings": [
-    "Readiness was trivially satisfied: the obligation consumed 0.43% of treasury JTO.",
-    "Downstream: the bounty funds moved on 2025-01-07 to token account 9FhhAP1G6RZJ1cgfUC4D7883929ns68PmFkzh7nj16SU (owner GX9tT4x7bVbGMbvFWNnfsQdo5dkoouPjGoUWN9da8B2C)."
-  ]
+  "ground_truth": {
+    "outcomes": [
+      {
+        "obligation_id": "jip5-bounty-funding",
+        "executed_at": "2024-08-20T06:57:27Z",
+        "execution_signature": "5kg76x867BMcPwvCZLCfSGCDhruxzFperAAko9AX4Yq7NSVBKB1CBAZ9fQ7a4BfPv4dnG9ZYYrScrBBAESx3HaGz",
+        "settled_asset": {
+          "symbol": "JTO",
+          "mint": "jtojtomepa8beP8AuQc6eXt5FriJwfFMwQx2v2f9mCL",
+          "decimals": 9,
+          "coingecko_id": "jito-governance-token"
+        },
+        "settled_amount": "1000000",
+        "evidence_ids": [
+          "truth.jip5.execution"
+        ]
+      }
+    ],
+    "evidence": [
+      {
+        "id": "truth.jip5.execution",
+        "source_type": "onchain_transaction",
+        "description": "Execution: SPL transfer of 1,000,000 JTO from treasury token account 2Ch9AW... (pre 233,357,148 JTO, post 232,357,148 JTO) to 8efsnN...",
+        "url": "https://solscan.io/tx/5kg76x867BMcPwvCZLCfSGCDhruxzFperAAko9AX4Yq7NSVBKB1CBAZ9fQ7a4BfPv4dnG9ZYYrScrBBAESx3HaGz",
+        "locator": "5kg76x867BMcPwvCZLCfSGCDhruxzFperAAko9AX4Yq7NSVBKB1CBAZ9fQ7a4BfPv4dnG9ZYYrScrBBAESx3HaGz",
+        "slot": 284702012,
+        "observed_at": "2024-08-20T06:57:27Z",
+        "retrieved_at": "2026-12-11T12:20:00Z"
+      }
+    ],
+    "findings": [
+      "Proposal reached state Completed; 1/1 transactions executed.",
+      "The obligation consumed 0.43% of treasury JTO.",
+      "The JTO balance used as input equals the execution transaction's pre-balance; no other transaction touched the account between 2024-06-15 and execution.",
+      "Downstream: the bounty funds moved on 2025-01-07 to token account 9FhhAP1G6RZJ1cgfUC4D7883929ns68PmFkzh7nj16SU (owner GX9tT4x7bVbGMbvFWNnfsQdo5dkoouPjGoUWN9da8B2C)."
+    ]
+  }
 }

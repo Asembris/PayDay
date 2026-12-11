@@ -13,7 +13,7 @@ from langgraph.graph import END, START, StateGraph
 from langgraph.graph.state import CompiledStateGraph
 
 from payday.contracts import (
-    DemoCase,
+    CaseInputs,
     Denomination,
     ObligationStatus,
     PricingRule,
@@ -35,29 +35,30 @@ class AuditIssue(TypedDict):
 
 
 class PaydayState(TypedDict, total=False):
-    case: DemoCase
+    # Only replay-safe inputs enter agent state; ground truth is never passed to the graph.
+    inputs: CaseInputs
     open_obligation_ids: list[str]
     issues: list[AuditIssue]
 
 
 def select_open_obligations(state: PaydayState) -> PaydayState:
     """Obligations that still need settlement as of the case's point in time."""
-    case = state["case"]
+    inputs = state["inputs"]
     open_ids = [
         o.id
-        for o in case.obligations
+        for o in inputs.obligations
         if o.status is not ObligationStatus.REJECTED
-        and (o.executed_at is None or o.executed_at > case.as_of)
+        and (o.executed_at is None or o.executed_at > inputs.as_of)
     ]
     return {"open_obligation_ids": open_ids}
 
 
 def audit_evidence(state: PaydayState) -> PaydayState:
     """Deterministic checks that block a readiness verdict until a human resolves them."""
-    case = state["case"]
-    evidence = {e.id: e for e in case.evidence}
+    inputs = state["inputs"]
+    evidence = {e.id: e for e in inputs.evidence}
     issues: list[AuditIssue] = []
-    for o in case.obligations:
+    for o in inputs.obligations:
         if o.id not in state.get("open_obligation_ids", []):
             continue
         if o.status is not ObligationStatus.HYPOTHETICAL and not any(
@@ -107,6 +108,6 @@ def build_graph() -> CompiledStateGraph[PaydayState, None, PaydayState, PaydaySt
     return g.compile()
 
 
-def run_audit(case: DemoCase) -> PaydayState:
-    result = build_graph().invoke({"case": case})
+def run_audit(inputs: CaseInputs) -> PaydayState:
+    result = build_graph().invoke({"inputs": inputs})
     return cast(PaydayState, result)

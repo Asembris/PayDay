@@ -1,6 +1,12 @@
 """Typed domain contracts shared by the API, the agent graph and the frontend."""
 
-from payday.contracts.cases import CaseMode, DemoCase
+from payday.contracts.cases import (
+    CaseInputs,
+    CaseMode,
+    DemoCase,
+    GroundTruth,
+    ObligationOutcome,
+)
 from payday.contracts.common import Asset, Evidence, SourceType, TokenAmount
 from payday.contracts.funding import (
     FundingLeg,
@@ -18,19 +24,23 @@ from payday.contracts.obligations import (
     PricingRule,
 )
 from payday.contracts.policy import TreasuryPolicy
-from payday.contracts.treasury import TreasuryHolding, TreasurySnapshot
+from payday.contracts.treasury import HoldingsCompleteness, TreasuryHolding, TreasurySnapshot
 
 __all__ = [
     "Asset",
+    "CaseInputs",
     "CaseMode",
     "DemoCase",
     "Denomination",
     "Evidence",
     "FundingLeg",
     "FundingPlan",
+    "GroundTruth",
+    "HoldingsCompleteness",
     "LegAction",
     "LiquidityQuote",
     "Obligation",
+    "ObligationOutcome",
     "ObligationStatus",
     "Payee",
     "PolicyFinding",

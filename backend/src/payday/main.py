@@ -26,8 +26,9 @@ def list_cases() -> list[dict[str, Any]]:
             "id": c.id,
             "title": c.title,
             "mode": c.mode,
-            "as_of": c.as_of,
-            "obligations": len(c.obligations),
+            "as_of": c.inputs.as_of,
+            "obligations": len(c.inputs.obligations),
+            "has_ground_truth": c.ground_truth is not None,
         }
         for c in load_cases().values()
     ]
@@ -47,7 +48,7 @@ def get_case(case_id: str) -> DemoCase:
 
 @app.get("/api/cases/{case_id}/audit")
 def audit_case(case_id: str) -> dict[str, Any]:
-    result = run_audit(_case(case_id))
+    result = run_audit(_case(case_id).inputs)
     return {
         "case_id": case_id,
         "open_obligation_ids": result.get("open_obligation_ids", []),
