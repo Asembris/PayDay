@@ -1,0 +1,215 @@
+/* The treasury ledger: a sheet wired to the seal. Rows light their band; the seal lights rows. */
+
+.treasury {
+  display: grid;
+  grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.6fr);
+  gap: 1.5rem clamp(2rem, 4vw, 4rem);
+  padding: clamp(1.4rem, 3vw, 2.2rem);
+  margin-top: clamp(1rem, 3vw, 2rem);
+  border: 1px solid var(--rule);
+  border-radius: var(--radius);
+  background:
+    repeating-linear-gradient(-45deg, transparent 0 11px, rgba(26, 42, 51, 0.02) 11px 12px),
+    var(--sheet);
+  box-shadow:
+    inset 0 0 0 4px var(--sheet),
+    inset 0 0 0 5px var(--rule);
+}
+
+.treasury-head {
+  display: grid;
+  gap: 0.9rem;
+  align-content: start;
+}
+
+.treasury-title {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.7rem;
+  font-family: var(--display);
+  font-size: clamp(1.5rem, 2.2vw, 1.9rem);
+  font-weight: 500;
+}
+
+.treasury-total {
+  display: grid;
+  gap: 0.2rem;
+}
+
+.treasury-total-figure {
+  font-family: var(--display);
+  font-size: clamp(1.9rem, 3vw, 2.6rem);
+  line-height: 1;
+  letter-spacing: -0.015em;
+  font-variant-numeric: lining-nums;
+  animation: denom-in 620ms var(--ease-out) both;
+}
+
+.treasury-total-label,
+.treasury-meta,
+.treasury-note {
+  font-size: 0.86rem;
+  color: var(--ink-3);
+  line-height: 1.5;
+}
+
+.treasury-age {
+  color: var(--plate-ink);
+  font-variant-numeric: tabular-nums;
+}
+
+.treasury-body {
+  display: grid;
+  gap: 1.1rem;
+  min-width: 0;
+}
+
+.holdings {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  font-size: 0.93rem;
+}
+
+.holdings th,
+.holdings td {
+  padding: 0.7rem 0.6rem;
+  text-align: left;
+  border-bottom: 1px solid var(--rule);
+  vertical-align: middle;
+  transition:
+    background-color 220ms ease,
+    opacity 260ms ease;
+}
+
+.holdings thead th {
+  font-size: 0.8rem;
+  font-weight: 550;
+  color: var(--ink-3);
+  border-bottom: 1px solid var(--rule-strong);
+}
+
+.holdings .num {
+  text-align: right;
+  white-space: nowrap;
+}
+
+.holdings tbody tr {
+  cursor: default;
+  outline: none;
+  animation: plate-in 600ms var(--ease-out) calc(var(--i) * 70ms) both;
+}
+
+.holdings tbody tr > * {
+  background: transparent;
+}
+
+/* the lit row carries its holding's colour as a wash and a left rule */
+.holdings tbody tr[data-focus] > * {
+  background: color-mix(in srgb, var(--hue) 9%, transparent);
+}
+
+.holdings tbody tr[data-focus] > th {
+  box-shadow: inset 3px 0 0 var(--hue);
+}
+
+.holdings tbody tr[data-dim] > * {
+  opacity: 0.45;
+}
+
+.holdings tbody tr:focus-visible > th {
+  box-shadow:
+    inset 3px 0 0 var(--hue),
+    inset 0 0 0 2px var(--foil);
+}
+
+.holding-key {
+  display: inline-flex;
+  align-items: center;
+  font-weight: 600;
+}
+
+.holding-share {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  min-width: 9rem;
+}
+
+.share-bar {
+  flex: 1;
+  height: 0.55rem;
+  border-radius: 1px;
+  background: var(--rule);
+  overflow: hidden;
+}
+
+.share-bar > span {
+  display: block;
+  height: 100%;
+  transform-origin: 0 50%;
+  background: repeating-linear-gradient(90deg, var(--hue) 0 2px, color-mix(in srgb, var(--hue) 55%, transparent) 2px 3px);
+  transition: transform 900ms var(--ease-in-out);
+  animation: split-in 1100ms var(--ease-out) calc(250ms + var(--i) * 90ms) both;
+}
+
+.share-figure {
+  min-width: 3.6rem;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+  font-size: 0.86rem;
+  color: var(--ink-2);
+}
+
+.treasury-foot {
+  display: grid;
+  gap: 0.8rem;
+  font-size: 0.86rem;
+  color: var(--ink-3);
+  line-height: 1.55;
+}
+
+.treasury-foot-row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.8rem;
+}
+
+@media (max-width: 1080px) {
+  .treasury {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 640px) {
+  .treasury {
+    padding: 1.1rem 0.9rem;
+  }
+  .holdings thead th:nth-child(2),
+  .holdings tbody td:nth-child(2),
+  .holdings thead th:nth-child(3),
+  .holdings tbody td:nth-child(3) {
+    display: none;
+  }
+  .holding-share {
+    min-width: 6rem;
+  }
+  .share-bar {
+    display: none;
+  }
+  .holdings th,
+  .holdings td {
+    padding: 0.6rem 0.35rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .holdings tbody tr,
+  .share-bar > span,
+  .treasury-total-figure {
+    animation: none;
+  }
+}
