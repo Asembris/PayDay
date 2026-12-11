@@ -1,0 +1,1505 @@
+{
+ "run_id": "4b95996fa83d46f996169cb344700534",
+ "verification_status": "verified",
+ "reviews": [
+  {
+   "candidate": {
+    "scope": "hypothetical_payment",
+    "verdict": "verified_simulation",
+    "claims": [
+     {
+      "id": "funding",
+      "section": "verdict",
+      "text": "Funding assessment at 2026-12-11T17:32:31.261558+00:00 is ready.",
+      "evidence_ids": [
+       "source.funding"
+      ]
+     },
+     {
+      "id": "required",
+      "section": "outcome",
+      "text": "Resolved settlement requirement: 1.230000 USDC.",
+      "evidence_ids": [
+       "source.required"
+      ]
+     },
+     {
+      "id": "receipt",
+      "section": "outcome",
+      "text": "Unsigned simulation at slot 480287311 credited 1230000 USDC base units. Network fee 5000 lamports, account rent 754475 lamports.",
+      "evidence_ids": [
+       "source.receipt"
+      ]
+     }
+    ],
+    "next_actions": [
+     "Seek governance authorization and refresh live evidence before any payment."
+    ]
+   },
+   "round": 0,
+   "rejected": [],
+   "model_rejected": [],
+   "call": {
+    "model": "gpt-6.2-astra",
+    "response_id": "resp_04101fa249eaace0016b1c33b2019087d2a6c3305f7437b4c2",
+    "latency_ms": 2469,
+    "usage": {
+     "input_tokens": 2985,
+     "cached_tokens": 0,
+     "write_30m": 2838,
+     "write_12h": 0,
+     "output_tokens": 26,
+     "reasoning_tokens": 0
+    },
+    "cost_usd": "0.030596"
+   }
+  }
+ ],
+ "verification_evidence": [
+  {
+   "id": "source.funding",
+   "source_ids": [
+    "onchain_account.593c1ae3c1542b5356a49e02",
+    "onchain_account.6f4c67d8862fce12b8b6698f",
+    "onchain_account.dc6e1b64cbf919b468f9127e",
+    "user.payment"
+   ],
+   "content": "{\"cutoff\":\"2026-12-11 17:32:31.261558+00:00\",\"completeness\":\"partial\",\"holdings\":[[\"SOL\",null,12245570205814,[\"onchain_account.dc6e1b64cbf919b468f9127e\"]],[\"JTO\",\"jtojtomepa8beP8AuQc6eXt5FriJwfFMwQx2v2f9mCL\",0,[\"onchain_account.6f4c67d8862fce12b8b6698f\"]],[\"JitoSOL\",\"J1toso1uCk3RLmjorhTtrVwY9HJ7X8V9yYac6Y7kGCPn\",51059613881173,[\"onchain_account.6f4c67d8862fce12b8b6698f\"]],[\"USDC\",\"EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v\",4000000,[\"onchain_account.6f4c67d8862fce12b8b6698f\"]],[\"JTO\",\"jtojtomepa8beP8AuQc6eXt5FriJwfFMwQx2v2f9mCL\",210150709070881107,[\"onchain_account.6f4c67d8862fce12b8b6698f\"]],[\"JitoSOL\",\"J1toso1uCk3RLmjorhTtrVwY9HJ7X8V9yYac6Y7kGCPn\",44116510005767,[\"onchain_account.6f4c67d8862fce12b8b6698f\"]],[\"wSOL\",\"So11111111111111111111111111111111111111112\",0,[\"onchain_account.6f4c67d8862fce12b8b6698f\"]]],\"obligations\":[{\"id\":\"hypothetical-payment\",\"status\":\"hypothetical\",\"denomination\":\"token\",\"denomination_asset\":null,\"amount\":\"1.23\",\"settlement\":\"USDC\",\"mint\":\"EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v\",\"pricing\":\"not_applicable\",\"payee\":\"BuxGAw2bxBAWUynBQvjvSetB98nJtaY4yTDs3BSMXGGg\",\"deadline\":\"2026-12-11 18:32:26.910913+00:00\",\"refs\":[\"user.payment\"]}],\"policy\":{\"id\":\"held-out-one-usdc\",\"max_price_impact\":\"0.01\",\"max_slippage_bps\":50,\"max_share_of_holding_sold\":\"0.25\",\"reserves\":[],\"spending_limits\":[],\"min_post_payment_reserve_usd\":\"0\",\"usd_buffer_for_usd_obligations\":\"0.10\",\"max_quote_age_seconds\":120,\"max_observation_age_seconds\":900,\"max_market_deviation\":\"0.10\",\"max_daily_volume_share\":\"0.001\",\"max_pool_reserve_share\":\"0.001\",\"fee_budget_lamports_per_operation\":3000000,\"require_human_approval\":true},\"funding_legs\":[{\"action\":\"use_existing\",\"input_raw\":1230000,\"input_mint\":\"EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v\",\"output_floor_raw\":1230000,\"output_mint\":\"EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v\",\"quote\":null}],\"quote_captures\":[],\"readiness\":\"ready\",\"requirements\":[[\"USDC\",\"EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v\",1230000,6]],\"fee_allowance_lamports\":3000000}"
+  },
+  {
+   "id": "source.required",
+   "source_ids": [
+    "user.payment"
+   ],
+   "content": "{\"obligations\":[{\"id\":\"hypothetical-payment\",\"status\":\"hypothetical\",\"denomination\":\"token\",\"denomination_asset\":null,\"amount\":\"1.23\",\"settlement\":\"USDC\",\"mint\":\"EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v\",\"pricing\":\"not_applicable\",\"payee\":\"BuxGAw2bxBAWUynBQvjvSetB98nJtaY4yTDs3BSMXGGg\",\"deadline\":\"2026-12-11 18:32:26.910913+00:00\",\"refs\":[\"user.payment\"]}],\"calculated\":[[\"USDC\",\"EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v\",1230000,6]]}"
+  },
+  {
+   "id": "source.receipt",
+   "source_ids": [
+    "1ccc320e3657fc9642f83584130a3ca59c80d80ac9ca1c8cbcf3c4e016e296cf",
+    "3407cf2a9ba1fff00f6cc72a92e3467196cfdc849b99ed11d0627e5e57373699",
+    "ea1a7cfa9dcf0372d68951db46b883baf1039822f4825e0a0898decf2838200b"
+   ],
+   "content": "{\"slot\":480287311,\"error\":null,\"fee\":5000,\"recipient\":\"BuxGAw2bxBAWUynBQvjvSetB98nJtaY4yTDs3BSMXGGg\",\"authorized\":false,\"executed\":false,\"asset\":{\"symbol\":\"USDC\",\"mint\":\"EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v\",\"decimals\":6,\"coingecko_id\":\"usd-coin\"},\"effects\":{\"balances\":[{\"account\":\"5eosrve6LktMZgVNszYzebgmmC7BjLK8NoWyRQtcmGTF\",\"asset\":\"SOL\",\"pre_raw\":12245570205814,\"post_raw\":12245569446339},{\"account\":\"w1fXWhce663u5t53QK7yXcyxKEH3tLTVcob7VDZcJdY\",\"asset\":\"USDC\",\"pre_raw\":4000000,\"post_raw\":2770000},{\"account\":\"59ZsCDzsyexj4AXert8xenjp4318G1G92ZaPpE7Ri4Mc\",\"asset\":\"USDC\",\"pre_raw\":0,\"post_raw\":1230000}],\"network_fee_lamports\":5000,\"account_rent_lamports\":754475,\"created_accounts\":[\"59ZsCDzsyexj4AXert8xenjp4318G1G92ZaPpE7Ri4Mc\"],\"swaps\":[],\"swap_input_raw\":0,\"swap_output_raw\":0,\"minimum_output_raw\":0,\"payment_raw\":1230000,\"evidence_ids\":[\"32079807aa8a342336a6fc942d83c58865049f420976ecc39c22e46b50e67d7e\",\"1ccc320e3657fc9642f83584130a3ca59c80d80ac9ca1c8cbcf3c4e016e296cf\",\"3407cf2a9ba1fff00f6cc72a92e3467196cfdc849b99ed11d0627e5e57373699\",\"ea1a7cfa9dcf0372d68951db46b883baf1039822f4825e0a0898decf2838200b\"]},\"bank_balances\":[{\"account\":\"5eosrve6LktMZgVNszYzebgmmC7BjLK8NoWyRQtcmGTF\",\"pre_lamports\":12245570205814,\"post_lamports\":12245569446339},{\"account\":\"w1fXWhce663u5t53QK7yXcyxKEH3tLTVcob7VDZcJdY\",\"pre_lamports\":1488440,\"post_lamports\":1488440},{\"account\":\"59ZsCDzsyexj4AXert8xenjp4318G1G92ZaPpE7Ri4Mc\",\"pre_lamports\":0,\"post_lamports\":754475}],\"token_rows\":{\"preTokenBalances\":[{\"accountIndex\":1,\"mint\":\"EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v\",\"owner\":\"5eosrve6LktMZgVNszYzebgmmC7BjLK8NoWyRQtcmGTF\",\"programId\":\"TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA\",\"uiTokenAmount\":{\"amount\":\"4000000\",\"decimals\":6,\"uiAmount\":\"4.0\",\"uiAmountString\":\"4\"}}],\"postTokenBalances\":[{\"accountIndex\":1,\"mint\":\"EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v\",\"owner\":\"5eosrve6LktMZgVNszYzebgmmC7BjLK8NoWyRQtcmGTF\",\"programId\":\"TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA\",\"uiTokenAmount\":{\"amount\":\"2770000\",\"decimals\":6,\"uiAmount\":\"2.77\",\"uiAmountString\":\"2.77\"}},{\"accountIndex\":2,\"mint\":\"EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v\",\"owner\":\"BuxGAw2bxBAWUynBQvjvSetB98nJtaY4yTDs3BSMXGGg\",\"programId\":\"TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA\",\"uiTokenAmount\":{\"amount\":\"1230000\",\"decimals\":6,\"uiAmount\":\"1.23\",\"uiAmountString\":\"1.23\"}}]},\"quote\":[],\"quote_age_limit_seconds\":120,\"observed_at\":\"2026-12-11 17:32:33.319840+00:00\"}"
+  }
+ ],
+ "report": {
+  "scope": "hypothetical_payment",
+  "verdict": "verified_simulation",
+  "claims": [
+   {
+    "id": "funding",
+    "section": "verdict",
+    "text": "Funding assessment at 2026-12-11T17:32:31.261558+00:00 is ready.",
+    "evidence_ids": [
+     "source.funding"
+    ]
+   },
+   {
+    "id": "required",
+    "section": "outcome",
+    "text": "Resolved settlement requirement: 1.230000 USDC.",
+    "evidence_ids": [
+     "source.required"
+    ]
+   },
+   {
+    "id": "receipt",
+    "section": "outcome",
+    "text": "Unsigned simulation at slot 480287311 credited 1230000 USDC base units. Network fee 5000 lamports, account rent 754475 lamports.",
+    "evidence_ids": [
+     "source.receipt"
+    ]
+   }
+  ],
+  "next_actions": [
+   "Seek governance authorization and refresh live evidence before any payment."
+  ]
+ },
+ "status": "verified_simulation",
+ "blockers": [],
+ "evidence": [
+  {
+   "id": "onchain_account.dc6e1b64cbf919b468f9127e",
+   "use": "live",
+   "source_type": "onchain_account",
+   "description": "getBalance finalized native",
+   "url": null,
+   "locator": "5eosrve6LktMZgVNszYzebgmmC7BjLK8NoWyRQtcmGTF",
+   "slot": 480287295,
+   "artifact": null,
+   "observed_at": "2026-12-11T17:32:29.949404Z",
+   "retrieved_at": "2026-12-11T17:32:29.950405Z",
+   "derived_from": [],
+   "content_sha256": null
+  },
+  {
+   "id": "onchain_account.6f4c67d8862fce12b8b6698f",
+   "use": "live",
+   "source_type": "onchain_account",
+   "description": "getTokenAccountsByOwner finalized TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA",
+   "url": null,
+   "locator": "5eosrve6LktMZgVNszYzebgmmC7BjLK8NoWyRQtcmGTF",
+   "slot": 480287295,
+   "artifact": null,
+   "observed_at": "2026-12-11T17:32:29.949404Z",
+   "retrieved_at": "2026-12-11T17:32:29.950405Z",
+   "derived_from": [],
+   "content_sha256": null
+  },
+  {
+   "id": "onchain_account.593c1ae3c1542b5356a49e02",
+   "use": "live",
+   "source_type": "onchain_account",
+   "description": "getTokenAccountsByOwner finalized TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb",
+   "url": null,
+   "locator": "5eosrve6LktMZgVNszYzebgmmC7BjLK8NoWyRQtcmGTF",
+   "slot": 480287296,
+   "artifact": null,
+   "observed_at": "2026-12-11T17:32:29.949404Z",
+   "retrieved_at": "2026-12-11T17:32:29.950405Z",
+   "derived_from": [],
+   "content_sha256": null
+  },
+  {
+   "id": "user.payment",
+   "use": null,
+   "source_type": "derived",
+   "description": "Explicit hypothetical user payment",
+   "url": null,
+   "locator": null,
+   "slot": null,
+   "artifact": null,
+   "observed_at": "2026-12-11T17:32:31.261558Z",
+   "retrieved_at": "2026-12-11T17:32:31.261558Z",
+   "derived_from": [
+    "onchain_account.dc6e1b64cbf919b468f9127e"
+   ],
+   "content_sha256": null
+  },
+  {
+   "id": "simulation.1ccc320e3657fc9642f83584",
+   "use": "live",
+   "source_type": "simulation_rpc",
+   "description": "Unsigned simulation RPC receipt",
+   "url": null,
+   "locator": "1ccc320e3657fc9642f83584130a3ca59c80d80ac9ca1c8cbcf3c4e016e296cf",
+   "slot": 480287311,
+   "artifact": null,
+   "observed_at": "2026-12-11T17:32:33.319840Z",
+   "retrieved_at": "2026-12-11T17:32:33.319840Z",
+   "derived_from": [],
+   "content_sha256": "1ccc320e3657fc9642f83584130a3ca59c80d80ac9ca1c8cbcf3c4e016e296cf"
+  }
+ ],
+ "trace": [
+  {
+   "run_id": "4b95996fa83d46f996169cb344700534",
+   "evidence": [],
+   "seq": 1,
+   "elapsed_ms": 1436,
+   "phase": "planning",
+   "review": null,
+   "action": null,
+   "decision": null,
+   "call": null,
+   "observations": [],
+   "detail": "gpt-6.2-sol"
+  },
+  {
+   "run_id": "4b95996fa83d46f996169cb344700534",
+   "evidence": [],
+   "seq": 2,
+   "elapsed_ms": 2796,
+   "phase": "selected",
+   "review": null,
+   "action": "treasury",
+   "decision": {
+    "action": "treasury",
+    "intent": "discover",
+    "references": []
+   },
+   "call": {
+    "model": "gpt-6.2-sol",
+    "response_id": "resp_01358de528a1a298016b1c33ad1db887d2bc319e2af5a79008",
+    "latency_ms": 1360,
+    "usage": {
+     "input_tokens": 659,
+     "cached_tokens": 0,
+     "write_30m": 0,
+     "write_12h": 0,
+     "output_tokens": 21,
+     "reasoning_tokens": 0
+    },
+    "cost_usd": "0.001528"
+   },
+   "observations": [],
+   "detail": null
+  },
+  {
+   "run_id": "4b95996fa83d46f996169cb344700534",
+   "evidence": [
+    {
+     "id": "onchain_account.dc6e1b64cbf919b468f9127e",
+     "use": "live",
+     "source_type": "onchain_account",
+     "description": "getBalance finalized native",
+     "url": null,
+     "locator": "5eosrve6LktMZgVNszYzebgmmC7BjLK8NoWyRQtcmGTF",
+     "slot": 480287295,
+     "artifact": null,
+     "observed_at": "2026-12-11T17:32:29.949404Z",
+     "retrieved_at": "2026-12-11T17:32:29.950405Z",
+     "derived_from": [],
+     "content_sha256": null
+    },
+    {
+     "id": "onchain_account.6f4c67d8862fce12b8b6698f",
+     "use": "live",
+     "source_type": "onchain_account",
+     "description": "getTokenAccountsByOwner finalized TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA",
+     "url": null,
+     "locator": "5eosrve6LktMZgVNszYzebgmmC7BjLK8NoWyRQtcmGTF",
+     "slot": 480287295,
+     "artifact": null,
+     "observed_at": "2026-12-11T17:32:29.949404Z",
+     "retrieved_at": "2026-12-11T17:32:29.950405Z",
+     "derived_from": [],
+     "content_sha256": null
+    },
+    {
+     "id": "onchain_account.593c1ae3c1542b5356a49e02",
+     "use": "live",
+     "source_type": "onchain_account",
+     "description": "getTokenAccountsByOwner finalized TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb",
+     "url": null,
+     "locator": "5eosrve6LktMZgVNszYzebgmmC7BjLK8NoWyRQtcmGTF",
+     "slot": 480287296,
+     "artifact": null,
+     "observed_at": "2026-12-11T17:32:29.949404Z",
+     "retrieved_at": "2026-12-11T17:32:29.950405Z",
+     "derived_from": [],
+     "content_sha256": null
+    }
+   ],
+   "seq": 3,
+   "elapsed_ms": 3046,
+   "phase": "observed",
+   "review": null,
+   "action": "treasury",
+   "decision": null,
+   "call": null,
+   "observations": [
+    {
+     "id": "o1",
+     "kind": "inventory",
+     "text": "5eosrve6LktMZgVNszYzebgmmC7BjLK8NoWyRQtcmGTF partial holdings (base units) {'JTO': 210150709070881107, 'JitoSOL': 95176123886940, 'SOL': 12245570205814, 'USDC': 4000000, 'wSOL': 0}",
+     "evidence_ids": [
+      "onchain_account.dc6e1b64cbf919b468f9127e",
+      "onchain_account.6f4c67d8862fce12b8b6698f",
+      "onchain_account.593c1ae3c1542b5356a49e02"
+     ],
+     "asset": null,
+     "value": null
+    }
+   ],
+   "detail": null
+  },
+  {
+   "run_id": "4b95996fa83d46f996169cb344700534",
+   "evidence": [],
+   "seq": 4,
+   "elapsed_ms": 3046,
+   "phase": "planning",
+   "review": null,
+   "action": null,
+   "decision": null,
+   "call": null,
+   "observations": [],
+   "detail": "gpt-6.2-sol"
+  },
+  {
+   "run_id": "4b95996fa83d46f996169cb344700534",
+   "evidence": [],
+   "seq": 5,
+   "elapsed_ms": 4359,
+   "phase": "selected",
+   "review": null,
+   "action": "funding",
+   "decision": {
+    "action": "funding",
+    "intent": "plan",
+    "references": [
+     "o1"
+    ]
+   },
+   "call": {
+    "model": "gpt-6.2-sol",
+    "response_id": "resp_06c38734744a4b64016b1c33aea65c87d28af3fd17ec0b2223",
+    "latency_ms": 1312,
+    "usage": {
+     "input_tokens": 801,
+     "cached_tokens": 0,
+     "write_30m": 0,
+     "write_12h": 0,
+     "output_tokens": 24,
+     "reasoning_tokens": 0
+    },
+    "cost_usd": "0.001842"
+   },
+   "observations": [],
+   "detail": null
+  },
+  {
+   "run_id": "4b95996fa83d46f996169cb344700534",
+   "evidence": [
+    {
+     "id": "onchain_account.593c1ae3c1542b5356a49e02",
+     "use": "live",
+     "source_type": "onchain_account",
+     "description": "getTokenAccountsByOwner finalized TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb",
+     "url": null,
+     "locator": "5eosrve6LktMZgVNszYzebgmmC7BjLK8NoWyRQtcmGTF",
+     "slot": 480287296,
+     "artifact": null,
+     "observed_at": "2026-12-11T17:32:29.949404Z",
+     "retrieved_at": "2026-12-11T17:32:29.950405Z",
+     "derived_from": [],
+     "content_sha256": null
+    },
+    {
+     "id": "onchain_account.6f4c67d8862fce12b8b6698f",
+     "use": "live",
+     "source_type": "onchain_account",
+     "description": "getTokenAccountsByOwner finalized TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA",
+     "url": null,
+     "locator": "5eosrve6LktMZgVNszYzebgmmC7BjLK8NoWyRQtcmGTF",
+     "slot": 480287295,
+     "artifact": null,
+     "observed_at": "2026-12-11T17:32:29.949404Z",
+     "retrieved_at": "2026-12-11T17:32:29.950405Z",
+     "derived_from": [],
+     "content_sha256": null
+    },
+    {
+     "id": "onchain_account.dc6e1b64cbf919b468f9127e",
+     "use": "live",
+     "source_type": "onchain_account",
+     "description": "getBalance finalized native",
+     "url": null,
+     "locator": "5eosrve6LktMZgVNszYzebgmmC7BjLK8NoWyRQtcmGTF",
+     "slot": 480287295,
+     "artifact": null,
+     "observed_at": "2026-12-11T17:32:29.949404Z",
+     "retrieved_at": "2026-12-11T17:32:29.950405Z",
+     "derived_from": [],
+     "content_sha256": null
+    },
+    {
+     "id": "user.payment",
+     "use": null,
+     "source_type": "derived",
+     "description": "Explicit hypothetical user payment",
+     "url": null,
+     "locator": null,
+     "slot": null,
+     "artifact": null,
+     "observed_at": "2026-12-11T17:32:31.261558Z",
+     "retrieved_at": "2026-12-11T17:32:31.261558Z",
+     "derived_from": [
+      "onchain_account.dc6e1b64cbf919b468f9127e"
+     ],
+     "content_sha256": null
+    }
+   ],
+   "seq": 6,
+   "elapsed_ms": 4359,
+   "phase": "observed",
+   "review": null,
+   "action": "funding",
+   "decision": null,
+   "call": null,
+   "observations": [
+    {
+     "id": "o2",
+     "kind": "funding_verdict",
+     "text": "ready; shortfalls [] base units; fee budget 3000000 lamports. ",
+     "evidence_ids": [
+      "onchain_account.593c1ae3c1542b5356a49e02",
+      "onchain_account.6f4c67d8862fce12b8b6698f",
+      "onchain_account.dc6e1b64cbf919b468f9127e",
+      "user.payment"
+     ],
+     "asset": null,
+     "value": null
+    }
+   ],
+   "detail": null
+  },
+  {
+   "run_id": "4b95996fa83d46f996169cb344700534",
+   "evidence": [],
+   "seq": 7,
+   "elapsed_ms": 4359,
+   "phase": "planning",
+   "review": null,
+   "action": null,
+   "decision": null,
+   "call": null,
+   "observations": [],
+   "detail": "gpt-6.2-sol"
+  },
+  {
+   "run_id": "4b95996fa83d46f996169cb344700534",
+   "evidence": [],
+   "seq": 8,
+   "elapsed_ms": 5875,
+   "phase": "selected",
+   "review": null,
+   "action": "simulate",
+   "decision": {
+    "action": "simulate",
+    "intent": "plan",
+    "references": [
+     "o1",
+     "o2"
+    ]
+   },
+   "call": {
+    "model": "gpt-6.2-sol",
+    "response_id": "resp_0e0ea48613a65341016b1c33aff94887d2a014ab6872c94d80",
+    "latency_ms": 1515,
+    "usage": {
+     "input_tokens": 842,
+     "cached_tokens": 0,
+     "write_30m": 0,
+     "write_12h": 0,
+     "output_tokens": 26,
+     "reasoning_tokens": 0
+    },
+    "cost_usd": "0.001944"
+   },
+   "observations": [],
+   "detail": null
+  },
+  {
+   "run_id": "4b95996fa83d46f996169cb344700534",
+   "evidence": [
+    {
+     "id": "simulation.1ccc320e3657fc9642f83584",
+     "use": "live",
+     "source_type": "simulation_rpc",
+     "description": "Unsigned simulation RPC receipt",
+     "url": null,
+     "locator": "1ccc320e3657fc9642f83584130a3ca59c80d80ac9ca1c8cbcf3c4e016e296cf",
+     "slot": 480287311,
+     "artifact": null,
+     "observed_at": "2026-12-11T17:32:33.319840Z",
+     "retrieved_at": "2026-12-11T17:32:33.319840Z",
+     "derived_from": [],
+     "content_sha256": "1ccc320e3657fc9642f83584130a3ca59c80d80ac9ca1c8cbcf3c4e016e296cf"
+    }
+   ],
+   "seq": 9,
+   "elapsed_ms": 6405,
+   "phase": "observed",
+   "review": null,
+   "action": "simulate",
+   "decision": null,
+   "call": null,
+   "observations": [
+    {
+     "id": "o3",
+     "kind": "simulation",
+     "text": "Hypothetical=True. Payment 1230000 USDC base units; proceeds 0, minimum 0; network fee 5000 and account rent 754475 lamports. Unsigned, unauthorized, unexecuted.",
+     "evidence_ids": [
+      "simulation.1ccc320e3657fc9642f83584"
+     ],
+     "asset": null,
+     "value": null
+    }
+   ],
+   "detail": null
+  },
+  {
+   "run_id": "4b95996fa83d46f996169cb344700534",
+   "evidence": [],
+   "seq": 10,
+   "elapsed_ms": 6405,
+   "phase": "verifying",
+   "review": null,
+   "action": null,
+   "decision": null,
+   "call": null,
+   "observations": [],
+   "detail": "Independent Astra review 0"
+  },
+  {
+   "run_id": "4b95996fa83d46f996169cb344700534",
+   "evidence": [],
+   "seq": 11,
+   "elapsed_ms": 8890,
+   "phase": "reviewed",
+   "review": {
+    "candidate": {
+     "scope": "hypothetical_payment",
+     "verdict": "verified_simulation",
+     "claims": [
+      {
+       "id": "funding",
+       "section": "verdict",
+       "text": "Funding assessment at 2026-12-11T17:32:31.261558+00:00 is ready.",
+       "evidence_ids": [
+        "source.funding"
+       ]
+      },
+      {
+       "id": "required",
+       "section": "outcome",
+       "text": "Resolved settlement requirement: 1.230000 USDC.",
+       "evidence_ids": [
+        "source.required"
+       ]
+      },
+      {
+       "id": "receipt",
+       "section": "outcome",
+       "text": "Unsigned simulation at slot 480287311 credited 1230000 USDC base units. Network fee 5000 lamports, account rent 754475 lamports.",
+       "evidence_ids": [
+        "source.receipt"
+       ]
+      }
+     ],
+     "next_actions": [
+      "Seek governance authorization and refresh live evidence before any payment."
+     ]
+    },
+    "round": 0,
+    "rejected": [],
+    "model_rejected": [],
+    "call": {
+     "model": "gpt-6.2-astra",
+     "response_id": "resp_04101fa249eaace0016b1c33b2019087d2a6c3305f7437b4c2",
+     "latency_ms": 2469,
+     "usage": {
+      "input_tokens": 2985,
+      "cached_tokens": 0,
+      "write_30m": 2838,
+      "write_12h": 0,
+      "output_tokens": 26,
+      "reasoning_tokens": 0
+     },
+     "cost_usd": "0.030596"
+    }
+   },
+   "action": "verify",
+   "decision": null,
+   "call": {
+    "model": "gpt-6.2-astra",
+    "response_id": "resp_04101fa249eaace0016b1c33b2019087d2a6c3305f7437b4c2",
+    "latency_ms": 2469,
+    "usage": {
+     "input_tokens": 2985,
+     "cached_tokens": 0,
+     "write_30m": 2838,
+     "write_12h": 0,
+     "output_tokens": 26,
+     "reasoning_tokens": 0
+    },
+    "cost_usd": "0.030596"
+   },
+   "observations": [],
+   "detail": null
+  },
+  {
+   "run_id": "4b95996fa83d46f996169cb344700534",
+   "evidence": [],
+   "seq": 12,
+   "elapsed_ms": 8890,
+   "phase": "finished",
+   "review": null,
+   "action": null,
+   "decision": null,
+   "call": null,
+   "observations": [],
+   "detail": "verified_simulation"
+  }
+ ],
+ "latency_ms": 8890,
+ "openai_cost_usd": "0.03591",
+ "outstanding_reservation_usd": "0",
+ "request": {
+  "case_id": null,
+  "treasury": null,
+  "proposal": null,
+  "payment": {
+   "treasury": "5eosrve6LktMZgVNszYzebgmmC7BjLK8NoWyRQtcmGTF",
+   "payee": "BuxGAw2bxBAWUynBQvjvSetB98nJtaY4yTDs3BSMXGGg",
+   "symbol": "USDC",
+   "amount": "1.23",
+   "deadline": "2026-12-11T18:32:26.910913Z",
+   "hypothetical": true
+  },
+  "policy": {
+   "id": "held-out-one-usdc",
+   "max_price_impact": "0.01",
+   "max_slippage_bps": 50,
+   "max_share_of_holding_sold": "0.25",
+   "reserves": [],
+   "spending_limits": [],
+   "min_post_payment_reserve_usd": "0",
+   "usd_buffer_for_usd_obligations": "0.10",
+   "max_quote_age_seconds": 120,
+   "max_observation_age_seconds": 900,
+   "max_market_deviation": "0.10",
+   "max_daily_volume_share": "0.001",
+   "max_pool_reserve_share": "0.001",
+   "fee_budget_lamports_per_operation": 3000000,
+   "require_human_approval": true
+  },
+  "max_steps": 20,
+  "timeout_seconds": 180,
+  "max_cost_usd": "0.75"
+ },
+ "attempts": [
+  {
+   "obligation_ids": [
+    "hypothetical-payment"
+   ],
+   "policy": {
+    "id": "held-out-one-usdc",
+    "max_price_impact": "0.01",
+    "max_slippage_bps": 50,
+    "max_share_of_holding_sold": "0.25",
+    "reserves": [],
+    "spending_limits": [],
+    "min_post_payment_reserve_usd": "0",
+    "usd_buffer_for_usd_obligations": "0.10",
+    "max_quote_age_seconds": 120,
+    "max_observation_age_seconds": 900,
+    "max_market_deviation": "0.10",
+    "max_daily_volume_share": "0.001",
+    "max_pool_reserve_share": "0.001",
+    "fee_budget_lamports_per_operation": 3000000,
+    "require_human_approval": true
+   },
+   "computed_at": "2026-12-11T17:32:31.261558Z",
+   "readiness": "ready",
+   "available": [
+    {
+     "asset": {
+      "symbol": "JTO",
+      "mint": "jtojtomepa8beP8AuQc6eXt5FriJwfFMwQx2v2f9mCL",
+      "decimals": 9,
+      "coingecko_id": "jito-governance-token"
+     },
+     "raw": 210150709070881107
+    },
+    {
+     "asset": {
+      "symbol": "JitoSOL",
+      "mint": "J1toso1uCk3RLmjorhTtrVwY9HJ7X8V9yYac6Y7kGCPn",
+      "decimals": 9,
+      "coingecko_id": "jito-staked-sol"
+     },
+     "raw": 95176123886940
+    },
+    {
+     "asset": {
+      "symbol": "SOL",
+      "mint": null,
+      "decimals": 9,
+      "coingecko_id": "solana"
+     },
+     "raw": 12245570205814
+    },
+    {
+     "asset": {
+      "symbol": "USDC",
+      "mint": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+      "decimals": 6,
+      "coingecko_id": "usd-coin"
+     },
+     "raw": 4000000
+    }
+   ],
+   "requirements": [
+    {
+     "asset": {
+      "symbol": "USDC",
+      "mint": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+      "decimals": 6,
+      "coingecko_id": "usd-coin"
+     },
+     "raw": 1230000
+    }
+   ],
+   "legs": [
+    {
+     "action": "use_existing",
+     "source": {
+      "asset": {
+       "symbol": "USDC",
+       "mint": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+       "decimals": 6,
+       "coingecko_id": "usd-coin"
+      },
+      "raw": 1230000
+     },
+     "expected_output": {
+      "asset": {
+       "symbol": "USDC",
+       "mint": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+       "decimals": 6,
+       "coingecko_id": "usd-coin"
+      },
+      "raw": 1230000
+     },
+     "min_output": {
+      "asset": {
+       "symbol": "USDC",
+       "mint": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+       "decimals": 6,
+       "coingecko_id": "usd-coin"
+      },
+      "raw": 1230000
+     },
+     "quote_evidence_id": null,
+     "quote_observed_at": null,
+     "redemption": null
+    }
+   ],
+   "fee_budget_lamports": 3000000,
+   "shortfalls": [],
+   "constraint_shortfalls": [],
+   "findings": [
+    {
+     "rule": "hypothetical-payment",
+     "passed": true,
+     "detail": "1230000 USDC base units due 2026-12-11 18:32:26.910913+00:00; hypothetical"
+    }
+   ],
+   "assumptions": [
+    "Reserve 3000000 lamports per payment and conversion; actual transaction fees require later verification."
+   ],
+   "evidence_ids": [
+    "onchain_account.593c1ae3c1542b5356a49e02",
+    "onchain_account.6f4c67d8862fce12b8b6698f",
+    "onchain_account.dc6e1b64cbf919b468f9127e",
+    "user.payment"
+   ],
+   "executable": false
+  }
+ ],
+ "captured_quotes": [],
+ "plan": {
+  "obligation_ids": [
+   "hypothetical-payment"
+  ],
+  "policy": {
+   "id": "held-out-one-usdc",
+   "max_price_impact": "0.01",
+   "max_slippage_bps": 50,
+   "max_share_of_holding_sold": "0.25",
+   "reserves": [],
+   "spending_limits": [],
+   "min_post_payment_reserve_usd": "0",
+   "usd_buffer_for_usd_obligations": "0.10",
+   "max_quote_age_seconds": 120,
+   "max_observation_age_seconds": 900,
+   "max_market_deviation": "0.10",
+   "max_daily_volume_share": "0.001",
+   "max_pool_reserve_share": "0.001",
+   "fee_budget_lamports_per_operation": 3000000,
+   "require_human_approval": true
+  },
+  "computed_at": "2026-12-11T17:32:31.261558Z",
+  "readiness": "ready",
+  "available": [
+   {
+    "asset": {
+     "symbol": "JTO",
+     "mint": "jtojtomepa8beP8AuQc6eXt5FriJwfFMwQx2v2f9mCL",
+     "decimals": 9,
+     "coingecko_id": "jito-governance-token"
+    },
+    "raw": 210150709070881107
+   },
+   {
+    "asset": {
+     "symbol": "JitoSOL",
+     "mint": "J1toso1uCk3RLmjorhTtrVwY9HJ7X8V9yYac6Y7kGCPn",
+     "decimals": 9,
+     "coingecko_id": "jito-staked-sol"
+    },
+    "raw": 95176123886940
+   },
+   {
+    "asset": {
+     "symbol": "SOL",
+     "mint": null,
+     "decimals": 9,
+     "coingecko_id": "solana"
+    },
+    "raw": 12245570205814
+   },
+   {
+    "asset": {
+     "symbol": "USDC",
+     "mint": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+     "decimals": 6,
+     "coingecko_id": "usd-coin"
+    },
+    "raw": 4000000
+   }
+  ],
+  "requirements": [
+   {
+    "asset": {
+     "symbol": "USDC",
+     "mint": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+     "decimals": 6,
+     "coingecko_id": "usd-coin"
+    },
+    "raw": 1230000
+   }
+  ],
+  "legs": [
+   {
+    "action": "use_existing",
+    "source": {
+     "asset": {
+      "symbol": "USDC",
+      "mint": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+      "decimals": 6,
+      "coingecko_id": "usd-coin"
+     },
+     "raw": 1230000
+    },
+    "expected_output": {
+     "asset": {
+      "symbol": "USDC",
+      "mint": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+      "decimals": 6,
+      "coingecko_id": "usd-coin"
+     },
+     "raw": 1230000
+    },
+    "min_output": {
+     "asset": {
+      "symbol": "USDC",
+      "mint": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+      "decimals": 6,
+      "coingecko_id": "usd-coin"
+     },
+     "raw": 1230000
+    },
+    "quote_evidence_id": null,
+    "quote_observed_at": null,
+    "redemption": null
+   }
+  ],
+  "fee_budget_lamports": 3000000,
+  "shortfalls": [],
+  "constraint_shortfalls": [],
+  "findings": [
+   {
+    "rule": "hypothetical-payment",
+    "passed": true,
+    "detail": "1230000 USDC base units due 2026-12-11 18:32:26.910913+00:00; hypothetical"
+   }
+  ],
+  "assumptions": [
+   "Reserve 3000000 lamports per payment and conversion; actual transaction fees require later verification."
+  ],
+  "evidence_ids": [
+   "onchain_account.593c1ae3c1542b5356a49e02",
+   "onchain_account.6f4c67d8862fce12b8b6698f",
+   "onchain_account.dc6e1b64cbf919b468f9127e",
+   "user.payment"
+  ],
+  "executable": false
+ },
+ "funding_inputs": {
+  "inputs": {
+   "as_of": "2026-12-11T17:32:31.261558Z",
+   "as_of_slot": null,
+   "obligations": [
+    {
+     "id": "hypothetical-payment",
+     "title": "Hypothetical user payment",
+     "source_reference": null,
+     "status": "hypothetical",
+     "payee": {
+      "label": "Hypothetical recipient",
+      "address": "BuxGAw2bxBAWUynBQvjvSetB98nJtaY4yTDs3BSMXGGg"
+     },
+     "denomination": "token",
+     "amount": "1.23",
+     "denomination_asset": null,
+     "settlement_asset": {
+      "symbol": "USDC",
+      "mint": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+      "decimals": 6,
+      "coingecko_id": "usd-coin"
+     },
+     "pricing_rule": "not_applicable",
+     "due_at": "2026-12-11T18:32:26.910913Z",
+     "due_condition": null,
+     "executed_at": null,
+     "execution_signature": null,
+     "evidence_ids": [
+      "user.payment"
+     ],
+     "notes": []
+    }
+   ],
+   "treasury": {
+    "owner": "5eosrve6LktMZgVNszYzebgmmC7BjLK8NoWyRQtcmGTF",
+    "label": "Finalized mainnet owner balances",
+    "as_of": "2026-12-11T17:32:29.949404Z",
+    "slot": null,
+    "completeness": "partial",
+    "holdings": [
+     {
+      "owner": "5eosrve6LktMZgVNszYzebgmmC7BjLK8NoWyRQtcmGTF",
+      "token_account": null,
+      "amount": {
+       "asset": {
+        "symbol": "SOL",
+        "mint": null,
+        "decimals": 9,
+        "coingecko_id": "solana"
+       },
+       "raw": 12245570205814
+      },
+      "evidence_ids": [
+       "onchain_account.dc6e1b64cbf919b468f9127e"
+      ]
+     },
+     {
+      "owner": "5eosrve6LktMZgVNszYzebgmmC7BjLK8NoWyRQtcmGTF",
+      "token_account": "9Hgtzwpk6fJ6NgVV3wJbGkWeWEVo6RFoHeQ57VjhUcG",
+      "amount": {
+       "asset": {
+        "symbol": "JTO",
+        "mint": "jtojtomepa8beP8AuQc6eXt5FriJwfFMwQx2v2f9mCL",
+        "decimals": 9,
+        "coingecko_id": "jito-governance-token"
+       },
+       "raw": 0
+      },
+      "evidence_ids": [
+       "onchain_account.6f4c67d8862fce12b8b6698f"
+      ]
+     },
+     {
+      "owner": "5eosrve6LktMZgVNszYzebgmmC7BjLK8NoWyRQtcmGTF",
+      "token_account": "feeeFLLsam6xZJFc6UQFrHqkvVt4jfmVvi2BRLkUZ4i",
+      "amount": {
+       "asset": {
+        "symbol": "JitoSOL",
+        "mint": "J1toso1uCk3RLmjorhTtrVwY9HJ7X8V9yYac6Y7kGCPn",
+        "decimals": 9,
+        "coingecko_id": "jito-staked-sol"
+       },
+       "raw": 51059613881173
+      },
+      "evidence_ids": [
+       "onchain_account.6f4c67d8862fce12b8b6698f"
+      ]
+     },
+     {
+      "owner": "5eosrve6LktMZgVNszYzebgmmC7BjLK8NoWyRQtcmGTF",
+      "token_account": "w1fXWhce663u5t53QK7yXcyxKEH3tLTVcob7VDZcJdY",
+      "amount": {
+       "asset": {
+        "symbol": "USDC",
+        "mint": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+        "decimals": 6,
+        "coingecko_id": "usd-coin"
+       },
+       "raw": 4000000
+      },
+      "evidence_ids": [
+       "onchain_account.6f4c67d8862fce12b8b6698f"
+      ]
+     },
+     {
+      "owner": "5eosrve6LktMZgVNszYzebgmmC7BjLK8NoWyRQtcmGTF",
+      "token_account": "2Ch9AWnbAaummLkWTTtNgTAvrFq8YMATUaaN77TB2Y6C",
+      "amount": {
+       "asset": {
+        "symbol": "JTO",
+        "mint": "jtojtomepa8beP8AuQc6eXt5FriJwfFMwQx2v2f9mCL",
+        "decimals": 9,
+        "coingecko_id": "jito-governance-token"
+       },
+       "raw": 210150709070881107
+      },
+      "evidence_ids": [
+       "onchain_account.6f4c67d8862fce12b8b6698f"
+      ]
+     },
+     {
+      "owner": "5eosrve6LktMZgVNszYzebgmmC7BjLK8NoWyRQtcmGTF",
+      "token_account": "EfuXUovVTdi4itXmQMsPgj4rcf1jEJdDuu2Bi7PZhKjx",
+      "amount": {
+       "asset": {
+        "symbol": "JitoSOL",
+        "mint": "J1toso1uCk3RLmjorhTtrVwY9HJ7X8V9yYac6Y7kGCPn",
+        "decimals": 9,
+        "coingecko_id": "jito-staked-sol"
+       },
+       "raw": 44116510005767
+      },
+      "evidence_ids": [
+       "onchain_account.6f4c67d8862fce12b8b6698f"
+      ]
+     },
+     {
+      "owner": "5eosrve6LktMZgVNszYzebgmmC7BjLK8NoWyRQtcmGTF",
+      "token_account": "HQf4UgKECfETfXFzMF1PwaCimSH7JKXSnpH6jFssQKe1",
+      "amount": {
+       "asset": {
+        "symbol": "wSOL",
+        "mint": "So11111111111111111111111111111111111111112",
+        "decimals": 9,
+        "coingecko_id": "solana"
+       },
+       "raw": 0
+      },
+      "evidence_ids": [
+       "onchain_account.6f4c67d8862fce12b8b6698f"
+      ]
+     }
+    ],
+    "excluded_note": "Responses span slots or contain balances that cannot be fully read. See evidence and exclusions."
+   },
+   "evidence": [
+    {
+     "id": "onchain_account.dc6e1b64cbf919b468f9127e",
+     "use": "live",
+     "source_type": "onchain_account",
+     "description": "getBalance finalized native",
+     "url": null,
+     "locator": "5eosrve6LktMZgVNszYzebgmmC7BjLK8NoWyRQtcmGTF",
+     "slot": 480287295,
+     "artifact": null,
+     "observed_at": "2026-12-11T17:32:29.949404Z",
+     "retrieved_at": "2026-12-11T17:32:29.950405Z",
+     "derived_from": [],
+     "content_sha256": null
+    },
+    {
+     "id": "onchain_account.6f4c67d8862fce12b8b6698f",
+     "use": "live",
+     "source_type": "onchain_account",
+     "description": "getTokenAccountsByOwner finalized TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA",
+     "url": null,
+     "locator": "5eosrve6LktMZgVNszYzebgmmC7BjLK8NoWyRQtcmGTF",
+     "slot": 480287295,
+     "artifact": null,
+     "observed_at": "2026-12-11T17:32:29.949404Z",
+     "retrieved_at": "2026-12-11T17:32:29.950405Z",
+     "derived_from": [],
+     "content_sha256": null
+    },
+    {
+     "id": "onchain_account.593c1ae3c1542b5356a49e02",
+     "use": "live",
+     "source_type": "onchain_account",
+     "description": "getTokenAccountsByOwner finalized TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb",
+     "url": null,
+     "locator": "5eosrve6LktMZgVNszYzebgmmC7BjLK8NoWyRQtcmGTF",
+     "slot": 480287296,
+     "artifact": null,
+     "observed_at": "2026-12-11T17:32:29.949404Z",
+     "retrieved_at": "2026-12-11T17:32:29.950405Z",
+     "derived_from": [],
+     "content_sha256": null
+    },
+    {
+     "id": "user.payment",
+     "use": null,
+     "source_type": "derived",
+     "description": "Explicit hypothetical user payment",
+     "url": null,
+     "locator": null,
+     "slot": null,
+     "artifact": null,
+     "observed_at": "2026-12-11T17:32:31.261558Z",
+     "retrieved_at": "2026-12-11T17:32:31.261558Z",
+     "derived_from": [
+      "onchain_account.dc6e1b64cbf919b468f9127e"
+     ],
+     "content_sha256": null
+    }
+   ],
+   "historical_quotes": [],
+   "staking_redemptions": [],
+   "notes": []
+  },
+  "markets": [],
+  "quotes": [],
+  "policy": {
+   "id": "held-out-one-usdc",
+   "max_price_impact": "0.01",
+   "max_slippage_bps": 50,
+   "max_share_of_holding_sold": "0.25",
+   "reserves": [],
+   "spending_limits": [],
+   "min_post_payment_reserve_usd": "0",
+   "usd_buffer_for_usd_obligations": "0.10",
+   "max_quote_age_seconds": 120,
+   "max_observation_age_seconds": 900,
+   "max_market_deviation": "0.10",
+   "max_daily_volume_share": "0.001",
+   "max_pool_reserve_share": "0.001",
+   "fee_budget_lamports_per_operation": 3000000,
+   "require_human_approval": true
+  }
+ },
+ "prepared": {
+  "plan": {
+   "obligation_ids": [
+    "hypothetical-payment"
+   ],
+   "policy": {
+    "id": "held-out-one-usdc",
+    "max_price_impact": "0.01",
+    "max_slippage_bps": 50,
+    "max_share_of_holding_sold": "0.25",
+    "reserves": [],
+    "spending_limits": [],
+    "min_post_payment_reserve_usd": "0",
+    "usd_buffer_for_usd_obligations": "0.10",
+    "max_quote_age_seconds": 120,
+    "max_observation_age_seconds": 900,
+    "max_market_deviation": "0.10",
+    "max_daily_volume_share": "0.001",
+    "max_pool_reserve_share": "0.001",
+    "fee_budget_lamports_per_operation": 3000000,
+    "require_human_approval": true
+   },
+   "computed_at": "2026-12-11T17:32:31.261558Z",
+   "readiness": "ready",
+   "available": [
+    {
+     "asset": {
+      "symbol": "JTO",
+      "mint": "jtojtomepa8beP8AuQc6eXt5FriJwfFMwQx2v2f9mCL",
+      "decimals": 9,
+      "coingecko_id": "jito-governance-token"
+     },
+     "raw": 210150709070881107
+    },
+    {
+     "asset": {
+      "symbol": "JitoSOL",
+      "mint": "J1toso1uCk3RLmjorhTtrVwY9HJ7X8V9yYac6Y7kGCPn",
+      "decimals": 9,
+      "coingecko_id": "jito-staked-sol"
+     },
+     "raw": 95176123886940
+    },
+    {
+     "asset": {
+      "symbol": "SOL",
+      "mint": null,
+      "decimals": 9,
+      "coingecko_id": "solana"
+     },
+     "raw": 12245570205814
+    },
+    {
+     "asset": {
+      "symbol": "USDC",
+      "mint": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+      "decimals": 6,
+      "coingecko_id": "usd-coin"
+     },
+     "raw": 4000000
+    }
+   ],
+   "requirements": [
+    {
+     "asset": {
+      "symbol": "USDC",
+      "mint": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+      "decimals": 6,
+      "coingecko_id": "usd-coin"
+     },
+     "raw": 1230000
+    }
+   ],
+   "legs": [
+    {
+     "action": "use_existing",
+     "source": {
+      "asset": {
+       "symbol": "USDC",
+       "mint": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+       "decimals": 6,
+       "coingecko_id": "usd-coin"
+      },
+      "raw": 1230000
+     },
+     "expected_output": {
+      "asset": {
+       "symbol": "USDC",
+       "mint": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+       "decimals": 6,
+       "coingecko_id": "usd-coin"
+      },
+      "raw": 1230000
+     },
+     "min_output": {
+      "asset": {
+       "symbol": "USDC",
+       "mint": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+       "decimals": 6,
+       "coingecko_id": "usd-coin"
+      },
+      "raw": 1230000
+     },
+     "quote_evidence_id": null,
+     "quote_observed_at": null,
+     "redemption": null
+    }
+   ],
+   "fee_budget_lamports": 3000000,
+   "shortfalls": [],
+   "constraint_shortfalls": [],
+   "findings": [
+    {
+     "rule": "hypothetical-payment",
+     "passed": true,
+     "detail": "1230000 USDC base units due 2026-12-11 18:32:26.910913+00:00; hypothetical"
+    }
+   ],
+   "assumptions": [
+    "Reserve 3000000 lamports per payment and conversion; actual transaction fees require later verification."
+   ],
+   "evidence_ids": [
+    "onchain_account.593c1ae3c1542b5356a49e02",
+    "onchain_account.6f4c67d8862fce12b8b6698f",
+    "onchain_account.dc6e1b64cbf919b468f9127e",
+    "user.payment"
+   ],
+   "executable": false
+  },
+  "block": {
+   "operation": "getLatestBlockhash",
+   "observed_at": "2026-12-11T17:32:32.839915Z",
+   "request_json": "[{\"commitment\":\"confirmed\",\"minContextSlot\":480287296}]",
+   "response_json": "{\"context\":{\"slot\":480287310},\"value\":{\"blockhash\":\"5XX49Etm3AQSeKCwQ4K3n9k4TB1g97hRpQw1EYqEkjRq\",\"lastValidBlockHeight\":458295001}}",
+   "sha256": "0e784e5861d1330968d172c8d36e5c378bb1119137077e9edc2b976fa6831e17"
+  },
+  "tables": null,
+  "builder": null,
+  "additional_builders": [],
+  "drafts": [
+   {
+    "id": "32079807aa8a342336a6fc942d83c58865049f420976ecc39c22e46b50e67d7e",
+    "purpose": "obligation_payment",
+    "funding_leg_or_obligation_id": "hypothetical-payment",
+    "fee_payer": "5eosrve6LktMZgVNszYzebgmmC7BjLK8NoWyRQtcmGTF",
+    "required_signers": [
+     "5eosrve6LktMZgVNszYzebgmmC7BjLK8NoWyRQtcmGTF"
+    ],
+    "message_base64": "gAEABQhFHj3VDTt7hTYEXCt6wuwllHPrwlrjvL4fvrF9UvvHvg3WHWBbbbh9UaC1G7VA6VS5SHqya4LURf1z/tobUMijPaCOIkYl3jL+dbRYovFQm0QHY9J66ud+bM+QBDhrjn8AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAbd9uHXZaGT2cvhRs7reawctIXtX1s3kTqM9YV+/wCpjJclj04kifG7PRApFI4NgwtaE5na/xCEBI572Nvp+FmiJY5ImB/7I90gtVz4Xe+GBnBeN2FYGCV/YbH5JW+Qucb6evO+2606PWXzaqvJdDGxu+TC0vbg5HymAgNFL11hQ0AngtJceQAbN+fAfyKKL5WO97hYYNkarsWZhhV1JFACBQYAAgYHAwQBAQQEAQcCAAoMsMQSAAAAAAAGAA==",
+    "simulation": null,
+    "evidence_ids": [
+     "0e784e5861d1330968d172c8d36e5c378bb1119137077e9edc2b976fa6831e17",
+     "user.payment"
+    ],
+    "signed": false,
+    "broadcast": false,
+    "instructions": [
+     {
+      "program_id": "ATokenGPvbdGVxr1b2hvZbsiqW5xWH25efTNsLJA8knL",
+      "accounts": [
+       {
+        "pubkey": "5eosrve6LktMZgVNszYzebgmmC7BjLK8NoWyRQtcmGTF",
+        "is_signer": true,
+        "is_writable": true
+       },
+       {
+        "pubkey": "59ZsCDzsyexj4AXert8xenjp4318G1G92ZaPpE7Ri4Mc",
+        "is_signer": false,
+        "is_writable": true
+       },
+       {
+        "pubkey": "BuxGAw2bxBAWUynBQvjvSetB98nJtaY4yTDs3BSMXGGg",
+        "is_signer": false,
+        "is_writable": false
+       },
+       {
+        "pubkey": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+        "is_signer": false,
+        "is_writable": false
+       },
+       {
+        "pubkey": "11111111111111111111111111111111",
+        "is_signer": false,
+        "is_writable": false
+       },
+       {
+        "pubkey": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA",
+        "is_signer": false,
+        "is_writable": false
+       }
+      ],
+      "data": "AQ==",
+      "evidence_ids": [
+       "user.payment"
+      ]
+     },
+     {
+      "program_id": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA",
+      "accounts": [
+       {
+        "pubkey": "w1fXWhce663u5t53QK7yXcyxKEH3tLTVcob7VDZcJdY",
+        "is_signer": false,
+        "is_writable": true
+       },
+       {
+        "pubkey": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+        "is_signer": false,
+        "is_writable": false
+       },
+       {
+        "pubkey": "59ZsCDzsyexj4AXert8xenjp4318G1G92ZaPpE7Ri4Mc",
+        "is_signer": false,
+        "is_writable": true
+       },
+       {
+        "pubkey": "5eosrve6LktMZgVNszYzebgmmC7BjLK8NoWyRQtcmGTF",
+        "is_signer": true,
+        "is_writable": false
+       }
+      ],
+      "data": "DLDEEgAAAAAABg==",
+      "evidence_ids": [
+       "user.payment"
+      ]
+     }
+    ],
+    "account_keys": [
+     "5eosrve6LktMZgVNszYzebgmmC7BjLK8NoWyRQtcmGTF",
+     "w1fXWhce663u5t53QK7yXcyxKEH3tLTVcob7VDZcJdY",
+     "59ZsCDzsyexj4AXert8xenjp4318G1G92ZaPpE7Ri4Mc",
+     "11111111111111111111111111111111",
+     "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA",
+     "ATokenGPvbdGVxr1b2hvZbsiqW5xWH25efTNsLJA8knL",
+     "BuxGAw2bxBAWUynBQvjvSetB98nJtaY4yTDs3BSMXGGg",
+     "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v"
+    ],
+    "wire_base64": "AQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAACAAQAFCEUePdUNO3uFNgRcK3rC7CWUc+vCWuO8vh++sX1S+8e+DdYdYFttuH1RoLUbtUDpVLlIerJrgtRF/XP+2htQyKM9oI4iRiXeMv51tFii8VCbRAdj0nrq535sz5AEOGuOfwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABt324ddloZPZy+FGzut5rBy0he1fWzeROoz1hX7/AKmMlyWPTiSJ8bs9ECkUjg2DC1oTmdr/EIQEjnvY2+n4WaIljkiYH/sj3SC1XPhd74YGcF43YVgYJX9hsfklb5C5xvp6877brTo9ZfNqq8l0MbG75MLS9uDkfKYCA0UvXWFDQCeC0lx5ABs358B/IoovlY73uFhg2RquxZmGFXUkUAIFBgACBgcDBAEBBAQBBwIACgywxBIAAAAAAAYA",
+    "authority": "governance_pda",
+    "authorized": false
+   }
+  ]
+ },
+ "simulation": {
+  "checks": [
+   {
+    "draft_id": "32079807aa8a342336a6fc942d83c58865049f420976ecc39c22e46b50e67d7e",
+    "rpc": {
+     "operation": "simulateTransaction",
+     "observed_at": "2026-12-11T17:32:33.319840Z",
+     "request_json": "[\"AQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAACAAQAFCEUePdUNO3uFNgRcK3rC7CWUc+vCWuO8vh++sX1S+8e+DdYdYFttuH1RoLUbtUDpVLlIerJrgtRF/XP+2htQyKM9oI4iRiXeMv51tFii8VCbRAdj0nrq535sz5AEOGuOfwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABt324ddloZPZy+FGzut5rBy0he1fWzeROoz1hX7/AKmMlyWPTiSJ8bs9ECkUjg2DC1oTmdr/EIQEjnvY2+n4WaIljkiYH/sj3SC1XPhd74YGcF43YVgYJX9hsfklb5C5xvp6877brTo9ZfNqq8l0MbG75MLS9uDkfKYCA0UvXWFDQCeC0lx5ABs358B/IoovlY73uFhg2RquxZmGFXUkUAIFBgACBgcDBAEBBAQBBwIACgywxBIAAAAAAAYA\",{\"accounts\":{\"addresses\":[\"5eosrve6LktMZgVNszYzebgmmC7BjLK8NoWyRQtcmGTF\",\"w1fXWhce663u5t53QK7yXcyxKEH3tLTVcob7VDZcJdY\",\"59ZsCDzsyexj4AXert8xenjp4318G1G92ZaPpE7Ri4Mc\"],\"encoding\":\"base64\"},\"commitment\":\"confirmed\",\"encoding\":\"base64\",\"innerInstructions\":true,\"minContextSlot\":480287310,\"replaceRecentBlockhash\":true,\"sigVerify\":false}]",
+     "response_json": "{\"context\":{\"apiVersion\":\"4.5.0\",\"slot\":480287311},\"value\":{\"accounts\":[{\"data\":[\"\",\"base64\"],\"executable\":false,\"lamports\":12245569446339,\"owner\":\"11111111111111111111111111111111\",\"rentEpoch\":18446744073709551615,\"space\":0},{\"data\":[\"xvp6877brTo9ZfNqq8l0MbG75MLS9uDkfKYCA0UvXWFFHj3VDTt7hTYEXCt6wuwllHPrwlrjvL4fvrF9UvvHvlBEKgAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA\",\"base64\"],\"executable\":false,\"lamports\":1488440,\"owner\":\"TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA\",\"rentEpoch\":18446744073709551615,\"space\":165},{\"data\":[\"xvp6877brTo9ZfNqq8l0MbG75MLS9uDkfKYCA0UvXWGiJY5ImB/7I90gtVz4Xe+GBnBeN2FYGCV/YbH5JW+QubDEEgAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA\",\"base64\"],\"executable\":false,\"lamports\":754475,\"owner\":\"TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA\",\"rentEpoch\":18446744073709551615,\"space\":165}],\"err\":null,\"fee\":5000,\"innerInstructions\":[{\"index\":0,\"instructions\":[{\"parsed\":{\"info\":{\"extensionTypes\":[\"immutableOwner\"],\"mint\":\"EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v\"},\"type\":\"getAccountDataSize\"},\"program\":\"spl-token\",\"programId\":\"TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA\",\"stackHeight\":2},{\"parsed\":{\"info\":{\"lamports\":754475,\"newAccount\":\"59ZsCDzsyexj4AXert8xenjp4318G1G92ZaPpE7Ri4Mc\",\"owner\":\"TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA\",\"source\":\"5eosrve6LktMZgVNszYzebgmmC7BjLK8NoWyRQtcmGTF\",\"space\":165},\"type\":\"createAccount\"},\"program\":\"system\",\"programId\":\"11111111111111111111111111111111\",\"stackHeight\":2},{\"parsed\":{\"info\":{\"account\":\"59ZsCDzsyexj4AXert8xenjp4318G1G92ZaPpE7Ri4Mc\"},\"type\":\"initializeImmutableOwner\"},\"program\":\"spl-token\",\"programId\":\"TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA\",\"stackHeight\":2},{\"parsed\":{\"info\":{\"account\":\"59ZsCDzsyexj4AXert8xenjp4318G1G92ZaPpE7Ri4Mc\",\"mint\":\"EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v\",\"owner\":\"BuxGAw2bxBAWUynBQvjvSetB98nJtaY4yTDs3BSMXGGg\"},\"type\":\"initializeAccount3\"},\"program\":\"spl-token\",\"programId\":\"TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA\",\"stackHeight\":2}]}],\"loadedAccountsDataSize\":214493,\"loadedAddresses\":{\"readonly\":[],\"writable\":[]},\"logs\":[\"Program ATokenGPvbdGVxr1b2hvZbsiqW5xWH25efTNsLJA8knL invoke [1]\",\"Program log: CreateIdempotent\",\"Program TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA invoke [2]\",\"Program TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA consumed 179 of 394571 compute units\",\"Program return: TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA pQAAAAAAAAA=\",\"Program TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA success\",\"Program 11111111111111111111111111111111 invoke [2]\",\"Program 11111111111111111111111111111111 success\",\"Program log: Initialize the associated token account\",\"Program TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA invoke [2]\",\"Program TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA consumed 37 of 389482 compute units\",\"Program TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA success\",\"Program TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA invoke [2]\",\"Program TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA consumed 233 of 387019 compute units\",\"Program TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA success\",\"Program ATokenGPvbdGVxr1b2hvZbsiqW5xWH25efTNsLJA8knL consumed 13518 of 400000 compute units\",\"Program ATokenGPvbdGVxr1b2hvZbsiqW5xWH25efTNsLJA8knL success\",\"Program TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA invoke [1]\",\"Program TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA consumed 105 of 386482 compute units\",\"Program TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA success\"],\"postBalances\":[12245569446339,1488440,754475,1,271230698,3389712899,3349102846442,564001705209],\"postTokenBalances\":[{\"accountIndex\":1,\"mint\":\"EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v\",\"owner\":\"5eosrve6LktMZgVNszYzebgmmC7BjLK8NoWyRQtcmGTF\",\"programId\":\"TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA\",\"uiTokenAmount\":{\"amount\":\"2770000\",\"decimals\":6,\"uiAmount\":\"2.77\",\"uiAmountString\":\"2.77\"}},{\"accountIndex\":2,\"mint\":\"EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v\",\"owner\":\"BuxGAw2bxBAWUynBQvjvSetB98nJtaY4yTDs3BSMXGGg\",\"programId\":\"TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA\",\"uiTokenAmount\":{\"amount\":\"1230000\",\"decimals\":6,\"uiAmount\":\"1.23\",\"uiAmountString\":\"1.23\"}}],\"preBalances\":[12245570205814,1488440,0,1,271230698,3389712899,3349102846442,564001705209],\"preTokenBalances\":[{\"accountIndex\":1,\"mint\":\"EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v\",\"owner\":\"5eosrve6LktMZgVNszYzebgmmC7BjLK8NoWyRQtcmGTF\",\"programId\":\"TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA\",\"uiTokenAmount\":{\"amount\":\"4000000\",\"decimals\":6,\"uiAmount\":\"4.0\",\"uiAmountString\":\"4\"}}],\"replacementBlockhash\":{\"blockhash\":\"GVeND3H5XaJvexSbZ3qAihZDLx3JJXDp8HBhXoyVkokJ\",\"lastValidBlockHeight\":458295002},\"returnData\":null,\"unitsConsumed\":13623}}",
+     "sha256": "1ccc320e3657fc9642f83584130a3ca59c80d80ac9ca1c8cbcf3c4e016e296cf"
+    },
+    "account_read": {
+     "operation": "getMultipleAccounts",
+     "observed_at": "2026-12-11T17:32:32.921858Z",
+     "request_json": "[[\"5eosrve6LktMZgVNszYzebgmmC7BjLK8NoWyRQtcmGTF\",\"w1fXWhce663u5t53QK7yXcyxKEH3tLTVcob7VDZcJdY\",\"59ZsCDzsyexj4AXert8xenjp4318G1G92ZaPpE7Ri4Mc\"],{\"commitment\":\"confirmed\",\"encoding\":\"base64\",\"minContextSlot\":480287310}]",
+     "response_json": "{\"context\":{\"apiVersion\":\"4.5.0-rc.1\",\"slot\":480287310},\"value\":[{\"data\":[\"\",\"base64\"],\"executable\":false,\"lamports\":12245570205814,\"owner\":\"11111111111111111111111111111111\",\"rentEpoch\":18446744073709551615,\"space\":0},{\"data\":[\"xvp6877brTo9ZfNqq8l0MbG75MLS9uDkfKYCA0UvXWFFHj3VDTt7hTYEXCt6wuwllHPrwlrjvL4fvrF9UvvHvgAJPQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA\",\"base64\"],\"executable\":false,\"lamports\":1488440,\"owner\":\"TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA\",\"rentEpoch\":18446744073709551615,\"space\":165},null]}",
+     "sha256": "3407cf2a9ba1fff00f6cc72a92e3467196cfdc849b99ed11d0627e5e57373699"
+    },
+    "rent_read": {
+     "operation": "getMinimumBalanceForRentExemption",
+     "observed_at": "2026-12-11T17:32:32.968559Z",
+     "request_json": "[165,{\"commitment\":\"confirmed\"}]",
+     "response_json": "754475",
+     "sha256": "ea1a7cfa9dcf0372d68951db46b883baf1039822f4825e0a0898decf2838200b"
+    },
+    "simulation": {
+     "simulated_at": "2026-12-11T17:32:33.319840Z",
+     "slot": 480287311,
+     "error": null,
+     "units_consumed": 13623,
+     "logs": [
+      "Program ATokenGPvbdGVxr1b2hvZbsiqW5xWH25efTNsLJA8knL invoke [1]",
+      "Program log: CreateIdempotent",
+      "Program TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA invoke [2]",
+      "Program TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA consumed 179 of 394571 compute units",
+      "Program return: TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA pQAAAAAAAAA=",
+      "Program TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA success",
+      "Program 11111111111111111111111111111111 invoke [2]",
+      "Program 11111111111111111111111111111111 success",
+      "Program log: Initialize the associated token account",
+      "Program TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA invoke [2]",
+      "Program TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA consumed 37 of 389482 compute units",
+      "Program TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA success",
+      "Program TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA invoke [2]",
+      "Program TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA consumed 233 of 387019 compute units",
+      "Program TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA success",
+      "Program ATokenGPvbdGVxr1b2hvZbsiqW5xWH25efTNsLJA8knL consumed 13518 of 400000 compute units",
+      "Program ATokenGPvbdGVxr1b2hvZbsiqW5xWH25efTNsLJA8knL success",
+      "Program TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA invoke [1]",
+      "Program TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA consumed 105 of 386482 compute units",
+      "Program TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA success"
+     ],
+     "sig_verify": false,
+     "replace_recent_blockhash": true
+    },
+    "effects": {
+     "balances": [
+      {
+       "account": "5eosrve6LktMZgVNszYzebgmmC7BjLK8NoWyRQtcmGTF",
+       "asset": "SOL",
+       "pre_raw": 12245570205814,
+       "post_raw": 12245569446339
+      },
+      {
+       "account": "w1fXWhce663u5t53QK7yXcyxKEH3tLTVcob7VDZcJdY",
+       "asset": "USDC",
+       "pre_raw": 4000000,
+       "post_raw": 2770000
+      },
+      {
+       "account": "59ZsCDzsyexj4AXert8xenjp4318G1G92ZaPpE7Ri4Mc",
+       "asset": "USDC",
+       "pre_raw": 0,
+       "post_raw": 1230000
+      }
+     ],
+     "network_fee_lamports": 5000,
+     "account_rent_lamports": 754475,
+     "created_accounts": [
+      "59ZsCDzsyexj4AXert8xenjp4318G1G92ZaPpE7Ri4Mc"
+     ],
+     "swaps": [],
+     "swap_input_raw": 0,
+     "swap_output_raw": 0,
+     "minimum_output_raw": 0,
+     "payment_raw": 1230000,
+     "evidence_ids": [
+      "32079807aa8a342336a6fc942d83c58865049f420976ecc39c22e46b50e67d7e",
+      "1ccc320e3657fc9642f83584130a3ca59c80d80ac9ca1c8cbcf3c4e016e296cf",
+      "3407cf2a9ba1fff00f6cc72a92e3467196cfdc849b99ed11d0627e5e57373699",
+      "ea1a7cfa9dcf0372d68951db46b883baf1039822f4825e0a0898decf2838200b"
+     ]
+    },
+    "blocked_code": null,
+    "blocked_reason": null
+   }
+  ],
+  "governance_authorized": false,
+  "executed": false
+ }
+}

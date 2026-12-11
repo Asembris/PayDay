@@ -35,6 +35,12 @@ def verify(
     stopped: bool = False,
 ) -> tuple[Review, tuple[Exhibit, ...]]:
     canonical, exhibits = material(t, audit=True, stopped=stopped)
+    return review_report(canonical, exhibits, draft, reviewer, run, budget, deadline, round_number)
+
+
+def deterministic_rejections(
+    canonical: InvestigationReport, draft: InvestigationReport
+) -> dict[str, str]:
     expected = {c.id: c for c in canonical.claims}
     submitted = {c.id: c for c in draft.claims}
     codes: dict[str, str] = {}
@@ -54,6 +60,21 @@ def verify(
             codes[key] = "irrelevant_citation"
         elif a != b:
             codes[key] = "unsupported"
+    return codes
+
+
+def review_report(
+    canonical: InvestigationReport,
+    exhibits: tuple[Exhibit, ...],
+    draft: InvestigationReport,
+    reviewer: Planner,
+    run: str,
+    budget: Decimal,
+    deadline: float,
+    round_number: int,
+) -> tuple[Review, tuple[Exhibit, ...]]:
+    codes = deterministic_rejections(canonical, draft)
+    submitted = {c.id: c for c in draft.claims}
     keys = ["header", *submitted]
     schema = {
         "type": "object",
@@ -65,11 +86,7 @@ def verify(
         dict(
             report=draft.model_dump(mode="json"),
             exhibits=[dict(id=e.id, records=e.source_ids, content=e.content) for e in exhibits],
-            scope="pinned_cutoff"
-            if t.case
-            else "hypothetical_payment"
-            if t.req.payment
-            else "live_investigation",
+            scope=canonical.scope,
         )
     )
     output, call = reviewer.respond(
@@ -97,7 +114,7 @@ def verify(
             reason=codes[k],
             correction=(
                 "Remove the execution claim and report the supported obligation at its cutoff."
-                if codes[k] == "execution" and t.case
+                if codes[k] == "execution" and canonical.scope == "pinned_cutoff"
                 else REASONS[codes[k]]
             ),
             rejected_claim=submitted.get(k),

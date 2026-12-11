@@ -1,0 +1,1292 @@
+{
+ "run_id": "9c11573a484c4671b052eacb4ad63ab1",
+ "verification_status": "verified",
+ "reviews": [
+  {
+   "candidate": {
+    "scope": "live_investigation",
+    "verdict": "blocked",
+    "claims": [
+     {
+      "id": "inventory",
+      "section": "finding",
+      "text": "Inventory scope is filtered for 5eosrve6LktMZgVNszYzebgmmC7BjLK8NoWyRQtcmGTF.",
+      "evidence_ids": [
+       "source.inventory"
+      ]
+     },
+     {
+      "id": "incomplete",
+      "section": "blocker",
+      "text": "The investigation did not establish a complete payment verdict.",
+      "evidence_ids": [
+       "source.incomplete"
+      ]
+     }
+    ],
+    "next_actions": [
+     "Resolve the listed constraints and obtain evidence before reassessment."
+    ]
+   },
+   "round": 0,
+   "rejected": [],
+   "model_rejected": [],
+   "call": {
+    "model": "gpt-6.2-astra",
+    "response_id": "resp_09302ad946272b5c016b1c33c3a85487d2af960806d29beb35",
+    "latency_ms": 2781,
+    "usage": {
+     "input_tokens": 679,
+     "cached_tokens": 0,
+     "write_30m": 0,
+     "write_12h": 0,
+     "output_tokens": 22,
+     "reasoning_tokens": 0
+    },
+    "cost_usd": "0.006312"
+   }
+  }
+ ],
+ "verification_evidence": [
+  {
+   "id": "source.inventory",
+   "source_ids": [
+    "onchain_account.066ecc68875a054e0d91bfb4",
+    "onchain_account.ae2a28c72b4543d8f719129f",
+    "onchain_account.aede9dd26688988db6960472"
+   ],
+   "content": "{\"owner\":\"5eosrve6LktMZgVNszYzebgmmC7BjLK8NoWyRQtcmGTF\",\"scope\":\"filtered\",\"holdings\":[[\"SOL\",12245570205814],[\"JTO\",0],[\"JitoSOL\",51059613881173],[\"USDC\",4000000],[\"JTO\",210150709070881107],[\"JitoSOL\",44116510005767],[\"wSOL\",0]]}"
+  },
+  {
+   "id": "source.incomplete",
+   "source_ids": [
+    "onchain_account.066ecc68875a054e0d91bfb4",
+    "onchain_account.ae2a28c72b4543d8f719129f",
+    "onchain_account.aede9dd26688988db6960472"
+   ],
+   "content": "{\"terminal_block\":true,\"verified_payment\":false}"
+  }
+ ],
+ "report": {
+  "scope": "live_investigation",
+  "verdict": "blocked",
+  "claims": [
+   {
+    "id": "inventory",
+    "section": "finding",
+    "text": "Inventory scope is filtered for 5eosrve6LktMZgVNszYzebgmmC7BjLK8NoWyRQtcmGTF.",
+    "evidence_ids": [
+     "source.inventory"
+    ]
+   },
+   {
+    "id": "incomplete",
+    "section": "blocker",
+    "text": "The investigation did not establish a complete payment verdict.",
+    "evidence_ids": [
+     "source.incomplete"
+    ]
+   }
+  ],
+  "next_actions": [
+   "Resolve the listed constraints and obtain evidence before reassessment."
+  ]
+ },
+ "status": "blocked",
+ "blockers": [
+  "5eosrve6LktMZgVNszYzebgmmC7BjLK8NoWyRQtcmGTF filtered holdings (base units) {'JTO': 210150709070881107, 'JitoSOL': 95176123886940, 'SOL': 12245570205814, 'USDC': 4000000, 'wSOL': 0}; USDC spot USD 0.99967, TWAP 0.99969636657200770802248677248677248677, trading cap USD 529697.325836117; JTO spot USD 0.156969, TWAP 0.15763624989331527365277777777777777778, trading cap USD 117.133143848537; SOL spot USD 56.69, TWAP 59.493885624330517209821428571428571429, trading cap USD 1811919.5981437"
+ ],
+ "evidence": [
+  {
+   "id": "onchain_account.066ecc68875a054e0d91bfb4",
+   "use": "live",
+   "source_type": "onchain_account",
+   "description": "getBalance finalized native",
+   "url": null,
+   "locator": "5eosrve6LktMZgVNszYzebgmmC7BjLK8NoWyRQtcmGTF",
+   "slot": 480287339,
+   "artifact": null,
+   "observed_at": "2026-12-11T17:32:38.800683Z",
+   "retrieved_at": "2026-12-11T17:32:38.800683Z",
+   "derived_from": [],
+   "content_sha256": null
+  },
+  {
+   "id": "onchain_account.ae2a28c72b4543d8f719129f",
+   "use": "live",
+   "source_type": "onchain_account",
+   "description": "getTokenAccountsByOwner finalized TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA",
+   "url": null,
+   "locator": "5eosrve6LktMZgVNszYzebgmmC7BjLK8NoWyRQtcmGTF",
+   "slot": 480287339,
+   "artifact": null,
+   "observed_at": "2026-12-11T17:32:38.800683Z",
+   "retrieved_at": "2026-12-11T17:32:38.801681Z",
+   "derived_from": [],
+   "content_sha256": null
+  },
+  {
+   "id": "onchain_account.aede9dd26688988db6960472",
+   "use": "live",
+   "source_type": "onchain_account",
+   "description": "getTokenAccountsByOwner finalized TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb",
+   "url": null,
+   "locator": "5eosrve6LktMZgVNszYzebgmmC7BjLK8NoWyRQtcmGTF",
+   "slot": 480287339,
+   "artifact": null,
+   "observed_at": "2026-12-11T17:32:38.800683Z",
+   "retrieved_at": "2026-12-11T17:32:38.801681Z",
+   "derived_from": [],
+   "content_sha256": null
+  },
+  {
+   "id": "market_api.89da503bd8b23941c62840ab",
+   "use": "live",
+   "source_type": "market_api",
+   "description": "CoinGecko aggregate USD and rolling 24h volume",
+   "url": null,
+   "locator": "/simple/price?ids=usd-coin&vs_currencies=usd&include_last_updated_at=true&include_24hr_vol=true",
+   "slot": null,
+   "artifact": null,
+   "observed_at": "2026-12-11T17:32:29Z",
+   "retrieved_at": "2026-12-11T17:32:40.355922Z",
+   "derived_from": [],
+   "content_sha256": null
+  },
+  {
+   "id": "market_api.8cb2c51d2096ae326311961c",
+   "use": "live",
+   "source_type": "market_api",
+   "description": "CoinGecko on-chain USD and rolling 24h volume at retrieval",
+   "url": null,
+   "locator": "/onchain/simple/networks/solana/token_price/EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v?include_24hr_vol=true",
+   "slot": null,
+   "artifact": null,
+   "observed_at": "2026-12-11T17:32:40.612706Z",
+   "retrieved_at": "2026-12-11T17:32:40.612706Z",
+   "derived_from": [],
+   "content_sha256": null
+  },
+  {
+   "id": "market_api.b36d639db515ab9433f7e68f",
+   "use": "live",
+   "source_type": "market_api",
+   "description": "Jupiter price v3 USD at block",
+   "url": null,
+   "locator": "/price/v3?ids=EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+   "slot": 480283438,
+   "artifact": null,
+   "observed_at": "2026-12-11T17:18:43Z",
+   "retrieved_at": "2026-12-11T17:32:40.770760Z",
+   "derived_from": [],
+   "content_sha256": null
+  },
+  {
+   "id": "market_api.7f35c45ff54fa85f3f6c0620",
+   "use": "archive",
+   "source_type": "market_api",
+   "description": "CoinGecko hourly USD archive; left-held time-weighted prices and rolling 24h USD volume",
+   "url": null,
+   "locator": "/coins/usd-coin/market_chart/range?vs_currency=usd&from=1796398360&to=1797010360&interval=hourly",
+   "slot": null,
+   "artifact": null,
+   "observed_at": "2026-12-11T17:32:40Z",
+   "retrieved_at": "2026-12-11T17:32:41.028747Z",
+   "derived_from": [],
+   "content_sha256": null
+  },
+  {
+   "id": "market_api.af5bd5ea28cff35abbb08f9b",
+   "use": "live",
+   "source_type": "market_api",
+   "description": "CoinGecko observed pool 6nZfZE76wXYCSnRwmpQs1Dvz9QqyYNEzffDRUccHKvQy total reserve USD 5925629128.0666",
+   "url": null,
+   "locator": "/onchain/networks/solana/tokens/EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v/pools",
+   "slot": null,
+   "artifact": null,
+   "observed_at": "2026-12-11T17:32:41.293012Z",
+   "retrieved_at": "2026-12-11T17:32:41.293012Z",
+   "derived_from": [],
+   "content_sha256": null
+  },
+  {
+   "id": "market_api.dbc741f9b39a2199f431e172",
+   "use": "live",
+   "source_type": "market_api",
+   "description": "CoinGecko aggregate USD and rolling 24h volume",
+   "url": null,
+   "locator": "/simple/price?ids=jito-governance-token&vs_currencies=usd&include_last_updated_at=true&include_24hr_vol=true",
+   "slot": null,
+   "artifact": null,
+   "observed_at": "2026-12-11T17:32:29Z",
+   "retrieved_at": "2026-12-11T17:32:43.767358Z",
+   "derived_from": [],
+   "content_sha256": null
+  },
+  {
+   "id": "market_api.7fb30d5722b49e639bf2c931",
+   "use": "live",
+   "source_type": "market_api",
+   "description": "CoinGecko on-chain USD and rolling 24h volume at retrieval",
+   "url": null,
+   "locator": "/onchain/simple/networks/solana/token_price/jtojtomepa8beP8AuQc6eXt5FriJwfFMwQx2v2f9mCL?include_24hr_vol=true",
+   "slot": null,
+   "artifact": null,
+   "observed_at": "2026-12-11T17:32:43.968372Z",
+   "retrieved_at": "2026-12-11T17:32:43.968372Z",
+   "derived_from": [],
+   "content_sha256": null
+  },
+  {
+   "id": "market_api.1886619f338c9f16abf5fdfe",
+   "use": "live",
+   "source_type": "market_api",
+   "description": "Jupiter price v3 USD at block",
+   "url": null,
+   "locator": "/price/v3?ids=jtojtomepa8beP8AuQc6eXt5FriJwfFMwQx2v2f9mCL",
+   "slot": 480282891,
+   "artifact": null,
+   "observed_at": "2026-12-11T17:16:46Z",
+   "retrieved_at": "2026-12-11T17:32:44.072371Z",
+   "derived_from": [],
+   "content_sha256": null
+  },
+  {
+   "id": "market_api.cebaf100f0e5b5d88bdd519e",
+   "use": "archive",
+   "source_type": "market_api",
+   "description": "CoinGecko hourly USD archive; left-held time-weighted prices and rolling 24h USD volume",
+   "url": null,
+   "locator": "/coins/jito-governance-token/market_chart/range?vs_currency=usd&from=1796398364&to=1797010364&interval=hourly",
+   "slot": null,
+   "artifact": null,
+   "observed_at": "2026-12-11T17:32:44Z",
+   "retrieved_at": "2026-12-11T17:32:44.307371Z",
+   "derived_from": [],
+   "content_sha256": null
+  },
+  {
+   "id": "market_api.d38489821e2a6183f80dd889",
+   "use": "live",
+   "source_type": "market_api",
+   "description": "CoinGecko observed pool G2FiE1yn9N9ZJx5e1E2LxxMnHvb1H3hCuHLPfKJ98smA total reserve USD 465920.0483",
+   "url": null,
+   "locator": "/onchain/networks/solana/tokens/jtojtomepa8beP8AuQc6eXt5FriJwfFMwQx2v2f9mCL/pools",
+   "slot": null,
+   "artifact": null,
+   "observed_at": "2026-12-11T17:32:44.604761Z",
+   "retrieved_at": "2026-12-11T17:32:44.604761Z",
+   "derived_from": [],
+   "content_sha256": null
+  },
+  {
+   "id": "market_api.047d2ccaf7f1517af7e51cf6",
+   "use": "live",
+   "source_type": "market_api",
+   "description": "CoinGecko aggregate USD and rolling 24h volume",
+   "url": null,
+   "locator": "/simple/price?ids=solana&vs_currencies=usd&include_last_updated_at=true&include_24hr_vol=true",
+   "slot": null,
+   "artifact": null,
+   "observed_at": "2026-12-11T17:32:44Z",
+   "retrieved_at": "2026-12-11T17:32:46.257223Z",
+   "derived_from": [],
+   "content_sha256": null
+  },
+  {
+   "id": "market_api.6816ffe90da8afa39d13aab6",
+   "use": "live",
+   "source_type": "market_api",
+   "description": "CoinGecko on-chain USD and rolling 24h volume at retrieval",
+   "url": null,
+   "locator": "/onchain/simple/networks/solana/token_price/So11111111111111111111111111111111111111112?include_24hr_vol=true",
+   "slot": null,
+   "artifact": null,
+   "observed_at": "2026-12-11T17:32:46.498273Z",
+   "retrieved_at": "2026-12-11T17:32:46.498273Z",
+   "derived_from": [],
+   "content_sha256": null
+  },
+  {
+   "id": "market_api.c89ae315a6063f4107f5cdd0",
+   "use": "live",
+   "source_type": "market_api",
+   "description": "Jupiter price v3 USD at block",
+   "url": null,
+   "locator": "/price/v3?ids=So11111111111111111111111111111111111111112",
+   "slot": 480283507,
+   "artifact": null,
+   "observed_at": "2026-12-11T17:18:58Z",
+   "retrieved_at": "2026-12-11T17:32:46.600990Z",
+   "derived_from": [],
+   "content_sha256": null
+  },
+  {
+   "id": "market_api.bac17bb79db1ae4dca31767b",
+   "use": "archive",
+   "source_type": "market_api",
+   "description": "CoinGecko hourly USD archive; left-held time-weighted prices and rolling 24h USD volume",
+   "url": null,
+   "locator": "/coins/solana/market_chart/range?vs_currency=usd&from=1796398366&to=1797010366&interval=hourly",
+   "slot": null,
+   "artifact": null,
+   "observed_at": "2026-12-11T17:32:46Z",
+   "retrieved_at": "2026-12-11T17:32:46.792232Z",
+   "derived_from": [],
+   "content_sha256": null
+  },
+  {
+   "id": "market_api.4894d11f7520173217d83ddf",
+   "use": "live",
+   "source_type": "market_api",
+   "description": "CoinGecko observed pool HWwd82pM8UbLybbBMfCnBKJNikThREAF8nHTh9Jp9g8c total reserve USD 1811919598.1437",
+   "url": null,
+   "locator": "/onchain/networks/solana/tokens/So11111111111111111111111111111111111111112/pools",
+   "slot": null,
+   "artifact": null,
+   "observed_at": "2026-12-11T17:32:47.248844Z",
+   "retrieved_at": "2026-12-11T17:32:47.248844Z",
+   "derived_from": [],
+   "content_sha256": null
+  },
+  {
+   "id": "market_api.06b98fa0818eb0b70854d2e6",
+   "use": "live",
+   "source_type": "market_api",
+   "description": "CoinGecko aggregate USD and rolling 24h volume",
+   "url": null,
+   "locator": "/simple/price?ids=jito-staked-sol&vs_currencies=usd&include_last_updated_at=true&include_24hr_vol=true",
+   "slot": null,
+   "artifact": null,
+   "observed_at": "2026-12-11T17:32:29Z",
+   "retrieved_at": "2026-12-11T17:32:48.818840Z",
+   "derived_from": [],
+   "content_sha256": null
+  },
+  {
+   "id": "market_api.5956d9163475075ab3c789f1",
+   "use": "live",
+   "source_type": "market_api",
+   "description": "CoinGecko on-chain USD and rolling 24h volume at retrieval",
+   "url": null,
+   "locator": "/onchain/simple/networks/solana/token_price/J1toso1uCk3RLmjorhTtrVwY9HJ7X8V9yYac6Y7kGCPn?include_24hr_vol=true",
+   "slot": null,
+   "artifact": null,
+   "observed_at": "2026-12-11T17:32:49.072044Z",
+   "retrieved_at": "2026-12-11T17:32:49.072044Z",
+   "derived_from": [],
+   "content_sha256": null
+  },
+  {
+   "id": "market_api.a5399ff8db2d3ff6071af9ec",
+   "use": "live",
+   "source_type": "market_api",
+   "description": "Jupiter price v3 USD at block",
+   "url": null,
+   "locator": "/price/v3?ids=J1toso1uCk3RLmjorhTtrVwY9HJ7X8V9yYac6Y7kGCPn",
+   "slot": 480283097,
+   "artifact": null,
+   "observed_at": "2026-12-11T17:17:30Z",
+   "retrieved_at": "2026-12-11T17:32:49.179344Z",
+   "derived_from": [],
+   "content_sha256": null
+  },
+  {
+   "id": "market_api.f986272244db9158a2e0f344",
+   "use": "archive",
+   "source_type": "market_api",
+   "description": "CoinGecko hourly USD archive; left-held time-weighted prices and rolling 24h USD volume",
+   "url": null,
+   "locator": "/coins/jito-staked-sol/market_chart/range?vs_currency=usd&from=1796398369&to=1797010369&interval=hourly",
+   "slot": null,
+   "artifact": null,
+   "observed_at": "2026-12-11T17:32:49Z",
+   "retrieved_at": "2026-12-11T17:32:49.367667Z",
+   "derived_from": [],
+   "content_sha256": null
+  },
+  {
+   "id": "market_api.8ce92c14dd98d649bb92ed25",
+   "use": "live",
+   "source_type": "market_api",
+   "description": "CoinGecko observed pool Hp53XEtt4S8SvPCXarsLSdGfZBuUr5mMmZmX2DRNXQKp total reserve USD 2739215.0559",
+   "url": null,
+   "locator": "/onchain/networks/solana/tokens/J1toso1uCk3RLmjorhTtrVwY9HJ7X8V9yYac6Y7kGCPn/pools",
+   "slot": null,
+   "artifact": null,
+   "observed_at": "2026-12-11T17:32:49.673999Z",
+   "retrieved_at": "2026-12-11T17:32:49.673999Z",
+   "derived_from": [],
+   "content_sha256": null
+  }
+ ],
+ "trace": [
+  {
+   "run_id": "9c11573a484c4671b052eacb4ad63ab1",
+   "evidence": [],
+   "seq": 1,
+   "elapsed_ms": 1453,
+   "phase": "planning",
+   "review": null,
+   "action": null,
+   "decision": null,
+   "call": null,
+   "observations": [],
+   "detail": "gpt-6.2-sol"
+  },
+  {
+   "run_id": "9c11573a484c4671b052eacb4ad63ab1",
+   "evidence": [],
+   "seq": 2,
+   "elapsed_ms": 2750,
+   "phase": "selected",
+   "review": null,
+   "action": "treasury",
+   "decision": {
+    "action": "treasury",
+    "intent": "discover",
+    "references": []
+   },
+   "call": {
+    "model": "gpt-6.2-sol",
+    "response_id": "resp_0236a4e43007a213016b1c33b6105487d28137b1bd5ce864b8",
+    "latency_ms": 1296,
+    "usage": {
+     "input_tokens": 583,
+     "cached_tokens": 0,
+     "write_30m": 0,
+     "write_12h": 0,
+     "output_tokens": 21,
+     "reasoning_tokens": 0
+    },
+    "cost_usd": "0.001376"
+   },
+   "observations": [],
+   "detail": null
+  },
+  {
+   "run_id": "9c11573a484c4671b052eacb4ad63ab1",
+   "evidence": [
+    {
+     "id": "onchain_account.066ecc68875a054e0d91bfb4",
+     "use": "live",
+     "source_type": "onchain_account",
+     "description": "getBalance finalized native",
+     "url": null,
+     "locator": "5eosrve6LktMZgVNszYzebgmmC7BjLK8NoWyRQtcmGTF",
+     "slot": 480287339,
+     "artifact": null,
+     "observed_at": "2026-12-11T17:32:38.800683Z",
+     "retrieved_at": "2026-12-11T17:32:38.800683Z",
+     "derived_from": [],
+     "content_sha256": null
+    },
+    {
+     "id": "onchain_account.ae2a28c72b4543d8f719129f",
+     "use": "live",
+     "source_type": "onchain_account",
+     "description": "getTokenAccountsByOwner finalized TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA",
+     "url": null,
+     "locator": "5eosrve6LktMZgVNszYzebgmmC7BjLK8NoWyRQtcmGTF",
+     "slot": 480287339,
+     "artifact": null,
+     "observed_at": "2026-12-11T17:32:38.800683Z",
+     "retrieved_at": "2026-12-11T17:32:38.801681Z",
+     "derived_from": [],
+     "content_sha256": null
+    },
+    {
+     "id": "onchain_account.aede9dd26688988db6960472",
+     "use": "live",
+     "source_type": "onchain_account",
+     "description": "getTokenAccountsByOwner finalized TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb",
+     "url": null,
+     "locator": "5eosrve6LktMZgVNszYzebgmmC7BjLK8NoWyRQtcmGTF",
+     "slot": 480287339,
+     "artifact": null,
+     "observed_at": "2026-12-11T17:32:38.800683Z",
+     "retrieved_at": "2026-12-11T17:32:38.801681Z",
+     "derived_from": [],
+     "content_sha256": null
+    }
+   ],
+   "seq": 3,
+   "elapsed_ms": 2985,
+   "phase": "observed",
+   "review": null,
+   "action": "treasury",
+   "decision": null,
+   "call": null,
+   "observations": [
+    {
+     "id": "o1",
+     "kind": "inventory",
+     "text": "5eosrve6LktMZgVNszYzebgmmC7BjLK8NoWyRQtcmGTF filtered holdings (base units) {'JTO': 210150709070881107, 'JitoSOL': 95176123886940, 'SOL': 12245570205814, 'USDC': 4000000, 'wSOL': 0}",
+     "evidence_ids": [
+      "onchain_account.066ecc68875a054e0d91bfb4",
+      "onchain_account.ae2a28c72b4543d8f719129f",
+      "onchain_account.aede9dd26688988db6960472"
+     ],
+     "asset": null,
+     "value": null
+    }
+   ],
+   "detail": null
+  },
+  {
+   "run_id": "9c11573a484c4671b052eacb4ad63ab1",
+   "evidence": [],
+   "seq": 4,
+   "elapsed_ms": 2985,
+   "phase": "planning",
+   "review": null,
+   "action": null,
+   "decision": null,
+   "call": null,
+   "observations": [],
+   "detail": "gpt-6.2-sol"
+  },
+  {
+   "run_id": "9c11573a484c4671b052eacb4ad63ab1",
+   "evidence": [],
+   "seq": 5,
+   "elapsed_ms": 4297,
+   "phase": "selected",
+   "review": null,
+   "action": "market:USDC",
+   "decision": {
+    "action": "market:USDC",
+    "intent": "discover",
+    "references": [
+     "o1"
+    ]
+   },
+   "call": {
+    "model": "gpt-6.2-sol",
+    "response_id": "resp_03976d34dadf46bc016b1c33b7834c87d29ab6038154658420",
+    "latency_ms": 1312,
+    "usage": {
+     "input_tokens": 723,
+     "cached_tokens": 0,
+     "write_30m": 0,
+     "write_12h": 0,
+     "output_tokens": 26,
+     "reasoning_tokens": 0
+    },
+    "cost_usd": "0.001706"
+   },
+   "observations": [],
+   "detail": null
+  },
+  {
+   "run_id": "9c11573a484c4671b052eacb4ad63ab1",
+   "evidence": [
+    {
+     "id": "market_api.89da503bd8b23941c62840ab",
+     "use": "live",
+     "source_type": "market_api",
+     "description": "CoinGecko aggregate USD and rolling 24h volume",
+     "url": null,
+     "locator": "/simple/price?ids=usd-coin&vs_currencies=usd&include_last_updated_at=true&include_24hr_vol=true",
+     "slot": null,
+     "artifact": null,
+     "observed_at": "2026-12-11T17:32:29Z",
+     "retrieved_at": "2026-12-11T17:32:40.355922Z",
+     "derived_from": [],
+     "content_sha256": null
+    },
+    {
+     "id": "market_api.8cb2c51d2096ae326311961c",
+     "use": "live",
+     "source_type": "market_api",
+     "description": "CoinGecko on-chain USD and rolling 24h volume at retrieval",
+     "url": null,
+     "locator": "/onchain/simple/networks/solana/token_price/EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v?include_24hr_vol=true",
+     "slot": null,
+     "artifact": null,
+     "observed_at": "2026-12-11T17:32:40.612706Z",
+     "retrieved_at": "2026-12-11T17:32:40.612706Z",
+     "derived_from": [],
+     "content_sha256": null
+    },
+    {
+     "id": "market_api.b36d639db515ab9433f7e68f",
+     "use": "live",
+     "source_type": "market_api",
+     "description": "Jupiter price v3 USD at block",
+     "url": null,
+     "locator": "/price/v3?ids=EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+     "slot": 480283438,
+     "artifact": null,
+     "observed_at": "2026-12-11T17:18:43Z",
+     "retrieved_at": "2026-12-11T17:32:40.770760Z",
+     "derived_from": [],
+     "content_sha256": null
+    },
+    {
+     "id": "market_api.7f35c45ff54fa85f3f6c0620",
+     "use": "archive",
+     "source_type": "market_api",
+     "description": "CoinGecko hourly USD archive; left-held time-weighted prices and rolling 24h USD volume",
+     "url": null,
+     "locator": "/coins/usd-coin/market_chart/range?vs_currency=usd&from=1796398360&to=1797010360&interval=hourly",
+     "slot": null,
+     "artifact": null,
+     "observed_at": "2026-12-11T17:32:40Z",
+     "retrieved_at": "2026-12-11T17:32:41.028747Z",
+     "derived_from": [],
+     "content_sha256": null
+    },
+    {
+     "id": "market_api.af5bd5ea28cff35abbb08f9b",
+     "use": "live",
+     "source_type": "market_api",
+     "description": "CoinGecko observed pool 6nZfZE76wXYCSnRwmpQs1Dvz9QqyYNEzffDRUccHKvQy total reserve USD 5925629128.0666",
+     "url": null,
+     "locator": "/onchain/networks/solana/tokens/EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v/pools",
+     "slot": null,
+     "artifact": null,
+     "observed_at": "2026-12-11T17:32:41.293012Z",
+     "retrieved_at": "2026-12-11T17:32:41.293012Z",
+     "derived_from": [],
+     "content_sha256": null
+    }
+   ],
+   "seq": 6,
+   "elapsed_ms": 5485,
+   "phase": "observed",
+   "review": null,
+   "action": "market:USDC",
+   "decision": null,
+   "call": null,
+   "observations": [
+    {
+     "id": "o2",
+     "kind": "market",
+     "text": "USDC spot USD 0.99967, TWAP 0.99969636657200770802248677248677248677, trading cap USD 529697.325836117",
+     "evidence_ids": [
+      "market_api.89da503bd8b23941c62840ab",
+      "market_api.8cb2c51d2096ae326311961c",
+      "market_api.b36d639db515ab9433f7e68f",
+      "market_api.7f35c45ff54fa85f3f6c0620",
+      "market_api.af5bd5ea28cff35abbb08f9b"
+     ],
+     "asset": null,
+     "value": null
+    }
+   ],
+   "detail": null
+  },
+  {
+   "run_id": "9c11573a484c4671b052eacb4ad63ab1",
+   "evidence": [],
+   "seq": 7,
+   "elapsed_ms": 5485,
+   "phase": "planning",
+   "review": null,
+   "action": null,
+   "decision": null,
+   "call": null,
+   "observations": [],
+   "detail": "gpt-6.2-sol"
+  },
+  {
+   "run_id": "9c11573a484c4671b052eacb4ad63ab1",
+   "evidence": [],
+   "seq": 8,
+   "elapsed_ms": 7765,
+   "phase": "selected",
+   "review": null,
+   "action": "market:JTO",
+   "decision": {
+    "action": "market:JTO",
+    "intent": "discover",
+    "references": [
+     "o1",
+     "o2"
+    ]
+   },
+   "call": {
+    "model": "gpt-6.2-sol",
+    "response_id": "resp_0914cb53e1d5d9ac016b1c33b9fa2487d2a0fb3d1e0dd721c8",
+    "latency_ms": 2280,
+    "usage": {
+     "input_tokens": 773,
+     "cached_tokens": 0,
+     "write_30m": 0,
+     "write_12h": 0,
+     "output_tokens": 28,
+     "reasoning_tokens": 0
+    },
+    "cost_usd": "0.001826"
+   },
+   "observations": [],
+   "detail": null
+  },
+  {
+   "run_id": "9c11573a484c4671b052eacb4ad63ab1",
+   "evidence": [
+    {
+     "id": "market_api.dbc741f9b39a2199f431e172",
+     "use": "live",
+     "source_type": "market_api",
+     "description": "CoinGecko aggregate USD and rolling 24h volume",
+     "url": null,
+     "locator": "/simple/price?ids=jito-governance-token&vs_currencies=usd&include_last_updated_at=true&include_24hr_vol=true",
+     "slot": null,
+     "artifact": null,
+     "observed_at": "2026-12-11T17:32:29Z",
+     "retrieved_at": "2026-12-11T17:32:43.767358Z",
+     "derived_from": [],
+     "content_sha256": null
+    },
+    {
+     "id": "market_api.7fb30d5722b49e639bf2c931",
+     "use": "live",
+     "source_type": "market_api",
+     "description": "CoinGecko on-chain USD and rolling 24h volume at retrieval",
+     "url": null,
+     "locator": "/onchain/simple/networks/solana/token_price/jtojtomepa8beP8AuQc6eXt5FriJwfFMwQx2v2f9mCL?include_24hr_vol=true",
+     "slot": null,
+     "artifact": null,
+     "observed_at": "2026-12-11T17:32:43.968372Z",
+     "retrieved_at": "2026-12-11T17:32:43.968372Z",
+     "derived_from": [],
+     "content_sha256": null
+    },
+    {
+     "id": "market_api.1886619f338c9f16abf5fdfe",
+     "use": "live",
+     "source_type": "market_api",
+     "description": "Jupiter price v3 USD at block",
+     "url": null,
+     "locator": "/price/v3?ids=jtojtomepa8beP8AuQc6eXt5FriJwfFMwQx2v2f9mCL",
+     "slot": 480282891,
+     "artifact": null,
+     "observed_at": "2026-12-11T17:16:46Z",
+     "retrieved_at": "2026-12-11T17:32:44.072371Z",
+     "derived_from": [],
+     "content_sha256": null
+    },
+    {
+     "id": "market_api.cebaf100f0e5b5d88bdd519e",
+     "use": "archive",
+     "source_type": "market_api",
+     "description": "CoinGecko hourly USD archive; left-held time-weighted prices and rolling 24h USD volume",
+     "url": null,
+     "locator": "/coins/jito-governance-token/market_chart/range?vs_currency=usd&from=1796398364&to=1797010364&interval=hourly",
+     "slot": null,
+     "artifact": null,
+     "observed_at": "2026-12-11T17:32:44Z",
+     "retrieved_at": "2026-12-11T17:32:44.307371Z",
+     "derived_from": [],
+     "content_sha256": null
+    },
+    {
+     "id": "market_api.d38489821e2a6183f80dd889",
+     "use": "live",
+     "source_type": "market_api",
+     "description": "CoinGecko observed pool G2FiE1yn9N9ZJx5e1E2LxxMnHvb1H3hCuHLPfKJ98smA total reserve USD 465920.0483",
+     "url": null,
+     "locator": "/onchain/networks/solana/tokens/jtojtomepa8beP8AuQc6eXt5FriJwfFMwQx2v2f9mCL/pools",
+     "slot": null,
+     "artifact": null,
+     "observed_at": "2026-12-11T17:32:44.604761Z",
+     "retrieved_at": "2026-12-11T17:32:44.604761Z",
+     "derived_from": [],
+     "content_sha256": null
+    }
+   ],
+   "seq": 9,
+   "elapsed_ms": 8797,
+   "phase": "observed",
+   "review": null,
+   "action": "market:JTO",
+   "decision": null,
+   "call": null,
+   "observations": [
+    {
+     "id": "o3",
+     "kind": "market",
+     "text": "JTO spot USD 0.156969, TWAP 0.15763624989331527365277777777777777778, trading cap USD 117.133143848537",
+     "evidence_ids": [
+      "market_api.dbc741f9b39a2199f431e172",
+      "market_api.7fb30d5722b49e639bf2c931",
+      "market_api.1886619f338c9f16abf5fdfe",
+      "market_api.cebaf100f0e5b5d88bdd519e",
+      "market_api.d38489821e2a6183f80dd889"
+     ],
+     "asset": null,
+     "value": null
+    }
+   ],
+   "detail": null
+  },
+  {
+   "run_id": "9c11573a484c4671b052eacb4ad63ab1",
+   "evidence": [],
+   "seq": 10,
+   "elapsed_ms": 8797,
+   "phase": "planning",
+   "review": null,
+   "action": null,
+   "decision": null,
+   "call": null,
+   "observations": [],
+   "detail": "gpt-6.2-sol"
+  },
+  {
+   "run_id": "9c11573a484c4671b052eacb4ad63ab1",
+   "evidence": [],
+   "seq": 11,
+   "elapsed_ms": 9844,
+   "phase": "selected",
+   "review": null,
+   "action": "market:SOL",
+   "decision": {
+    "action": "market:SOL",
+    "intent": "discover",
+    "references": [
+     "o1"
+    ]
+   },
+   "call": {
+    "model": "gpt-6.2-sol",
+    "response_id": "resp_0130be542dfe8061016b1c33bd4d8487d2b70d0a7c705f81bd",
+    "latency_ms": 1046,
+    "usage": {
+     "input_tokens": 824,
+     "cached_tokens": 0,
+     "write_30m": 0,
+     "write_12h": 0,
+     "output_tokens": 25,
+     "reasoning_tokens": 0
+    },
+    "cost_usd": "0.001898"
+   },
+   "observations": [],
+   "detail": null
+  },
+  {
+   "run_id": "9c11573a484c4671b052eacb4ad63ab1",
+   "evidence": [
+    {
+     "id": "market_api.047d2ccaf7f1517af7e51cf6",
+     "use": "live",
+     "source_type": "market_api",
+     "description": "CoinGecko aggregate USD and rolling 24h volume",
+     "url": null,
+     "locator": "/simple/price?ids=solana&vs_currencies=usd&include_last_updated_at=true&include_24hr_vol=true",
+     "slot": null,
+     "artifact": null,
+     "observed_at": "2026-12-11T17:32:44Z",
+     "retrieved_at": "2026-12-11T17:32:46.257223Z",
+     "derived_from": [],
+     "content_sha256": null
+    },
+    {
+     "id": "market_api.6816ffe90da8afa39d13aab6",
+     "use": "live",
+     "source_type": "market_api",
+     "description": "CoinGecko on-chain USD and rolling 24h volume at retrieval",
+     "url": null,
+     "locator": "/onchain/simple/networks/solana/token_price/So11111111111111111111111111111111111111112?include_24hr_vol=true",
+     "slot": null,
+     "artifact": null,
+     "observed_at": "2026-12-11T17:32:46.498273Z",
+     "retrieved_at": "2026-12-11T17:32:46.498273Z",
+     "derived_from": [],
+     "content_sha256": null
+    },
+    {
+     "id": "market_api.c89ae315a6063f4107f5cdd0",
+     "use": "live",
+     "source_type": "market_api",
+     "description": "Jupiter price v3 USD at block",
+     "url": null,
+     "locator": "/price/v3?ids=So11111111111111111111111111111111111111112",
+     "slot": 480283507,
+     "artifact": null,
+     "observed_at": "2026-12-11T17:18:58Z",
+     "retrieved_at": "2026-12-11T17:32:46.600990Z",
+     "derived_from": [],
+     "content_sha256": null
+    },
+    {
+     "id": "market_api.bac17bb79db1ae4dca31767b",
+     "use": "archive",
+     "source_type": "market_api",
+     "description": "CoinGecko hourly USD archive; left-held time-weighted prices and rolling 24h USD volume",
+     "url": null,
+     "locator": "/coins/solana/market_chart/range?vs_currency=usd&from=1796398366&to=1797010366&interval=hourly",
+     "slot": null,
+     "artifact": null,
+     "observed_at": "2026-12-11T17:32:46Z",
+     "retrieved_at": "2026-12-11T17:32:46.792232Z",
+     "derived_from": [],
+     "content_sha256": null
+    },
+    {
+     "id": "market_api.4894d11f7520173217d83ddf",
+     "use": "live",
+     "source_type": "market_api",
+     "description": "CoinGecko observed pool HWwd82pM8UbLybbBMfCnBKJNikThREAF8nHTh9Jp9g8c total reserve USD 1811919598.1437",
+     "url": null,
+     "locator": "/onchain/networks/solana/tokens/So11111111111111111111111111111111111111112/pools",
+     "slot": null,
+     "artifact": null,
+     "observed_at": "2026-12-11T17:32:47.248844Z",
+     "retrieved_at": "2026-12-11T17:32:47.248844Z",
+     "derived_from": [],
+     "content_sha256": null
+    }
+   ],
+   "seq": 12,
+   "elapsed_ms": 11438,
+   "phase": "observed",
+   "review": null,
+   "action": "market:SOL",
+   "decision": null,
+   "call": null,
+   "observations": [
+    {
+     "id": "o4",
+     "kind": "market",
+     "text": "SOL spot USD 56.69, TWAP 59.493885624330517209821428571428571429, trading cap USD 1811919.5981437",
+     "evidence_ids": [
+      "market_api.047d2ccaf7f1517af7e51cf6",
+      "market_api.6816ffe90da8afa39d13aab6",
+      "market_api.c89ae315a6063f4107f5cdd0",
+      "market_api.bac17bb79db1ae4dca31767b",
+      "market_api.4894d11f7520173217d83ddf"
+     ],
+     "asset": null,
+     "value": null
+    }
+   ],
+   "detail": null
+  },
+  {
+   "run_id": "9c11573a484c4671b052eacb4ad63ab1",
+   "evidence": [],
+   "seq": 13,
+   "elapsed_ms": 11438,
+   "phase": "planning",
+   "review": null,
+   "action": null,
+   "decision": null,
+   "call": null,
+   "observations": [],
+   "detail": "gpt-6.2-sol"
+  },
+  {
+   "run_id": "9c11573a484c4671b052eacb4ad63ab1",
+   "evidence": [],
+   "seq": 14,
+   "elapsed_ms": 12485,
+   "phase": "selected",
+   "review": null,
+   "action": "market:JitoSOL",
+   "decision": {
+    "action": "market:JitoSOL",
+    "intent": "discover",
+    "references": [
+     "o1"
+    ]
+   },
+   "call": {
+    "model": "gpt-6.2-sol",
+    "response_id": "resp_0ef1dddf59f4e634016b1c33bff3f087d2a7e6850a3d385245",
+    "latency_ms": 1046,
+    "usage": {
+     "input_tokens": 873,
+     "cached_tokens": 0,
+     "write_30m": 0,
+     "write_12h": 0,
+     "output_tokens": 26,
+     "reasoning_tokens": 0
+    },
+    "cost_usd": "0.002006"
+   },
+   "observations": [],
+   "detail": null
+  },
+  {
+   "run_id": "9c11573a484c4671b052eacb4ad63ab1",
+   "evidence": [
+    {
+     "id": "market_api.06b98fa0818eb0b70854d2e6",
+     "use": "live",
+     "source_type": "market_api",
+     "description": "CoinGecko aggregate USD and rolling 24h volume",
+     "url": null,
+     "locator": "/simple/price?ids=jito-staked-sol&vs_currencies=usd&include_last_updated_at=true&include_24hr_vol=true",
+     "slot": null,
+     "artifact": null,
+     "observed_at": "2026-12-11T17:32:29Z",
+     "retrieved_at": "2026-12-11T17:32:48.818840Z",
+     "derived_from": [],
+     "content_sha256": null
+    },
+    {
+     "id": "market_api.5956d9163475075ab3c789f1",
+     "use": "live",
+     "source_type": "market_api",
+     "description": "CoinGecko on-chain USD and rolling 24h volume at retrieval",
+     "url": null,
+     "locator": "/onchain/simple/networks/solana/token_price/J1toso1uCk3RLmjorhTtrVwY9HJ7X8V9yYac6Y7kGCPn?include_24hr_vol=true",
+     "slot": null,
+     "artifact": null,
+     "observed_at": "2026-12-11T17:32:49.072044Z",
+     "retrieved_at": "2026-12-11T17:32:49.072044Z",
+     "derived_from": [],
+     "content_sha256": null
+    },
+    {
+     "id": "market_api.a5399ff8db2d3ff6071af9ec",
+     "use": "live",
+     "source_type": "market_api",
+     "description": "Jupiter price v3 USD at block",
+     "url": null,
+     "locator": "/price/v3?ids=J1toso1uCk3RLmjorhTtrVwY9HJ7X8V9yYac6Y7kGCPn",
+     "slot": 480283097,
+     "artifact": null,
+     "observed_at": "2026-12-11T17:17:30Z",
+     "retrieved_at": "2026-12-11T17:32:49.179344Z",
+     "derived_from": [],
+     "content_sha256": null
+    },
+    {
+     "id": "market_api.f986272244db9158a2e0f344",
+     "use": "archive",
+     "source_type": "market_api",
+     "description": "CoinGecko hourly USD archive; left-held time-weighted prices and rolling 24h USD volume",
+     "url": null,
+     "locator": "/coins/jito-staked-sol/market_chart/range?vs_currency=usd&from=1796398369&to=1797010369&interval=hourly",
+     "slot": null,
+     "artifact": null,
+     "observed_at": "2026-12-11T17:32:49Z",
+     "retrieved_at": "2026-12-11T17:32:49.367667Z",
+     "derived_from": [],
+     "content_sha256": null
+    },
+    {
+     "id": "market_api.8ce92c14dd98d649bb92ed25",
+     "use": "live",
+     "source_type": "market_api",
+     "description": "CoinGecko observed pool Hp53XEtt4S8SvPCXarsLSdGfZBuUr5mMmZmX2DRNXQKp total reserve USD 2739215.0559",
+     "url": null,
+     "locator": "/onchain/networks/solana/tokens/J1toso1uCk3RLmjorhTtrVwY9HJ7X8V9yYac6Y7kGCPn/pools",
+     "slot": null,
+     "artifact": null,
+     "observed_at": "2026-12-11T17:32:49.673999Z",
+     "retrieved_at": "2026-12-11T17:32:49.673999Z",
+     "derived_from": [],
+     "content_sha256": null
+    }
+   ],
+   "seq": 15,
+   "elapsed_ms": 13860,
+   "phase": "observed",
+   "review": null,
+   "action": "market:JitoSOL",
+   "decision": null,
+   "call": null,
+   "observations": [
+    {
+     "id": "o5",
+     "kind": "market",
+     "text": "JitoSOL spot USD 74.39, TWAP 78.143409216456775068667328042328042328, trading cap USD 2533.75743463957",
+     "evidence_ids": [
+      "market_api.06b98fa0818eb0b70854d2e6",
+      "market_api.5956d9163475075ab3c789f1",
+      "market_api.a5399ff8db2d3ff6071af9ec",
+      "market_api.f986272244db9158a2e0f344",
+      "market_api.8ce92c14dd98d649bb92ed25"
+     ],
+     "asset": null,
+     "value": null
+    }
+   ],
+   "detail": null
+  },
+  {
+   "run_id": "9c11573a484c4671b052eacb4ad63ab1",
+   "evidence": [],
+   "seq": 16,
+   "elapsed_ms": 13860,
+   "phase": "planning",
+   "review": null,
+   "action": null,
+   "decision": null,
+   "call": null,
+   "observations": [],
+   "detail": "gpt-6.2-sol"
+  },
+  {
+   "run_id": "9c11573a484c4671b052eacb4ad63ab1",
+   "evidence": [],
+   "seq": 17,
+   "elapsed_ms": 15140,
+   "phase": "selected",
+   "review": null,
+   "action": "escalate",
+   "decision": {
+    "action": "escalate",
+    "intent": "escalate",
+    "references": [
+     "o1",
+     "o2",
+     "o3",
+     "o4"
+    ]
+   },
+   "call": {
+    "model": "gpt-6.2-sol",
+    "response_id": "resp_012e968c3d7b8acf016b1c33c25d1c87d2b837606caaee4339",
+    "latency_ms": 1280,
+    "usage": {
+     "input_tokens": 923,
+     "cached_tokens": 0,
+     "write_30m": 0,
+     "write_12h": 0,
+     "output_tokens": 36,
+     "reasoning_tokens": 0
+    },
+    "cost_usd": "0.002206"
+   },
+   "observations": [],
+   "detail": null
+  },
+  {
+   "run_id": "9c11573a484c4671b052eacb4ad63ab1",
+   "evidence": [],
+   "seq": 18,
+   "elapsed_ms": 15140,
+   "phase": "verifying",
+   "review": null,
+   "action": null,
+   "decision": null,
+   "call": null,
+   "observations": [],
+   "detail": "Independent Astra review 0"
+  },
+  {
+   "run_id": "9c11573a484c4671b052eacb4ad63ab1",
+   "evidence": [],
+   "seq": 19,
+   "elapsed_ms": 17922,
+   "phase": "reviewed",
+   "review": {
+    "candidate": {
+     "scope": "live_investigation",
+     "verdict": "blocked",
+     "claims": [
+      {
+       "id": "inventory",
+       "section": "finding",
+       "text": "Inventory scope is filtered for 5eosrve6LktMZgVNszYzebgmmC7BjLK8NoWyRQtcmGTF.",
+       "evidence_ids": [
+        "source.inventory"
+       ]
+      },
+      {
+       "id": "incomplete",
+       "section": "blocker",
+       "text": "The investigation did not establish a complete payment verdict.",
+       "evidence_ids": [
+        "source.incomplete"
+       ]
+      }
+     ],
+     "next_actions": [
+      "Resolve the listed constraints and obtain evidence before reassessment."
+     ]
+    },
+    "round": 0,
+    "rejected": [],
+    "model_rejected": [],
+    "call": {
+     "model": "gpt-6.2-astra",
+     "response_id": "resp_09302ad946272b5c016b1c33c3a85487d2af960806d29beb35",
+     "latency_ms": 2781,
+     "usage": {
+      "input_tokens": 679,
+      "cached_tokens": 0,
+      "write_30m": 0,
+      "write_12h": 0,
+      "output_tokens": 22,
+      "reasoning_tokens": 0
+     },
+     "cost_usd": "0.006312"
+    }
+   },
+   "action": "verify",
+   "decision": null,
+   "call": {
+    "model": "gpt-6.2-astra",
+    "response_id": "resp_09302ad946272b5c016b1c33c3a85487d2af960806d29beb35",
+    "latency_ms": 2781,
+    "usage": {
+     "input_tokens": 679,
+     "cached_tokens": 0,
+     "write_30m": 0,
+     "write_12h": 0,
+     "output_tokens": 22,
+     "reasoning_tokens": 0
+    },
+    "cost_usd": "0.006312"
+   },
+   "observations": [],
+   "detail": null
+  },
+  {
+   "run_id": "9c11573a484c4671b052eacb4ad63ab1",
+   "evidence": [],
+   "seq": 20,
+   "elapsed_ms": 17922,
+   "phase": "finished",
+   "review": null,
+   "action": null,
+   "decision": null,
+   "call": null,
+   "observations": [],
+   "detail": "blocked"
+  }
+ ],
+ "latency_ms": 17922,
+ "openai_cost_usd": "0.01733",
+ "outstanding_reservation_usd": "0",
+ "request": {
+  "case_id": null,
+  "treasury": "5eosrve6LktMZgVNszYzebgmmC7BjLK8NoWyRQtcmGTF",
+  "proposal": null,
+  "payment": null,
+  "policy": {
+   "id": "default",
+   "max_price_impact": "0.01",
+   "max_slippage_bps": 50,
+   "max_share_of_holding_sold": "0.25",
+   "reserves": [],
+   "spending_limits": [],
+   "min_post_payment_reserve_usd": "0",
+   "usd_buffer_for_usd_obligations": "0.10",
+   "max_quote_age_seconds": 120,
+   "max_observation_age_seconds": 900,
+   "max_market_deviation": "0.10",
+   "max_daily_volume_share": "0.001",
+   "max_pool_reserve_share": "0.001",
+   "fee_budget_lamports_per_operation": 100000,
+   "require_human_approval": true
+  },
+  "max_steps": 20,
+  "timeout_seconds": 180,
+  "max_cost_usd": "0.75"
+ },
+ "attempts": [],
+ "captured_quotes": [],
+ "plan": null,
+ "funding_inputs": null,
+ "prepared": null,
+ "simulation": null
+}
