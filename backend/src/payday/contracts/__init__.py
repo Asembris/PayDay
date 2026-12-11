@@ -14,6 +14,7 @@ from payday.contracts.funding import (
     LegAction,
     PolicyFinding,
     Readiness,
+    asset_key,
 )
 from payday.contracts.market import LiquidityQuote, PriceObservation, PriceSource
 from payday.contracts.obligations import (
@@ -53,4 +54,5 @@ __all__ = [
     "TreasuryHolding",
     "TreasuryPolicy",
     "TreasurySnapshot",
+    "asset_key",
 ]

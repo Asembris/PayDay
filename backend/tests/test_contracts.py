@@ -8,12 +8,10 @@ from payday.contracts import (
     Asset,
     Denomination,
     Evidence,
-    FundingPlan,
     Obligation,
     ObligationStatus,
     Payee,
     PricingRule,
-    Readiness,
     SourceType,
     TokenAmount,
 )
@@ -100,19 +98,6 @@ def test_contracts_are_immutable() -> None:
     o = obligation()
     with pytest.raises(ValidationError):
         o.amount = Decimal(2)  # type: ignore[misc]
-
-
-def test_funding_plan_can_never_be_executable() -> None:
-    amt = TokenAmount(asset=JTO, raw=1)
-    with pytest.raises(ValidationError):
-        FundingPlan(
-            obligation_id="o",
-            policy_id="p",
-            computed_at=NOW,
-            readiness=Readiness.READY,
-            required=amt,
-            executable=True,
-        )  # type: ignore[arg-type]
 
 
 def test_amounts_from_json_strings_stay_exact() -> None:

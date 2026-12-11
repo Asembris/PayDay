@@ -6,7 +6,7 @@ from decimal import Decimal
 
 from pydantic import Field
 
-from payday.contracts.common import Frozen
+from payday.contracts.common import Frozen, TokenAmount
 
 
 class TreasuryPolicy(Frozen):
@@ -17,6 +17,9 @@ class TreasuryPolicy(Frozen):
     max_slippage_bps: int = Field(50, ge=0, le=10_000)
     max_share_of_holding_sold: Decimal = Field(
         Decimal("0.25"), gt=0, le=1, description="Max fraction of any single holding sold"
+    )
+    reserves: tuple[TokenAmount, ...] = Field(
+        (), description="Per-asset minimum balances that must remain after all payments"
     )
     min_post_payment_reserve_usd: Decimal = Field(Decimal(0), ge=0)
     usd_buffer_for_usd_obligations: Decimal = Field(
