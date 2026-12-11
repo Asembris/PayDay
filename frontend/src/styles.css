@@ -1290,61 +1290,233 @@ main:focus {
 
 .inv-index {
   position: sticky;
-  top: 5rem;
+  top: 5.5rem;
+}
+
+.inv-index-frame {
+  position: relative;
+  /* the rail sits in the frame's right edge, outside the scrolling list */
+  padding-right: 0.9rem;
+}
+
+.inv-scroll {
+  position: relative;
   display: grid;
-  gap: 1.4rem;
-  max-height: calc(100vh - 6rem);
-  overflow: auto;
-  padding-right: 0.4rem;
-  scrollbar-width: thin;
+  gap: 1.5rem;
+  max-height: calc(100vh - 7rem);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: none;
+  padding-bottom: 1rem;
+}
+
+.inv-scroll::-webkit-scrollbar {
+  display: none;
+}
+
+/* Edge fades: a soft paper wash appears only where there is more list to scroll to. */
+.inv-fade {
+  position: absolute;
+  left: 0;
+  right: 0.9rem;
+  height: 2.75rem;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 240ms ease;
+  z-index: 3;
+}
+
+.inv-fade-top {
+  top: 1.6rem;
+  background: linear-gradient(var(--paper) 20%, rgba(227, 231, 224, 0));
+}
+
+.inv-fade-bottom {
+  bottom: 0;
+  background: linear-gradient(rgba(227, 231, 224, 0), var(--paper) 80%);
+}
+
+.inv-index-frame[data-bottom] .inv-fade-bottom,
+.inv-index-frame[data-top] .inv-fade-top {
+  opacity: 1;
+}
+
+/* The rail: a hairline with an ink thumb and a foil tick where the open record sits. */
+.inv-rail {
+  position: absolute;
+  top: 8px;
+  bottom: 8px;
+  right: 0;
+  width: 3px;
+  border-radius: 3px;
+  background: var(--rule);
+  opacity: 0;
+  transition:
+    opacity 240ms ease,
+    width 200ms var(--ease-out);
+}
+
+.inv-index-frame[data-overflow] .inv-rail {
+  opacity: 1;
+}
+
+.inv-thumb {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  border-radius: inherit;
+  background: var(--ink-3);
+  transition: background-color 200ms ease;
+  will-change: transform;
+}
+
+.inv-tick {
+  position: absolute;
+  left: -3px;
+  right: -3px;
+  top: -1px;
+  height: 3px;
+  border-radius: 2px;
+  background: var(--foil);
+  transition: transform 420ms var(--ease-in-out);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .inv-index-frame:hover .inv-rail {
+    width: 5px;
+  }
+  .inv-index-frame:hover .inv-thumb {
+    background: var(--ink-2);
+  }
 }
 
 .inv-group {
   display: grid;
-  gap: 0.35rem;
+  gap: 0.2rem;
 }
 
+.inv-group ul {
+  display: grid;
+  gap: 0.15rem;
+}
+
+/* Group titles stay pinned while their records scroll beneath them. */
 .inv-group-title {
-  font-size: 0.82rem;
+  position: sticky;
+  top: 0;
+  z-index: 4;
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.5rem;
+  font-size: 0.8rem;
   font-weight: 600;
   color: var(--ink-3);
-  padding-bottom: 0.3rem;
+  padding: 0.35rem 0.1rem 0.4rem;
+  background: var(--paper);
   border-bottom: 1px solid var(--rule);
 }
 
+.inv-group-count {
+  font-family: var(--mono);
+  font-size: 0.72rem;
+  font-weight: 500;
+  color: var(--ink-3);
+  opacity: 0.8;
+}
+
+/* Shared highlights: the plate follows the pointer, the marker follows the selection. */
+.inv-plate,
+.inv-marker {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  pointer-events: none;
+  border-radius: var(--radius);
+}
+
+.inv-plate {
+  z-index: 0;
+  background: rgba(238, 241, 235, 0.75);
+  opacity: 0;
+  transition:
+    transform 220ms var(--ease-out),
+    height 220ms var(--ease-out),
+    opacity 180ms ease;
+}
+
+.inv-plate[data-instant] {
+  transition: opacity 180ms ease;
+}
+
+.inv-marker {
+  z-index: 1;
+  background: var(--sheet);
+  box-shadow:
+    inset 2px 0 0 var(--foil),
+    0 1px 0 var(--rule);
+  opacity: 0;
+  transition:
+    transform 460ms var(--ease-in-out),
+    height 460ms var(--ease-in-out),
+    opacity 200ms ease;
+}
+
 .inv-group a {
+  position: relative;
+  z-index: 1;
   display: grid;
-  gap: 0.35rem;
-  padding: 0.6rem 0.7rem;
+  gap: 0.4rem;
+  padding: 0.65rem 0.75rem 0.7rem 0.85rem;
   text-decoration: none;
   color: var(--ink-2);
   border-radius: var(--radius);
-  border-left: 2px solid transparent;
-  transition: background-color 160ms ease;
+  transition: color 200ms ease;
+}
+
+.inv-group a:active .inv-title {
+  transform: scale(0.985);
 }
 
 .inv-group a[aria-current="page"] {
-  background: var(--sheet);
   color: var(--ink);
-  border-left-color: var(--foil);
 }
 
-@media (hover: hover) and (pointer: fine) {
-  .inv-group a:hover {
-    background: rgba(238, 241, 235, 0.7);
-    color: var(--ink);
-  }
+.inv-group a:focus-visible {
+  outline-offset: -2px;
 }
 
 .inv-title {
   font-weight: 550;
   line-height: 1.3;
+  transform-origin: 0 50%;
+  transition: transform 260ms var(--ease-out);
 }
 
 .inv-stamps {
   display: flex;
   flex-wrap: wrap;
   gap: 0.25rem;
+  opacity: 0.72;
+  transition: opacity 220ms ease;
+}
+
+.inv-group a[aria-current="page"] .inv-stamps {
+  opacity: 1;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .inv-group a:hover {
+    color: var(--ink);
+  }
+  .inv-group a:hover .inv-title {
+    transform: translateX(3px);
+  }
+  .inv-group a:hover .inv-stamps {
+    opacity: 1;
+  }
 }
 
 .inv-stamps .stamp {
@@ -1354,8 +1526,19 @@ main:focus {
 }
 
 .inv-index-note {
-  font-size: 0.82rem;
+  font-size: 0.8rem;
+  line-height: 1.45;
   color: var(--ink-3);
+  padding: 0 0.1rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .inv-marker,
+  .inv-plate,
+  .inv-tick,
+  .inv-title {
+    transition: opacity 160ms ease;
+  }
 }
 
 .replay {
@@ -2852,8 +3035,21 @@ blockquote.struck {
   }
   .inv-index {
     position: static;
+  }
+  .inv-index-frame {
+    padding-right: 0;
+  }
+  .inv-scroll {
     max-height: none;
+    overflow: visible;
     grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
+  }
+  .inv-rail,
+  .inv-fade {
+    display: none;
+  }
+  .inv-group-title {
+    position: static;
   }
   .bench,
   .replay-head,

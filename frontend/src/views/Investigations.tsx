@@ -1,3 +1,4 @@
+import type React from "react";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { api } from "../api/client";
 import type { Claim, InvestigationResult, Review } from "../api/types";
@@ -61,35 +62,159 @@ function RecordIndex({ ids, selected }: { ids: string[]; selected?: string }) {
     const g = metaFor(id).group;
     groups.set(g, [...(groups.get(g) ?? []), id]);
   }
+  const reduced = useReducedMotion();
+  const scroller = useRef<HTMLDivElement>(null);
+  const marker = useRef<HTMLSpanElement>(null);
+  const plate = useRef<HTMLSpanElement>(null);
+  const thumb = useRef<HTMLSpanElement>(null);
+  const tick = useRef<HTMLSpanElement>(null);
+  const plateShown = useRef(false);
+  const [edges, setEdges] = useState({ top: false, bottom: false, overflow: false });
+
+  // Rail, edge fades and the selected-record tick all follow the list's own scroll position.
+  const measure = useCallback(() => {
+    const box = scroller.current;
+    if (!box) return;
+    const { scrollTop, scrollHeight, clientHeight } = box;
+    const overflow = scrollHeight > clientHeight + 2;
+    const top = scrollTop > 4;
+    const bottom = scrollTop + clientHeight < scrollHeight - 4;
+    setEdges((e) => (e.top === top && e.bottom === bottom && e.overflow === overflow ? e : { top, bottom, overflow }));
+    const rail = clientHeight - 16;
+    if (thumb.current && overflow) {
+      const h = Math.max(28, (clientHeight / scrollHeight) * rail);
+      const y = (scrollTop / (scrollHeight - clientHeight)) * (rail - h);
+      thumb.current.style.height = `${h}px`;
+      thumb.current.style.transform = `translateY(${y}px)`;
+    }
+    const current = box.querySelector<HTMLElement>('a[aria-current="page"]');
+    if (tick.current && current && overflow) {
+      const mid = current.offsetTop + current.offsetHeight / 2;
+      tick.current.style.transform = `translateY(${(mid / scrollHeight) * rail}px)`;
+    }
+  }, []);
+
+  // Slide the foil marker to the selected record, and bring it into view inside the list only.
+  useEffect(() => {
+    const box = scroller.current;
+    const el = box?.querySelector<HTMLElement>('a[aria-current="page"]');
+    const m = marker.current;
+    if (!box || !m) return;
+    if (!el) {
+      m.style.opacity = "0";
+      return;
+    }
+    const first = m.style.opacity !== "1";
+    if (first) m.style.transition = "none";
+    m.style.opacity = "1";
+    m.style.transform = `translateY(${el.offsetTop}px)`;
+    m.style.height = `${el.offsetHeight}px`;
+    if (first) requestAnimationFrame(() => (m.style.transition = ""));
+    const top = el.offsetTop;
+    if (top < box.scrollTop + 24 || top + el.offsetHeight > box.scrollTop + box.clientHeight - 24) {
+      box.scrollTo({ top: Math.max(0, top - box.clientHeight / 3), behavior: first || reduced ? "auto" : "smooth" });
+    }
+    measure();
+  }, [selected, ids.length, measure, reduced]);
+
+  useEffect(() => {
+    const box = scroller.current;
+    if (!box) return;
+    const ro = new ResizeObserver(() => {
+      measure();
+      const el = box.querySelector<HTMLElement>('a[aria-current="page"]');
+      if (el && marker.current) {
+        marker.current.style.transform = `translateY(${el.offsetTop}px)`;
+        marker.current.style.height = `${el.offsetHeight}px`;
+      }
+    });
+    ro.observe(box);
+    return () => ro.disconnect();
+  }, [measure]);
+
+  // One highlight travels between records under a fine pointer, instead of each row lighting up alone.
+  const follow = (target: EventTarget | null) => {
+    const a = (target as HTMLElement | null)?.closest?.("a");
+    const p = plate.current;
+    if (!p || !a || !scroller.current?.contains(a)) return;
+    if (!plateShown.current) p.dataset.instant = "";
+    p.style.transform = `translateY(${a.offsetTop}px)`;
+    p.style.height = `${a.offsetHeight}px`;
+    p.style.opacity = "1";
+    if (!plateShown.current) requestAnimationFrame(() => delete p.dataset.instant);
+    plateShown.current = true;
+  };
+  const leave = () => {
+    if (plate.current) plate.current.style.opacity = "0";
+    plateShown.current = false;
+  };
+
+  const onKey = (e: React.KeyboardEvent) => {
+    const links = [...(scroller.current?.querySelectorAll<HTMLAnchorElement>("a[href]") ?? [])];
+    const at = links.indexOf(document.activeElement as HTMLAnchorElement);
+    if (at < 0) return;
+    const to =
+      e.key === "ArrowDown" ? Math.min(links.length - 1, at + 1) : e.key === "ArrowUp" ? Math.max(0, at - 1) : e.key === "Home" ? 0 : e.key === "End" ? links.length - 1 : -1;
+    if (to < 0) return;
+    e.preventDefault();
+    links[to]!.focus();
+    links[to]!.scrollIntoView({ block: "nearest" });
+  };
+
   return (
-    <>
-      {[...groups].map(([group, list]) => (
-        <div key={group} className="inv-group">
-          <h2 className="inv-group-title">{group}</h2>
-          <ul>
-            {list.map((rid) => {
-              const m = metaFor(rid);
-              return (
-                <li key={rid}>
-                  <a href={href({ view: "investigations", id: rid })} aria-current={rid === selected ? "page" : undefined}>
-                    <span className="inv-title">{m.title}</span>
-                    <span className="inv-stamps">
-                      {m.provenance.map((p) => (
-                        <Stamp key={p} kind={p} />
-                      ))}
-                    </span>
-                  </a>
-                </li>
-              );
-            })}
-          </ul>
-        </div>
-      ))}
-      <p className="inv-index-note">
-        {ids.length} recordings, {RECORDS.length >= ids.length ? "all" : "some"} published in the repository. Opening a
-        record is free; new live runs are operator-authorized and metered on the server.
-      </p>
-    </>
+    <div
+      className="inv-index-frame"
+      data-top={edges.top || undefined}
+      data-bottom={edges.bottom || undefined}
+      data-overflow={edges.overflow || undefined}
+    >
+      <div
+        className="inv-scroll"
+        ref={scroller}
+        onScroll={measure}
+        onPointerOver={(e) => e.pointerType === "mouse" && follow(e.target)}
+        onPointerLeave={leave}
+        onKeyDown={onKey}
+      >
+        <span className="inv-plate" ref={plate} aria-hidden="true" />
+        <span className="inv-marker" ref={marker} aria-hidden="true" />
+        {[...groups].map(([group, list]) => (
+          <div key={group} className="inv-group">
+            <h2 className="inv-group-title">
+              {group}
+              <span className="inv-group-count">{list.length}</span>
+            </h2>
+            <ul>
+              {list.map((rid) => {
+                const m = metaFor(rid);
+                return (
+                  <li key={rid}>
+                    <a href={href({ view: "investigations", id: rid })} aria-current={rid === selected ? "page" : undefined}>
+                      <span className="inv-title">{m.title}</span>
+                      <span className="inv-stamps">
+                        {m.provenance.map((p) => (
+                          <Stamp key={p} kind={p} />
+                        ))}
+                      </span>
+                    </a>
+                  </li>
+                );
+              })}
+            </ul>
+          </div>
+        ))}
+        <p className="inv-index-note">
+          {ids.length} recordings, {RECORDS.length >= ids.length ? "all" : "some"} published in the repository. Opening a
+          record is free; new live runs are operator-authorized and metered on the server.
+        </p>
+      </div>
+      <span className="inv-fade inv-fade-top" aria-hidden="true" />
+      <span className="inv-fade inv-fade-bottom" aria-hidden="true" />
+      <span className="inv-rail" aria-hidden="true">
+        <span className="inv-thumb" ref={thumb} />
+        <span className="inv-tick" ref={tick} />
+      </span>
+    </div>
   );
 }
 
