@@ -136,7 +136,9 @@ export function rosetteScene(bands: RosetteBand[], pointer: { x: number; y: numb
     add(null, [frameMat, frameInner], 0.5, 1.6);
 
     let focusKey: string | null = null;
-    control.setFocus = (key) => (focusKey = key);
+    control.setFocus = (key) => {
+      focusKey = key;
+    };
     control.pick = (x, y) => {
       // Project the pointer onto the seal's plane; the seal's tilt is small enough to ignore here.
       const half = Math.tan((FOV / 2) * (Math.PI / 180)) * camera.position.z;
