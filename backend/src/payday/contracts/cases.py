@@ -13,6 +13,7 @@ from enum import StrEnum
 from pydantic import Field, model_validator
 
 from payday.contracts.common import Asset, Evidence, Frozen, SourceType, UtcDatetime
+from payday.contracts.conversion import HistoricalQuoteUnavailable, StakingRedemption
 from payday.contracts.obligations import Obligation, ObligationStatus
 from payday.contracts.treasury import TreasurySnapshot
 
@@ -34,11 +35,13 @@ class CaseInputs(Frozen):
     obligations: tuple[Obligation, ...] = Field(min_length=1)
     treasury: TreasurySnapshot
     evidence: tuple[Evidence, ...] = Field(min_length=1)
+    historical_quotes: tuple[HistoricalQuoteUnavailable, ...] = ()
+    staking_redemptions: tuple[StakingRedemption, ...] = ()
     notes: tuple[str, ...] = ()
 
     @model_validator(mode="after")
     def _no_future_data(self) -> CaseInputs:
-        ids = [e.id for e in self.evidence]
+        by_id = {e.id: e for e in self.evidence}
         if any(e.use == "evaluation" for e in self.evidence):
             raise ValueError("Evaluation evidence cannot enter agent inputs")
         if any(e.use == "live" and e.retrieved_at > self.as_of for e in self.evidence):
@@ -47,13 +50,15 @@ class CaseInputs(Frozen):
             slots = [self.treasury.slot, *(e.slot for e in self.evidence)]
             if any(slot is not None and slot > self.as_of_slot for slot in slots):
                 raise ValueError("Input slot exceeds cutoff")
-        if len(ids) != len(set(ids)):
+        if len(by_id) != len(self.evidence):
             raise ValueError("duplicate evidence ids")
         late = [e.id for e in self.evidence if e.observed_at > self.as_of]
         if late:
             raise ValueError(f"input evidence observed after as_of (future leakage): {late}")
         if self.treasury.as_of > self.as_of:
             raise ValueError("treasury snapshot postdates as_of")
+        if any(quote.as_of != self.as_of for quote in self.historical_quotes):
+            raise ValueError("Historical quote cutoff must match case cutoff")
         for o in self.obligations:
             if (
                 o.status is ObligationStatus.EXECUTED
@@ -68,6 +73,21 @@ class CaseInputs(Frozen):
             cited.update(h.evidence_ids)
         for e in self.evidence:
             cited.update(e.derived_from)
+        for redemption in self.staking_redemptions:
+            if redemption.observed_at > self.as_of:
+                raise ValueError("Redemption observation postdates as_of")
+            for ref in redemption.evidence_ids:
+                item = by_id.get(ref)
+                if (
+                    item is None
+                    or item.source_type
+                    not in (
+                        SourceType.ONCHAIN_ACCOUNT,
+                        SourceType.ONCHAIN_TRANSACTION,
+                    )
+                    or item.observed_at > redemption.observed_at
+                ):
+                    raise ValueError("Redemption terms require point-in-time on-chain evidence")
         if missing := _unknown_ids(cited, self.evidence):
             raise ValueError(f"unknown evidence ids cited: {missing}")
         return self
