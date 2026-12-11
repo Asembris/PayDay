@@ -1,6 +1,6 @@
 import { useEffect, useState, type CSSProperties } from "react";
 import { amount, dateTime, short, slot, usd, usdCompact } from "../../lib/format";
-import { HOLDING_COLORS, sharePercent, totalLabel, type TreasuryState } from "../../lib/treasury";
+import { hasValuation, HOLDING_COLORS, sharePercent, totalLabel, type TreasuryState } from "../../lib/treasury";
 import { Cite } from "../Evidence";
 import { Stamp } from "../Provenance";
 import { CoinGeckoCredit } from "../Shell";
@@ -55,9 +55,9 @@ export function TreasuryLedger({
         {view && (
           <>
             <p className="treasury-total">
-              <span className="treasury-total-figure">{usd(view.total)}</span>
+              <span className="treasury-total-figure">{hasValuation(view) ? usd(view.total) : "Unpriced"}</span>
               <span className="treasury-total-label">
-                {usdCompact(view.total)}, {totalLabel(view)}
+                {hasValuation(view) ? usdCompact(view.total) + "," : ""} {totalLabel(view)}
               </span>
             </p>
             <p className="treasury-meta">
@@ -120,13 +120,15 @@ export function TreasuryLedger({
                     </span>
                   </th>
                   <td className="num">{h.raw !== "0" ? amount(h.raw, h.decimals, 2) : "not held"}</td>
-                  <td className="num">{h.price ? usd(h.price, h.price.startsWith("0.") ? 4 : 2) : "unavailable"}</td>
+                  <td className="num">{h.price ? usd(h.price, h.price.startsWith("0.") ? 4 : 2) : "unavailable"}
+                    {h.priceAsOf && <time className="row-label" dateTime={h.priceAsOf}>{dateTime(h.priceAsOf)}</time>}
+                  </td>
                   <td className="num">{h.value ? usd(h.value) : "not valued"}</td>
                   <td className="holding-share">
                     <span className="share-bar" aria-hidden="true">
                       <span style={{ transform: `scaleX(${h.shareBps / max})` }} />
                     </span>
-                    <span className="share-figure">{sharePercent(h.shareBps)}</span>
+                    <span className="share-figure">{h.value === null ? "—" : sharePercent(h.shareBps)}</span>
                   </td>
                 </tr>
               ))}
@@ -147,7 +149,7 @@ export function TreasuryLedger({
               <CoinGeckoCredit compact />
             </div>
             {view.provenance === "recorded" && state.liveError && (
-              <p className="treasury-note">Live reads did not answer, so the December 11 capture is shown instead.</p>
+              <p className="treasury-note">Showing the December 11 capture. {state.liveError.includes("401") ? <a href="#/investigations">Enable judge access for current reads.</a> : "The provider read was unavailable."}</p>
             )}
           </footer>
         )}

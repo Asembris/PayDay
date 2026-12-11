@@ -97,7 +97,7 @@ function LiveBoard() {
     <section className="section" aria-labelledby="live-title">
       <header className="section-head">
         <h2 id="live-title">
-          Three prices per asset, read now <Stamp kind="live" />
+          Market observations {all.length > 0 && <Stamp kind="live" />}
         </h2>
         <p className="section-lede">
           Disagreement is reported in basis points against the CoinGecko
@@ -106,8 +106,7 @@ function LiveBoard() {
       </header>
       {all.length === 0 && (
         <p className="problem" role="alert">
-          Live reads need the backend's provider keys. The recorded history
-          below is unaffected.
+          Current observations unavailable. Open <a href="#/investigations">the live investigation desk</a> to enable judge access.
         </p>
       )}
       <div className="quotes">
@@ -128,7 +127,7 @@ function LiveBoard() {
                 <div key={p.source} data-source={p.source}>
                   <dt>{SOURCE_LABEL[p.source] ?? p.source}</dt>
                   <dd className="num">
-                    {usd(p.usd_price, places(p.usd_price))}
+                    {usd(p.usd_price, places(p.usd_price))} <small>{dateTime(p.observed_at)}</small>
                   </dd>
                 </div>
               ))}

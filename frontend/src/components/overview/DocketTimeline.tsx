@@ -96,7 +96,7 @@ export function DocketTimeline() {
             >
               <div className="tl-card-top">
                 <span className="tl-jip">{jip}</span>
-                <Stamp kind={r.c.mode === "replay" ? "historical" : "live"} />
+                <Stamp kind={r.c.mode === "replay" ? "historical" : "recorded"} />
               </div>
               <a className="tl-name" href={href({ view: "case", id: r.c.id })}>
                 {name}

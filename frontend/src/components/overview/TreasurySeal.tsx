@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useRef } from "react";
 import { usdCompact } from "../../lib/format";
-import { HOLDING_COLORS, sharePercent as percent, SYMBOLS, totalLabel, weightOf, type TreasuryState } from "../../lib/treasury";
+import { hasValuation, HOLDING_COLORS, sharePercent as percent, SYMBOLS, totalLabel, weightOf, type TreasuryState } from "../../lib/treasury";
 import { rosetteScene, type RosetteBand, type SealController } from "../../three/rosetteScene";
 import { Stamp } from "../Provenance";
 import { Stage } from "../Stage";
@@ -25,7 +25,7 @@ export function TreasurySeal({
 
   const bands = useMemo<RosetteBand[]>(
     () =>
-      SYMBOLS.map((s) => {
+      (view?.holdings.map(h => h.symbol) ?? SYMBOLS).map((s) => {
         const h = view?.holdings.find((x) => x.symbol === s);
         return { key: s, weight: h ? weightOf(h) : 0.25, color: HOLDING_COLORS[s]! };
       }),
@@ -78,11 +78,11 @@ export function TreasurySeal({
                   {focused.symbol}
                 </span>
                 <span className="seal-denom seal-denom-s">{focused.value ? usdCompact(focused.value) : "unpriced"}</span>
-                <span className="seal-denom-label">{percent(focused.shareBps)} of indicative value</span>
+                <span className="seal-denom-label">{focused.value === null ? "Share unavailable" : percent(focused.shareBps) + " of priced value"}</span>
               </span>
             ) : (
               <span className="seal-denom-wrap" key={`t-${view.provenance}-${view.total}`}>
-                <span className="seal-denom">{usdCompact(view.total)}</span>
+                <span className="seal-denom">{hasValuation(view) ? usdCompact(view.total) : "Unpriced"}</span>
                 <span className="seal-denom-label">{totalLabel(view)}</span>
               </span>
             )
@@ -95,7 +95,7 @@ export function TreasurySeal({
         {view && <Stamp kind={view.provenance} />}
         <span>
           {view?.provenance === "live"
-            ? "Read from mainnet and CoinGecko just now."
+            ? "Mainnet inventory read this session. Price coverage is shown below."
             : state.upgrading
               ? "December 11 capture shown while mainnet is read."
               : "December 11 capture; the live read did not answer."}

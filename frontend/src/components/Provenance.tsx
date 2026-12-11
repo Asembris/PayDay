@@ -6,7 +6,7 @@ import type React from "react";
 export type ProvenanceKind = "live" | "historical" | "recorded" | "hypothetical" | "simulated" | "verified" | "blocked";
 
 const TEXT: Record<ProvenanceKind, { label: string; title: string }> = {
-  live: { label: "Live", title: "Read from mainnet or CoinGecko just now" },
+  live: { label: "Live", title: "Fetched during this session; see observation time" },
   historical: { label: "Historical", title: "Reconstructed at a past slot; later facts held out" },
   recorded: { label: "Recorded", title: "A committed capture replayed as it was observed" },
   hypothetical: { label: "Hypothetical", title: "An objective posed for analysis; no governance authority" },

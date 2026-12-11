@@ -14,6 +14,8 @@ export const HOLDING_COLORS: Record<string, string> = {
   JitoSOL: "#a8863a",
   SOL: "#1a2a33",
   USDC: "#2a6a86",
+  wSOL: "#36506b",
+  PYUSD: "#65775d",
 };
 
 export interface Holding {
@@ -24,6 +26,7 @@ export interface Holding {
   decimals: number;
   /** CoinGecko aggregate USD price, decimal string, when available. */
   price: string | null;
+  priceAsOf: string | null;
   /** Exact indicative USD value (quantity × aggregate price). */
   value: string | null;
   /** Share of indicative value in basis points, rounded half-up. */
@@ -54,9 +57,20 @@ function aggregate(p: SpotMarket | null | undefined): string | null {
   return p?.prices.find((x) => x.source === "coingecko")?.usd_price ?? null;
 }
 
+export function freshAggregate(m: SpotMarket | null, now = Date.now()): string | null {
+  const quote = m?.prices.find(p => p.source === "coingecko");
+  if (!quote) return null;
+  const age = now - Date.parse(quote.observed_at);
+  return age >= 0 && age <= 900_000 ? quote.usd_price : null;
+}
+
+export function hasValuation(view: TreasuryView): boolean {
+  return !view.unpriced.length || view.holdings.some(h => BigInt(h.raw) > 0n && h.value !== null);
+}
+
 function bpsOf(value: string, total: string): number {
   // Integer basis points with half-up rounding, from exact decimals scaled to a common integer.
-  const scale = 12;
+  const scale = Math.max(value.split(".")[1]?.length ?? 0, total.split(".")[1]?.length ?? 0);
   const toInt = (v: string) => {
     const [i = "0", f = ""] = v.split(".");
     return BigInt(i + f.padEnd(scale, "0").slice(0, scale));
@@ -72,15 +86,17 @@ export function valuate(
   totals: { symbol: string; raw: string | number; decimals: number }[],
   prices: Record<string, string | null>,
   evidence: Inventory["evidence"],
+  priceTimes: Record<string, string | undefined> = {},
 ): TreasuryView {
-  const partial = SYMBOLS.map((symbol) => {
+  const symbols = new Set<string>([...SYMBOLS, ...totals.filter(t => BigInt(t.raw) > 0n).map(t => t.symbol)]);
+  const partial = [...symbols].map((symbol) => {
     const t = totals.find((x) => x.symbol === symbol);
     const raw = t ? String(t.raw) : "0";
     const decimals = t?.decimals ?? 0;
     const quantity = t ? fromRaw(raw, decimals) : "0";
     const price = prices[symbol] ?? null;
     const value = t && price ? multiplyDecimal(quantity, price) : null;
-    return { symbol, raw, decimals, quantity, price, value };
+    return { symbol, raw, decimals, quantity, price, value, priceAsOf: price ? priceTimes[symbol] ?? null : null };
   });
   const total = addDecimals(partial.map((h) => h.value ?? "0"));
   return {
@@ -107,19 +123,22 @@ export async function loadRecorded(): Promise<TreasuryView> {
     [...sums].map(([symbol, v]) => ({ symbol, raw: v.raw.toString(), decimals: v.decimals })),
     Object.fromEntries(cap.markets.map((m) => [m.asset.symbol, aggregate(m.current)])),
     [...cap.inputs.evidence, ...cap.markets.flatMap((m) => m.current.evidence)],
+    Object.fromEntries(cap.markets.map(m => [m.asset.symbol, m.current.prices.find(p => p.source === "coingecko")?.observed_at])),
   );
 }
 
 export async function loadLive(): Promise<TreasuryView> {
   const inv = await api.liveTreasury(JITO_TREASURY);
-  const markets = await Promise.all(SYMBOLS.map(async (s) => [s, await api.liveMarket(s).catch(() => null)] as const));
-  if (markets.every(([, m]) => !m)) throw new Error("No live CoinGecko market answered");
+  const held = [...new Set(inv.totals.filter(t => BigInt(t.raw) > 0n).map(t => t.asset.symbol))];
+  const markets = await Promise.all(held.map(async (s) => [s, await api.liveMarket(s).catch(() => null)] as const));
+
   return valuate(
     "live",
     inv.snapshot,
     inv.totals.map((t) => ({ symbol: t.asset.symbol, raw: t.raw, decimals: t.asset.decimals })),
-    Object.fromEntries(markets.map(([s, m]) => [s, aggregate(m)])),
+    Object.fromEntries(markets.map(([s, m]) => [s, freshAggregate(m)])),
     [...inv.evidence, ...markets.flatMap(([, m]) => m?.evidence ?? [])],
+    Object.fromEntries(markets.map(([symbol, m]) => [symbol, m?.prices.find(p => p.source === "coingecko")?.observed_at])),
   );
 }
 
@@ -156,6 +175,7 @@ export function sharePercent(bps: number): string {
 
 /** How to label the total honestly, naming any holding it leaves out. */
 export function totalLabel(view: TreasuryView): string {
+  if (!hasValuation(view)) return `No price coverage for ${view.unpriced.join(", ")} in this reading`;
   return view.unpriced.length
     ? `indicative value of priced holdings; ${view.unpriced.join(" and ")} unpriced in this reading`
     : "indicative value at CoinGecko prices";

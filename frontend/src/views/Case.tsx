@@ -54,7 +54,7 @@ function CaseFile({
     <div className="view case">
       <header className="view-head">
         <p className="view-stamps">
-          <Stamp kind={c.mode === "replay" ? "historical" : "live"} />
+          <Stamp kind={c.mode === "replay" ? "historical" : "recorded"} />
         </p>
         <h1 className="display-s">
           <span className="case-jip">{jip}</span>
