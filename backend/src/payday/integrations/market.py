@@ -139,6 +139,29 @@ def _samples(rows: list[list[Any]], start: int, end: int) -> tuple[Sample, ...]:
     return tuple(Sample(unix_ms=t, usd=samples[t]) for t in sorted(samples))
 
 
+def window_twap(prices: tuple[Sample, ...], lower: int, upper: int) -> Decimal:
+    if (
+        not prices
+        or prices[0].unix_ms > lower
+        or (len(prices) > 1 and prices[1].unix_ms <= lower)
+        or upper - lower != WEEK * 1000
+    ):
+        raise ProviderError("Historical series lacks opening coverage")
+    with localcontext(money_context()):
+        weighted = Decimal(0)
+        for i, p in enumerate(prices):
+            stop = prices[i + 1].unix_ms if i + 1 < len(prices) else upper
+            if (
+                stop < p.unix_ms
+                or (i + 1 < len(prices) and stop == p.unix_ms)
+                or stop - p.unix_ms > HOUR_MS * 3 // 2
+                or p.usd <= 0
+            ):
+                raise ProviderError("Missing hourly price coverage")
+            weighted += p.usd * (stop - max(lower, p.unix_ms))
+        return weighted / (upper - lower)
+
+
 def historical_market(api: Providers, asset: Asset, as_of: datetime) -> HistoricalMarket:
     require_asset(asset)
     if as_of.tzinfo is None or as_of > datetime.now(UTC):
@@ -156,14 +179,7 @@ def historical_market(api: Providers, asset: Asset, as_of: datetime) -> Historic
     if not before:
         raise ProviderError("Historical series lacks opening coverage")
     prices = (before[-1], *(p for p in samples if p.unix_ms > lower))
-    with localcontext(money_context()):
-        weighted = Decimal(0)
-        for i, p in enumerate(prices):
-            stop = prices[i + 1].unix_ms if i + 1 < len(prices) else upper
-            if stop - p.unix_ms > HOUR_MS * 3 // 2 or p.usd <= 0:
-                raise ProviderError("Missing hourly price coverage")
-            weighted += p.usd * (stop - max(lower, p.unix_ms))
-        twap = weighted / (upper - lower)
+    twap = window_twap(prices, lower, upper)
     volumes = _samples(data["total_volumes"], lower, upper)
     if not volumes:
         raise ProviderError("Missing historical volume")
