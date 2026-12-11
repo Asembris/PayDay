@@ -576,16 +576,149 @@ main:focus {
   }
 }
 
-.prov-key {
-  display: grid;
+/* The key toggle: a small engraved rosette that turns a sixth when the key opens. */
+.key-toggle {
+  display: inline-flex;
+  align-items: center;
   gap: 0.55rem;
-  padding: 1rem 1.1rem;
+  width: fit-content;
+  padding: 0.35rem 0.1rem;
+  border: 0;
+  background: none;
+  color: var(--plate-ink);
+  font: inherit;
+  cursor: pointer;
+  transition: transform 140ms var(--ease-out);
+}
+
+.key-toggle:active {
+  transform: scale(0.97);
+}
+
+.key-toggle .mark {
+  transition: transform 520ms var(--ease-in-out);
+}
+
+.key-toggle[aria-expanded="true"] .mark {
+  transform: rotate(60deg);
+}
+
+.key-toggle-text {
+  display: grid;
+  position: relative;
+}
+
+/* Both labels share one cell so the width never jumps; they cross-fade with a slight blur. */
+.key-toggle-text > span {
+  grid-area: 1 / 1;
+  opacity: 0;
+  filter: blur(3px);
+  transform: translateY(0.35em);
+  transition:
+    opacity 180ms ease,
+    filter 220ms ease,
+    transform 260ms var(--ease-out);
+  background: linear-gradient(currentColor, currentColor) 0 100% / 100% 1px no-repeat;
+}
+
+.key-toggle-text > span[data-show] {
+  opacity: 1;
+  filter: none;
+  transform: none;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .key-toggle-text > span {
+    background-size: 100% 1px;
+    transition:
+      opacity 180ms ease,
+      filter 220ms ease,
+      transform 260ms var(--ease-out),
+      background-size 260ms var(--ease-out);
+  }
+  .key-toggle:hover .key-toggle-text > span {
+    background-size: 0% 1px;
+    background-position: 100% 100%;
+  }
+  .key-toggle:hover .mark {
+    transform: rotate(20deg);
+  }
+  .key-toggle[aria-expanded="true"]:hover .mark {
+    transform: rotate(80deg);
+  }
+}
+
+/* The reveal: the row track grows from 0fr to 1fr, so the page below glides rather than jumps. */
+.prov-reveal {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition:
+    grid-template-rows 300ms var(--ease-drawer),
+    margin-top 300ms var(--ease-drawer);
+}
+
+.prov-reveal[data-open] {
+  grid-template-rows: 1fr;
+  margin-top: 0.4rem;
+  transition:
+    grid-template-rows 520ms var(--ease-drawer),
+    margin-top 520ms var(--ease-drawer);
+}
+
+.prov-reveal-inner {
+  min-height: 0;
+  overflow: hidden;
+  /* room for the strike rings, which spill a little past each stamp */
+  padding: 0.2rem 0.4rem 0.6rem 0.1rem;
+  margin: -0.2rem -0.4rem -0.6rem -0.1rem;
+}
+
+.prov-key {
+  position: relative;
+  display: grid;
+  gap: 0.6rem;
+  padding: 1.1rem 1.2rem;
   border: 1px solid var(--rule);
-  background: var(--sheet);
+  background:
+    repeating-linear-gradient(-45deg, transparent 0 7px, rgba(26, 42, 51, 0.025) 7px 8px),
+    var(--sheet);
   border-radius: var(--radius);
-  max-width: 34rem;
+  max-width: 36rem;
   font-size: 0.9rem;
   color: var(--ink-2);
+  transform-origin: 0 0;
+  opacity: 0;
+  transform: translateY(-6px) scale(0.985);
+  transition:
+    opacity 160ms ease,
+    transform 220ms var(--ease-out);
+}
+
+/* A foil hairline that draws across the sheet's head as it opens. */
+.prov-key::before {
+  content: "";
+  position: absolute;
+  left: -1px;
+  right: -1px;
+  top: -1px;
+  height: 2px;
+  background: var(--foil);
+  transform: scaleX(0);
+  transform-origin: 0 50%;
+  transition: transform 200ms var(--ease-out);
+}
+
+.prov-reveal[data-open] .prov-key {
+  opacity: 1;
+  transform: none;
+  transition:
+    opacity 260ms ease 60ms,
+    transform 520ms var(--ease-drawer) 40ms;
+}
+
+.prov-reveal[data-open] .prov-key::before {
+  transform: scaleX(1);
+  transition: transform 700ms var(--ease-in-out) 120ms;
 }
 
 .prov-key > div {
@@ -593,6 +726,99 @@ main:focus {
   grid-template-columns: 7.5rem 1fr;
   gap: 0.75rem;
   align-items: center;
+  --d: calc(170ms + var(--i, 0) * 70ms);
+}
+
+.prov-key dt {
+  position: relative;
+  justify-self: start;
+}
+
+/* Each stamp strikes: it drops from slightly above, rotated, and lands with a small overshoot. */
+.prov-key dt .stamp {
+  opacity: 0;
+  transform: translateY(-0.3rem) scale(1.35) rotate(-7deg);
+  transition:
+    opacity 120ms ease,
+    transform 160ms var(--ease-out);
+}
+
+.prov-reveal[data-open] .prov-key dt .stamp {
+  opacity: 1;
+  transform: none;
+  transition:
+    opacity 90ms ease var(--d),
+    transform 340ms cubic-bezier(0.34, 1.56, 0.64, 1) var(--d);
+}
+
+/* The ink ring the strike leaves behind, spreading and fading. */
+.prov-key dt::after {
+  content: "";
+  position: absolute;
+  inset: -3px -5px;
+  border: 1.5px solid var(--foil);
+  border-radius: 4px;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.prov-reveal[data-open] .prov-key dt::after {
+  animation: stamp-ring 620ms var(--ease-out) calc(var(--d) + 150ms) forwards;
+}
+
+@keyframes stamp-ring {
+  0% {
+    opacity: 0.55;
+    transform: scale(0.92);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1.22);
+  }
+}
+
+.prov-key dd {
+  opacity: 0;
+  transform: translateX(-0.4rem);
+  transition:
+    opacity 120ms ease,
+    transform 160ms var(--ease-out);
+}
+
+.prov-reveal[data-open] .prov-key dd {
+  opacity: 1;
+  transform: none;
+  transition:
+    opacity 280ms ease calc(var(--d) + 110ms),
+    transform 420ms var(--ease-out) calc(var(--d) + 110ms);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .prov-reveal,
+  .prov-reveal[data-open] {
+    transition: none;
+  }
+  .prov-key,
+  .prov-reveal[data-open] .prov-key,
+  .prov-key dt .stamp,
+  .prov-reveal[data-open] .prov-key dt .stamp,
+  .prov-key dd,
+  .prov-reveal[data-open] .prov-key dd {
+    transform: none;
+    transition: opacity 160ms ease;
+  }
+  .prov-reveal[data-open] .prov-key dt::after {
+    animation: none;
+  }
+  .key-toggle .mark {
+    transition: none;
+  }
+}
+
+@media (max-width: 760px) {
+  .prov-key > div {
+    grid-template-columns: 6.6rem 1fr;
+  }
 }
 
 /* ----------------------------------------------------------------- verdict */

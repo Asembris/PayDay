@@ -1,3 +1,5 @@
+import type React from "react";
+
 // Provenance stamps. Every outcome on screen carries exactly one, and each has its own border
 // treatment so the distinction never relies on colour alone.
 
@@ -24,11 +26,14 @@ export function Stamp({ kind, detail }: { kind: ProvenanceKind; detail?: string 
   );
 }
 
+const KEY_ORDER = ["live", "historical", "recorded", "hypothetical", "simulated", "verified", "blocked"] as const;
+
+/** The legend. Each row carries its index so the reveal can strike the stamps one after another. */
 export function ProvenanceKey() {
   return (
     <dl className="prov-key">
-      {(["live", "historical", "recorded", "hypothetical", "simulated"] as const).map((k) => (
-        <div key={k}>
+      {KEY_ORDER.map((k, i) => (
+        <div key={k} style={{ "--i": i } as React.CSSProperties}>
           <dt>
             <Stamp kind={k} />
           </dt>

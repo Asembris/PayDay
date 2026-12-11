@@ -3,7 +3,7 @@ import { api, JITO_TREASURY } from "../api/client";
 import type { CaseAudit, CaseSummary, FundingPlan, Inventory, SpotMarket, TreasurySnapshot } from "../api/types";
 import { Cite } from "../components/Evidence";
 import { ProvenanceKey, Stamp } from "../components/Provenance";
-import { CoinGeckoCredit } from "../components/Shell";
+import { CoinGeckoCredit, Mark } from "../components/Shell";
 import { Stage } from "../components/Stage";
 import { Loading, Problem, Verdict } from "../components/ui";
 import { amount, date, dateTime, magnitude, short, slot, usd } from "../lib/format";
@@ -242,10 +242,24 @@ export function Overview() {
               Change the policy and replay funding
             </a>
           </div>
-          <button type="button" className="link-button" aria-expanded={showKey} onClick={() => setShowKey((v) => !v)}>
-            {showKey ? "Hide" : "How to read"} the provenance stamps
+          <button
+            type="button"
+            className="key-toggle"
+            aria-expanded={showKey}
+            aria-controls="prov-key"
+            onClick={() => setShowKey((v) => !v)}
+          >
+            <Mark size={18} />
+            <span className="key-toggle-text">
+              <span data-show={!showKey || undefined}>How to read the provenance stamps</span>
+              <span data-show={showKey || undefined}>Hide the provenance stamps</span>
+            </span>
           </button>
-          {showKey && <ProvenanceKey />}
+          <div id="prov-key" className="prov-reveal" data-open={showKey || undefined} inert={!showKey || undefined}>
+            <div className="prov-reveal-inner">
+              <ProvenanceKey />
+            </div>
+          </div>
         </div>
         <TreasurySeal />
       </section>
