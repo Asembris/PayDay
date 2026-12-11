@@ -22,10 +22,13 @@ function markSeen() {
   }
 }
 
-/** Four-second cinematic opening. Plays once per browser session and can be skipped at any time. */
+/**
+ * Four-second cinematic opening, played once per browser session. There is no visible skip control;
+ * Escape, Enter, Space or a click still end it early so keyboard and assistive-technology users are never held.
+ */
 export function Intro({ onDone }: { onDone: () => void }) {
   const stageRef = useRef<HTMLDivElement>(null);
-  const skipRef = useRef<HTMLButtonElement>(null);
+  const rootRef = useRef<HTMLDivElement>(null);
   const reduced = useReducedMotion();
   const [leaving, setLeaving] = useState(false);
   const finished = useRef(false);
@@ -57,7 +60,7 @@ export function Intro({ onDone }: { onDone: () => void }) {
     // Reduced motion: a settled still of the engraved seal, held briefly, no camera travel.
     const stage = mountStage(el, introScene, { alwaysOn: true, wallClock: true, clear: "#14232b", reduced, startAt: reduced ? 3.6 : 0 });
     const timer = window.setTimeout(finish, reduced ? 1600 : DURATION);
-    skipRef.current?.focus({ preventScroll: true });
+    rootRef.current?.focus({ preventScroll: true });
     const onKey = (e: KeyboardEvent) => {
       if (e.key === "Escape" || e.key === "Enter" || e.key === " ") {
         e.preventDefault();
@@ -75,6 +78,8 @@ export function Intro({ onDone }: { onDone: () => void }) {
 
   return (
     <div
+      ref={rootRef}
+      tabIndex={-1}
       className="intro"
       data-leaving={leaving || undefined}
       data-reduced={reduced || undefined}
@@ -88,17 +93,6 @@ export function Intro({ onDone }: { onDone: () => void }) {
         <span className="intro-word">Payday</span>
         <span className="intro-sub">Can this treasury pay what it owes? Proven, not asserted.</span>
       </div>
-      <button
-        ref={skipRef}
-        type="button"
-        className="intro-skip"
-        onClick={(e) => {
-          e.stopPropagation();
-          finish();
-        }}
-      >
-        Skip intro
-      </button>
       <div className="intro-progress" aria-hidden="true" />
     </div>
   );

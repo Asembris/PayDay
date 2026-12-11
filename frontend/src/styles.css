@@ -777,33 +777,8 @@ main:focus {
   }
 }
 
-.intro-skip {
-  position: absolute;
-  right: clamp(1rem, 3vw, 2.2rem);
-  top: clamp(1rem, 3vw, 2rem);
-  padding: 0.55rem 1rem;
-  border: 1px solid rgba(233, 236, 228, 0.35);
-  border-radius: 99px;
-  background: rgba(20, 35, 43, 0.55);
-  color: #e9ece4;
-  cursor: pointer;
-  transition:
-    transform 140ms var(--ease-out),
-    border-color 160ms ease;
-}
-
-.intro-skip:active {
-  transform: scale(0.97);
-}
-
-.intro-skip:focus-visible {
-  outline-color: var(--foil);
-}
-
-@media (hover: hover) and (pointer: fine) {
-  .intro-skip:hover {
-    border-color: #e9ece4;
-  }
+.intro:focus {
+  outline: none;
 }
 
 .intro-progress {

@@ -1,4 +1,4 @@
-import { render, screen } from "@testing-library/react";
+import { fireEvent, render, screen } from "@testing-library/react";
 import { afterEach, beforeEach, expect, test, vi } from "vitest";
 import { App } from "./App";
 
@@ -52,13 +52,14 @@ test("credits CoinGecko on every page", async () => {
   expect(credits[0]).toHaveAttribute("href", "https://www.coingecko.com/en/api");
 });
 
-test("plays the intro once per session and can be skipped", async () => {
+test("plays the intro once per session without a skip button, and Escape still ends it", async () => {
   sessionStorage.clear();
   serve(responses);
   render(<App />);
-  const skip = screen.getByRole("button", { name: "Skip intro" });
-  expect(skip).toHaveFocus();
-  skip.click();
+  const intro = screen.getByRole("dialog", { name: /opening sequence/ });
+  expect(intro).toHaveFocus();
+  expect(screen.queryByRole("button", { name: /skip/i })).not.toBeInTheDocument();
+  fireEvent.keyDown(window, { key: "Escape" });
   expect(sessionStorage.getItem("payday.intro.seen")).toBe("1");
   await vi.waitFor(() => expect(screen.queryByRole("dialog", { name: /opening sequence/ })).not.toBeInTheDocument());
 });
