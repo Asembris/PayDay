@@ -15,6 +15,7 @@ import httpx
 
 from payday.config import Settings
 from payday.contracts import Evidence, SourceType
+from payday.contracts.jupiter import JupiterQuoteRequest
 
 
 class ProviderError(RuntimeError):
@@ -29,8 +30,12 @@ def evidence(
     slot: int | None = None,
     *,
     use: Literal["live", "archive", "evaluation"] = "live",
+    content_sha256: str | None = None,
+    retrieved_at: datetime | None = None,
 ) -> Evidence:
     identity = f"{kind}:{locator}:{observed.isoformat()}:{slot}:{description}"
+    if content_sha256 is not None:
+        identity += f":{content_sha256}"
     return Evidence(
         id=f"{kind.value}.{hashlib.sha256(identity.encode()).hexdigest()[:24]}",
         source_type=kind,
@@ -39,7 +44,8 @@ def evidence(
         description=description,
         slot=slot,
         observed_at=observed,
-        retrieved_at=datetime.now(UTC),
+        retrieved_at=retrieved_at or datetime.now(UTC),
+        content_sha256=content_sha256,
     )
 
 
@@ -67,7 +73,7 @@ class Providers:
         self.settings = settings
         self.sleep = sleep
 
-    def _read(self, method: str, url: str, **kwargs: Any) -> Any:
+    def _read(self, method: str, url: str, **kwargs: Any) -> tuple[Any, httpx.Response]:
         for attempt in range(3):
             delay = None
             try:
@@ -81,7 +87,7 @@ class Providers:
                     except ValueError:
                         raise ProviderError("Invalid upstream JSON") from None
                     if method == "GET" or not isinstance(data, dict) or not data.get("error"):
-                        return data
+                        return data, response
                     if data["error"].get("code") not in (-32429, 429, -32005):
                         raise ProviderError("RPC rejected read")
                 elif response.status_code not in (408, 429, 500, 502, 503, 504):
@@ -104,7 +110,7 @@ class Providers:
             raise ValueError("Unsupported RPC read")
         if not self.settings.helius_api_key:
             raise ProviderError("Helius is not configured")
-        data = self._read(
+        data, _ = self._read(
             "POST",
             "https://mainnet.helius-rpc.com/",
             headers={"x-api-key": self.settings.helius_api_key.get_secret_value()},
@@ -118,15 +124,26 @@ class Providers:
         key = self.settings.coingecko_api_key
         if not key:
             raise ProviderError("CoinGecko is not configured")
-        return self._read(
+        data, _ = self._read(
             "GET",
             self.settings.coingecko_base_url + path,
             headers={"x-cg-pro-api-key": key.get_secret_value()},
             params=params,
         )
+        return data
 
     def jupiter(self, path: str, **params: str) -> Any:
-        return self._read("GET", self.settings.jupiter_base_url + path, params=params)
+        data, _ = self._read("GET", self.settings.jupiter_base_url + path, params=params)
+        return data
+
+    def jupiter_quote(self, request: JupiterQuoteRequest) -> tuple[str, datetime]:
+        _, response = self._read("GET", request.url)
+        received_at = datetime.now(UTC)
+        try:
+            return response.content.decode("utf-8"), received_at
+        except UnicodeDecodeError:
+            raise ProviderError("Jupiter quote response is not UTF-8 JSON") from None
 
     def forum(self, path: str) -> Any:
-        return self._read("GET", "https://forum.jito.network" + path)
+        data, _ = self._read("GET", "https://forum.jito.network" + path)
+        return data

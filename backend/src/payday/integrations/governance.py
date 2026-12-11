@@ -13,6 +13,7 @@ from payday.contracts import Evidence, SourceType
 from payday.contracts.common import Frozen
 from payday.integrations.assets import ASSETS, MINTS, SPL, SYSTEM, TOKEN_2022
 from payday.integrations.provider import ProviderError, Providers, evidence
+from payday.integrations.scope import UnsupportedGovernanceProgramError
 from payday.integrations.spl_governance import (
     JITO_GOVERNANCE_PROGRAM,
     PROPOSAL_TRANSACTION_V2,
@@ -96,11 +97,20 @@ class ProposalRead(Frozen):
     evidence: Evidence
 
 
-def current_proposal(api: Providers, address: str) -> ProposalRead:
+def require_program(program: str) -> None:
+    if program != JITO_GOVERNANCE_PROGRAM:
+        raise UnsupportedGovernanceProgramError(program, JITO_GOVERNANCE_PROGRAM)
+
+
+def current_proposal(
+    api: Providers, address: str, *, program: str = JITO_GOVERNANCE_PROGRAM
+) -> ProposalRead:
+    require_program(program)
     config = {"commitment": "finalized", "encoding": "base64"}
     row = api.rpc("getAccountInfo", [address, config])
-    if not row["value"] or row["value"]["owner"] != JITO_GOVERNANCE_PROGRAM:
+    if not row["value"]:
         raise ValueError("Unknown Jito proposal")
+    require_program(row["value"]["owner"])
     proposal = decode_proposal(base64.b64decode(row["value"]["data"][0], validate=True))
     ref = evidence(
         SourceType.ONCHAIN_PROPOSAL,
@@ -170,8 +180,16 @@ def archived_transaction(api: Providers, signature: str, slot: int) -> dict[str,
     return tx
 
 
-def inserted_payload(api: Providers, proposal: str, address: str, slot: int) -> Payload:
+def inserted_payload(
+    api: Providers,
+    proposal: str,
+    address: str,
+    slot: int,
+    *,
+    program: str = JITO_GOVERNANCE_PROGRAM,
+) -> Payload:
     """Return a historical insertion only when it is the last successful touch at cutoff."""
+    require_program(program)
     rows = api.rpc(
         "getTransactionsForAddress",
         [
@@ -216,7 +234,10 @@ class ProposalIntent(Frozen):
     evidence: Evidence
 
 
-def proposal_intent(api: Providers, address: str, slot: int) -> ProposalIntent:
+def proposal_intent(
+    api: Providers, address: str, slot: int, *, program: str = JITO_GOVERNANCE_PROGRAM
+) -> ProposalIntent:
+    require_program(program)
     rows = api.rpc(
         "getTransactionsForAddress",
         [
@@ -256,7 +277,15 @@ class ExecutionRead(Frozen):
     evidence: Evidence
 
 
-def executed_transfers(api: Providers, proposal: str, signature: str, slot: int) -> ExecutionRead:
+def executed_transfers(
+    api: Providers,
+    proposal: str,
+    signature: str,
+    slot: int,
+    *,
+    program: str = JITO_GOVERNANCE_PROGRAM,
+) -> ExecutionRead:
+    require_program(program)
     tx = archived_transaction(api, signature, slot)
     outer = tx["transaction"]["message"]["instructions"]
     transfers = []
@@ -271,9 +300,12 @@ def executed_transfers(api: Providers, proposal: str, signature: str, slot: int)
             continue
         found = True
         for child in group["instructions"]:
-            program = child["programId"]
+            transfer_program = child["programId"]
             parsed = child.get("parsed", {})
-            if parsed.get("type") not in ("transfer", "transferChecked") or program not in (
+            if parsed.get("type") not in (
+                "transfer",
+                "transferChecked",
+            ) or transfer_program not in (
                 SYSTEM,
                 SPL,
                 TOKEN_2022,
@@ -282,7 +314,7 @@ def executed_transfers(api: Providers, proposal: str, signature: str, slot: int)
             info = parsed["info"]
             raw = (
                 info["lamports"]
-                if program == SYSTEM
+                if transfer_program == SYSTEM
                 else (
                     info["amount"]
                     if parsed["type"] == "transfer"
@@ -291,7 +323,7 @@ def executed_transfers(api: Providers, proposal: str, signature: str, slot: int)
             )
             transfers.append(
                 Instruction(
-                    program=program,
+                    program=transfer_program,
                     accounts=(info["source"], info["destination"]),
                     kind=parsed["type"],
                     source=info["source"],
@@ -375,9 +407,17 @@ class Reconciliation(Frozen):
 
 
 def reconcile(
-    api: Providers, post: int, revision: int, proposal: str, address: str, slot: int
+    api: Providers,
+    post: int,
+    revision: int,
+    proposal: str,
+    address: str,
+    slot: int,
+    *,
+    program: str = JITO_GOVERNANCE_PROGRAM,
 ) -> Reconciliation:
     """Screen literal asset mentions for manual review. Unchecked SPL mints stay unresolved."""
+    require_program(program)
     cutoff = datetime.fromtimestamp(api.rpc("getBlockTime", [slot]), UTC)
     intent = proposal_intent(api, proposal, slot)
     # Read only stable topic identity from the current post. Its body is never used as historical text.

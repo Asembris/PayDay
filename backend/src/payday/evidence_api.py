@@ -7,13 +7,16 @@ from datetime import datetime
 from decimal import DecimalException
 from typing import Annotated
 
-from fastapi import APIRouter, Depends, HTTPException, Query
+from fastapi import APIRouter, Depends, HTTPException, Query, Request
+from fastapi.responses import JSONResponse
 from pydantic import BaseModel, ConfigDict, Field
 
 from payday.config import get_settings
 from payday.contracts import Asset
 from payday.contracts.common import SolanaAddress, UtcDatetime
-from payday.integrations.assets import ASSETS
+from payday.contracts.conversion import HistoricalQuoteUnavailable
+from payday.contracts.jupiter import QuoteRead
+from payday.integrations.assets import asset_by_symbol
 from payday.integrations.governance import (
     ExecutionRead,
     Payload,
@@ -27,22 +30,33 @@ from payday.integrations.governance import (
 from payday.integrations.http import make_client
 from payday.integrations.market import (
     HistoricalMarket,
-    QuoteRead,
     SpotMarket,
     historical_market,
+    historical_quote,
     quote,
     spot,
 )
 from payday.integrations.provider import ProviderError, Providers
+from payday.integrations.scope import ScopeErrorResponse, UnsupportedScopeError
+from payday.integrations.spl_governance import JITO_GOVERNANCE_PROGRAM
 from payday.integrations.treasury import Inventory, historical_inventory, inventory
 
 router = APIRouter(prefix="/api/evidence", tags=["Evidence"])
+
+
+def scope_error(_request: Request, exc: Exception) -> JSONResponse:
+    assert isinstance(exc, UnsupportedScopeError)
+    return JSONResponse(
+        status_code=422, content=ScopeErrorResponse(detail=exc.detail).model_dump(mode="json")
+    )
 
 
 def providers() -> Iterator[Providers]:
     with make_client() as client:
         try:
             yield Providers(client, get_settings())
+        except UnsupportedScopeError:
+            raise
         except ProviderError as exc:
             raise HTTPException(502, str(exc)) from None
         except (KeyError, IndexError, TypeError, DecimalException, OverflowError, ValueError):
@@ -50,12 +64,6 @@ def providers() -> Iterator[Providers]:
 
 
 API = Annotated[Providers, Depends(providers)]
-
-
-def asset(symbol: str) -> Asset:
-    if symbol not in ASSETS:
-        raise HTTPException(422, "Unknown asset symbol")
-    return ASSETS[symbol]
 
 
 class Params(BaseModel):
@@ -66,6 +74,14 @@ class Slot(Params):
     slot: int = Field(ge=1)
 
 
+class GovernanceParams(Params):
+    program: SolanaAddress = JITO_GOVERNANCE_PROGRAM
+
+
+class GovernanceSlot(Slot, GovernanceParams):
+    pass
+
+
 class Accounts(Slot):
     token_account: list[SolanaAddress] = Field(default_factory=list, max_length=12)
 
@@ -74,15 +90,22 @@ class History(Params):
     as_of: UtcDatetime
 
 
-class QuoteParams(Params):
+class SwapParams(Params):
     input_symbol: str
     output_symbol: str
     raw: int = Field(gt=0, lt=2**64)
     slippage_bps: int = Field(ge=0, le=10000)
+
+
+class QuoteParams(SwapParams):
     max_age_seconds: int = Field(default=60, ge=0, le=3600)
 
 
-class ForumRevision(Slot):
+class ArchiveQuoteParams(SwapParams, History):
+    pass
+
+
+class ForumRevision(GovernanceSlot):
     post: int = Field(gt=0)
     revision: int = Field(gt=0)
 
@@ -103,36 +126,52 @@ def archived_inventory(
 
 @router.get("/live/markets/{symbol}")
 def live_market(symbol: str, query: Annotated[Params, Query()], api: API) -> SpotMarket:
-    return spot(api, asset(symbol))
+    return spot(api, asset_by_symbol(symbol))
 
 
 @router.get("/archive/markets/{symbol}")
 def market_history(symbol: str, query: Annotated[History, Query()], api: API) -> HistoricalMarket:
     if query.as_of > datetime.now(query.as_of.tzinfo):
         raise HTTPException(422, "Historical cutoff is in the future")
-    return historical_market(api, asset(symbol), query.as_of)
+    return historical_market(api, asset_by_symbol(symbol), query.as_of)
+
+
+def quote_assets(query: SwapParams) -> tuple[Asset, Asset]:
+    source, target = asset_by_symbol(query.input_symbol), asset_by_symbol(query.output_symbol)
+    if source == target or {source.symbol, target.symbol} == {"SOL", "wSOL"}:
+        raise HTTPException(422, "Quote requires different mints")
+    return source, target
 
 
 @router.get("/live/quote")
 def live_quote(query: Annotated[QuoteParams, Query()], api: API) -> QuoteRead:
-    source, target = asset(query.input_symbol), asset(query.output_symbol)
-    if source == target or {source.symbol, target.symbol} == {"SOL", "wSOL"}:
-        raise HTTPException(422, "Quote requires different mints")
+    source, target = quote_assets(query)
     return quote(api, source, target, query.raw, query.slippage_bps, query.max_age_seconds)
+
+
+@router.get("/archive/quote")
+def archive_quote(query: Annotated[ArchiveQuoteParams, Query()]) -> HistoricalQuoteUnavailable:
+    source, target = quote_assets(query)
+    if query.as_of > datetime.now(query.as_of.tzinfo):
+        raise HTTPException(422, "Historical cutoff is in the future")
+    return historical_quote(source, target, query.raw, query.as_of, query.slippage_bps)
 
 
 @router.get("/live/proposals/{proposal}")
 def proposal_details(
-    proposal: SolanaAddress, query: Annotated[Params, Query()], api: API
+    proposal: SolanaAddress, query: Annotated[GovernanceParams, Query()], api: API
 ) -> ProposalRead:
-    return current_proposal(api, proposal)
+    return current_proposal(api, proposal, program=query.program)
 
 
 @router.get("/archive/proposals/{proposal}/payloads/{address}")
 def proposal_payload(
-    proposal: SolanaAddress, address: SolanaAddress, query: Annotated[Slot, Query()], api: API
+    proposal: SolanaAddress,
+    address: SolanaAddress,
+    query: Annotated[GovernanceSlot, Query()],
+    api: API,
 ) -> Payload:
-    return inserted_payload(api, proposal, address, query.slot)
+    return inserted_payload(api, proposal, address, query.slot, program=query.program)
 
 
 @router.get("/archive/proposals/{proposal}/payloads/{address}/reconciliation")
@@ -142,11 +181,16 @@ def reconciliation(
     query: Annotated[ForumRevision, Query()],
     api: API,
 ) -> Reconciliation:
-    return reconcile(api, query.post, query.revision, proposal, address, query.slot)
+    return reconcile(
+        api, query.post, query.revision, proposal, address, query.slot, program=query.program
+    )
 
 
 @router.get("/evaluation/proposals/{proposal}/executions/{signature}")
 def execution(
-    proposal: SolanaAddress, signature: SolanaAddress, query: Annotated[Slot, Query()], api: API
+    proposal: SolanaAddress,
+    signature: SolanaAddress,
+    query: Annotated[GovernanceSlot, Query()],
+    api: API,
 ) -> ExecutionRead:
-    return executed_transfers(api, proposal, signature, query.slot)
+    return executed_transfers(api, proposal, signature, query.slot, program=query.program)

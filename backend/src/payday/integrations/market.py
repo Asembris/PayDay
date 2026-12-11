@@ -12,14 +12,21 @@ from pydantic import Field
 from payday.contracts import (
     Asset,
     Evidence,
-    LiquidityQuote,
     PriceObservation,
     PriceSource,
     SourceType,
     TokenAmount,
 )
 from payday.contracts.common import Frozen, UtcDatetime
-from payday.integrations.assets import WSOL
+from payday.contracts.conversion import HistoricalQuoteUnavailable
+from payday.contracts.jupiter import (
+    QUOTE_PATH,
+    JupiterQuoteCapture,
+    JupiterQuoteRequest,
+    QuoteRead,
+    sha256,
+)
+from payday.integrations.assets import WSOL, require_asset
 from payday.integrations.provider import ProviderError, Providers, evidence
 from payday.integrations.treasury import units
 from payday.money import money_context, to_decimal
@@ -42,6 +49,7 @@ def block_time(api: Providers, slot: int) -> datetime:
 
 
 def spot(api: Providers, asset: Asset) -> SpotMarket:
+    require_asset(asset)
     coin = str(asset.coingecko_id)
     mint = asset.mint or WSOL
     params = {
@@ -132,6 +140,7 @@ def _samples(rows: list[list[Any]], start: int, end: int) -> tuple[Sample, ...]:
 
 
 def historical_market(api: Providers, asset: Asset, as_of: datetime) -> HistoricalMarket:
+    require_asset(asset)
     if as_of.tzinfo is None or as_of > datetime.now(UTC):
         raise ValueError("Historical cutoff must be timezone-aware and in the past")
     # The archive accepts whole seconds. Never round a request up into the future.
@@ -176,12 +185,22 @@ def historical_market(api: Providers, asset: Asset, as_of: datetime) -> Historic
     )
 
 
-class QuoteRead(Frozen):
-    quote: LiquidityQuote
-    evidence: Evidence
-    checked_at: UtcDatetime
-    max_age_seconds: int
-    fresh: bool
+def historical_quote(
+    source: Asset, target: Asset, raw: int, as_of: datetime, slippage_bps: int | None = None
+) -> HistoricalQuoteUnavailable:
+    """The supported historical providers have no archived executable quote endpoint."""
+    require_asset(source)
+    require_asset(target)
+    if as_of.tzinfo is None or as_of > datetime.now(UTC):
+        raise ValueError("Historical cutoff must be timezone-aware and in the past")
+    if (source.mint or WSOL) == (target.mint or WSOL) or not 0 < raw < 2**64:
+        raise ValueError("Invalid historical ExactIn request")
+    return HistoricalQuoteUnavailable(
+        input=TokenAmount(asset=source, raw=raw),
+        output_asset=target,
+        as_of=as_of,
+        slippage_bps=slippage_bps,
+    )
 
 
 def quote(
@@ -192,49 +211,54 @@ def quote(
     slippage_bps: int,
     max_age_seconds: int = 60,
 ) -> QuoteRead:
+    require_asset(source)
+    require_asset(target)
     src, dst = source.mint or WSOL, target.mint or WSOL
     if src == dst or not 0 < raw < 2**64 or not 0 <= slippage_bps <= 10_000 or max_age_seconds < 0:
         raise ValueError("Invalid ExactIn quote request")
-    params = {
-        "inputMint": src,
-        "outputMint": dst,
-        "amount": str(raw),
-        "slippageBps": str(slippage_bps),
-        "swapMode": "ExactIn",
-    }
-    row = api.jupiter("/swap/v1/quote", **params)
-    if (
-        row["inputMint"],
-        row["outputMint"],
-        units(row["inAmount"]),
-        row["slippageBps"],
-        row["swapMode"],
-    ) != (src, dst, raw, slippage_bps, "ExactIn"):
-        raise ProviderError("Quote does not match requested trade")
-    slot = units(row["contextSlot"])
+    try:
+        request = JupiterQuoteRequest(
+            endpoint=api.settings.jupiter_base_url.rstrip("/") + QUOTE_PATH,
+            input_mint=src,
+            output_mint=dst,
+            amount_raw=raw,
+            slippage_bps=slippage_bps,
+        )
+    except ValueError:
+        raise ProviderError("Invalid Jupiter endpoint or request configuration") from None
+    body, received_at = api.jupiter_quote(request)
+    capture = JupiterQuoteCapture(
+        request=request,
+        request_sha256=request.digest,
+        response_json=body,
+        response_sha256=sha256(body),
+        received_at=received_at,
+    )
+    try:
+        slot = capture.context_slot
+    except ValueError:
+        raise ProviderError("Jupiter response does not match the ExactIn request") from None
     observed = block_time(api, slot)
     ref = evidence(
         SourceType.LIQUIDITY_API,
-        "/swap/v1/quote?" + urlencode(params),
+        request.url,
         "Jupiter ExactIn route at context slot",
         observed,
         slot,
+        content_sha256=capture.response_sha256,
+        retrieved_at=received_at,
     )
-    q = LiquidityQuote(
-        input=TokenAmount(asset=source, raw=raw),
-        output=TokenAmount(asset=target, raw=units(row["outAmount"])),
-        min_output=TokenAmount(asset=target, raw=units(row["otherAmountThreshold"])),
-        price_impact=to_decimal(row["priceImpactPct"]),
-        slippage_bps=slippage_bps,
-        route_hops=len(row["routePlan"]),
-        context_slot=slot,
-        observed_at=observed,
-        evidence_id=ref.id,
-    )
+    try:
+        q = capture.project(source, target, ref)
+    except ValueError:
+        raise ProviderError(
+            "Jupiter response has inconsistent quote amounts or route terms"
+        ) from None
     now = datetime.now(UTC)
     return QuoteRead(
         quote=q,
         evidence=ref,
+        capture=capture,
         checked_at=now,
         max_age_seconds=max_age_seconds,
         fresh=q.is_fresh(now, max_age_seconds),

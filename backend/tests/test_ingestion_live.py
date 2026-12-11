@@ -8,6 +8,7 @@ import pytest
 
 from payday.cases import load_cases
 from payday.config import get_settings
+from payday.contracts import QuoteRead
 from payday.integrations.assets import ASSETS, SOL
 from payday.integrations.governance import current_proposal, inserted_payload, reconcile
 from payday.integrations.http import make_client
@@ -52,6 +53,8 @@ def test_live_jupiter_exactin(api):
         and r.quote.observed_at == r.evidence.observed_at
     )
     assert r.fresh == r.quote.is_fresh(r.checked_at, 60)
+    assert r.quote.route and r.quote.kind == "dex_swap"
+    assert QuoteRead.model_validate_json(r.model_dump_json()) == r
 
 
 def test_live_rebuild_jip8_inputs_and_held_out_outcome(api):

@@ -17,6 +17,7 @@ from payday.contracts import (
     Denomination,
     ObligationStatus,
     PricingRule,
+    Readiness,
     SourceType,
 )
 
@@ -39,6 +40,7 @@ class PaydayState(TypedDict, total=False):
     inputs: CaseInputs
     open_obligation_ids: list[str]
     issues: list[AuditIssue]
+    readiness: Readiness
 
 
 def select_open_obligations(state: PaydayState) -> PaydayState:
@@ -87,6 +89,34 @@ def audit_evidence(state: PaydayState) -> PaydayState:
                     "message": "USD amount with no stated rule for converting to the settlement asset.",
                 }
             )
+        if o.pricing_rule is PricingRule.REDEMPTION_PROCEEDS and not any(
+            r.input.asset == o.denomination_asset
+            and r.input.ui == o.amount
+            and r.net_output.asset == o.settlement_asset
+            for r in inputs.staking_redemptions
+        ):
+            issues.append(
+                {
+                    "obligation_id": o.id,
+                    "code": "redemption_terms_unavailable",
+                    "message": "Redemption rate, fee and spendable settlement timing are unverified.",
+                }
+            )
+        if any(
+            q.output_asset == o.settlement_asset
+            and (
+                o.denomination_asset is None
+                or (q.input.asset == o.denomination_asset and q.input.ui == o.amount)
+            )
+            for q in inputs.historical_quotes
+        ):
+            issues.append(
+                {
+                    "obligation_id": o.id,
+                    "code": "historical_quote_unavailable",
+                    "message": "Historical DEX liquidity is unknown for the requested conversion.",
+                }
+            )
         if o.payee.address is None:
             issues.append(
                 {
@@ -95,6 +125,8 @@ def audit_evidence(state: PaydayState) -> PaydayState:
                     "message": "Payee address is not published.",
                 }
             )
+    if issues:
+        return {"issues": issues, "readiness": Readiness.UNDETERMINED}
     return {"issues": issues}
 
 

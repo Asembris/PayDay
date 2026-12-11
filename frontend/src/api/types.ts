@@ -46,4 +46,5 @@ export interface CaseAudit {
   case_id: string;
   open_obligation_ids: string[];
   issues: AuditIssue[];
+  readiness?: "undetermined" | null;
 }

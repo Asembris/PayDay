@@ -11,8 +11,11 @@ from payday.agent.graph import run_audit
 from payday.cases import load_cases
 from payday.contracts import CaseInputs, DemoCase
 from payday.evidence_api import router as evidence_router
+from payday.evidence_api import scope_error
+from payday.integrations.scope import UnsupportedScopeError
 
 app = FastAPI(title="Payday", version=__version__)
+app.add_exception_handler(UnsupportedScopeError, scope_error)
 app.include_router(evidence_router)
 
 
@@ -60,4 +63,5 @@ def audit_case(case_id: str) -> dict[str, Any]:
         "case_id": case_id,
         "open_obligation_ids": result.get("open_obligation_ids", []),
         "issues": result.get("issues", []),
+        "readiness": result.get("readiness"),
     }

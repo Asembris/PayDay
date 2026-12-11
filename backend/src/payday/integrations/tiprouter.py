@@ -20,9 +20,10 @@ from payday.contracts import (
 )
 from payday.integrations.assets import ASSETS, SOL, SYSTEM
 from payday.integrations.governance import executed_transfers, forum_terms
+from payday.integrations.market import historical_quote
 from payday.integrations.provider import ProviderError, Providers
 from payday.integrations.treasury import historical_inventory
-from payday.money import from_base_units
+from payday.money import from_base_units, to_base_units
 
 TREASURY = "5eosrve6LktMZgVNszYzebgmmC7BjLK8NoWyRQtcmGTF"
 JITOSOL_ACCOUNT = "feeeFLLsam6xZJFc6UQFrHqkvVt4jfmVvi2BRLkUZ4i"
@@ -61,6 +62,14 @@ def replay_inputs(api: Providers) -> CaseInputs:
         obligations=(obligation,),
         treasury=holdings.snapshot,
         evidence=(terms.evidence, *holdings.evidence),
+        historical_quotes=(
+            historical_quote(
+                ASSETS["JitoSOL"],
+                SOL,
+                to_base_units(obligation.amount, ASSETS["JitoSOL"].decimals),
+                cutoff,
+            ),
+        ),
         notes=(
             "The published quantity specifies JitoSOL to unstake. The native SOL proceeds depend on redemption terms.",
             "Archive covers native SOL and one JitoSOL account. No contemporaneous liquidity quote is available.",

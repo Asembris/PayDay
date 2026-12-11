@@ -1,11 +1,13 @@
 """Mainnet mint allow-list. Symbols supplied by RPC or token metadata never establish identity."""
 
 from payday.contracts import Asset
+from payday.contracts.common import WRAPPED_SOL_MINT
+from payday.integrations.scope import UnsupportedAssetError
 
 SYSTEM = "11111111111111111111111111111111"
 SPL = "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA"
 TOKEN_2022 = "TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb"  # noqa: S105 - public program ID
-WSOL = "So11111111111111111111111111111111111111112"
+WSOL = WRAPPED_SOL_MINT
 SOL = Asset(symbol="SOL", decimals=9, coingecko_id="solana")
 ASSETS = {
     a.symbol: a
@@ -39,6 +41,17 @@ ASSETS = {
     )
 }
 MINTS = {a.mint: a for a in ASSETS.values() if a.mint}
+
+
+def asset_by_symbol(symbol: str) -> Asset:
+    if symbol not in ASSETS:
+        raise UnsupportedAssetError(symbol, tuple(ASSETS))
+    return ASSETS[symbol]
+
+
+def require_asset(asset: Asset) -> None:
+    if ASSETS.get(asset.symbol) != asset:
+        raise UnsupportedAssetError(asset.symbol, tuple(ASSETS))
 
 
 def verified(mint: str, decimals: int, program: str) -> Asset | None:

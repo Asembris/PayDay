@@ -110,6 +110,28 @@
         "derived_from": []
       }
     ],
+    "historical_quotes": [
+      {
+        "status": "unavailable",
+        "reason": "no_historical_quote_source",
+        "as_of": "2024-12-01T22:40:40Z",
+        "input": {
+          "asset": {
+            "symbol": "JitoSOL",
+            "mint": "J1toso1uCk3RLmjorhTtrVwY9HJ7X8V9yYac6Y7kGCPn",
+            "decimals": 9,
+            "coingecko_id": "jito-staked-sol"
+          },
+          "raw": 25000000000000
+        },
+        "output_asset": {
+          "symbol": "SOL",
+          "decimals": 9,
+          "coingecko_id": "solana"
+        }
+      }
+    ],
+    "staking_redemptions": [],
     "notes": [
       "The published quantity specifies JitoSOL to unstake. The native SOL proceeds depend on redemption terms.",
       "Archive covers native SOL and one JitoSOL account. No contemporaneous liquidity quote is available."

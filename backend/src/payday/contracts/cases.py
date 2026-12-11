@@ -59,6 +59,10 @@ class CaseInputs(Frozen):
             raise ValueError("treasury snapshot postdates as_of")
         if any(quote.as_of != self.as_of for quote in self.historical_quotes):
             raise ValueError("Historical quote cutoff must match case cutoff")
+        if self.historical_quotes and any(
+            e.use == "live" or e.source_type == SourceType.LIQUIDITY_API for e in self.evidence
+        ):
+            raise ValueError("Historical quote requests cannot be supplemented with live evidence")
         for o in self.obligations:
             if (
                 o.status is ObligationStatus.EXECUTED

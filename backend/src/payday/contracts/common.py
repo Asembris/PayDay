@@ -12,6 +12,7 @@ from pydantic import AfterValidator, BaseModel, ConfigDict, Field, model_validat
 from payday.money import from_base_units
 
 BASE58 = r"^[1-9A-HJ-NP-Za-km-z]{32,88}$"
+WRAPPED_SOL_MINT = "So11111111111111111111111111111111111111112"
 
 SolanaAddress = Annotated[str, Field(pattern=BASE58)]
 
@@ -81,6 +82,7 @@ class Evidence(Frozen):
     observed_at: UtcDatetime
     retrieved_at: UtcDatetime
     derived_from: tuple[str, ...] = ()
+    content_sha256: str | None = Field(None, pattern=r"^[0-9a-f]{64}$")
 
     @model_validator(mode="after")
     def _locatable(self) -> Evidence:

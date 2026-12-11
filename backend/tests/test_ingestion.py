@@ -293,7 +293,7 @@ def test_live_routes_reject_replay_cutoffs_and_api_hides_outcome():
         path = "/api/evidence/live/quote"
         assert c.get(path, params=params).json()["quote"]["min_output"]["raw"] == 57019157
         assert c.get(path, params={**params, "as_of": CUTOFF.isoformat()}).status_code == 422
-        assert c.get("/api/evidence/archive/quote", params=params).status_code == 404
+        assert c.get("/api/evidence/archive/quote", params=params).status_code == 422
         r = c.get(f"/api/cases/{CASE_ID}/inputs")
         assert r.status_code == 200 and "ground_truth" not in r.json()
         assert load_cases()[CASE_ID].ground_truth.outcomes[0].execution_signature not in r.text
