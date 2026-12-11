@@ -12,7 +12,6 @@
 [![Offline assurance](https://img.shields.io/badge/offline_assurance-10%2F10_reproduced-2e6b5b)](docs/ci.md#payday-offline-assurance)
 [![Planted lies](https://img.shields.io/badge/planted_lies-6%2F6_rejected-2e6b5b)](docs/verification.md#verification-errors-and-revisions)
 [![Signing paths](https://img.shields.io/badge/signing_or_broadcast_paths-none-a83a2c)](backend/tests/test_no_signing.py)
-[![Model spend](https://img.shields.io/badge/total_model_spend-%242.89-1a2a33)](docs/claims.md)
 
 [![Solana](https://img.shields.io/badge/Solana-mainnet-14232b?logo=solana&logoColor=white)](https://solana.com/docs/rpc/http/simulatetransaction)
 [![CoinGecko API](https://img.shields.io/badge/CoinGecko_API-market_data-8dc647)](https://www.coingecko.com/en/api/)
