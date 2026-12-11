@@ -80,6 +80,20 @@ def test_actual_token2022_balance():
     )
 
 
+def test_confidential_token_account_marks_public_inventory_partial():
+    def mutate(key, row):
+        row["result"]["context"]["slot"] = 100
+        if key["method"] == "getTokenAccountsByOwner":
+            for a in row["result"]["value"]:
+                info = a["account"]["data"]["parsed"]["info"]
+                if info["mint"] == ASSETS["PYUSD"].mint:
+                    info["extensions"] = [{"extension": "confidentialTransferAccount"}]
+
+    result = inventory(recorded("token2022", mutate), PYUSD_OWNER)
+    assert result.snapshot.completeness == "partial"
+    assert any(e.raw is None and "Confidential" in e.reason for e in result.exclusions)
+
+
 @pytest.mark.parametrize("state,expected", [("initialized", "complete"), ("frozen", "filtered")])
 def test_single_slot_inventory_completeness(state, expected):
     def mutate(key, row):
@@ -108,6 +122,7 @@ def test_coin_prices_and_rolling_volumes_are_exact():
     ]
     assert result.volume_24h_usd == Decimal("23986553.427060686")
     assert result.jupiter_difference_bps.quantize(Decimal(".01")) == Decimal("-37.30")
+    assert result.jupiter_vs_onchain_bps.quantize(Decimal(".01")) == Decimal("-36.71")
     assert {p.evidence_id for p in result.prices} == {ref.id for ref in result.evidence}
 
 
@@ -284,3 +299,35 @@ def test_live_routes_reject_replay_cutoffs_and_api_hides_outcome():
         assert load_cases()[CASE_ID].ground_truth.outcomes[0].execution_signature not in r.text
     finally:
         app.dependency_overrides.pop(providers)
+
+
+def test_held_out_transaction_cannot_be_relabelled_as_an_input():
+    data = load_cases()[CASE_ID].model_dump(mode="json")
+    data["inputs"]["evidence"][1]["locator"] = data["ground_truth"]["outcomes"][0][
+        "execution_signature"
+    ]
+    with pytest.raises(ValidationError, match="Held-out transaction"):
+        DemoCase.model_validate(data)
+
+
+def test_transient_rpc_throttle_recovers_with_bounded_backoff():
+    responses = iter([{"error": {"code": -32429}}, {"result": {"value": 0}}])
+    waits = []
+    api = Providers(
+        httpx.Client(
+            transport=httpx.MockTransport(lambda req: httpx.Response(200, json=next(responses)))
+        ),
+        settings(),
+        waits.append,
+    )
+    assert api.rpc("getBalance", [TREASURY]) == {"value": 0}
+    assert waits == [0.25]
+
+
+def test_archive_rejects_a_future_row_even_if_rpc_ignores_filter():
+    def mutate(key, row):
+        if key["method"] == "getTransactionsForAddress":
+            row["result"]["data"][0]["slot"] = 359739384
+
+    with pytest.raises(ProviderError, match="beyond cutoff"):
+        historical_inventory(recorded("jip20_balance", mutate), TREASURY, 359739383)

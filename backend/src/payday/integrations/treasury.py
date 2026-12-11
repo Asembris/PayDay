@@ -55,7 +55,10 @@ def units(value: object) -> int:
         or not str(value).isdigit()
     ):
         raise ProviderError("Invalid base units")
-    return int(value)
+    amount = int(value)
+    if amount >= 2**64:
+        raise ProviderError("Base units exceed unsigned 64-bit range")
+    return amount
 
 
 def inventory(api: Providers, owner: str) -> Inventory:
@@ -124,6 +127,19 @@ def inventory(api: Providers, owner: str) -> Inventory:
             token = info["tokenAmount"]
             raw = units(token["amount"])
             mint = info["mint"]
+            if any(
+                extension.get("extension") == "confidentialTransferAccount"
+                for extension in info.get("extensions", [])
+            ):
+                excluded.append(
+                    Exclusion(
+                        account=account,
+                        mint=mint,
+                        raw=None,
+                        reason="Confidential component cannot be valued from the public token amount",
+                        evidence_id=ref.id,
+                    )
+                )
             asset = verified(mint, token["decimals"], program)
             if asset is None or info["state"] != "initialized":
                 excluded.append(
@@ -154,7 +170,7 @@ def inventory(api: Providers, owner: str) -> Inventory:
         note = "See per-account exclusions."
     if slot is None or any(e.raw is None for e in excluded):
         completeness = HoldingsCompleteness.PARTIAL
-        note = "Responses span slots or contain unparsed accounts. See evidence and exclusions."
+        note = "Responses span slots or contain balances that cannot be fully read. See evidence and exclusions."
     return Inventory(
         snapshot=TreasurySnapshot(
             owner=owner,

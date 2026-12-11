@@ -30,6 +30,7 @@ class SpotMarket(Frozen):
     volume_24h_usd: Decimal = Field(ge=0)
     onchain_volume_24h_usd: Decimal = Field(ge=0)
     jupiter_difference_bps: Decimal
+    jupiter_vs_onchain_bps: Decimal
     evidence: tuple[Evidence, ...]
 
 
@@ -89,11 +90,13 @@ def spot(api: Providers, asset: Asset) -> SpotMarket:
     )
     with localcontext(money_context()):
         difference = (observations[2].usd_price / observations[0].usd_price - 1) * 10_000
+        onchain_difference = (observations[2].usd_price / observations[1].usd_price - 1) * 10_000
     return SpotMarket(
         prices=observations,
         volume_24h_usd=to_decimal(aggregate["usd_24h_vol"]),
         onchain_volume_24h_usd=to_decimal(chain["h24_volume_usd"][mint]),
         jupiter_difference_bps=difference,
+        jupiter_vs_onchain_bps=onchain_difference,
         evidence=(cg, onchain, cross),
     )
 

@@ -41,6 +41,8 @@ class CaseInputs(Frozen):
         ids = [e.id for e in self.evidence]
         if any(e.use == "evaluation" for e in self.evidence):
             raise ValueError("Evaluation evidence cannot enter agent inputs")
+        if any(e.use == "live" and e.retrieved_at > self.as_of for e in self.evidence):
+            raise ValueError("Live read completed after the input cutoff")
         if self.as_of_slot is not None:
             slots = [self.treasury.slot, *(e.slot for e in self.evidence)]
             if any(slot is not None and slot > self.as_of_slot for slot in slots):
@@ -106,6 +108,16 @@ class DemoCase(Frozen):
             raise ValueError("live cases cannot have ground truth")
         if self.ground_truth is None:
             return self
+        execution_refs = {
+            o.execution_signature for o in self.ground_truth.outcomes if o.execution_signature
+        }
+        execution_refs.update(
+            e.locator
+            for e in self.ground_truth.evidence
+            if e.source_type is SourceType.ONCHAIN_TRANSACTION and e.locator
+        )
+        if any(sig in self.inputs.model_dump_json() for sig in execution_refs):
+            raise ValueError("Held-out transaction reference in replay inputs")
         if any(
             e.use == "live" or e.source_type is SourceType.LIQUIDITY_API
             for e in self.inputs.evidence
