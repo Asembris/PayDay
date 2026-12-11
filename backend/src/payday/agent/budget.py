@@ -73,6 +73,8 @@ class Ledger:
                 seeds.append(REPO_ROOT / "data/verification/expenditure.json")
             for manifest in seeds:
                 if not manifest.is_file():
+                    if seed == MANIFEST:
+                        raise AgentLimitError("Missing release expenditure manifest")
                     continue
                 # Carry development expenditure into a fresh deployment. Matching calls are
                 # already present on the original host; repeated imports are idempotent.

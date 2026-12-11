@@ -14,6 +14,8 @@ Built for the CoinGecko × Superteam Long Tail hackathon, AI Agents track.
 
 ## Status
 
+M6 independently verifies investigation reports with Astra and deterministic rechecks. Rejected claims return to the planner for up to two revisions. See the [verification results and recorded corrections](docs/verification.md).
+
 M5 investigates treasury addresses, Jito proposals and hypothetical payments through a bounded LangGraph tool loop. See the [agent API, measured costs and four recorded investigations](docs/adaptive-agent.md).
 
 M4 prepares unsigned funding and payment messages and verifies their simulated mainnet balance

@@ -1,0 +1,732 @@
+{
+  "run_id": "385f9321406b46dfbb125c1e8d8d6654",
+  "verification_status": "verified",
+  "reviews": [
+    {
+      "round": 0,
+      "rejected": [],
+      "model_rejected": [],
+      "call": {
+        "model": "gpt-6.2-astra",
+        "response_id": "resp_0fb9bc5d6adcf483016b1c2b2e31e887d289d9cfe5c0d9abea",
+        "latency_ms": 3061,
+        "usage": {
+          "input_tokens": 1445,
+          "cached_tokens": 0,
+          "write_30m": 1298,
+          "write_12h": 0,
+          "output_tokens": 22,
+          "reasoning_tokens": 0
+        },
+        "cost_usd": "0.015036"
+      }
+    }
+  ],
+  "verification_evidence": [
+    {
+      "id": "source.funding",
+      "source_ids": [
+        "governance_forum.7e49922e49133d4da04f9dce",
+        "onchain_transaction.45e6c0c30598a50278e0ece4",
+        "onchain_transaction.622436bfaf6c0fccc7a9b7b3"
+      ],
+      "content": "{\"cutoff\":\"2024-12-01 22:40:40+00:00\",\"completeness\":\"partial\",\"holdings\":[[\"SOL\",null,5580575029,[\"onchain_transaction.622436bfaf6c0fccc7a9b7b3\"]],[\"JitoSOL\",\"J1toso1uCk3RLmjorhTtrVwY9HJ7X8V9yYac6Y7kGCPn\",42647301152208,[\"onchain_transaction.45e6c0c30598a50278e0ece4\"]]],\"obligations\":[{\"id\":\"jip8-keeper-rent\",\"status\":\"proposed\",\"denomination\":\"token\",\"amount\":\"25000\",\"settlement\":\"SOL\",\"mint\":null,\"pricing\":\"redemption_proceeds\",\"payee\":null,\"refs\":[\"governance_forum.7e49922e49133d4da04f9dce\"]}],\"policy\":{\"id\":\"default\",\"max_price_impact\":\"0.01\",\"max_slippage_bps\":50,\"max_share_of_holding_sold\":\"0.25\",\"reserves\":[],\"spending_limits\":[],\"min_post_payment_reserve_usd\":\"0\",\"usd_buffer_for_usd_obligations\":\"0.10\",\"max_quote_age_seconds\":120,\"max_observation_age_seconds\":900,\"max_market_deviation\":\"0.10\",\"max_daily_volume_share\":\"0.001\",\"max_pool_reserve_share\":\"0.001\",\"fee_budget_lamports_per_operation\":100000,\"require_human_approval\":true},\"funding_legs\":[],\"quote_captures\":[],\"readiness\":\"undetermined\",\"requirements\":[],\"fee_allowance_lamports\":100000}"
+    },
+    {
+      "id": "source.constraints",
+      "source_ids": [
+        "governance_forum.7e49922e49133d4da04f9dce",
+        "onchain_transaction.45e6c0c30598a50278e0ece4",
+        "onchain_transaction.622436bfaf6c0fccc7a9b7b3"
+      ],
+      "content": "{\"calc_findings\":[\"No executable historical DEX quote available\",\"jip8-keeper-rent: governance approval pending\",\"jip8-keeper-rent: payee address missing\",\"jip8-keeper-rent: missing unambiguous redemption rate, fee and timely net proceeds\"],\"gaps\":[],\"holdings\":[[\"SOL\",null,5580575029,[\"onchain_transaction.622436bfaf6c0fccc7a9b7b3\"]],[\"JitoSOL\",\"J1toso1uCk3RLmjorhTtrVwY9HJ7X8V9yYac6Y7kGCPn\",42647301152208,[\"onchain_transaction.45e6c0c30598a50278e0ece4\"]]],\"fee_budget\":100000,\"cutoff\":\"2024-12-01 22:40:40+00:00\",\"quote_captures\":[],\"obligations\":[{\"id\":\"jip8-keeper-rent\",\"status\":\"proposed\",\"denomination\":\"token\",\"amount\":\"25000\",\"settlement\":\"SOL\",\"mint\":null,\"pricing\":\"redemption_proceeds\",\"payee\":null,\"refs\":[\"governance_forum.7e49922e49133d4da04f9dce\"]}],\"liquidity\":[{\"status\":\"unavailable\",\"reason\":\"no_historical_quote_source\",\"as_of\":\"2024-12-01T22:40:40Z\",\"input\":{\"asset\":{\"symbol\":\"JitoSOL\",\"mint\":\"J1toso1uCk3RLmjorhTtrVwY9HJ7X8V9yYac6Y7kGCPn\",\"decimals\":9,\"coingecko_id\":\"jito-staked-sol\"},\"raw\":25000000000000},\"output_asset\":{\"symbol\":\"SOL\",\"mint\":null,\"decimals\":9,\"coingecko_id\":\"solana\"},\"slippage_bps\":null}],\"redemption_terms\":[]}"
+    }
+  ],
+  "report": {
+    "scope": "pinned_cutoff",
+    "verdict": "blocked",
+    "claims": [
+      {
+        "id": "funding",
+        "section": "verdict",
+        "text": "Funding assessment at 2024-12-01T22:40:40+00:00 is undetermined.",
+        "evidence_ids": [
+          "source.funding"
+        ]
+      },
+      {
+        "id": "constraints",
+        "section": "blocker",
+        "text": "No executable historical DEX quote available | jip8-keeper-rent: governance approval pending | jip8-keeper-rent: payee address missing | jip8-keeper-rent: missing unambiguous redemption rate, fee and timely net proceeds",
+        "evidence_ids": [
+          "source.constraints"
+        ]
+      }
+    ],
+    "next_actions": [
+      "Obtain the on-chain governance disposition and confirmed recipient addresses.",
+      "Verify the redemption rate, fee and settlement timing at the cutoff."
+    ]
+  },
+  "status": "blocked",
+  "blockers": [
+    "No executable historical DEX quote available",
+    "jip8-keeper-rent: governance approval pending",
+    "jip8-keeper-rent: payee address missing",
+    "jip8-keeper-rent: missing unambiguous redemption rate, fee and timely net proceeds"
+  ],
+  "evidence": [
+    {
+      "id": "governance_forum.7e49922e49133d4da04f9dce",
+      "use": "archive",
+      "source_type": "governance_forum",
+      "description": "governance_forum",
+      "url": null,
+      "locator": "https://forum.jito.network/posts/799/revisions/4.json",
+      "slot": null,
+      "artifact": null,
+      "observed_at": "2024-12-01T17:53:44.848000Z",
+      "retrieved_at": "2026-12-11T13:23:45.448715Z",
+      "derived_from": [],
+      "content_sha256": null
+    },
+    {
+      "id": "onchain_transaction.622436bfaf6c0fccc7a9b7b3",
+      "use": "archive",
+      "source_type": "onchain_transaction",
+      "description": "onchain_transaction",
+      "url": null,
+      "locator": "2oZBkL5qzmFBcbcpuk9suh7g5HEtSsQhL9tNToUxn9JP2onv8z9qKn98UVJa8dZJDff5TqL7Jna1bnAWa5ESzva8",
+      "slot": 304829931,
+      "artifact": null,
+      "observed_at": "2024-12-01T22:40:40Z",
+      "retrieved_at": "2026-12-11T13:23:44.821067Z",
+      "derived_from": [],
+      "content_sha256": null
+    },
+    {
+      "id": "onchain_transaction.45e6c0c30598a50278e0ece4",
+      "use": "archive",
+      "source_type": "onchain_transaction",
+      "description": "onchain_transaction",
+      "url": null,
+      "locator": "4bnozNKUSzSBXsEX2QMH59NyeBfosE4D4Zj3YYtXJP4HThMzSnsY46fXVfxecbZYoFHFEDzFqR6fQHwy32VifPfQ",
+      "slot": 304829880,
+      "artifact": null,
+      "observed_at": "2024-12-01T22:40:19Z",
+      "retrieved_at": "2026-12-11T13:23:44.880441Z",
+      "derived_from": [],
+      "content_sha256": null
+    }
+  ],
+  "trace": [
+    {
+      "run_id": "385f9321406b46dfbb125c1e8d8d6654",
+      "evidence": [],
+      "seq": 1,
+      "elapsed_ms": 1515,
+      "phase": "planning",
+      "review": null,
+      "action": null,
+      "decision": null,
+      "call": null,
+      "observations": [],
+      "detail": "gpt-6.2-sol"
+    },
+    {
+      "run_id": "385f9321406b46dfbb125c1e8d8d6654",
+      "evidence": [],
+      "seq": 2,
+      "elapsed_ms": 3297,
+      "phase": "selected",
+      "review": null,
+      "action": "governance",
+      "decision": {
+        "action": "governance",
+        "intent": "discover",
+        "references": []
+      },
+      "call": {
+        "model": "gpt-6.2-sol",
+        "response_id": "resp_0180cba9cfa4c718016b1c2b28796887d294f6501423e93d2f",
+        "latency_ms": 1781,
+        "usage": {
+          "input_tokens": 569,
+          "cached_tokens": 0,
+          "write_30m": 0,
+          "write_12h": 0,
+          "output_tokens": 22,
+          "reasoning_tokens": 0
+        },
+        "cost_usd": "0.001358"
+      },
+      "observations": [],
+      "detail": null
+    },
+    {
+      "run_id": "385f9321406b46dfbb125c1e8d8d6654",
+      "evidence": [
+        {
+          "id": "governance_forum.7e49922e49133d4da04f9dce",
+          "use": "archive",
+          "source_type": "governance_forum",
+          "description": "governance_forum",
+          "url": null,
+          "locator": "https://forum.jito.network/posts/799/revisions/4.json",
+          "slot": null,
+          "artifact": null,
+          "observed_at": "2024-12-01T17:53:44.848000Z",
+          "retrieved_at": "2026-12-11T13:23:45.448715Z",
+          "derived_from": [],
+          "content_sha256": null
+        }
+      ],
+      "seq": 3,
+      "elapsed_ms": 3297,
+      "phase": "observed",
+      "review": null,
+      "action": "governance",
+      "decision": null,
+      "call": null,
+      "observations": [
+        {
+          "id": "o1",
+          "kind": "governance_terms",
+          "text": "jip8-keeper-rent: proposed; 25000 token, settlement SOL, pricing redemption_proceeds, payee unresolved",
+          "evidence_ids": [
+            "governance_forum.7e49922e49133d4da04f9dce"
+          ],
+          "asset": null,
+          "value": null
+        }
+      ],
+      "detail": null
+    },
+    {
+      "run_id": "385f9321406b46dfbb125c1e8d8d6654",
+      "evidence": [],
+      "seq": 4,
+      "elapsed_ms": 3297,
+      "phase": "planning",
+      "review": null,
+      "action": null,
+      "decision": null,
+      "call": null,
+      "observations": [],
+      "detail": "gpt-6.2-sol"
+    },
+    {
+      "run_id": "385f9321406b46dfbb125c1e8d8d6654",
+      "evidence": [],
+      "seq": 5,
+      "elapsed_ms": 4828,
+      "phase": "selected",
+      "review": null,
+      "action": "treasury",
+      "decision": {
+        "action": "treasury",
+        "intent": "discover",
+        "references": [
+          "o1"
+        ]
+      },
+      "call": {
+        "model": "gpt-6.2-sol",
+        "response_id": "resp_0bcb41d4be5907bc016b1c2b2a390487d288b52051f6056a52",
+        "latency_ms": 1531,
+        "usage": {
+          "input_tokens": 612,
+          "cached_tokens": 0,
+          "write_30m": 0,
+          "write_12h": 0,
+          "output_tokens": 24,
+          "reasoning_tokens": 0
+        },
+        "cost_usd": "0.001464"
+      },
+      "observations": [],
+      "detail": null
+    },
+    {
+      "run_id": "385f9321406b46dfbb125c1e8d8d6654",
+      "evidence": [
+        {
+          "id": "onchain_transaction.622436bfaf6c0fccc7a9b7b3",
+          "use": "archive",
+          "source_type": "onchain_transaction",
+          "description": "onchain_transaction",
+          "url": null,
+          "locator": "2oZBkL5qzmFBcbcpuk9suh7g5HEtSsQhL9tNToUxn9JP2onv8z9qKn98UVJa8dZJDff5TqL7Jna1bnAWa5ESzva8",
+          "slot": 304829931,
+          "artifact": null,
+          "observed_at": "2024-12-01T22:40:40Z",
+          "retrieved_at": "2026-12-11T13:23:44.821067Z",
+          "derived_from": [],
+          "content_sha256": null
+        },
+        {
+          "id": "onchain_transaction.45e6c0c30598a50278e0ece4",
+          "use": "archive",
+          "source_type": "onchain_transaction",
+          "description": "onchain_transaction",
+          "url": null,
+          "locator": "4bnozNKUSzSBXsEX2QMH59NyeBfosE4D4Zj3YYtXJP4HThMzSnsY46fXVfxecbZYoFHFEDzFqR6fQHwy32VifPfQ",
+          "slot": 304829880,
+          "artifact": null,
+          "observed_at": "2024-12-01T22:40:19Z",
+          "retrieved_at": "2026-12-11T13:23:44.880441Z",
+          "derived_from": [],
+          "content_sha256": null
+        }
+      ],
+      "seq": 6,
+      "elapsed_ms": 4828,
+      "phase": "observed",
+      "review": null,
+      "action": "treasury",
+      "decision": null,
+      "call": null,
+      "observations": [
+        {
+          "id": "o2",
+          "kind": "inventory",
+          "text": "5eosrve6LktMZgVNszYzebgmmC7BjLK8NoWyRQtcmGTF partial holdings (base units) {'JitoSOL': 42647301152208, 'SOL': 5580575029}",
+          "evidence_ids": [
+            "onchain_transaction.622436bfaf6c0fccc7a9b7b3",
+            "onchain_transaction.45e6c0c30598a50278e0ece4"
+          ],
+          "asset": null,
+          "value": null
+        }
+      ],
+      "detail": null
+    },
+    {
+      "run_id": "385f9321406b46dfbb125c1e8d8d6654",
+      "evidence": [],
+      "seq": 7,
+      "elapsed_ms": 4828,
+      "phase": "planning",
+      "review": null,
+      "action": null,
+      "decision": null,
+      "call": null,
+      "observations": [],
+      "detail": "gpt-6.2-sol"
+    },
+    {
+      "run_id": "385f9321406b46dfbb125c1e8d8d6654",
+      "evidence": [],
+      "seq": 8,
+      "elapsed_ms": 6140,
+      "phase": "selected",
+      "review": null,
+      "action": "funding",
+      "decision": {
+        "action": "funding",
+        "intent": "plan",
+        "references": [
+          "o1",
+          "o2"
+        ]
+      },
+      "call": {
+        "model": "gpt-6.2-sol",
+        "response_id": "resp_08cfbf652116a6d0016b1c2b2bd0b887d2b4e6342daca0deb5",
+        "latency_ms": 1297,
+        "usage": {
+          "input_tokens": 687,
+          "cached_tokens": 0,
+          "write_30m": 0,
+          "write_12h": 0,
+          "output_tokens": 27,
+          "reasoning_tokens": 0
+        },
+        "cost_usd": "0.001644"
+      },
+      "observations": [],
+      "detail": null
+    },
+    {
+      "run_id": "385f9321406b46dfbb125c1e8d8d6654",
+      "evidence": [
+        {
+          "id": "governance_forum.7e49922e49133d4da04f9dce",
+          "use": "archive",
+          "source_type": "governance_forum",
+          "description": "governance_forum",
+          "url": null,
+          "locator": "https://forum.jito.network/posts/799/revisions/4.json",
+          "slot": null,
+          "artifact": null,
+          "observed_at": "2024-12-01T17:53:44.848000Z",
+          "retrieved_at": "2026-12-11T13:23:45.448715Z",
+          "derived_from": [],
+          "content_sha256": null
+        },
+        {
+          "id": "onchain_transaction.45e6c0c30598a50278e0ece4",
+          "use": "archive",
+          "source_type": "onchain_transaction",
+          "description": "onchain_transaction",
+          "url": null,
+          "locator": "4bnozNKUSzSBXsEX2QMH59NyeBfosE4D4Zj3YYtXJP4HThMzSnsY46fXVfxecbZYoFHFEDzFqR6fQHwy32VifPfQ",
+          "slot": 304829880,
+          "artifact": null,
+          "observed_at": "2024-12-01T22:40:19Z",
+          "retrieved_at": "2026-12-11T13:23:44.880441Z",
+          "derived_from": [],
+          "content_sha256": null
+        },
+        {
+          "id": "onchain_transaction.622436bfaf6c0fccc7a9b7b3",
+          "use": "archive",
+          "source_type": "onchain_transaction",
+          "description": "onchain_transaction",
+          "url": null,
+          "locator": "2oZBkL5qzmFBcbcpuk9suh7g5HEtSsQhL9tNToUxn9JP2onv8z9qKn98UVJa8dZJDff5TqL7Jna1bnAWa5ESzva8",
+          "slot": 304829931,
+          "artifact": null,
+          "observed_at": "2024-12-01T22:40:40Z",
+          "retrieved_at": "2026-12-11T13:23:44.821067Z",
+          "derived_from": [],
+          "content_sha256": null
+        }
+      ],
+      "seq": 9,
+      "elapsed_ms": 6140,
+      "phase": "observed",
+      "review": null,
+      "action": "funding",
+      "decision": null,
+      "call": null,
+      "observations": [
+        {
+          "id": "o3",
+          "kind": "funding_verdict",
+          "text": "undetermined; shortfalls [] base units; fee budget 100000 lamports. No executable historical DEX quote available | jip8-keeper-rent: governance approval pending | jip8-keeper-rent: payee address missing | jip8-keeper-rent: missing unambiguous redemption rate, fee and timely net proceeds",
+          "evidence_ids": [
+            "governance_forum.7e49922e49133d4da04f9dce",
+            "onchain_transaction.45e6c0c30598a50278e0ece4",
+            "onchain_transaction.622436bfaf6c0fccc7a9b7b3"
+          ],
+          "asset": null,
+          "value": null
+        }
+      ],
+      "detail": null
+    },
+    {
+      "run_id": "385f9321406b46dfbb125c1e8d8d6654",
+      "evidence": [],
+      "seq": 10,
+      "elapsed_ms": 6140,
+      "phase": "planning",
+      "review": null,
+      "action": null,
+      "decision": null,
+      "call": null,
+      "observations": [],
+      "detail": "gpt-6.2-sol"
+    },
+    {
+      "run_id": "385f9321406b46dfbb125c1e8d8d6654",
+      "evidence": [],
+      "seq": 11,
+      "elapsed_ms": 7311,
+      "phase": "selected",
+      "review": null,
+      "action": "finish",
+      "decision": {
+        "action": "finish",
+        "intent": "conclude",
+        "references": [
+          "o1",
+          "o2",
+          "o3"
+        ]
+      },
+      "call": {
+        "model": "gpt-6.2-sol",
+        "response_id": "resp_08b02a4bc962fa70016b1c2b2d05d887d29841c106653df39c",
+        "latency_ms": 1171,
+        "usage": {
+          "input_tokens": 782,
+          "cached_tokens": 0,
+          "write_30m": 0,
+          "write_12h": 0,
+          "output_tokens": 30,
+          "reasoning_tokens": 0
+        },
+        "cost_usd": "0.001864"
+      },
+      "observations": [],
+      "detail": null
+    },
+    {
+      "run_id": "385f9321406b46dfbb125c1e8d8d6654",
+      "evidence": [],
+      "seq": 12,
+      "elapsed_ms": 7311,
+      "phase": "verifying",
+      "review": null,
+      "action": null,
+      "decision": null,
+      "call": null,
+      "observations": [],
+      "detail": "Independent Astra review 0"
+    },
+    {
+      "run_id": "385f9321406b46dfbb125c1e8d8d6654",
+      "evidence": [],
+      "seq": 13,
+      "elapsed_ms": 10390,
+      "phase": "reviewed",
+      "review": {
+        "round": 0,
+        "rejected": [],
+        "model_rejected": [],
+        "call": {
+          "model": "gpt-6.2-astra",
+          "response_id": "resp_0fb9bc5d6adcf483016b1c2b2e31e887d289d9cfe5c0d9abea",
+          "latency_ms": 3061,
+          "usage": {
+            "input_tokens": 1445,
+            "cached_tokens": 0,
+            "write_30m": 1298,
+            "write_12h": 0,
+            "output_tokens": 22,
+            "reasoning_tokens": 0
+          },
+          "cost_usd": "0.015036"
+        }
+      },
+      "action": "verify",
+      "decision": null,
+      "call": {
+        "model": "gpt-6.2-astra",
+        "response_id": "resp_0fb9bc5d6adcf483016b1c2b2e31e887d289d9cfe5c0d9abea",
+        "latency_ms": 3061,
+        "usage": {
+          "input_tokens": 1445,
+          "cached_tokens": 0,
+          "write_30m": 1298,
+          "write_12h": 0,
+          "output_tokens": 22,
+          "reasoning_tokens": 0
+        },
+        "cost_usd": "0.015036"
+      },
+      "observations": [],
+      "detail": null
+    },
+    {
+      "run_id": "385f9321406b46dfbb125c1e8d8d6654",
+      "evidence": [],
+      "seq": 14,
+      "elapsed_ms": 10390,
+      "phase": "finished",
+      "review": null,
+      "action": null,
+      "decision": null,
+      "call": null,
+      "observations": [],
+      "detail": "blocked"
+    }
+  ],
+  "latency_ms": 10390,
+  "openai_cost_usd": "0.021366",
+  "outstanding_reservation_usd": "0",
+  "request": {
+    "case_id": "jip8-tiprouter-rent-2024",
+    "treasury": null,
+    "proposal": null,
+    "payment": null,
+    "policy": {
+      "id": "default",
+      "max_price_impact": "0.01",
+      "max_slippage_bps": 50,
+      "max_share_of_holding_sold": "0.25",
+      "reserves": [],
+      "spending_limits": [],
+      "min_post_payment_reserve_usd": "0",
+      "usd_buffer_for_usd_obligations": "0.10",
+      "max_quote_age_seconds": 120,
+      "max_observation_age_seconds": 900,
+      "max_market_deviation": "0.10",
+      "max_daily_volume_share": "0.001",
+      "max_pool_reserve_share": "0.001",
+      "fee_budget_lamports_per_operation": 100000,
+      "require_human_approval": true
+    },
+    "max_steps": 20,
+    "timeout_seconds": 180,
+    "max_cost_usd": "0.75"
+  },
+  "attempts": [
+    {
+      "obligation_ids": [
+        "jip8-keeper-rent"
+      ],
+      "policy": {
+        "id": "default",
+        "max_price_impact": "0.01",
+        "max_slippage_bps": 50,
+        "max_share_of_holding_sold": "0.25",
+        "reserves": [],
+        "spending_limits": [],
+        "min_post_payment_reserve_usd": "0",
+        "usd_buffer_for_usd_obligations": "0.10",
+        "max_quote_age_seconds": 120,
+        "max_observation_age_seconds": 900,
+        "max_market_deviation": "0.10",
+        "max_daily_volume_share": "0.001",
+        "max_pool_reserve_share": "0.001",
+        "fee_budget_lamports_per_operation": 100000,
+        "require_human_approval": true
+      },
+      "computed_at": "2024-12-01T22:40:40Z",
+      "readiness": "undetermined",
+      "available": [
+        {
+          "asset": {
+            "symbol": "JitoSOL",
+            "mint": "J1toso1uCk3RLmjorhTtrVwY9HJ7X8V9yYac6Y7kGCPn",
+            "decimals": 9,
+            "coingecko_id": "jito-staked-sol"
+          },
+          "raw": 42647301152208
+        },
+        {
+          "asset": {
+            "symbol": "SOL",
+            "mint": null,
+            "decimals": 9,
+            "coingecko_id": "solana"
+          },
+          "raw": 5580575029
+        }
+      ],
+      "requirements": [],
+      "legs": [],
+      "fee_budget_lamports": 100000,
+      "shortfalls": [],
+      "constraint_shortfalls": [],
+      "findings": [
+        {
+          "rule": "historical_liquidity",
+          "passed": false,
+          "detail": "No executable historical DEX quote available"
+        },
+        {
+          "rule": "evidence",
+          "passed": false,
+          "detail": "jip8-keeper-rent: governance approval pending"
+        },
+        {
+          "rule": "evidence",
+          "passed": false,
+          "detail": "jip8-keeper-rent: payee address missing"
+        },
+        {
+          "rule": "evidence",
+          "passed": false,
+          "detail": "jip8-keeper-rent: missing unambiguous redemption rate, fee and timely net proceeds"
+        }
+      ],
+      "assumptions": [
+        "Reserve 100000 lamports per payment and conversion; actual transaction fees require later verification."
+      ],
+      "evidence_ids": [
+        "governance_forum.7e49922e49133d4da04f9dce",
+        "onchain_transaction.45e6c0c30598a50278e0ece4",
+        "onchain_transaction.622436bfaf6c0fccc7a9b7b3"
+      ],
+      "executable": false
+    }
+  ],
+  "captured_quotes": [],
+  "plan": {
+    "obligation_ids": [
+      "jip8-keeper-rent"
+    ],
+    "policy": {
+      "id": "default",
+      "max_price_impact": "0.01",
+      "max_slippage_bps": 50,
+      "max_share_of_holding_sold": "0.25",
+      "reserves": [],
+      "spending_limits": [],
+      "min_post_payment_reserve_usd": "0",
+      "usd_buffer_for_usd_obligations": "0.10",
+      "max_quote_age_seconds": 120,
+      "max_observation_age_seconds": 900,
+      "max_market_deviation": "0.10",
+      "max_daily_volume_share": "0.001",
+      "max_pool_reserve_share": "0.001",
+      "fee_budget_lamports_per_operation": 100000,
+      "require_human_approval": true
+    },
+    "computed_at": "2024-12-01T22:40:40Z",
+    "readiness": "undetermined",
+    "available": [
+      {
+        "asset": {
+          "symbol": "JitoSOL",
+          "mint": "J1toso1uCk3RLmjorhTtrVwY9HJ7X8V9yYac6Y7kGCPn",
+          "decimals": 9,
+          "coingecko_id": "jito-staked-sol"
+        },
+        "raw": 42647301152208
+      },
+      {
+        "asset": {
+          "symbol": "SOL",
+          "mint": null,
+          "decimals": 9,
+          "coingecko_id": "solana"
+        },
+        "raw": 5580575029
+      }
+    ],
+    "requirements": [],
+    "legs": [],
+    "fee_budget_lamports": 100000,
+    "shortfalls": [],
+    "constraint_shortfalls": [],
+    "findings": [
+      {
+        "rule": "historical_liquidity",
+        "passed": false,
+        "detail": "No executable historical DEX quote available"
+      },
+      {
+        "rule": "evidence",
+        "passed": false,
+        "detail": "jip8-keeper-rent: governance approval pending"
+      },
+      {
+        "rule": "evidence",
+        "passed": false,
+        "detail": "jip8-keeper-rent: payee address missing"
+      },
+      {
+        "rule": "evidence",
+        "passed": false,
+        "detail": "jip8-keeper-rent: missing unambiguous redemption rate, fee and timely net proceeds"
+      }
+    ],
+    "assumptions": [
+      "Reserve 100000 lamports per payment and conversion; actual transaction fees require later verification."
+    ],
+    "evidence_ids": [
+      "governance_forum.7e49922e49133d4da04f9dce",
+      "onchain_transaction.45e6c0c30598a50278e0ece4",
+      "onchain_transaction.622436bfaf6c0fccc7a9b7b3"
+    ],
+    "executable": false
+  },
+  "funding_inputs": null,
+  "prepared": null,
+  "simulation": null
+}

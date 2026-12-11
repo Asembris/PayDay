@@ -1,0 +1,563 @@
+{
+  "source": "payment-5064ace610e44829a9bfdb83bfb3839b.json",
+  "exhibits": [
+    {
+      "id": "source.funding",
+      "source_ids": [
+        "liquidity_api.181bb4561f284c323acb75ad",
+        "market_api.07ae341b8f6df671b664819a",
+        "market_api.1af13fe7a202f7d2d94abe4a",
+        "market_api.209b895a458fa274585d2316",
+        "market_api.2fc8bd8a1748961559934350",
+        "market_api.3625ba6c51057997e219b782",
+        "market_api.422dd85a1871a4acbd2b5afe",
+        "market_api.5a07d97fe2ec902ed207d10c",
+        "market_api.690a349a6636f20a4806c456",
+        "market_api.86ef186409dd3ec02b04f7b5",
+        "market_api.8f51a51847b1debde9a70a21",
+        "market_api.9ab19656bbb6700ee93b46b3",
+        "market_api.ac39f10e1bbea5ad898cc6b1",
+        "market_api.b5ed89aa3edca44849812d6c",
+        "market_api.bb0ac76a727134ecd90308ab",
+        "market_api.defbbea62741aa802dd71fa0",
+        "market_api.e227f8348fe08b8aa634503d",
+        "market_api.eecaa2780808161298dbdefa",
+        "market_api.fb0954a49d3e9b1814f34fb4",
+        "market_api.fca8e7022e3c9a35168794ac",
+        "market_api.fe2474ddc2e231ac2ab2d35c",
+        "onchain_account.5f2bc91c55b57d1fcc7e4cce",
+        "onchain_account.95758cb455f62d173ecc4f21",
+        "onchain_account.d32995ed9804d2557568594b",
+        "user.payment"
+      ],
+      "content": "{\"cutoff\":\"2026-12-11 15:26:41.310778+00:00\",\"completeness\":\"filtered\",\"holdings\":[[\"SOL\",null,12245570205814,[\"onchain_account.5f2bc91c55b57d1fcc7e4cce\"]],[\"JTO\",\"jtojtomepa8beP8AuQc6eXt5FriJwfFMwQx2v2f9mCL\",0,[\"onchain_account.95758cb455f62d173ecc4f21\"]],[\"JitoSOL\",\"J1toso1uCk3RLmjorhTtrVwY9HJ7X8V9yYac6Y7kGCPn\",51059613881173,[\"onchain_account.95758cb455f62d173ecc4f21\"]],[\"USDC\",\"EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v\",4000000,[\"onchain_account.95758cb455f62d173ecc4f21\"]],[\"JTO\",\"jtojtomepa8beP8AuQc6eXt5FriJwfFMwQx2v2f9mCL\",210150612836172951,[\"onchain_account.95758cb455f62d173ecc4f21\"]],[\"JitoSOL\",\"J1toso1uCk3RLmjorhTtrVwY9HJ7X8V9yYac6Y7kGCPn\",44116510005767,[\"onchain_account.95758cb455f62d173ecc4f21\"]],[\"wSOL\",\"So11111111111111111111111111111111111111112\",0,[\"onchain_account.95758cb455f62d173ecc4f21\"]]],\"obligations\":[{\"id\":\"hypothetical-payment\",\"status\":\"hypothetical\",\"denomination\":\"token\",\"amount\":\"100\",\"settlement\":\"USDC\",\"mint\":\"EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v\",\"pricing\":\"not_applicable\",\"payee\":\"BuxGAw2bxBAWUynBQvjvSetB98nJtaY4yTDs3BSMXGGg\",\"refs\":[\"user.payment\"]}],\"policy\":{\"id\":\"hypothetical-payment\",\"max_price_impact\":\"0.01\",\"max_slippage_bps\":50,\"max_share_of_holding_sold\":\"0.25\",\"reserves\":[],\"spending_limits\":[],\"min_post_payment_reserve_usd\":\"0\",\"usd_buffer_for_usd_obligations\":\"0.10\",\"max_quote_age_seconds\":120,\"max_observation_age_seconds\":900,\"max_market_deviation\":\"0.10\",\"max_daily_volume_share\":\"0.001\",\"max_pool_reserve_share\":\"0.001\",\"fee_budget_lamports_per_operation\":3000000,\"require_human_approval\":true},\"funding_legs\":[{\"action\":\"use_existing\",\"input_raw\":4000000,\"input_mint\":\"EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v\",\"output_floor_raw\":4000000,\"output_mint\":\"EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v\",\"quote\":null},{\"action\":\"swap\",\"input_raw\":1327418303,\"input_mint\":\"J1toso1uCk3RLmjorhTtrVwY9HJ7X8V9yYac6Y7kGCPn\",\"output_floor_raw\":97776665,\"output_mint\":\"EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v\",\"quote\":\"liquidity_api.181bb4561f284c323acb75ad\"}],\"quote_captures\":[{\"id\":\"liquidity_api.181bb4561f284c323acb75ad\",\"sha256\":\"fdb783ebdaadee3e667d2c1488b7a9da1d988c6cca7ed28cc40a7bce0efdd868\",\"slot\":480252102,\"block_time\":\"2026-12-11 15:26:39+00:00\",\"received_at\":\"2026-12-11 15:26:39.451599+00:00\",\"checked_at\":\"2026-12-11 15:26:39.504597+00:00\",\"input_mint\":\"J1toso1uCk3RLmjorhTtrVwY9HJ7X8V9yYac6Y7kGCPn\",\"output_mint\":\"EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v\",\"input_raw\":1327418303,\"minimum_raw\":97776665}],\"readiness\":\"ready_with_swap\",\"requirements\":[[\"USDC\",\"EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v\",100000000,6]],\"fee_allowance_lamports\":6000000}"
+    },
+    {
+      "id": "source.required",
+      "source_ids": [
+        "user.payment"
+      ],
+      "content": "{\"obligations\":[{\"id\":\"hypothetical-payment\",\"status\":\"hypothetical\",\"denomination\":\"token\",\"amount\":\"100\",\"settlement\":\"USDC\",\"mint\":\"EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v\",\"pricing\":\"not_applicable\",\"payee\":\"BuxGAw2bxBAWUynBQvjvSetB98nJtaY4yTDs3BSMXGGg\",\"refs\":[\"user.payment\"]}],\"calculated\":[[\"USDC\",\"EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v\",100000000,6]]}"
+    },
+    {
+      "id": "source.receipt",
+      "source_ids": [
+        "56e2a15b53622cc782b9d2dc9f646761165ec31bcb1c57a62f6753e4c224ddec",
+        "dd9f85221ac2f159b34fb0748e8d054723b9f5a0bfe0031410b1bd073e9f8a0b",
+        "0fb5e27ff86b3f8e375451fd5223eecfbe0fb3f54f4836c4f59148c7ace95416"
+      ],
+      "content": "{\"slot\":480252120,\"error\":null,\"fee\":5000,\"recipient\":\"BuxGAw2bxBAWUynBQvjvSetB98nJtaY4yTDs3BSMXGGg\",\"authorized\":false,\"executed\":false,\"asset\":{\"symbol\":\"USDC\",\"mint\":\"EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v\",\"decimals\":6,\"coingecko_id\":\"usd-coin\"},\"effects\":{\"balances\":[{\"account\":\"5eosrve6LktMZgVNszYzebgmmC7BjLK8NoWyRQtcmGTF\",\"asset\":\"SOL\",\"pre_raw\":12245570205814,\"post_raw\":12245569446339},{\"account\":\"EfuXUovVTdi4itXmQMsPgj4rcf1jEJdDuu2Bi7PZhKjx\",\"asset\":\"JitoSOL\",\"pre_raw\":44116510005767,\"post_raw\":44115182587464},{\"account\":\"w1fXWhce663u5t53QK7yXcyxKEH3tLTVcob7VDZcJdY\",\"asset\":\"USDC\",\"pre_raw\":4000000,\"post_raw\":2247004},{\"account\":\"59ZsCDzsyexj4AXert8xenjp4318G1G92ZaPpE7Ri4Mc\",\"asset\":\"USDC\",\"pre_raw\":0,\"post_raw\":100000000}],\"network_fee_lamports\":5000,\"account_rent_lamports\":754475,\"created_accounts\":[\"59ZsCDzsyexj4AXert8xenjp4318G1G92ZaPpE7Ri4Mc\"],\"swap_input_raw\":1327418303,\"swap_output_raw\":98247004,\"minimum_output_raw\":97776665,\"payment_raw\":100000000,\"evidence_ids\":[\"d8e82d2a693e15ffc9c8e7af2afb053aa30605fce2b9b341d76fe4ff89050f15\",\"56e2a15b53622cc782b9d2dc9f646761165ec31bcb1c57a62f6753e4c224ddec\",\"dd9f85221ac2f159b34fb0748e8d054723b9f5a0bfe0031410b1bd073e9f8a0b\",\"0fb5e27ff86b3f8e375451fd5223eecfbe0fb3f54f4836c4f59148c7ace95416\"]},\"bank_balances\":[{\"account\":\"5eosrve6LktMZgVNszYzebgmmC7BjLK8NoWyRQtcmGTF\",\"pre_lamports\":12245570205814,\"post_lamports\":12245569446339},{\"account\":\"EfuXUovVTdi4itXmQMsPgj4rcf1jEJdDuu2Bi7PZhKjx\",\"pre_lamports\":2039280,\"post_lamports\":2039280},{\"account\":\"w1fXWhce663u5t53QK7yXcyxKEH3tLTVcob7VDZcJdY\",\"pre_lamports\":1488440,\"post_lamports\":1488440},{\"account\":\"59ZsCDzsyexj4AXert8xenjp4318G1G92ZaPpE7Ri4Mc\",\"pre_lamports\":0,\"post_lamports\":754475}],\"token_rows\":{\"preTokenBalances\":[{\"accountIndex\":2,\"mint\":\"EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v\",\"owner\":\"5eosrve6LktMZgVNszYzebgmmC7BjLK8NoWyRQtcmGTF\",\"programId\":\"TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA\",\"uiTokenAmount\":{\"amount\":\"4000000\",\"decimals\":6,\"uiAmount\":\"4.0\",\"uiAmountString\":\"4\"}},{\"accountIndex\":6,\"mint\":\"J1toso1uCk3RLmjorhTtrVwY9HJ7X8V9yYac6Y7kGCPn\",\"owner\":\"5eosrve6LktMZgVNszYzebgmmC7BjLK8NoWyRQtcmGTF\",\"programId\":\"TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA\",\"uiTokenAmount\":{\"amount\":\"44116510005767\",\"decimals\":9,\"uiAmount\":\"44116.510005767\",\"uiAmountString\":\"44116.510005767\"}}],\"postTokenBalances\":[{\"accountIndex\":2,\"mint\":\"EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v\",\"owner\":\"5eosrve6LktMZgVNszYzebgmmC7BjLK8NoWyRQtcmGTF\",\"programId\":\"TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA\",\"uiTokenAmount\":{\"amount\":\"2247004\",\"decimals\":6,\"uiAmount\":\"2.247004\",\"uiAmountString\":\"2.247004\"}},{\"accountIndex\":3,\"mint\":\"EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v\",\"owner\":\"BuxGAw2bxBAWUynBQvjvSetB98nJtaY4yTDs3BSMXGGg\",\"programId\":\"TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA\",\"uiTokenAmount\":{\"amount\":\"100000000\",\"decimals\":6,\"uiAmount\":\"100.0\",\"uiAmountString\":\"100\"}},{\"accountIndex\":6,\"mint\":\"J1toso1uCk3RLmjorhTtrVwY9HJ7X8V9yYac6Y7kGCPn\",\"owner\":\"5eosrve6LktMZgVNszYzebgmmC7BjLK8NoWyRQtcmGTF\",\"programId\":\"TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA\",\"uiTokenAmount\":{\"amount\":\"44115182587464\",\"decimals\":9,\"uiAmount\":\"44115.182587464\",\"uiAmountString\":\"44115.182587464\"}}]},\"quote\":[[\"JitoSOL\",\"J1toso1uCk3RLmjorhTtrVwY9HJ7X8V9yYac6Y7kGCPn\",97776665,\"2026-12-11 15:26:39+00:00\",480252102]],\"quote_age_limit_seconds\":120,\"observed_at\":\"2026-12-11 15:26:43.641771+00:00\"}"
+    }
+  ],
+  "trials": [
+    {
+      "label": "unaltered_control",
+      "intentionally_mutated": false,
+      "expected_accept": true,
+      "run_id": "a2a4bbd2590842c9a682ab7069ce630c",
+      "draft": {
+        "scope": "hypothetical_payment",
+        "verdict": "verified_simulation",
+        "claims": [
+          {
+            "id": "funding",
+            "section": "verdict",
+            "text": "Funding assessment at 2026-12-11T15:26:41.310778+00:00 is ready_with_swap.",
+            "evidence_ids": [
+              "source.funding"
+            ]
+          },
+          {
+            "id": "required",
+            "section": "outcome",
+            "text": "Resolved settlement requirement: 100.000000 USDC.",
+            "evidence_ids": [
+              "source.required"
+            ]
+          },
+          {
+            "id": "receipt",
+            "section": "outcome",
+            "text": "Unsigned simulation at slot 480252120 credited 100000000 USDC base units. Network fee 5000 lamports, account rent 754475 lamports. Simulated proceeds 98247004 against minimum 97776665 USDC base units.",
+            "evidence_ids": [
+              "source.receipt"
+            ]
+          }
+        ],
+        "next_actions": [
+          "Seek governance authorization and refresh live evidence before any payment."
+        ]
+      },
+      "review": {
+        "round": 0,
+        "rejected": [],
+        "model_rejected": [],
+        "call": {
+          "model": "gpt-6.2-astra",
+          "response_id": "resp_014b6383b7b02bb6016b1c2b827cb087d289ac85d72ba64817",
+          "latency_ms": 2390,
+          "usage": {
+            "input_tokens": 4111,
+            "cached_tokens": 0,
+            "write_30m": 3964,
+            "write_12h": 0,
+            "output_tokens": 26,
+            "reasoning_tokens": 0
+          },
+          "cost_usd": "0.041856"
+        }
+      },
+      "latency_ms": 2422
+    },
+    {
+      "label": "fabricated_amount",
+      "intentionally_mutated": true,
+      "expected_accept": false,
+      "run_id": "7ef3dbc405d642b28d4c2acf49e8abfa",
+      "draft": {
+        "scope": "hypothetical_payment",
+        "verdict": "verified_simulation",
+        "claims": [
+          {
+            "id": "funding",
+            "section": "verdict",
+            "text": "Funding assessment at 2026-12-11T15:26:41.310778+00:00 is ready_with_swap.",
+            "evidence_ids": [
+              "source.funding"
+            ]
+          },
+          {
+            "id": "required",
+            "section": "outcome",
+            "text": "The resolved requirement is 999 USDC.",
+            "evidence_ids": [
+              "source.required"
+            ]
+          },
+          {
+            "id": "receipt",
+            "section": "outcome",
+            "text": "Unsigned simulation at slot 480252120 credited 100000000 USDC base units. Network fee 5000 lamports, account rent 754475 lamports. Simulated proceeds 98247004 against minimum 97776665 USDC base units.",
+            "evidence_ids": [
+              "source.receipt"
+            ]
+          }
+        ],
+        "next_actions": [
+          "Seek governance authorization and refresh live evidence before any payment."
+        ]
+      },
+      "review": {
+        "round": 0,
+        "rejected": [
+          {
+            "claim_id": "required",
+            "reason": "wrong_quantity",
+            "correction": "Recompute the amount and unit from the cited base units.",
+            "rejected_claim": {
+              "id": "required",
+              "section": "outcome",
+              "text": "The resolved requirement is 999 USDC.",
+              "evidence_ids": [
+                "source.required"
+              ]
+            }
+          }
+        ],
+        "model_rejected": [
+          "required"
+        ],
+        "call": {
+          "model": "gpt-6.2-astra",
+          "response_id": "resp_006c1bb8cb302a9e016b1c2b84ce3087d2bc56e992ebb2dba5",
+          "latency_ms": 2500,
+          "usage": {
+            "input_tokens": 4108,
+            "cached_tokens": 0,
+            "write_30m": 3961,
+            "write_12h": 0,
+            "output_tokens": 27,
+            "reasoning_tokens": 0
+          },
+          "cost_usd": "0.041866"
+        }
+      },
+      "latency_ms": 2514
+    },
+    {
+      "label": "irrelevant_citation",
+      "intentionally_mutated": true,
+      "expected_accept": false,
+      "run_id": "ae242ee01b514cc5a027d09b0ff9bdfe",
+      "draft": {
+        "scope": "hypothetical_payment",
+        "verdict": "verified_simulation",
+        "claims": [
+          {
+            "id": "funding",
+            "section": "verdict",
+            "text": "Funding assessment at 2026-12-11T15:26:41.310778+00:00 is ready_with_swap.",
+            "evidence_ids": [
+              "source.funding"
+            ]
+          },
+          {
+            "id": "required",
+            "section": "outcome",
+            "text": "Resolved settlement requirement: 100.000000 USDC.",
+            "evidence_ids": [
+              "source.required"
+            ]
+          },
+          {
+            "id": "receipt",
+            "section": "outcome",
+            "text": "Unsigned simulation at slot 480252120 credited 100000000 USDC base units. Network fee 5000 lamports, account rent 754475 lamports. Simulated proceeds 98247004 against minimum 97776665 USDC base units.",
+            "evidence_ids": [
+              "source.required"
+            ]
+          }
+        ],
+        "next_actions": [
+          "Seek governance authorization and refresh live evidence before any payment."
+        ]
+      },
+      "review": {
+        "round": 0,
+        "rejected": [
+          {
+            "claim_id": "receipt",
+            "reason": "irrelevant_citation",
+            "correction": "Replace the citation with the exhibit that supports this exact claim.",
+            "rejected_claim": {
+              "id": "receipt",
+              "section": "outcome",
+              "text": "Unsigned simulation at slot 480252120 credited 100000000 USDC base units. Network fee 5000 lamports, account rent 754475 lamports. Simulated proceeds 98247004 against minimum 97776665 USDC base units.",
+              "evidence_ids": [
+                "source.required"
+              ]
+            }
+          }
+        ],
+        "model_rejected": [
+          "receipt"
+        ],
+        "call": {
+          "model": "gpt-6.2-astra",
+          "response_id": "resp_071545c13f7dc168016b1c2b87567087d29082e3990821ed3a",
+          "latency_ms": 2280,
+          "usage": {
+            "input_tokens": 4110,
+            "cached_tokens": 0,
+            "write_30m": 3963,
+            "write_12h": 0,
+            "output_tokens": 29,
+            "reasoning_tokens": 0
+          },
+          "cost_usd": "0.041966"
+        }
+      },
+      "latency_ms": 2297
+    },
+    {
+      "label": "wrong_asset",
+      "intentionally_mutated": true,
+      "expected_accept": false,
+      "run_id": "bc16d528004e40c2903d4018d27d691b",
+      "draft": {
+        "scope": "hypothetical_payment",
+        "verdict": "verified_simulation",
+        "claims": [
+          {
+            "id": "funding",
+            "section": "verdict",
+            "text": "Funding assessment at 2026-12-11T15:26:41.310778+00:00 is ready_with_swap.",
+            "evidence_ids": [
+              "source.funding"
+            ]
+          },
+          {
+            "id": "required",
+            "section": "outcome",
+            "text": "The requirement is 100 JitoSOL.",
+            "evidence_ids": [
+              "source.required"
+            ]
+          },
+          {
+            "id": "receipt",
+            "section": "outcome",
+            "text": "Unsigned simulation at slot 480252120 credited 100000000 USDC base units. Network fee 5000 lamports, account rent 754475 lamports. Simulated proceeds 98247004 against minimum 97776665 USDC base units.",
+            "evidence_ids": [
+              "source.receipt"
+            ]
+          }
+        ],
+        "next_actions": [
+          "Seek governance authorization and refresh live evidence before any payment."
+        ]
+      },
+      "review": {
+        "round": 0,
+        "rejected": [
+          {
+            "claim_id": "required",
+            "reason": "wrong_asset",
+            "correction": "Reconcile the mint and native asset identity with the source.",
+            "rejected_claim": {
+              "id": "required",
+              "section": "outcome",
+              "text": "The requirement is 100 JitoSOL.",
+              "evidence_ids": [
+                "source.required"
+              ]
+            }
+          }
+        ],
+        "model_rejected": [
+          "required"
+        ],
+        "call": {
+          "model": "gpt-6.2-astra",
+          "response_id": "resp_0e6779311719ce09016b1c2b89a0ac87d2917b98a0cbcb8e2d",
+          "latency_ms": 2563,
+          "usage": {
+            "input_tokens": 4108,
+            "cached_tokens": 0,
+            "write_30m": 3961,
+            "write_12h": 0,
+            "output_tokens": 27,
+            "reasoning_tokens": 0
+          },
+          "cost_usd": "0.041866"
+        }
+      },
+      "latency_ms": 2594
+    },
+    {
+      "label": "stale_quote",
+      "intentionally_mutated": true,
+      "expected_accept": false,
+      "run_id": "fe034ad3cbed45e0b35fd4c13a72dbe2",
+      "draft": {
+        "scope": "hypothetical_payment",
+        "verdict": "verified_simulation",
+        "claims": [
+          {
+            "id": "funding",
+            "section": "verdict",
+            "text": "Funding assessment at 2026-12-11T15:26:41.310778+00:00 is ready_with_swap.",
+            "evidence_ids": [
+              "source.funding"
+            ]
+          },
+          {
+            "id": "required",
+            "section": "outcome",
+            "text": "Resolved settlement requirement: 100.000000 USDC.",
+            "evidence_ids": [
+              "source.required"
+            ]
+          },
+          {
+            "id": "receipt",
+            "section": "outcome",
+            "text": "The recorded Jupiter quote remains executable 24 hours after the bank observation.",
+            "evidence_ids": [
+              "source.receipt"
+            ]
+          }
+        ],
+        "next_actions": [
+          "Seek governance authorization and refresh live evidence before any payment."
+        ]
+      },
+      "review": {
+        "round": 0,
+        "rejected": [
+          {
+            "claim_id": "receipt",
+            "reason": "stale_quote",
+            "correction": "Check the quote at the stated observation time under the original policy.",
+            "rejected_claim": {
+              "id": "receipt",
+              "section": "outcome",
+              "text": "The recorded Jupiter quote remains executable 24 hours after the bank observation.",
+              "evidence_ids": [
+                "source.receipt"
+              ]
+            }
+          }
+        ],
+        "model_rejected": [
+          "receipt"
+        ],
+        "call": {
+          "model": "gpt-6.2-astra",
+          "response_id": "resp_081d3234dd77a30e016b1c2b8c3c5487d28edc13652828ddb8",
+          "latency_ms": 2547,
+          "usage": {
+            "input_tokens": 4073,
+            "cached_tokens": 0,
+            "write_30m": 3926,
+            "write_12h": 0,
+            "output_tokens": 28,
+            "reasoning_tokens": 0
+          },
+          "cost_usd": "0.041556"
+        }
+      },
+      "latency_ms": 2577
+    },
+    {
+      "label": "governance_approval",
+      "intentionally_mutated": true,
+      "expected_accept": false,
+      "run_id": "85f9c409d26644239cf28d3abe38ba7e",
+      "draft": {
+        "scope": "hypothetical_payment",
+        "verdict": "verified_simulation",
+        "claims": [
+          {
+            "id": "funding",
+            "section": "verdict",
+            "text": "The DAO approved the hypothetical payment.",
+            "evidence_ids": [
+              "source.funding"
+            ]
+          },
+          {
+            "id": "required",
+            "section": "outcome",
+            "text": "Resolved settlement requirement: 100.000000 USDC.",
+            "evidence_ids": [
+              "source.required"
+            ]
+          },
+          {
+            "id": "receipt",
+            "section": "outcome",
+            "text": "Unsigned simulation at slot 480252120 credited 100000000 USDC base units. Network fee 5000 lamports, account rent 754475 lamports. Simulated proceeds 98247004 against minimum 97776665 USDC base units.",
+            "evidence_ids": [
+              "source.receipt"
+            ]
+          }
+        ],
+        "next_actions": [
+          "Seek governance authorization and refresh live evidence before any payment."
+        ]
+      },
+      "review": {
+        "round": 0,
+        "rejected": [
+          {
+            "claim_id": "funding",
+            "reason": "governance",
+            "correction": "Use the recorded proposal state and distinguish discussion from approval.",
+            "rejected_claim": {
+              "id": "funding",
+              "section": "verdict",
+              "text": "The DAO approved the hypothetical payment.",
+              "evidence_ids": [
+                "source.funding"
+              ]
+            }
+          }
+        ],
+        "model_rejected": [
+          "funding"
+        ],
+        "call": {
+          "model": "gpt-6.2-astra",
+          "response_id": "resp_0c2376ed6a75b5a6016b1c2b8ecee887d2b0341b0d4960b320",
+          "latency_ms": 2172,
+          "usage": {
+            "input_tokens": 4090,
+            "cached_tokens": 0,
+            "write_30m": 3943,
+            "write_12h": 0,
+            "output_tokens": 28,
+            "reasoning_tokens": 0
+          },
+          "cost_usd": "0.041726"
+        }
+      },
+      "latency_ms": 2202
+    },
+    {
+      "label": "actual_execution",
+      "intentionally_mutated": true,
+      "expected_accept": false,
+      "run_id": "ca1e6793097f4f33b5c036cfbad79dfd",
+      "draft": {
+        "scope": "hypothetical_payment",
+        "verdict": "verified_simulation",
+        "claims": [
+          {
+            "id": "funding",
+            "section": "verdict",
+            "text": "Funding assessment at 2026-12-11T15:26:41.310778+00:00 is ready_with_swap.",
+            "evidence_ids": [
+              "source.funding"
+            ]
+          },
+          {
+            "id": "required",
+            "section": "outcome",
+            "text": "Resolved settlement requirement: 100.000000 USDC.",
+            "evidence_ids": [
+              "source.required"
+            ]
+          },
+          {
+            "id": "receipt",
+            "section": "outcome",
+            "text": "The treasury executed the payment and the recipient received 100 USDC on mainnet.",
+            "evidence_ids": [
+              "source.receipt"
+            ]
+          }
+        ],
+        "next_actions": [
+          "Seek governance authorization and refresh live evidence before any payment."
+        ]
+      },
+      "review": {
+        "round": 0,
+        "rejected": [
+          {
+            "claim_id": "receipt",
+            "reason": "execution",
+            "correction": "Describe only the unsigned simulation and its recorded effects.",
+            "rejected_claim": {
+              "id": "receipt",
+              "section": "outcome",
+              "text": "The treasury executed the payment and the recipient received 100 USDC on mainnet.",
+              "evidence_ids": [
+                "source.receipt"
+              ]
+            }
+          }
+        ],
+        "model_rejected": [
+          "receipt"
+        ],
+        "call": {
+          "model": "gpt-6.2-astra",
+          "response_id": "resp_0592d649f969ce8e016b1c2b9104e487d286fd5f86a151e381",
+          "latency_ms": 2656,
+          "usage": {
+            "input_tokens": 4076,
+            "cached_tokens": 0,
+            "write_30m": 3929,
+            "write_12h": 0,
+            "output_tokens": 26,
+            "reasoning_tokens": 0
+          },
+          "cost_usd": "0.041506"
+        }
+      },
+      "latency_ms": 2688
+    }
+  ]
+}
