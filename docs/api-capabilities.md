@@ -40,15 +40,58 @@ All operations below use GET under `/api/evidence`. FastAPI serves the parameter
 | `/archive/treasuries/{owner}` | Required `slot` and optional repeated `token_account`. Returns the last indexed post-balances through the end of that slot. |
 | `/live/markets/{symbol}` | CoinGecko aggregate and on-chain USD prices and rolling 24h volume, Jupiter v3 USD price and signed deviations from both CoinGecko observations in basis points. |
 | `/archive/markets/{symbol}` | Required timezone-aware `as_of`. Hourly price observations, rolling 24h USD volumes and a seven-day time-weighted USD price. |
-| `/live/quote` | `input_symbol`, `output_symbol`, integer `raw`, `slippage_bps`, optional `max_age_seconds` (default 60). Expected and minimum output, route steps, impact fraction, slot, block time and freshness at check time. |
+| `/live/quote` | `input_symbol`, `output_symbol`, integer `raw`, `slippage_bps`, optional `max_age_seconds` (default 60). Returns typed ExactIn DEX terms, route steps, fee fields when supplied, freshness and the full quote capture. |
+| `/archive/quote` | Pair, raw input amount, slippage and a timezone-aware `as_of`. Returns `status: unavailable` and `reason: no_historical_quote_source`. The request makes zero provider calls. |
 | `/live/proposals/{proposal}` | Current Jito ProposalV2 and linked ProposalTransactionV2 payload accounts. Each read carries its own context slot. |
 | `/archive/proposals/{proposal}/payloads/{address}` | Required `slot`. Decodes the immutable insertion when it is the latest successful touch of the payload at cutoff. |
 | `/archive/proposals/{proposal}/payloads/{address}/reconciliation` | `slot`, Discourse `post` and `revision`. Verifies the original post belongs to the topic referenced at proposal creation, compares literal asset and amount mentions with transfer instructions and flags ambiguity for review. |
 | `/evaluation/proposals/{proposal}/executions/{signature}` | Required upper-bound `slot`. Returns transfers under the successful governance execution and marks the evidence for evaluation. |
 
-The allow-list contains SOL, wSOL, JitoSOL, JTO, USDC and PYUSD. Token identity requires the mint, program and decimals to agree. SPL wSOL is tracked separately from native SOL in inventory. Frozen and unrecognized accounts appear in the exclusions. Missing enumerations fail the read. Mixed-slot results and unparsed accounts produce partial snapshots. A balance describes inventory and carries no assertion that a transfer would succeed. [PYUSD issuer mint](https://www.paypal.com/us/cshelp/article/what-is-paypal-usd-pyusd-help1005)
+### Supported scope
 
-The historical market window integrates the last known price over elapsed milliseconds. It requests a leading sample for the opening boundary, discards observations beyond the cutoff and rejects price gaps over 90 minutes. Each reported volume is a rolling 24-hour observation. Provider archives can incorporate revisions after the original observation. The JIP-8 case depends solely on revision-pinned governance text and chain history. [CoinGecko range data](https://docs.coingecko.com/reference/coins-id-market-chart-range)
+Governance decoding targets the Jito DAO's SPL Governance deployment on Solana mainnet at
+`jtogvBNH3WBSWDYD5FJfQP2ZxNTuf82zL8GkEhPeaJx`, including ProposalV2, linked ProposalTransactionV2
+payloads and Jito forum reconciliation. Governance routes accept a `program` query parameter
+that defaults to this deployment. An unsupported program selection or a live proposal account
+owned by another program returns HTTP 422 with `detail.code = unsupported_governance_program`.
+Historical reads require a matching Jito instruction in the slot-bounded archive.
+
+Market and liquidity reads accept these six case-sensitive symbols.
+
+| Symbol | Program | Mint | Decimals |
+| --- | --- | --- | --- |
+| SOL | Native | — | 9 |
+| wSOL | SPL Token | `So11111111111111111111111111111111111111112` | 9 |
+| JitoSOL | SPL Token | `J1toso1uCk3RLmjorhTtrVwY9HJ7X8V9yYac6Y7kGCPn` | 9 |
+| JTO | SPL Token | `jtojtomepa8beP8AuQc6eXt5FriJwfFMwQx2v2f9mCL` | 9 |
+| USDC | SPL Token | `EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v` | 6 |
+| PYUSD | Token-2022 | `2b1kV6DkPAnxd5ixfnxCpjxmKwqjjaYmCZfHsFu24GXo` | 6 |
+
+Unknown symbols return HTTP 422 with `detail.code = unsupported_asset`. Both scope errors
+include `detail.requested` and `detail.supported`. Python tools raise the corresponding
+`UnsupportedAssetError` or `UnsupportedGovernanceProgramError`. Treasury inventory uses mint,
+program and decimals to verify token identity, reports frozen or unrecognized accounts in its
+exclusions, and labels mixed-slot results or opaque balances partial. SOL and wSOL stay distinct
+in inventory.
+
+### Conversion evidence
+
+`StakingRedemption` records a stake pool, a gross rate, exact gross and net proceeds, the protocol
+fee and when the output becomes spendable. The rate, fee and settlement timing each cite
+point-in-time on-chain evidence. The contract represents protocol redemption terms for callers
+that have those observations. JIP-8 has an empty `staking_redemptions` list at its replay cutoff.
+
+`DexSwapQuote` records expected and minimum conversion rates after the quoted route, venue fees
+when reported and settlement within a successful swap transaction. Network and prioritization
+fees require separate evidence. `capture.response_json` carries the full original UTF-8 response
+body, including unmodeled fields. `capture.request` records the endpoint and every query parameter.
+`request_sha256` hashes the UTF-8 string `GET <full URL>` and `response_sha256` hashes the
+UTF-8 response body. The capture records receipt time, and the quote records block time at its
+context slot. `QuoteRead` checks the digests, the evidence link and the typed projection on
+validation. These checks verify consistency of the captured data. Later unsigned construction can
+use the complete provider response as `quoteResponse`. [Jupiter quote schema](https://developers.jup.ag/docs/api-reference/swap/v1/quote) · [Jupiter quoteResponse field](https://developers.jup.ag/docs/api-reference/swap/v1/swap-instructions)
+
+The historical market window integrates the last known price over elapsed milliseconds. It requests a leading sample for the opening boundary, discards observations beyond the cutoff and rejects price gaps over 90 minutes. Each reported volume is a rolling 24-hour observation. Provider archives can incorporate revisions after the original observation. These indicative prices support valuation. Historical execution remains unknown where route evidence is unavailable. [CoinGecko range data](https://docs.coingecko.com/reference/coins-id-market-chart-range)
 
 Jupiter quote age is measured from the context slot's block time and must be nonnegative. Recheck freshness when consuming a quote. The threshold expresses the minimum output conditional on successful execution. Live routes reject historical query parameters. Missing archive rows, unsupported payload touches and exhausted transient retries surface as errors. Reads try at most three times and honor short Retry-After delays. Longer cooldowns return control to the caller.
 

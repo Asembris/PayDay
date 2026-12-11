@@ -46,6 +46,11 @@ Revision 4 specified unstaking 25,000 JitoSOL to fund rent in native SOL. It cit
 
 At slot 304,829,931 the paying address held **5.580575029 SOL**. One verified account under the same authority held **42,647.301152208 JitoSOL**. Meeting the proposed terms required obtaining native SOL. The exact redemption proceeds, achievable route and costs were unknown at the cutoff. The token observation comes from a failed transaction whose finalized metadata still records the account's post-balance. [Native balance](https://solscan.io/tx/2oZBkL5qzmFBcbcpuk9suh7g5HEtSsQhL9tNToUxn9JP2onv8z9qKn98UVJa8dZJDff5TqL7Jna1bnAWa5ESzva8) · [JitoSOL balance](https://solscan.io/tx/4bnozNKUSzSBXsEX2QMH59NyeBfosE4D4Zj3YYtXJP4HThMzSnsY46fXVfxecbZYoFHFEDzFqR6fQHwy32VifPfQ)
 
+The audit returns `undetermined` with `redemption_terms_unavailable` and
+`historical_quote_unavailable`. Protocol redemption needs evidence of the rate, fee and
+spendable settlement timing. The historical quote request records that executable DEX
+liquidity is unknown at the cutoff.
+
 **Held-out evaluation.** On December 23 the governance execution transferred exactly **25,000 SOL** from the same treasury. Its CPI identifies the payer, recipient and lamports. The execution alone does not establish how the treasury sourced that SOL. [Governance execution](https://solscan.io/tx/3ngnHHedTWW7dC9pJYn3ySsEV5h3UckTzesNPbxSMX1PFsLm1decHizVFBrGQr1S54aMp7UCFPLs5zxJA819APN1)
 
 From `backend/`, run `uv run python scripts/rebuild_tiprouter.py` to re-fetch the case and compare every field except retrieval timestamps. The recorded tests run the same readers with distinct input and evaluation fixtures. The input-only API is `GET /api/cases/jip8-tiprouter-rent-2024/inputs`.
