@@ -20,6 +20,7 @@ dev = [
     "ruff>=0.8",
     "mypy>=1.13",
     "hypothesis>=6.173.0",
+    "pytest-cov>=7.1.0",
 ]
 
 [build-system]
@@ -47,3 +48,10 @@ ignore = ["S101", "E501"]
 python_version = "3.12"
 strict = true
 plugins = ["pydantic.mypy"]
+
+[tool.coverage.run]
+source = ["payday"]
+branch = true
+
+[tool.coverage.report]
+skip_empty = true
