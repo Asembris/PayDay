@@ -11,7 +11,7 @@ def test_health() -> None:
 
 def test_list_and_get_cases() -> None:
     cases = client.get("/api/cases").json()
-    assert len(cases) == 3
+    assert len(cases) == 4
     one = client.get(f"/api/cases/{cases[0]['id']}")
     assert one.status_code == 200
     # Decimals are serialised as strings so no precision is lost in transit.

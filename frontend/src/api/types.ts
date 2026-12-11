@@ -19,6 +19,7 @@ export interface Obligation {
   status: ObligationStatus;
   payee: { label: string; address: string | null };
   denomination: "token" | "usd";
+  denomination_asset?: Asset | null;
   amount: DecimalString;
   settlement_asset: Asset;
   pricing_rule: string;

@@ -1,0 +1,152 @@
+{
+  "id": "jip8-tiprouter-rent-2024",
+  "title": "JIP-8: Funding TipRouter rent from staked treasury assets",
+  "summary": "Historical review of the published keeper funding request at the December 1 treasury cutoff.",
+  "mode": "replay",
+  "inputs": {
+    "as_of": "2024-12-01T22:40:40Z",
+    "as_of_slot": 304829931,
+    "obligations": [
+      {
+        "id": "jip8-keeper-rent",
+        "title": "Fund the TipRouter keeper rent account",
+        "source_reference": "JIP-8, post 799 revision 4",
+        "status": "proposed",
+        "payee": {
+          "label": "TipRouter keeper program"
+        },
+        "denomination": "token",
+        "amount": "25000",
+        "denomination_asset": {
+          "symbol": "JitoSOL",
+          "mint": "J1toso1uCk3RLmjorhTtrVwY9HJ7X8V9yYac6Y7kGCPn",
+          "decimals": 9,
+          "coingecko_id": "jito-staked-sol"
+        },
+        "settlement_asset": {
+          "symbol": "SOL",
+          "decimals": 9,
+          "coingecko_id": "solana"
+        },
+        "pricing_rule": "redemption_proceeds",
+        "due_condition": "Contingent on adoption of the TipRouter proposal",
+        "evidence_ids": [
+          "governance_forum.7e49922e49133d4da04f9dce"
+        ],
+        "notes": []
+      }
+    ],
+    "treasury": {
+      "owner": "5eosrve6LktMZgVNszYzebgmmC7BjLK8NoWyRQtcmGTF",
+      "label": "Archived account post-balances",
+      "as_of": "2024-12-01T22:40:40Z",
+      "slot": 304829931,
+      "completeness": "partial",
+      "holdings": [
+        {
+          "owner": "5eosrve6LktMZgVNszYzebgmmC7BjLK8NoWyRQtcmGTF",
+          "amount": {
+            "asset": {
+              "symbol": "SOL",
+              "decimals": 9,
+              "coingecko_id": "solana"
+            },
+            "raw": 5580575029
+          },
+          "evidence_ids": [
+            "onchain_transaction.622436bfaf6c0fccc7a9b7b3"
+          ]
+        },
+        {
+          "owner": "5eosrve6LktMZgVNszYzebgmmC7BjLK8NoWyRQtcmGTF",
+          "token_account": "feeeFLLsam6xZJFc6UQFrHqkvVt4jfmVvi2BRLkUZ4i",
+          "amount": {
+            "asset": {
+              "symbol": "JitoSOL",
+              "mint": "J1toso1uCk3RLmjorhTtrVwY9HJ7X8V9yYac6Y7kGCPn",
+              "decimals": 9,
+              "coingecko_id": "jito-staked-sol"
+            },
+            "raw": 42647301152208
+          },
+          "evidence_ids": [
+            "onchain_transaction.45e6c0c30598a50278e0ece4"
+          ]
+        }
+      ],
+      "excluded_note": "Only named accounts reconstructed. Token transfer restrictions and other holdings are unknown."
+    },
+    "evidence": [
+      {
+        "id": "governance_forum.7e49922e49133d4da04f9dce",
+        "use": "archive",
+        "source_type": "governance_forum",
+        "description": "Published forum post 799 revision 4",
+        "locator": "https://forum.jito.network/posts/799/revisions/4.json",
+        "observed_at": "2024-12-01T17:53:44.848000Z",
+        "retrieved_at": "2026-12-11T13:23:45.448715Z",
+        "derived_from": []
+      },
+      {
+        "id": "onchain_transaction.622436bfaf6c0fccc7a9b7b3",
+        "use": "archive",
+        "source_type": "onchain_transaction",
+        "description": "Finalized post-balance of 5eosrve6LktMZgVNszYzebgmmC7BjLK8NoWyRQtcmGTF, latest indexed touch through slot 304829931",
+        "locator": "2oZBkL5qzmFBcbcpuk9suh7g5HEtSsQhL9tNToUxn9JP2onv8z9qKn98UVJa8dZJDff5TqL7Jna1bnAWa5ESzva8",
+        "slot": 304829931,
+        "observed_at": "2024-12-01T22:40:40Z",
+        "retrieved_at": "2026-12-11T13:23:44.821067Z",
+        "derived_from": []
+      },
+      {
+        "id": "onchain_transaction.45e6c0c30598a50278e0ece4",
+        "use": "archive",
+        "source_type": "onchain_transaction",
+        "description": "Finalized post-balance of feeeFLLsam6xZJFc6UQFrHqkvVt4jfmVvi2BRLkUZ4i, latest indexed touch through slot 304829931",
+        "locator": "4bnozNKUSzSBXsEX2QMH59NyeBfosE4D4Zj3YYtXJP4HThMzSnsY46fXVfxecbZYoFHFEDzFqR6fQHwy32VifPfQ",
+        "slot": 304829880,
+        "observed_at": "2024-12-01T22:40:19Z",
+        "retrieved_at": "2026-12-11T13:23:44.880441Z",
+        "derived_from": []
+      }
+    ],
+    "notes": [
+      "The published quantity specifies JitoSOL to unstake. The native SOL proceeds depend on redemption terms.",
+      "Archive covers native SOL and one JitoSOL account. No contemporaneous liquidity quote is available."
+    ]
+  },
+  "ground_truth": {
+    "outcomes": [
+      {
+        "obligation_id": "jip8-keeper-rent",
+        "executed_at": "2024-12-23T12:12:54Z",
+        "execution_signature": "3ngnHHedTWW7dC9pJYn3ySsEV5h3UckTzesNPbxSMX1PFsLm1decHizVFBrGQr1S54aMp7UCFPLs5zxJA819APN1",
+        "settled_asset": {
+          "symbol": "SOL",
+          "decimals": 9,
+          "coingecko_id": "solana"
+        },
+        "settled_amount": "25000.000000000",
+        "evidence_ids": [
+          "onchain_transaction.aec5c7287eba5cc872f86990"
+        ]
+      }
+    ],
+    "evidence": [
+      {
+        "id": "onchain_transaction.aec5c7287eba5cc872f86990",
+        "use": "evaluation",
+        "source_type": "onchain_transaction",
+        "description": "Executed transfers under governance proposal 8n7X2QRuPwcdseZ7RfdLJLivEkL2dGyXkSmXZEJ1DcoT",
+        "locator": "3ngnHHedTWW7dC9pJYn3ySsEV5h3UckTzesNPbxSMX1PFsLm1decHizVFBrGQr1S54aMp7UCFPLs5zxJA819APN1",
+        "slot": 309297447,
+        "observed_at": "2024-12-23T12:12:54Z",
+        "retrieved_at": "2026-12-11T13:23:45.502784Z",
+        "derived_from": []
+      }
+    ],
+    "findings": [
+      "The later governance execution transferred native SOL to 9eZbWiHsPRsxLSiHxzg2pkXsAuQMwAjQrda7C7e21Fw6. This transaction establishes the payment, not the route used to fund it."
+    ]
+  }
+}

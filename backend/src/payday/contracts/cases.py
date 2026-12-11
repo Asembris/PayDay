@@ -12,7 +12,7 @@ from enum import StrEnum
 
 from pydantic import Field, model_validator
 
-from payday.contracts.common import Asset, Evidence, Frozen, UtcDatetime
+from payday.contracts.common import Asset, Evidence, Frozen, SourceType, UtcDatetime
 from payday.contracts.obligations import Obligation, ObligationStatus
 from payday.contracts.treasury import TreasurySnapshot
 
@@ -30,6 +30,7 @@ class CaseInputs(Frozen):
     """Everything the agent may see. Nothing here may postdate ``as_of``."""
 
     as_of: UtcDatetime
+    as_of_slot: int | None = Field(None, ge=0)
     obligations: tuple[Obligation, ...] = Field(min_length=1)
     treasury: TreasurySnapshot
     evidence: tuple[Evidence, ...] = Field(min_length=1)
@@ -38,6 +39,12 @@ class CaseInputs(Frozen):
     @model_validator(mode="after")
     def _no_future_data(self) -> CaseInputs:
         ids = [e.id for e in self.evidence]
+        if any(e.use == "evaluation" for e in self.evidence):
+            raise ValueError("Evaluation evidence cannot enter agent inputs")
+        if self.as_of_slot is not None:
+            slots = [self.treasury.slot, *(e.slot for e in self.evidence)]
+            if any(slot is not None and slot > self.as_of_slot for slot in slots):
+                raise ValueError("Input slot exceeds cutoff")
         if len(ids) != len(set(ids)):
             raise ValueError("duplicate evidence ids")
         late = [e.id for e in self.evidence if e.observed_at > self.as_of]
@@ -99,6 +106,18 @@ class DemoCase(Frozen):
             raise ValueError("live cases cannot have ground truth")
         if self.ground_truth is None:
             return self
+        if any(
+            e.use == "live" or e.source_type is SourceType.LIQUIDITY_API
+            for e in self.inputs.evidence
+        ):
+            raise ValueError("Replay inputs cannot use live observations")
+        if any(o.executed_at or o.execution_signature for o in self.inputs.obligations):
+            raise ValueError("Replay inputs cannot contain execution outcomes")
+        if any(
+            out.executed_at and out.executed_at <= self.inputs.as_of
+            for out in self.ground_truth.outcomes
+        ):
+            raise ValueError("Held-out executions must follow replay cutoff")
         input_ids = {e.id for e in self.inputs.evidence}
         truth_ids = {e.id for e in self.ground_truth.evidence}
         if input_ids & truth_ids:
