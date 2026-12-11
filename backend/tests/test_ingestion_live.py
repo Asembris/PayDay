@@ -121,3 +121,27 @@ def test_live_governance_reconciliation(api):
         and r.payload_assets == ("SOL",)
         and set(r.text_assets) == {"SOL", "JitoSOL"}
     )
+
+
+def test_live_funding_plan_from_current_captures(api):
+    from payday.contracts import CaseMode, Readiness
+    from payday.funding import evaluate
+    from payday.funding_demo import capture
+
+    example = capture(api)
+    plan = evaluate(
+        example.inputs,
+        CaseMode.LIVE,
+        example.policy,
+        markets=example.markets,
+        quotes=example.quotes,
+    )
+    assert not plan.executable
+    if plan.readiness == Readiness.READY_WITH_SWAP:
+        assert sum(leg.min_output.raw for leg in plan.legs) >= plan.requirements[0].raw
+        assert all(
+            not leg.quote_evidence_id or leg.quote_evidence_id in plan.evidence_ids
+            for leg in plan.legs
+        )
+    else:
+        assert any(not finding.passed for finding in plan.findings)

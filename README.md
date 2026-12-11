@@ -14,6 +14,10 @@ Built for the CoinGecko × Superteam Long Tail hackathon, AI Agents track.
 
 ## Status
 
+M3 evaluates all four governance cases and compares policy-compliant funding alternatives.
+The recorded live example funds a hypothetical USDC payment using treasury holdings and captured
+Jupiter routes. See the [funding engine and reproducible results](docs/funding-engine.md).
+
 M2 implements read-only evidence ingestion and a reproducible TipRouter rent replay.
 The December 2024 case compares a governance request to unstake 25,000 JitoSOL with the paying
 address's 5.580575029 native SOL. See [demo cases](docs/demo-cases.md) and
