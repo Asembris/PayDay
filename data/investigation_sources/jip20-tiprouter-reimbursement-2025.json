@@ -1,0 +1,100 @@
+{
+  "cutoff": "2025-08-13T08:02:00Z",
+  "forum": {
+    "id": "governance_forum.53e40a8a3d42ef5ea496aed0",
+    "use": "archive",
+    "source_type": "governance_forum",
+    "description": "Published forum post 1527 revision 2",
+    "url": null,
+    "locator": "https://forum.jito.network/posts/1527/revisions/2.json",
+    "slot": null,
+    "artifact": null,
+    "observed_at": "2025-08-05T06:04:03.301000Z",
+    "retrieved_at": "2026-12-11T15:13:22.336842Z",
+    "derived_from": [],
+    "content_sha256": null
+  },
+  "text_sha256": "59c7e8308526baaa167d6ac588ff4eb4765ce0eec67aa096bbdcd025112c18d1",
+  "pricing_excerpts": [],
+  "mentions": [
+    {
+      "excerpt": "cted validators received immediate payout settlements totaling 2828 SOL*. This proactive measure ensured minimal disruption ",
+      "asset": "SOL",
+      "amount": "2828",
+      "offset": 1171
+    },
+    {
+      "excerpt": "ctive efforts by Jito Labs and authorizes the reimbursement of 2828 SOL from the DAO treasury to Jito Labs. It is important ",
+      "asset": "SOL",
+      "amount": "2828",
+      "offset": 1393
+    },
+    {
+      "excerpt": "ately resolved validator payment discrepancies by distributing 2828 SOL directly to the impacted validators. The details of ",
+      "asset": "SOL",
+      "amount": "2828",
+      "offset": 2029
+    },
+    {
+      "excerpt": "sement Authorization: This proposal authorizes the transfer of 2828 SOL from the DAO treasury to Jito Labs as reimbursement ",
+      "asset": "SOL",
+      "amount": "2828",
+      "offset": 2448
+    },
+    {
+      "excerpt": "assage of this JIP will: Officially authorize the repayment of 2828 JitoSOL to Jito Labs. Formally close the incident, demonstra",
+      "asset": "JitoSOL",
+      "amount": "2828",
+      "offset": 2948
+    },
+    {
+      "excerpt": "result in a one-time reimbursement cost to the DAO treasury of 2828 JitoSOL. *rounded up to the nearest SOL, the actual amount o",
+      "asset": "JitoSOL",
+      "amount": "2828",
+      "offset": 3170
+    },
+    {
+      "excerpt": "o the DAO treasury of 2828 JitoSOL. *rounded up to the nearest SOL, the actual amount of 2827.8014357570005 will be exe",
+      "asset": "SOL",
+      "amount": null,
+      "offset": 3211
+    }
+  ],
+  "payload": {
+    "address": "ERh8VtugtQcZh8HhqMJe1WabAV9o7tmQw7GAX1VRUhUG",
+    "proposal": "9jxZW8LxApcqxkFvd8bGUbPyCD8faUptCc3oFqWrFtrh",
+    "option": 0,
+    "index": 0,
+    "instructions": [
+      {
+        "program": "11111111111111111111111111111111",
+        "accounts": [
+          "5eosrve6LktMZgVNszYzebgmmC7BjLK8NoWyRQtcmGTF",
+          "BuxGAw2bxBAWUynBQvjvSetB98nJtaY4yTDs3BSMXGGg"
+        ],
+        "kind": "native_transfer",
+        "raw": 2827801435757,
+        "source": "5eosrve6LktMZgVNszYzebgmmC7BjLK8NoWyRQtcmGTF",
+        "destination": "BuxGAw2bxBAWUynBQvjvSetB98nJtaY4yTDs3BSMXGGg",
+        "mint": null
+      }
+    ],
+    "evidence": {
+      "id": "onchain_transaction.3d5c1fc28d9000cc49d9a7a1",
+      "use": "archive",
+      "source_type": "onchain_transaction",
+      "description": "InsertTransaction for ERh8VtugtQcZh8HhqMJe1WabAV9o7tmQw7GAX1VRUhUG",
+      "url": null,
+      "locator": "5AJtGj9s775kgbmJ3TRFXmbhMtwRjycBUJdxC94abizjPKq5ZQkm1nvwdRZV4YM2MXnxvvWzaxTxhnWyzLkTtEBt",
+      "slot": 358110152,
+      "artifact": null,
+      "observed_at": "2025-08-05T21:05:43Z",
+      "retrieved_at": "2026-12-11T15:13:22.581881Z",
+      "derived_from": [],
+      "content_sha256": null
+    }
+  },
+  "vault_balance": null,
+  "vault_account": null,
+  "vault_evidence": []
+}

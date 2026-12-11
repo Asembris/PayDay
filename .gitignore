@@ -33,5 +33,6 @@ pnpm-debug.log*
 Thumbs.db
 
 # Local artefacts
+.payday/
 *.log
 .claude/

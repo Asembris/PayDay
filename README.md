@@ -14,6 +14,8 @@ Built for the CoinGecko × Superteam Long Tail hackathon, AI Agents track.
 
 ## Status
 
+M5 investigates treasury addresses, Jito proposals and hypothetical payments through a bounded LangGraph tool loop. See the [agent API, measured costs and four recorded investigations](docs/adaptive-agent.md).
+
 M4 prepares unsigned funding and payment messages and verifies their simulated mainnet balance
 changes. The [transaction simulation report](docs/transaction-simulation.md) includes a funded
 payment and a payment blocked by account creation costs.

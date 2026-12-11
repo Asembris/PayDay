@@ -1,0 +1,710 @@
+{
+  "run_id": "461b1e7b1770403caff865ab40d6c58e",
+  "status": "blocked",
+  "blockers": [
+    "jip5-bounty-funding: approved; 1000000 token, settlement JTO, pricing not_applicable, payee 8efsnNmmVTV76LufQmBGejrLshBVPKW8RvVmCQT3NcjG; 5eosrve6LktMZgVNszYzebgmmC7BjLK8NoWyRQtcmGTF partial holdings (base units) {'JTO': 233357148000000000}; undetermined; shortfalls [] base units; fee budget 100000 lamports. direct settlement: insufficient observed balances for sources, reserves or SOL fee budget",
+    "direct settlement: insufficient observed balances for sources, reserves or SOL fee budget",
+    "Uncovered 100000 SOL base units"
+  ],
+  "evidence": [
+    {
+      "id": "jip5.forum",
+      "use": null,
+      "source_type": "governance_forum",
+      "description": "governance_forum",
+      "url": "https://forum.jito.network/t/jip-5-bug-bounty-program/340",
+      "locator": null,
+      "slot": null,
+      "artifact": null,
+      "observed_at": "2024-07-12T21:26:47Z",
+      "retrieved_at": "2026-12-11T12:00:00Z",
+      "derived_from": [],
+      "content_sha256": null
+    },
+    {
+      "id": "jip5.vote",
+      "use": null,
+      "source_type": "onchain_proposal",
+      "description": "onchain_proposal",
+      "url": null,
+      "locator": "4EGs4zsLDYNSyDyKVTTBQN4gHbNvBFPLQEQ2mBMdmkG9",
+      "slot": null,
+      "artifact": null,
+      "observed_at": "2024-08-19T21:28:48Z",
+      "retrieved_at": "2026-12-11T12:00:00Z",
+      "derived_from": [],
+      "content_sha256": null
+    },
+    {
+      "id": "jip5.payload",
+      "use": null,
+      "source_type": "onchain_proposal",
+      "description": "onchain_proposal",
+      "url": null,
+      "locator": "GRM92MuuqMSm9aAWFx929kq7NRTs1QvdngfEqZQXy7VU",
+      "slot": 283609148,
+      "artifact": null,
+      "observed_at": "2024-08-14T19:34:25Z",
+      "retrieved_at": "2026-12-11T12:00:00Z",
+      "derived_from": [],
+      "content_sha256": null
+    },
+    {
+      "id": "jip5.treasury_jto_balance",
+      "use": null,
+      "source_type": "onchain_account",
+      "description": "onchain_account",
+      "url": null,
+      "locator": "2Ch9AWnbAaummLkWTTtNgTAvrFq8YMATUaaN77TB2Y6C",
+      "slot": 272021463,
+      "artifact": null,
+      "observed_at": "2024-06-15T16:19:56Z",
+      "retrieved_at": "2026-12-11T12:00:00Z",
+      "derived_from": [],
+      "content_sha256": null
+    }
+  ],
+  "trace": [
+    {
+      "run_id": "461b1e7b1770403caff865ab40d6c58e",
+      "evidence": [],
+      "seq": 1,
+      "elapsed_ms": 1500,
+      "phase": "planning",
+      "action": null,
+      "decision": null,
+      "call": null,
+      "observations": [],
+      "detail": "gpt-6.2-sol"
+    },
+    {
+      "run_id": "461b1e7b1770403caff865ab40d6c58e",
+      "evidence": [],
+      "seq": 2,
+      "elapsed_ms": 2890,
+      "phase": "selected",
+      "action": "governance",
+      "decision": {
+        "action": "governance",
+        "intent": "discover",
+        "references": []
+      },
+      "call": {
+        "model": "gpt-6.2-sol",
+        "response_id": "resp_042f0c830d35807b016b1c1628bf1c87d29f416a1e4a1923a6",
+        "latency_ms": 1390,
+        "usage": {
+          "input_tokens": 534,
+          "cached_tokens": 0,
+          "write_30m": 0,
+          "write_12h": 0,
+          "output_tokens": 22,
+          "reasoning_tokens": 0
+        },
+        "cost_usd": "0.001288"
+      },
+      "observations": [],
+      "detail": null
+    },
+    {
+      "run_id": "461b1e7b1770403caff865ab40d6c58e",
+      "evidence": [
+        {
+          "id": "jip5.forum",
+          "use": null,
+          "source_type": "governance_forum",
+          "description": "governance_forum",
+          "url": "https://forum.jito.network/t/jip-5-bug-bounty-program/340",
+          "locator": null,
+          "slot": null,
+          "artifact": null,
+          "observed_at": "2024-07-12T21:26:47Z",
+          "retrieved_at": "2026-12-11T12:00:00Z",
+          "derived_from": [],
+          "content_sha256": null
+        },
+        {
+          "id": "jip5.vote",
+          "use": null,
+          "source_type": "onchain_proposal",
+          "description": "onchain_proposal",
+          "url": null,
+          "locator": "4EGs4zsLDYNSyDyKVTTBQN4gHbNvBFPLQEQ2mBMdmkG9",
+          "slot": null,
+          "artifact": null,
+          "observed_at": "2024-08-19T21:28:48Z",
+          "retrieved_at": "2026-12-11T12:00:00Z",
+          "derived_from": [],
+          "content_sha256": null
+        },
+        {
+          "id": "jip5.payload",
+          "use": null,
+          "source_type": "onchain_proposal",
+          "description": "onchain_proposal",
+          "url": null,
+          "locator": "GRM92MuuqMSm9aAWFx929kq7NRTs1QvdngfEqZQXy7VU",
+          "slot": 283609148,
+          "artifact": null,
+          "observed_at": "2024-08-14T19:34:25Z",
+          "retrieved_at": "2026-12-11T12:00:00Z",
+          "derived_from": [],
+          "content_sha256": null
+        }
+      ],
+      "seq": 3,
+      "elapsed_ms": 2890,
+      "phase": "observed",
+      "action": "governance",
+      "decision": null,
+      "call": null,
+      "observations": [
+        {
+          "id": "o1",
+          "kind": "governance_terms",
+          "text": "jip5-bounty-funding: approved; 1000000 token, settlement JTO, pricing not_applicable, payee 8efsnNmmVTV76LufQmBGejrLshBVPKW8RvVmCQT3NcjG",
+          "evidence_ids": [
+            "jip5.forum",
+            "jip5.vote",
+            "jip5.payload"
+          ],
+          "asset": null,
+          "value": null
+        }
+      ],
+      "detail": null
+    },
+    {
+      "run_id": "461b1e7b1770403caff865ab40d6c58e",
+      "evidence": [],
+      "seq": 4,
+      "elapsed_ms": 2890,
+      "phase": "planning",
+      "action": null,
+      "decision": null,
+      "call": null,
+      "observations": [],
+      "detail": "gpt-6.2-sol"
+    },
+    {
+      "run_id": "461b1e7b1770403caff865ab40d6c58e",
+      "evidence": [],
+      "seq": 5,
+      "elapsed_ms": 4094,
+      "phase": "selected",
+      "action": "treasury",
+      "decision": {
+        "action": "treasury",
+        "intent": "discover",
+        "references": [
+          "o1"
+        ]
+      },
+      "call": {
+        "model": "gpt-6.2-sol",
+        "response_id": "resp_0da39ec2c04b9452016b1c162a0bf487d29318ea1e72b94037",
+        "latency_ms": 1188,
+        "usage": {
+          "input_tokens": 608,
+          "cached_tokens": 0,
+          "write_30m": 0,
+          "write_12h": 0,
+          "output_tokens": 24,
+          "reasoning_tokens": 0
+        },
+        "cost_usd": "0.001456"
+      },
+      "observations": [],
+      "detail": null
+    },
+    {
+      "run_id": "461b1e7b1770403caff865ab40d6c58e",
+      "evidence": [
+        {
+          "id": "jip5.treasury_jto_balance",
+          "use": null,
+          "source_type": "onchain_account",
+          "description": "onchain_account",
+          "url": null,
+          "locator": "2Ch9AWnbAaummLkWTTtNgTAvrFq8YMATUaaN77TB2Y6C",
+          "slot": 272021463,
+          "artifact": null,
+          "observed_at": "2024-06-15T16:19:56Z",
+          "retrieved_at": "2026-12-11T12:00:00Z",
+          "derived_from": [],
+          "content_sha256": null
+        }
+      ],
+      "seq": 6,
+      "elapsed_ms": 4094,
+      "phase": "observed",
+      "action": "treasury",
+      "decision": null,
+      "call": null,
+      "observations": [
+        {
+          "id": "o2",
+          "kind": "inventory",
+          "text": "5eosrve6LktMZgVNszYzebgmmC7BjLK8NoWyRQtcmGTF partial holdings (base units) {'JTO': 233357148000000000}",
+          "evidence_ids": [
+            "jip5.treasury_jto_balance"
+          ],
+          "asset": null,
+          "value": null
+        }
+      ],
+      "detail": null
+    },
+    {
+      "run_id": "461b1e7b1770403caff865ab40d6c58e",
+      "evidence": [],
+      "seq": 7,
+      "elapsed_ms": 4094,
+      "phase": "planning",
+      "action": null,
+      "decision": null,
+      "call": null,
+      "observations": [],
+      "detail": "gpt-6.2-sol"
+    },
+    {
+      "run_id": "461b1e7b1770403caff865ab40d6c58e",
+      "evidence": [],
+      "seq": 8,
+      "elapsed_ms": 5484,
+      "phase": "selected",
+      "action": "funding",
+      "decision": {
+        "action": "funding",
+        "intent": "plan",
+        "references": [
+          "o1",
+          "o2"
+        ]
+      },
+      "call": {
+        "model": "gpt-6.2-sol",
+        "response_id": "resp_01efe6ab3a672789016b1c162b40a087d2b1fb5220a1cb0de3",
+        "latency_ms": 1389,
+        "usage": {
+          "input_tokens": 674,
+          "cached_tokens": 0,
+          "write_30m": 0,
+          "write_12h": 0,
+          "output_tokens": 27,
+          "reasoning_tokens": 0
+        },
+        "cost_usd": "0.001618"
+      },
+      "observations": [],
+      "detail": null
+    },
+    {
+      "run_id": "461b1e7b1770403caff865ab40d6c58e",
+      "evidence": [
+        {
+          "id": "jip5.forum",
+          "use": null,
+          "source_type": "governance_forum",
+          "description": "governance_forum",
+          "url": "https://forum.jito.network/t/jip-5-bug-bounty-program/340",
+          "locator": null,
+          "slot": null,
+          "artifact": null,
+          "observed_at": "2024-07-12T21:26:47Z",
+          "retrieved_at": "2026-12-11T12:00:00Z",
+          "derived_from": [],
+          "content_sha256": null
+        },
+        {
+          "id": "jip5.payload",
+          "use": null,
+          "source_type": "onchain_proposal",
+          "description": "onchain_proposal",
+          "url": null,
+          "locator": "GRM92MuuqMSm9aAWFx929kq7NRTs1QvdngfEqZQXy7VU",
+          "slot": 283609148,
+          "artifact": null,
+          "observed_at": "2024-08-14T19:34:25Z",
+          "retrieved_at": "2026-12-11T12:00:00Z",
+          "derived_from": [],
+          "content_sha256": null
+        },
+        {
+          "id": "jip5.treasury_jto_balance",
+          "use": null,
+          "source_type": "onchain_account",
+          "description": "onchain_account",
+          "url": null,
+          "locator": "2Ch9AWnbAaummLkWTTtNgTAvrFq8YMATUaaN77TB2Y6C",
+          "slot": 272021463,
+          "artifact": null,
+          "observed_at": "2024-06-15T16:19:56Z",
+          "retrieved_at": "2026-12-11T12:00:00Z",
+          "derived_from": [],
+          "content_sha256": null
+        },
+        {
+          "id": "jip5.vote",
+          "use": null,
+          "source_type": "onchain_proposal",
+          "description": "onchain_proposal",
+          "url": null,
+          "locator": "4EGs4zsLDYNSyDyKVTTBQN4gHbNvBFPLQEQ2mBMdmkG9",
+          "slot": null,
+          "artifact": null,
+          "observed_at": "2024-08-19T21:28:48Z",
+          "retrieved_at": "2026-12-11T12:00:00Z",
+          "derived_from": [],
+          "content_sha256": null
+        }
+      ],
+      "seq": 9,
+      "elapsed_ms": 5484,
+      "phase": "observed",
+      "action": "funding",
+      "decision": null,
+      "call": null,
+      "observations": [
+        {
+          "id": "o3",
+          "kind": "funding_verdict",
+          "text": "undetermined; shortfalls [] base units; fee budget 100000 lamports. direct settlement: insufficient observed balances for sources, reserves or SOL fee budget",
+          "evidence_ids": [
+            "jip5.forum",
+            "jip5.payload",
+            "jip5.treasury_jto_balance",
+            "jip5.vote"
+          ],
+          "asset": null,
+          "value": null
+        }
+      ],
+      "detail": null
+    },
+    {
+      "run_id": "461b1e7b1770403caff865ab40d6c58e",
+      "evidence": [],
+      "seq": 10,
+      "elapsed_ms": 5484,
+      "phase": "planning",
+      "action": null,
+      "decision": null,
+      "call": null,
+      "observations": [],
+      "detail": "gpt-6.2-sol"
+    },
+    {
+      "run_id": "461b1e7b1770403caff865ab40d6c58e",
+      "evidence": [],
+      "seq": 11,
+      "elapsed_ms": 7015,
+      "phase": "selected",
+      "action": "escalate",
+      "decision": {
+        "action": "escalate",
+        "intent": "escalate",
+        "references": [
+          "o1",
+          "o2",
+          "o3"
+        ]
+      },
+      "call": {
+        "model": "gpt-6.2-sol",
+        "response_id": "resp_0c96daaf226ce84b016b1c162ca7fc87d280a9ba2ba50ff8a0",
+        "latency_ms": 1531,
+        "usage": {
+          "input_tokens": 733,
+          "cached_tokens": 0,
+          "write_30m": 0,
+          "write_12h": 0,
+          "output_tokens": 33,
+          "reasoning_tokens": 0
+        },
+        "cost_usd": "0.001796"
+      },
+      "observations": [],
+      "detail": null
+    },
+    {
+      "run_id": "461b1e7b1770403caff865ab40d6c58e",
+      "evidence": [],
+      "seq": 12,
+      "elapsed_ms": 7015,
+      "phase": "finished",
+      "action": null,
+      "decision": null,
+      "call": null,
+      "observations": [],
+      "detail": "blocked"
+    }
+  ],
+  "latency_ms": 7015,
+  "openai_cost_usd": "0.006158",
+  "outstanding_reservation_usd": "0",
+  "request": {
+    "case_id": "jip5-bug-bounty-2024",
+    "treasury": null,
+    "proposal": null,
+    "payment": null,
+    "policy": {
+      "id": "default",
+      "max_price_impact": "0.01",
+      "max_slippage_bps": 50,
+      "max_share_of_holding_sold": "0.25",
+      "reserves": [],
+      "spending_limits": [],
+      "min_post_payment_reserve_usd": "0",
+      "usd_buffer_for_usd_obligations": "0.10",
+      "max_quote_age_seconds": 120,
+      "max_observation_age_seconds": 900,
+      "max_market_deviation": "0.10",
+      "max_daily_volume_share": "0.001",
+      "max_pool_reserve_share": "0.001",
+      "fee_budget_lamports_per_operation": 100000,
+      "require_human_approval": true
+    },
+    "max_steps": 20,
+    "timeout_seconds": 180,
+    "max_cost_usd": "0.75"
+  },
+  "attempts": [
+    {
+      "obligation_ids": [
+        "jip5-bounty-funding"
+      ],
+      "policy": {
+        "id": "default",
+        "max_price_impact": "0.01",
+        "max_slippage_bps": 50,
+        "max_share_of_holding_sold": "0.25",
+        "reserves": [],
+        "spending_limits": [],
+        "min_post_payment_reserve_usd": "0",
+        "usd_buffer_for_usd_obligations": "0.10",
+        "max_quote_age_seconds": 120,
+        "max_observation_age_seconds": 900,
+        "max_market_deviation": "0.10",
+        "max_daily_volume_share": "0.001",
+        "max_pool_reserve_share": "0.001",
+        "fee_budget_lamports_per_operation": 100000,
+        "require_human_approval": true
+      },
+      "computed_at": "2024-08-20T06:57:00Z",
+      "readiness": "undetermined",
+      "available": [
+        {
+          "asset": {
+            "symbol": "JTO",
+            "mint": "jtojtomepa8beP8AuQc6eXt5FriJwfFMwQx2v2f9mCL",
+            "decimals": 9,
+            "coingecko_id": "jito-governance-token"
+          },
+          "raw": 233357148000000000
+        }
+      ],
+      "requirements": [
+        {
+          "asset": {
+            "symbol": "JTO",
+            "mint": "jtojtomepa8beP8AuQc6eXt5FriJwfFMwQx2v2f9mCL",
+            "decimals": 9,
+            "coingecko_id": "jito-governance-token"
+          },
+          "raw": 1000000000000000
+        }
+      ],
+      "legs": [
+        {
+          "action": "use_existing",
+          "source": {
+            "asset": {
+              "symbol": "JTO",
+              "mint": "jtojtomepa8beP8AuQc6eXt5FriJwfFMwQx2v2f9mCL",
+              "decimals": 9,
+              "coingecko_id": "jito-governance-token"
+            },
+            "raw": 1000000000000000
+          },
+          "expected_output": {
+            "asset": {
+              "symbol": "JTO",
+              "mint": "jtojtomepa8beP8AuQc6eXt5FriJwfFMwQx2v2f9mCL",
+              "decimals": 9,
+              "coingecko_id": "jito-governance-token"
+            },
+            "raw": 1000000000000000
+          },
+          "min_output": {
+            "asset": {
+              "symbol": "JTO",
+              "mint": "jtojtomepa8beP8AuQc6eXt5FriJwfFMwQx2v2f9mCL",
+              "decimals": 9,
+              "coingecko_id": "jito-governance-token"
+            },
+            "raw": 1000000000000000
+          },
+          "quote_evidence_id": null,
+          "quote_observed_at": null,
+          "redemption": null
+        }
+      ],
+      "fee_budget_lamports": 100000,
+      "shortfalls": [],
+      "constraint_shortfalls": [
+        {
+          "asset": {
+            "symbol": "SOL",
+            "mint": null,
+            "decimals": 9,
+            "coingecko_id": "solana"
+          },
+          "raw": 100000
+        }
+      ],
+      "findings": [
+        {
+          "rule": "jip5-bounty-funding",
+          "passed": true,
+          "detail": "1000000000000000 JTO base units due at execution of the passed proposal; approved"
+        },
+        {
+          "rule": "balance",
+          "passed": false,
+          "detail": "direct settlement: insufficient observed balances for sources, reserves or SOL fee budget"
+        }
+      ],
+      "assumptions": [
+        "Reserve 100000 lamports per payment and conversion; actual transaction fees require later verification."
+      ],
+      "evidence_ids": [
+        "jip5.forum",
+        "jip5.payload",
+        "jip5.treasury_jto_balance",
+        "jip5.vote"
+      ],
+      "executable": false
+    }
+  ],
+  "captured_quotes": [],
+  "plan": {
+    "obligation_ids": [
+      "jip5-bounty-funding"
+    ],
+    "policy": {
+      "id": "default",
+      "max_price_impact": "0.01",
+      "max_slippage_bps": 50,
+      "max_share_of_holding_sold": "0.25",
+      "reserves": [],
+      "spending_limits": [],
+      "min_post_payment_reserve_usd": "0",
+      "usd_buffer_for_usd_obligations": "0.10",
+      "max_quote_age_seconds": 120,
+      "max_observation_age_seconds": 900,
+      "max_market_deviation": "0.10",
+      "max_daily_volume_share": "0.001",
+      "max_pool_reserve_share": "0.001",
+      "fee_budget_lamports_per_operation": 100000,
+      "require_human_approval": true
+    },
+    "computed_at": "2024-08-20T06:57:00Z",
+    "readiness": "undetermined",
+    "available": [
+      {
+        "asset": {
+          "symbol": "JTO",
+          "mint": "jtojtomepa8beP8AuQc6eXt5FriJwfFMwQx2v2f9mCL",
+          "decimals": 9,
+          "coingecko_id": "jito-governance-token"
+        },
+        "raw": 233357148000000000
+      }
+    ],
+    "requirements": [
+      {
+        "asset": {
+          "symbol": "JTO",
+          "mint": "jtojtomepa8beP8AuQc6eXt5FriJwfFMwQx2v2f9mCL",
+          "decimals": 9,
+          "coingecko_id": "jito-governance-token"
+        },
+        "raw": 1000000000000000
+      }
+    ],
+    "legs": [
+      {
+        "action": "use_existing",
+        "source": {
+          "asset": {
+            "symbol": "JTO",
+            "mint": "jtojtomepa8beP8AuQc6eXt5FriJwfFMwQx2v2f9mCL",
+            "decimals": 9,
+            "coingecko_id": "jito-governance-token"
+          },
+          "raw": 1000000000000000
+        },
+        "expected_output": {
+          "asset": {
+            "symbol": "JTO",
+            "mint": "jtojtomepa8beP8AuQc6eXt5FriJwfFMwQx2v2f9mCL",
+            "decimals": 9,
+            "coingecko_id": "jito-governance-token"
+          },
+          "raw": 1000000000000000
+        },
+        "min_output": {
+          "asset": {
+            "symbol": "JTO",
+            "mint": "jtojtomepa8beP8AuQc6eXt5FriJwfFMwQx2v2f9mCL",
+            "decimals": 9,
+            "coingecko_id": "jito-governance-token"
+          },
+          "raw": 1000000000000000
+        },
+        "quote_evidence_id": null,
+        "quote_observed_at": null,
+        "redemption": null
+      }
+    ],
+    "fee_budget_lamports": 100000,
+    "shortfalls": [],
+    "constraint_shortfalls": [
+      {
+        "asset": {
+          "symbol": "SOL",
+          "mint": null,
+          "decimals": 9,
+          "coingecko_id": "solana"
+        },
+        "raw": 100000
+      }
+    ],
+    "findings": [
+      {
+        "rule": "jip5-bounty-funding",
+        "passed": true,
+        "detail": "1000000000000000 JTO base units due at execution of the passed proposal; approved"
+      },
+      {
+        "rule": "balance",
+        "passed": false,
+        "detail": "direct settlement: insufficient observed balances for sources, reserves or SOL fee budget"
+      }
+    ],
+    "assumptions": [
+      "Reserve 100000 lamports per payment and conversion; actual transaction fees require later verification."
+    ],
+    "evidence_ids": [
+      "jip5.forum",
+      "jip5.payload",
+      "jip5.treasury_jto_balance",
+      "jip5.vote"
+    ],
+    "executable": false
+  },
+  "funding_inputs": null,
+  "prepared": null,
+  "simulation": null
+}

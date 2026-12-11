@@ -1,0 +1,234 @@
+{
+  "cutoff": "2026-12-11T12:30:00Z",
+  "forum": {
+    "id": "governance_forum.0e562b9f45dc5fcd553b84bf",
+    "use": "archive",
+    "source_type": "governance_forum",
+    "description": "Published forum post 2060 revision 2",
+    "url": null,
+    "locator": "https://forum.jito.network/posts/2060/revisions/2.json",
+    "slot": null,
+    "artifact": null,
+    "observed_at": "2026-11-23T20:49:40.798000Z",
+    "retrieved_at": "2026-12-11T15:13:22.806408Z",
+    "derived_from": [],
+    "content_sha256": null
+  },
+  "text_sha256": "83afed084987c37595baca7b99bc6434ffb0d40ec4a0ada1c9ee9e95c0cc2497",
+  "pricing_excerpts": [],
+  "mentions": [
+    {
+      "excerpt": "key strategic areas. A Compute subDAO converts $1M of treasury JitoSOL into inference credits so that Jito’s developers and",
+      "asset": "JitoSOL",
+      "amount": null,
+      "offset": 377
+    },
+    {
+      "excerpt": "nd curate our bounty submissions. Security. JIP-5 authorised a 1M JTO bounty that has been effectively stewarded throughou",
+      "asset": "JTO",
+      "amount": "1000000",
+      "offset": 2108
+    },
+    {
+      "excerpt": "t that period, paying out security researchers for findings in JTO. This JIP formalises this structure into the constit",
+      "asset": "JTO",
+      "amount": null,
+      "offset": 2230
+    },
+    {
+      "excerpt": "subDAOs. Governance subDAO (JIP-30). It was funded with $1M of JitoSOL (5,854 JitoSOL transferred) to build tools for parti",
+      "asset": "JitoSOL",
+      "amount": null,
+      "offset": 2944
+    },
+    {
+      "excerpt": "Governance subDAO (JIP-30). It was funded with $1M of JitoSOL (5,854 JitoSOL transferred) to build tools for participation in Sol",
+      "asset": "JitoSOL",
+      "amount": "5854",
+      "offset": 2953
+    },
+    {
+      "excerpt": "tious approach to spend. The CSD (JIP-17, JIP-26). Funded with 5M JTO and 40,549 JitoSOL (JIP-17), extended with 50,000 Ji",
+      "asset": "JTO",
+      "amount": "5000000",
+      "offset": 3371
+    },
+    {
+      "excerpt": "ach to spend. The CSD (JIP-17, JIP-26). Funded with 5M JTO and 40,549 JitoSOL (JIP-17), extended with 50,000 JitoSOL (JIP-26). It ",
+      "asset": "JitoSOL",
+      "amount": "40549",
+      "offset": 3382
+    },
+    {
+      "excerpt": " Funded with 5M JTO and 40,549 JitoSOL (JIP-17), extended with 50,000 JitoSOL (JIP-26). It bought 13.48M JTO with 42,636 JitoSOL a",
+      "asset": "JitoSOL",
+      "amount": "50000",
+      "offset": 3421
+    },
+    {
+      "excerpt": "SOL (JIP-17), extended with 50,000 JitoSOL (JIP-26). It bought 13.48M JTO with 42,636 JitoSOL and burned every token bought (3",
+      "asset": "JTO",
+      "amount": "13480000.00",
+      "offset": 3456
+    },
+    {
+      "excerpt": "tended with 50,000 JitoSOL (JIP-26). It bought 13.48M JTO with 42,636 JitoSOL and burned every token bought (3.76M JTO in Dec 2025",
+      "asset": "JitoSOL",
+      "amount": "42636",
+      "offset": 3472
+    },
+    {
+      "excerpt": " 13.48M JTO with 42,636 JitoSOL and burned every token bought (3.76M JTO in Dec 2025, 9.71M in Feb 2026). It is currently act",
+      "asset": "JTO",
+      "amount": "3760000.00",
+      "offset": 3518
+    },
+    {
+      "excerpt": "l. Community subDAO, Season 1 (JIP-21). Authorised at $300k in JitoSOL and $100k in JTO. The treasury transferred 1,300 Jit",
+      "asset": "JitoSOL",
+      "amount": null,
+      "offset": 3928
+    },
+    {
+      "excerpt": "Season 1 (JIP-21). Authorised at $300k in JitoSOL and $100k in JTO. The treasury transferred 1,300 JitoSOL and 56,850 J",
+      "asset": "JTO",
+      "amount": null,
+      "offset": 3949
+    },
+    {
+      "excerpt": "at $300k in JitoSOL and $100k in JTO. The treasury transferred 1,300 JitoSOL and 56,850 JTO on 1 Sep 2025, about $428k at the pri",
+      "asset": "JitoSOL",
+      "amount": "1300",
+      "offset": 3979
+    },
+    {
+      "excerpt": "L and $100k in JTO. The treasury transferred 1,300 JitoSOL and 56,850 JTO on 1 Sep 2025, about $428k at the prices of that day",
+      "asset": "JTO",
+      "amount": "56850",
+      "offset": 3997
+    },
+    {
+      "excerpt": "ay. Community subDAO, Season 2 (JIP-32). Authorised at $1.5M ($1.125M JitoSOL, $375k JTO). The treasury transferred 6,502 JitoSOL ",
+      "asset": "JitoSOL",
+      "amount": "1125000.000",
+      "offset": 4121
+    },
+    {
+      "excerpt": "DAO, Season 2 (JIP-32). Authorised at $1.5M ($1.125M JitoSOL, $375k JTO). The treasury transferred 6,502 JitoSOL and 840,000",
+      "asset": "JTO",
+      "amount": "375000",
+      "offset": 4138
+    },
+    {
+      "excerpt": "t $1.5M ($1.125M JitoSOL, $375k JTO). The treasury transferred 6,502 JitoSOL and 840,000 JTO on 16 Jan 2026, about $1.51M at the ",
+      "asset": "JitoSOL",
+      "amount": "6502",
+      "offset": 4174
+    },
+    {
+      "excerpt": "itoSOL, $375k JTO). The treasury transferred 6,502 JitoSOL and 840,000 JTO on 16 Jan 2026, about $1.51M at the prices of that d",
+      "asset": "JTO",
+      "amount": "840000",
+      "offset": 4192
+    },
+    {
+      "excerpt": "unty submissions.Specification1. Compute subDAO Budget: $1M in JitoSOL from the DAO treasury, to purchase AI inference from",
+      "asset": "JitoSOL",
+      "amount": null,
+      "offset": 5035
+    },
+    {
+      "excerpt": "xisting bug-bounty system as a DAO programme. Budget: $1.5M in JitoSOL for the term, covering the bounty and security infra",
+      "asset": "JitoSOL",
+      "amount": null,
+      "offset": 5727
+    },
+    {
+      "excerpt": "e Constitution). The change is custody, funding and reporting. JTO Return: paying out bug bounties in JTO has proved to",
+      "asset": "JTO",
+      "amount": null,
+      "offset": 6199
+    },
+    {
+      "excerpt": " funding and reporting. JTO Return: paying out bug bounties in JTO has proved to be difficult due to volatility, the ou",
+      "asset": "JTO",
+      "amount": null,
+      "offset": 6238
+    },
+    {
+      "excerpt": " has proved to be difficult due to volatility, the outstanding JTO in the bounty treasury around 742k JTO today is retu",
+      "asset": "JTO",
+      "amount": null,
+      "offset": 6304
+    },
+    {
+      "excerpt": " volatility, the outstanding JTO in the bounty treasury around 742k JTO today is returned to the Jito DAO community treasury",
+      "asset": "JTO",
+      "amount": "742000",
+      "offset": 6338
+    },
+    {
+      "excerpt": "mmunity subDAO, Season 3 Funded in full for the year at $1M in JitoSOL. Screenshot 2026-11-23 at 20.44.071126×568 39.3 KB J",
+      "asset": "JitoSOL",
+      "amount": null,
+      "offset": 6469
+    },
+    {
+      "excerpt": "mplementation Path Trustless (on-chain): treasury transfers of JitoSOL to each subDAO’s multisig, by the governance instruc",
+      "asset": "JitoSOL",
+      "amount": null,
+      "offset": 7062
+    },
+    {
+      "excerpt": "easury, insufficient funds requires a further JIP. Price risk. JitoSOL price depreciation reduced Season 1 and 2’s budget f",
+      "asset": "JitoSOL",
+      "amount": null,
+      "offset": 7722
+    },
+    {
+      "excerpt": " for the Community subDAO. Mitigation: convert a proportion of JitoSOL into USDC, or other stablecoin via the multi-sigs, a",
+      "asset": "JitoSOL",
+      "amount": null,
+      "offset": 7843
+    },
+    {
+      "excerpt": "unity subDAO. Mitigation: convert a proportion of JitoSOL into USDC, or other stablecoin via the multi-sigs, and the Com",
+      "asset": "USDC",
+      "amount": null,
+      "offset": 7856
+    },
+    {
+      "excerpt": "(Article XI.3, XI.5, XI.6).Precedents cited JIP-5 (bug bounty, 1M JTO); JIP-17 and JIP-26 (CSD funding and extension); JIP",
+      "asset": "JTO",
+      "amount": "1000000",
+      "offset": 9112
+    }
+  ],
+  "payload": null,
+  "vault_balance": {
+    "asset": {
+      "symbol": "JTO",
+      "mint": "jtojtomepa8beP8AuQc6eXt5FriJwfFMwQx2v2f9mCL",
+      "decimals": 9,
+      "coingecko_id": "jito-governance-token"
+    },
+    "raw": 693249050000000
+  },
+  "vault_account": "9FhhAP1G6RZJ1cgfUC4D7883929ns68PmFkzh7nj16SU",
+  "vault_evidence": [
+    {
+      "id": "onchain_transaction.8289724cf07ea1531fc599a9",
+      "use": "archive",
+      "source_type": "onchain_transaction",
+      "description": "Finalized post-balance of 9FhhAP1G6RZJ1cgfUC4D7883929ns68PmFkzh7nj16SU, latest indexed touch through slot 480199510",
+      "url": null,
+      "locator": "5BwYt9CrhfkBcWxgULjmkbqgNv555K9y8zCTU8Yz2jd8rLjGDwU326yCRkaL1iK96CSY8ssEwNLSeWYQqQV3zkjj",
+      "slot": 466313913,
+      "artifact": null,
+      "observed_at": "2026-11-07T00:39:56Z",
+      "retrieved_at": "2026-12-11T15:13:22.973223Z",
+      "derived_from": [],
+      "content_sha256": null
+    }
+  ]
+}

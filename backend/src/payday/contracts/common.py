@@ -57,6 +57,7 @@ class SourceType(StrEnum):
     ONCHAIN_PROPOSAL = "onchain_proposal"
     ONCHAIN_TRANSACTION = "onchain_transaction"
     ONCHAIN_ACCOUNT = "onchain_account"
+    SIMULATION_RPC = "simulation_rpc"
     MARKET_API = "market_api"
     LIQUIDITY_API = "liquidity_api"
     DERIVED = "derived"
