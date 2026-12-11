@@ -66,11 +66,16 @@ def admit(request: Investigation, authorization: str | None) -> tuple[Deployment
 def recordings() -> dict[str, Path]:
     verified = REPO_ROOT / "data/verification"
     hardening = REPO_ROOT / "data/hardening"
+    adaptive = REPO_ROOT / "data/investigations"
     return {
         p.stem: p
         for folder, patterns in (
-            (verified, ("jip*.json", "direct-*.json", "unseen-*.json")),
+            (
+                verified,
+                ("jip*.json", "direct-*.json", "unseen-*.json", "intentionally-mutated-*.json"),
+            ),
             (hardening, ("held-*.json", "pyth-investigation.json")),
+            (adaptive, ("payment-*.json", "rent-*.json")),
         )
         for pattern in patterns
         for p in folder.glob(pattern)

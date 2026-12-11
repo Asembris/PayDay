@@ -16,12 +16,14 @@ from payday.evidence_api import router as evidence_router
 from payday.evidence_api import scope_error
 from payday.funding import evaluate
 from payday.integrations.scope import UnsupportedScopeError
+from payday.records_api import router as records_router
 
 app = FastAPI(title="Payday", version=__version__)
 app.add_middleware(LiveRequestSizeLimit)
 app.add_exception_handler(UnsupportedScopeError, scope_error)
 app.include_router(evidence_router)
 app.include_router(investigation_router)
+app.include_router(records_router)
 
 
 @app.get("/api/health")
