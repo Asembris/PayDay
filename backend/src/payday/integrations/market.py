@@ -2,12 +2,13 @@
 
 from __future__ import annotations
 
+import json
 from datetime import UTC, datetime
 from decimal import Decimal, localcontext
 from typing import Any
 from urllib.parse import urlencode
 
-from pydantic import Field
+from pydantic import Field, model_validator
 
 from payday.contracts import (
     Asset,
@@ -26,13 +27,56 @@ from payday.contracts.jupiter import (
     QuoteRead,
     sha256,
 )
-from payday.integrations.assets import WSOL, require_asset
+from payday.integrations.assets import ASSETS, WSOL, require_asset
 from payday.integrations.provider import ProviderError, Providers, evidence
 from payday.integrations.treasury import units
-from payday.money import money_context, to_decimal
+from payday.money import money_context, mul, to_decimal
+
+
+class ExecutablePriceCross(Frozen):
+    """Quote-implied USD valuation using a separately timestamped counter-asset USD mark."""
+
+    read: QuoteRead
+    counter_response_json: str
+    counter_evidence: Evidence
+
+    @model_validator(mode="after")
+    def _basis(self) -> ExecutablePriceCross:
+        ref = self.counter_evidence
+        asset = self.read.quote.output.asset
+        require_asset(asset)
+        require_asset(self.read.quote.input.asset)
+        row = json.loads(self.counter_response_json, parse_float=Decimal)[asset.coingecko_id]
+        params = {
+            "ids": asset.coingecko_id,
+            "vs_currencies": "usd",
+            "include_last_updated_at": "true",
+        }
+        if (
+            ref.use != "live"
+            or ref.source_type != SourceType.MARKET_API
+            or ref.locator != "/simple/price?" + urlencode(params)
+            or ref.content_sha256 != sha256(self.counter_response_json)
+            or ref.observed_at > ref.retrieved_at
+            or ref.observed_at != datetime.fromtimestamp(row["last_updated_at"], UTC)
+            or to_decimal(row["usd"]) <= 0
+            or self.read.capture.request.endpoint
+            not in {"https://lite-api.jup.ag/swap/v1/quote", "https://api.jup.ag/swap/v1/quote"}
+            or self.read.evidence.observed_at > self.read.capture.received_at
+        ):
+            raise ValueError("Invalid executable cross-price evidence")
+        return self
+
+    @property
+    def usd(self) -> Decimal:
+        row = json.loads(self.counter_response_json, parse_float=Decimal)[
+            self.read.quote.output.asset.coingecko_id
+        ]
+        return mul(self.read.quote.expected_rate, to_decimal(row["usd"]))
 
 
 class SpotMarket(Frozen):
+    executable_cross: ExecutablePriceCross | None = None
     prices: tuple[PriceObservation, ...]
     volume_24h_usd: Decimal = Field(ge=0)
     onchain_volume_24h_usd: Decimal = Field(ge=0)
@@ -48,7 +92,7 @@ def block_time(api: Providers, slot: int) -> datetime:
     return datetime.fromtimestamp(ts, UTC)
 
 
-def spot(api: Providers, asset: Asset) -> SpotMarket:
+def spot(api: Providers, asset: Asset, *, quote_valuation: bool = False) -> SpotMarket:
     require_asset(asset)
     coin = str(asset.coingecko_id)
     mint = asset.mint or WSOL
@@ -73,15 +117,46 @@ def spot(api: Providers, asset: Asset) -> SpotMarket:
         "CoinGecko on-chain USD and rolling 24h volume at retrieval",
         datetime.now(UTC),
     )
-    jup = api.jupiter("/price/v3", ids=mint)[mint]
-    slot = units(jup["blockId"])
-    cross = evidence(
-        SourceType.MARKET_API,
-        "/price/v3?ids=" + mint,
-        "Jupiter price v3 USD at block",
-        block_time(api, slot),
-        slot,
-    )
+    basis = None
+    if quote_valuation:
+        counter = ASSETS["JitoSOL"] if asset == ASSETS["USDC"] else ASSETS["USDC"]
+        usd_params = {
+            "ids": str(counter.coingecko_id),
+            "vs_currencies": "usd",
+            "include_last_updated_at": "true",
+        }
+        rows = api.coingecko("/simple/price", **usd_params)
+        body = json.dumps(rows, default=str, sort_keys=True, separators=(",", ":"))
+        ref = evidence(
+            SourceType.MARKET_API,
+            "/simple/price?" + urlencode(usd_params),
+            f"CoinGecko USD mark for {asset.symbol} Jupiter quote counter-asset",
+            datetime.fromtimestamp(rows[counter.coingecko_id]["last_updated_at"], UTC),
+            content_sha256=sha256(body),
+        )
+        read = consistent_quote(api, asset, counter, 10**asset.decimals, 0, 60)
+        basis = ExecutablePriceCross(read=read, counter_response_json=body, counter_evidence=ref)
+        cross = evidence(
+            SourceType.MARKET_API,
+            read.capture.request.url,
+            "Quote-implied USD at the Jupiter context slot using a CoinGecko counter-asset mark",
+            read.evidence.observed_at,
+            read.quote.context_slot,
+            content_sha256=read.capture.response_sha256,
+            retrieved_at=read.capture.received_at,
+        ).model_copy(update={"derived_from": (read.evidence.id, ref.id)})
+        jupiter_usd = basis.usd
+    else:
+        jup = api.jupiter("/price/v3", ids=mint)[mint]
+        slot = units(jup["blockId"])
+        cross = evidence(
+            SourceType.MARKET_API,
+            "/price/v3?ids=" + mint,
+            "Jupiter price v3 USD at block",
+            block_time(api, slot),
+            slot,
+        )
+        jupiter_usd = to_decimal(jup["usdPrice"])
     observations = tuple(
         PriceObservation(
             asset=asset,
@@ -93,13 +168,14 @@ def spot(api: Providers, asset: Asset) -> SpotMarket:
         for price, ev, source in [
             (aggregate["usd"], cg, PriceSource.COINGECKO),
             (chain["token_prices"][mint], onchain, PriceSource.COINGECKO_ONCHAIN),
-            (jup["usdPrice"], cross, PriceSource.JUPITER),
+            (jupiter_usd, cross, PriceSource.JUPITER),
         ]
     )
     with localcontext(money_context()):
         difference = (observations[2].usd_price / observations[0].usd_price - 1) * 10_000
         onchain_difference = (observations[2].usd_price / observations[1].usd_price - 1) * 10_000
     return SpotMarket(
+        executable_cross=basis,
         prices=observations,
         volume_24h_usd=to_decimal(aggregate["usd_24h_vol"]),
         onchain_volume_24h_usd=to_decimal(chain["h24_volume_usd"][mint]),
@@ -226,6 +302,8 @@ def quote(
     raw: int,
     slippage_bps: int,
     max_age_seconds: int = 60,
+    *,
+    only_direct_routes: bool = False,
 ) -> QuoteRead:
     require_asset(source)
     require_asset(target)
@@ -234,6 +312,7 @@ def quote(
         raise ValueError("Invalid ExactIn quote request")
     try:
         request = JupiterQuoteRequest(
+            only_direct_routes=only_direct_routes,
             endpoint=api.settings.jupiter_base_url.rstrip("/") + QUOTE_PATH,
             input_mint=src,
             output_mint=dst,
@@ -279,3 +358,31 @@ def quote(
         max_age_seconds=max_age_seconds,
         fresh=q.is_fresh(now, max_age_seconds),
     )
+
+
+def consistent_quote(
+    api: Providers,
+    source: Asset,
+    target: Asset,
+    raw: int,
+    slippage_bps: int,
+    max_age_seconds: int,
+    *,
+    only_direct_routes: bool = False,
+) -> QuoteRead:
+    """Recapture instead of adjusting timestamps when the bank clock leads the response."""
+    for attempt in range(4):
+        read = quote(
+            api,
+            source,
+            target,
+            raw,
+            slippage_bps,
+            max_age_seconds,
+            only_direct_routes=only_direct_routes,
+        )
+        if read.quote.observed_at <= read.capture.received_at and read.fresh:
+            return read
+        if attempt < 3:
+            api.sleep((0.45, 1.25, 2.75)[attempt])
+    raise ProviderError("Unable to capture a fresh quote with a consistent bank timestamp")

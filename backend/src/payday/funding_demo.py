@@ -35,6 +35,8 @@ def capture(
     sources: tuple[Asset, ...] = (SOL, ASSETS["JitoSOL"]),
     policy: TreasuryPolicy | None = None,
     quote_cushion_raw: int = 0,
+    quote_valuation: bool = False,
+    direct_sources: frozenset[Asset] = frozenset(),
 ) -> FundingExample:
     inv = inventory(api, TREASURY)
     target = ASSETS["USDC"]
@@ -43,7 +45,12 @@ def capture(
     if gap <= 0:
         raise ValueError("Scenario no longer needs conversion")
     policy = policy or TreasuryPolicy(id="hypothetical-payment-v1")
-    markets = {a: capture_market(api, a) for a in (*sources, target)}
+    markets = {
+        a: capture_market(api, a, quote_valuation=True)
+        if quote_valuation
+        else capture_market(api, a)
+        for a in (*sources, target)
+    }
     captured = funding_quotes(
         api,
         markets[target],
@@ -58,6 +65,8 @@ def capture(
             for src in sources
         ),
         policy,
+        direct_sources=direct_sources,
+        require_consistent_time=quote_valuation,
     )
     cutoff = datetime.now(UTC)
     ref = Evidence(

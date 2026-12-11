@@ -9,21 +9,25 @@ from typing import Any, Literal
 from pydantic import Field, ValidationError, model_validator
 from solders.message import MessageV0
 
-from payday.contracts import DraftPurpose, FundingPlan, QuoteRead, SimulationResult
+from payday.contracts import Asset, DraftPurpose, FundingPlan, QuoteRead, SimulationResult
 from payday.contracts.common import Frozen
 from payday.funding_market import FundingInputs
 from payday.integrations.assets import SOL, SPL, SYSTEM
 from payday.integrations.provider import Providers
-from payday.money import from_base_units, money_context, mul
+from payday.money import from_base_units, money_context, mul, to_base_units
 from payday.transaction_tools import (
+    JUP,
     Draft,
     PreparationError,
     Prepared,
     Receipt,
+    SelectedQuotes,
     ata,
     build_drafts,
     canonical,
+    evidence_slot,
     pk,
+    quote_list,
     require,
     rpc_receipt,
     validate_plan,
@@ -37,12 +41,22 @@ class BalanceChange(Frozen):
     post_raw: int
 
 
+class SwapEffect(Frozen):
+    quote_id: str
+    source_mint: str
+    input_raw: int
+    settlement_mint: str
+    output_raw: int
+    minimum_raw: int
+
+
 class VerifiedEffects(Frozen):
     balances: tuple[BalanceChange, ...]
     network_fee_lamports: int
     account_rent_lamports: int
     created_accounts: tuple[str, ...]
-    swap_input_raw: int
+    swaps: tuple[SwapEffect, ...] = ()
+    swap_input_raw: int | None
     swap_output_raw: int
     minimum_output_raw: int
     payment_raw: int
@@ -69,7 +83,11 @@ class SimulationCheck(Frozen):
         return self
 
 
+INDEPENDENT_ONLY = "Only independent swap simulations fit. Cumulative funding and dependent payment are unverified."
+
+
 class SimulationReport(Frozen):
+    evidence_scope: Literal["atomic_workflow", "independent_swap_diagnostics"] = "atomic_workflow"
     checks: tuple[SimulationCheck, ...] = Field(min_length=1)
     governance_authorized: Literal[False] = False
     executed: Literal[False] = False
@@ -78,7 +96,8 @@ class SimulationReport(Frozen):
     def verified(self) -> bool:
         final = self.checks[-1].effects
         return (
-            final is not None
+            self.evidence_scope == "atomic_workflow"
+            and final is not None
             and final.payment_raw > 0
             and all(
                 c.effects is not None and c.simulation.succeeded and not c.blocked_code
@@ -87,23 +106,40 @@ class SimulationReport(Frozen):
         )
 
 
-def monitored(x: FundingInputs, d: Draft, read: QuoteRead | None) -> tuple[str, ...]:
-    o = x.inputs.obligations[0]
-    owner = x.inputs.treasury.owner
-    assert o.payee.address
-    keys = [owner]
-    if read:
-        mint = read.quote.input.asset.mint
-        assert mint
-        keys.append(ata(owner, mint))
-    if o.settlement_asset.mint:
-        keys.append(ata(owner, o.settlement_asset.mint))
-    if d.purpose == DraftPurpose.OBLIGATION_PAYMENT:
-        keys.append(
-            ata(o.payee.address, o.settlement_asset.mint)
-            if o.settlement_asset.mint
-            else o.payee.address
+def recipients(x: FundingInputs) -> dict[str, int]:
+    amounts: dict[str, int] = {}
+    for o in x.inputs.obligations:
+        assert o.payee.address
+        amounts[o.payee.address] = amounts.get(o.payee.address, 0) + to_base_units(
+            o.amount, o.settlement_asset.decimals
         )
+    return amounts
+
+
+def applicable_quotes(d: Draft, read: SelectedQuotes) -> tuple[QuoteRead, ...]:
+    reads = quote_list(read)
+    if d.purpose == DraftPurpose.FUNDING_SWAP:
+        reads = tuple(q for q in reads if q.evidence.id == d.funding_leg_or_obligation_id)
+        require(
+            len(reads) == 1,
+            "quote_identity",
+            "Independent draft must identify exactly one selected quote",
+        )
+    return reads
+
+
+def monitored(x: FundingInputs, d: Draft, read: SelectedQuotes) -> tuple[str, ...]:
+    owner = x.inputs.treasury.owner
+    mint = x.inputs.obligations[0].settlement_asset.mint
+    keys = [owner]
+    for q in applicable_quotes(d, read):
+        source = q.quote.input.asset.mint
+        assert source
+        keys.append(ata(owner, source))
+    if mint:
+        keys.append(ata(owner, mint))
+    if d.purpose == DraftPurpose.OBLIGATION_PAYMENT:
+        keys.extend(ata(owner, mint) if mint else owner for owner in recipients(x))
     require(
         len(keys) == len(set(keys)), "account_alias", "Monitored account roles must be distinct"
     )
@@ -151,11 +187,12 @@ def reconcile(
     x: FundingInputs,
     plan: FundingPlan,
     d: Draft,
-    read: QuoteRead | None,
+    read: SelectedQuotes,
     rpc: Receipt,
     before: Receipt,
     rent: Receipt | None,
 ) -> VerifiedEffects:
+    reads = applicable_quotes(d, read)
     response = json.loads(rpc.response_json)
     value = response["value"]
     slot = uint(response["context"]["slot"])
@@ -178,6 +215,7 @@ def reconcile(
         and request[1]["sigVerify"] is False
         and request[1]["replaceRecentBlockhash"] is True
         and request[1]["commitment"] == "confirmed"
+        and (len(reads) <= 1 or request[1].get("innerInstructions") is True)
         and request[1]["encoding"] == "base64"
         and request[1]["accounts"]["encoding"] == "base64"
         and tuple(request[1]["accounts"]["addresses"]) == names
@@ -202,13 +240,11 @@ def reconcile(
     )
     records = json.loads(before.response_json)
     read_keys, options = json.loads(before.request_json)
-    evidence_slot = max(
-        [e.slot or 0 for e in x.inputs.evidence] + [read.quote.context_slot if read else 0]
-    )
+    minimum_evidence_slot = evidence_slot(x, reads)
     require(
         read_keys == list(names)
         and options["commitment"] == "confirmed"
-        and evidence_slot <= options["minContextSlot"] <= records["context"]["slot"] <= slot
+        and minimum_evidence_slot <= options["minContextSlot"] <= records["context"]["slot"] <= slot
         and before.observed_at <= rpc.observed_at
         and (rent is None or rent.observed_at <= rpc.observed_at)
         and len(records["value"]) == len(value["accounts"]) == len(names),
@@ -237,13 +273,12 @@ def reconcile(
     mint = req.asset.mint
     balances: dict[str, tuple[int, int]] = {}
     treasury_tokens: dict[str, tuple[int, int]] = {}
-    targets = []
-    if read:
-        targets.append((payer, read.quote.input.asset))
+    targets: list[tuple[str, Asset]] = []
+    targets.extend((payer, q.quote.input.asset) for q in reads)
     if mint:
         targets.append((payer, req.asset))
         if payment:
-            targets.append((recipient, req.asset))
+            targets.extend((address, req.asset) for address in recipients(x))
     require(
         rows[payer]
         and after[payer]
@@ -332,22 +367,73 @@ def reconcile(
                     "Unexpected treasury token account in simulated route",
                 )
     src_delta = out_delta = minimum = 0
-    if read:
-        q = read.quote
+    sold = {}
+    swaps = []
+    swap_indexes = [i for i, ix in enumerate(d.instructions) if ix.program_id == JUP]
+    for i, selected in enumerate(reads):
+        q = selected.quote
         assert q.input.asset.mint and mint
         start, end = balances[ata(payer, q.input.asset.mint)]
         src_delta = start - end
-        require(
-            src_delta == q.input.raw,
-            "swap_input",
-            "Treasury source debit differs from selected ExactIn quote",
-        )
+        require(src_delta == q.input.raw, "swap_input", "Treasury debit differs from ExactIn quote")
         require(
             src_delta <= mul(start, plan.policy.max_share_of_holding_sold),
             "sale_cap",
-            "Simulated source account exceeds sale-share cap",
+            "Source exceeds sale-share cap",
         )
-        minimum = q.min_output.raw
+        sold[q.input.asset] = src_delta
+        minimum += q.min_output.raw
+        if len(reads) > 1:
+            groups = [
+                g for g in value.get("innerInstructions") or [] if g["index"] == swap_indexes[i]
+            ]
+            require(
+                len(groups) == 1,
+                "inner_transfers",
+                "Missing distinct per-route bank transfer trace",
+            )
+            dst = ata(payer, mint)
+            source_account = ata(payer, q.input.asset.mint)
+            net_input = 0
+            net = 0
+            for ix in groups[0]["instructions"]:
+                if ix.get("programId") != SPL:
+                    continue
+                parsed = ix.get("parsed", {})
+                require(
+                    bool(parsed),
+                    "inner_transfers",
+                    "Missing parsed SPL instruction for a multi-swap route",
+                )
+                if parsed["type"] not in ("transfer", "transferChecked"):
+                    continue
+                info = parsed["info"]
+                units = uint(info.get("amount", info.get("tokenAmount", {}).get("amount")))
+                net_input += units * (
+                    int(info["source"] == source_account)
+                    - int(info["destination"] == source_account)
+                )
+                net += units * (int(info["destination"] == dst) - int(info["source"] == dst))
+            require(
+                net_input == src_delta,
+                "swap_input",
+                "Individual router input differs from the bank debit",
+            )
+            require(
+                net >= q.min_output.raw,
+                "minimum_proceeds",
+                "One route fell below its individual minimum",
+            )
+            swaps.append(
+                SwapEffect(
+                    quote_id=q.evidence_id,
+                    source_mint=q.input.asset.mint,
+                    input_raw=src_delta,
+                    settlement_mint=mint,
+                    output_raw=net,
+                    minimum_raw=q.min_output.raw,
+                )
+            )
     if mint:
         start, end = balances[ata(payer, mint)]
         out_delta = end - start + payment
@@ -356,21 +442,29 @@ def reconcile(
             "minimum_proceeds",
             "Simulated settlement proceeds are below quote floor or direct debit mismatches",
         )
-        if payment:
-            start, end = balances[ata(recipient, mint)]
+        if swaps:
             require(
-                end - start == payment,
-                "recipient_amount",
-                "Recipient token credit differs from obligation",
+                sum(v.output_raw for v in swaps) == out_delta,
+                "swap_output",
+                "Individual proceeds differ from the treasury bank delta",
             )
+        if payment:
+            for address, raw_amount in recipients(x).items():
+                start, end = balances[ata(address, mint)]
+                require(
+                    end - start == raw_amount,
+                    "recipient_amount",
+                    "Recipient token credit differs from obligations",
+                )
     elif payment:
-        start, end = lamports(recipient)
-        require(
-            end - start == payment,
-            "recipient_amount",
-            "Recipient SOL credit differs from obligation",
-        )
-        changes.append(BalanceChange(account=recipient, asset="SOL", pre_raw=start, post_raw=end))
+        for address, raw_amount in recipients(x).items():
+            start, end = lamports(address)
+            require(
+                end - start == raw_amount,
+                "recipient_amount",
+                "Recipient SOL credit differs from obligations",
+            )
+            changes.append(BalanceChange(account=address, asset="SOL", pre_raw=start, post_raw=end))
     require(
         pre_sol - post_sol == fee + rent_cost + (payment if not mint else 0),
         "native_outflow",
@@ -398,8 +492,7 @@ def reconcile(
         outflow = (payment if limit.asset == req.asset else 0) + (
             fee + rent_cost if limit.asset == SOL else 0
         )
-        if read and limit.asset == read.quote.input.asset:
-            outflow += src_delta
+        outflow += sold.get(limit.asset, 0)
         require(
             outflow <= limit.raw,
             "spending_limit",
@@ -429,7 +522,8 @@ def reconcile(
         network_fee_lamports=fee,
         account_rent_lamports=rent_cost,
         created_accounts=tuple(created),
-        swap_input_raw=src_delta,
+        swap_input_raw=src_delta if len(reads) <= 1 else None,
+        swaps=tuple(swaps),
         swap_output_raw=out_delta,
         minimum_output_raw=minimum,
         payment_raw=payment,
@@ -446,14 +540,14 @@ def simulate(api: Providers, x: FundingInputs, prepared: Prepared) -> Simulation
         ) from exc
     read = validate_plan(x, p.plan, datetime.now(UTC))
     require(
-        build_drafts(x, p.plan, read, p.builder, p.tables, p.block) == p.drafts,
+        build_drafts(x, p.plan, read, p.builder, p.tables, p.block, p.additional_builders)
+        == p.drafts,
         "draft_mismatch",
         "Draft bytes or instruction provenance differ from verified preparation",
     )
     minimum_slot = max(
         json.loads(p.block.response_json)["context"]["slot"],
-        read.quote.context_slot if read else 0,
-        *(e.slot or 0 for e in x.inputs.evidence),
+        evidence_slot(x, quote_list(read)),
     )
     checks = []
     for d in p.drafts:
@@ -513,4 +607,9 @@ def simulate(api: Providers, x: FundingInputs, prepared: Prepared) -> Simulation
         if effects is None:
             break
         minimum_slot = sim.slot
-    return SimulationReport(checks=tuple(checks))
+    return SimulationReport(
+        checks=tuple(checks),
+        evidence_scope="atomic_workflow"
+        if p.drafts[-1].purpose == DraftPurpose.OBLIGATION_PAYMENT
+        else "independent_swap_diagnostics",
+    )

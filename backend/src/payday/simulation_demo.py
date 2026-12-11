@@ -4,7 +4,7 @@ import argparse
 import json
 
 from payday.config import REPO_ROOT, get_settings
-from payday.contracts import CaseMode, TreasuryPolicy
+from payday.contracts import CaseMode, DraftPurpose, TreasuryPolicy
 from payday.contracts.common import Frozen
 from payday.funding import evaluate
 from payday.funding_demo import capture
@@ -38,7 +38,13 @@ class Demonstration(Frozen):
 
 def run(api: Providers) -> Demonstration:
     policy = TreasuryPolicy(id="m4-hypothetical-usdc", fee_budget_lamports_per_operation=3_000_000)
-    x = capture(api, sources=(ASSETS["JitoSOL"],), policy=policy, quote_cushion_raw=2_000_000)
+    x = capture(
+        api,
+        sources=(ASSETS["JitoSOL"],),
+        policy=policy,
+        quote_cushion_raw=2_000_000,
+        quote_valuation=True,
+    )
 
     def scenario(example: FundingInputs) -> Scenario:
         plan = evaluate(
@@ -69,53 +75,70 @@ def verify_record(demo: Demonstration) -> None:
     if demo.funded.prepared.plan.policy != demo.funding.policy:
         raise ValueError("Recorded funded plan substituted its policy")
     for scenario in (demo.funded, demo.fee_limited):
-        if any(check.blocked_code for check in scenario.result.checks[:-1]):
-            raise ValueError("Simulation continued after a blocked prerequisite")
-        p = scenario.prepared
-        x = demo.funding.model_copy(update={"policy": p.plan.policy})
-        read = validate_plan(x, p.plan, p.block.observed_at)
-        if build_drafts(x, p.plan, read, p.builder, p.tables, p.block) != p.drafts:
-            raise ValueError("Recorded draft differs from instruction evidence")
-        if len(scenario.result.checks) > len(p.drafts):
-            raise ValueError("Unexpected simulation")
-        for draft, check in zip(p.drafts, scenario.result.checks, strict=False):
-            raw = json.loads(check.rpc.response_json)
-            value = raw["value"]
-            error = canonical(value["err"]) if value["err"] is not None else None
-            if (
-                check.simulation.slot,
-                check.simulation.error,
-                check.simulation.units_consumed,
-                check.simulation.logs,
-                check.simulation.simulated_at,
-            ) != (
-                raw["context"]["slot"],
-                error,
-                value.get("unitsConsumed"),
-                tuple(value.get("logs") or ()),
-                check.rpc.observed_at,
-            ):
-                raise ValueError("Reported simulation status differs from RPC evidence")
-            validate_plan(x, p.plan, check.rpc.observed_at)
-            if check.draft_id != draft.id:
-                raise ValueError("Simulation is bound to a different draft")
-            try:
-                effects = reconcile(
-                    x, p.plan, draft, read, check.rpc, check.account_read, check.rent_read
-                )
-            except PreparationError as exc:
-                if check.effects is not None or (exc.code, str(exc)) != (
-                    check.blocked_code,
-                    check.blocked_reason,
-                ):
-                    raise ValueError("Recorded rejection differs from evidence") from exc
-            else:
-                if effects != check.effects or check.blocked_code:
-                    raise ValueError("Recorded financial effects differ from evidence")
-        if scenario.result.checks[-1].blocked_code is None and len(scenario.result.checks) != len(
-            p.drafts
+        verify_scenario(
+            demo.funding.model_copy(update={"policy": scenario.prepared.plan.policy}), scenario
+        )
+
+
+def verify_scenario(x: FundingInputs, scenario: Scenario) -> None:
+    if any(check.blocked_code for check in scenario.result.checks[:-1]):
+        raise ValueError("Simulation continued after a blocked prerequisite")
+    p = scenario.prepared
+    if x.policy != p.plan.policy:
+        raise ValueError("Scenario policy does not match its funding inputs")
+    read = validate_plan(x, p.plan, p.block.observed_at)
+    if (
+        build_drafts(x, p.plan, read, p.builder, p.tables, p.block, p.additional_builders)
+        != p.drafts
+    ):
+        raise ValueError("Recorded draft differs from instruction evidence")
+    if len(scenario.result.checks) > len(p.drafts):
+        raise ValueError("Unexpected simulation")
+    independent = all(d.purpose == DraftPurpose.FUNDING_SWAP for d in p.drafts)
+    if independent != (scenario.result.evidence_scope == "independent_swap_diagnostics"):
+        raise ValueError("Simulation scope differs from the prepared messages")
+    previous_slot = json.loads(p.block.response_json)["context"]["slot"]
+    for draft, check in zip(p.drafts, scenario.result.checks, strict=False):
+        raw = json.loads(check.rpc.response_json)
+        if raw["context"]["slot"] < previous_slot:
+            raise ValueError("Simulation bank precedes the prepared block or prior read")
+        previous_slot = raw["context"]["slot"]
+        value = raw["value"]
+        error = canonical(value["err"]) if value["err"] is not None else None
+        if (
+            check.simulation.slot,
+            check.simulation.error,
+            check.simulation.units_consumed,
+            check.simulation.logs,
+            check.simulation.simulated_at,
+        ) != (
+            raw["context"]["slot"],
+            error,
+            value.get("unitsConsumed"),
+            tuple(value.get("logs") or ()),
+            check.rpc.observed_at,
         ):
-            raise ValueError("Missing atomic payment simulation")
+            raise ValueError("Reported simulation status differs from RPC evidence")
+        validate_plan(x, p.plan, check.rpc.observed_at)
+        if check.draft_id != draft.id:
+            raise ValueError("Simulation is bound to a different draft")
+        try:
+            effects = reconcile(
+                x, p.plan, draft, read, check.rpc, check.account_read, check.rent_read
+            )
+        except PreparationError as exc:
+            if check.effects is not None or (exc.code, str(exc)) != (
+                check.blocked_code,
+                check.blocked_reason,
+            ):
+                raise ValueError("Recorded rejection differs from evidence") from exc
+        else:
+            if effects != check.effects or check.blocked_code:
+                raise ValueError("Recorded financial effects differ from evidence")
+    if scenario.result.checks[-1].blocked_code is None and len(scenario.result.checks) != len(
+        p.drafts
+    ):
+        raise ValueError("Missing atomic payment simulation")
 
 
 def main() -> None:
