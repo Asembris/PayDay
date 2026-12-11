@@ -36,6 +36,8 @@ export interface TreasuryView {
   holdings: Holding[];
   /** Exact indicative total of valued holdings. */
   total: string;
+  /** Held assets with no CoinGecko price in this reading, left out of the total. */
+  unpriced: string[];
   evidence: Inventory["evidence"];
 }
 
@@ -86,6 +88,7 @@ export function valuate(
     snapshot,
     total,
     evidence,
+    unpriced: partial.filter((h) => h.raw !== "0" && !h.price).map((h) => h.symbol),
     holdings: partial.map((h) => ({ ...h, shareBps: h.value ? bpsOf(h.value, total) : 0 })),
   };
 }
@@ -144,4 +147,16 @@ export function useTreasury(): TreasuryState {
 /** Geometry weight for the seal: share of value as a 0..1 float. Never displayed. */
 export function weightOf(h: Holding): number {
   return h.shareBps / 10000;
+}
+
+/** Basis points as an exact percentage string, e.g. 9789 → "97.89%". */
+export function sharePercent(bps: number): string {
+  return `${Math.floor(bps / 100)}.${String(bps % 100).padStart(2, "0")}%`;
+}
+
+/** How to label the total honestly, naming any holding it leaves out. */
+export function totalLabel(view: TreasuryView): string {
+  return view.unpriced.length
+    ? `indicative value of priced holdings; ${view.unpriced.join(" and ")} unpriced in this reading`
+    : "indicative value at CoinGecko prices";
 }

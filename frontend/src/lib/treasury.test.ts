@@ -28,5 +28,6 @@ describe("treasury valuation", () => {
     expect(view.total).toBe("0");
     expect(view.holdings.find((h) => h.symbol === "SOL")!.value).toBeNull();
     expect(view.holdings.find((h) => h.symbol === "JTO")!.quantity).toBe("0");
+    expect(view.unpriced).toEqual(["SOL"]);
   });
 });
