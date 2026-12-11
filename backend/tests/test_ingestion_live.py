@@ -1,0 +1,120 @@
+"""Opt-in live tests for the same typed reads used by the evidence API."""
+
+import os
+from datetime import UTC, datetime
+from decimal import Decimal
+
+import pytest
+
+from payday.cases import load_cases
+from payday.config import get_settings
+from payday.integrations.assets import ASSETS, SOL
+from payday.integrations.governance import current_proposal, inserted_payload, reconcile
+from payday.integrations.http import make_client
+from payday.integrations.market import historical_market, quote, spot
+from payday.integrations.provider import Providers
+from payday.integrations.tiprouter import CASE_ID, TREASURY, replay_inputs, replay_outcome
+from payday.integrations.treasury import historical_inventory, inventory
+
+pytestmark = [
+    pytest.mark.live,
+    pytest.mark.skipif(os.environ.get("PAYDAY_LIVE_TESTS") != "1", reason="live tests are opt-in"),
+]
+
+
+@pytest.fixture
+def api():
+    with make_client() as client:
+        yield Providers(client, get_settings())
+
+
+def test_live_owner_inventory(api):
+    r = inventory(api, TREASURY)
+    assert r.totals and len(r.evidence) == 3 and all(e.slot for e in r.evidence)
+    assert (r.snapshot.slot is None) == (len({e.slot for e in r.evidence}) > 1)
+
+
+def test_live_market_and_volume(api):
+    r = spot(api, ASSETS["JTO"])
+    assert len(r.prices) == 3 and r.volume_24h_usd > 0 and r.onchain_volume_24h_usd >= 0
+
+
+def test_historical_range(api):
+    cutoff = datetime(2024, 12, 1, 22, 40, 40, tzinfo=UTC)
+    r = historical_market(api, ASSETS["JitoSOL"], cutoff)
+    assert r.twap_7d_usd > 0 and r.volumes_24h and r.as_of == cutoff
+
+
+def test_live_jupiter_exactin(api):
+    r = quote(api, SOL, ASSETS["USDC"], 10**9, 50)
+    assert (
+        0 < r.quote.min_output.raw <= r.quote.output.raw
+        and r.quote.observed_at == r.evidence.observed_at
+    )
+    assert r.fresh == r.quote.is_fresh(r.checked_at, 60)
+
+
+def test_live_rebuild_jip8_inputs_and_held_out_outcome(api):
+    case = load_cases()[CASE_ID]
+    inputs = replay_inputs(api)
+    assert inputs.treasury == case.inputs.treasury and inputs.obligations == case.inputs.obligations
+    assert [e.id for e in inputs.evidence] == [e.id for e in case.inputs.evidence]
+    assert replay_outcome(api).outcomes == case.ground_truth.outcomes
+
+
+@pytest.mark.parametrize(
+    "case_id,slot,proposal,address",
+    [
+        (
+            "jip5-bug-bounty-2024",
+            284701950,
+            "4EGs4zsLDYNSyDyKVTTBQN4gHbNvBFPLQEQ2mBMdmkG9",
+            "GRM92MuuqMSm9aAWFx929kq7NRTs1QvdngfEqZQXy7VU",
+        ),
+        (
+            "jip20-tiprouter-reimbursement-2025",
+            359739383,
+            "9jxZW8LxApcqxkFvd8bGUbPyCD8faUptCc3oFqWrFtrh",
+            "ERh8VtugtQcZh8HhqMJe1WabAV9o7tmQw7GAX1VRUhUG",
+        ),
+    ],
+)
+def test_m1_replay_payments_match_slot_bounded_reads(api, case_id, slot, proposal, address):
+    inputs = load_cases()[case_id].inputs
+    o = inputs.obligations[0]
+    h = inputs.treasury.holdings[0]
+    archived = historical_inventory(
+        api,
+        TREASURY,
+        slot,
+        (h.token_account,) if h.token_account else (),
+        native=h.token_account is None,
+    )
+    assert (
+        archived.snapshot.as_of == inputs.as_of and archived.snapshot.holdings[0].amount == h.amount
+    )
+    p = inserted_payload(api, proposal, address, slot)
+    ix = p.instructions[0]
+    assert ix.source == (h.token_account or TREASURY) and ix.destination == o.payee.address
+    assert ix.raw == o.amount * Decimal(10) ** o.settlement_asset.decimals
+    assert p.evidence.observed_at <= inputs.as_of
+    current = current_proposal(api, proposal)
+    assert any(
+        row.address == address and row.instructions == p.instructions for row in current.payloads
+    )
+
+
+def test_live_governance_reconciliation(api):
+    r = reconcile(
+        api,
+        1527,
+        2,
+        "9jxZW8LxApcqxkFvd8bGUbPyCD8faUptCc3oFqWrFtrh",
+        "ERh8VtugtQcZh8HhqMJe1WabAV9o7tmQw7GAX1VRUhUG",
+        359739383,
+    )
+    assert (
+        r.review_required
+        and r.payload_assets == ("SOL",)
+        and set(r.text_assets) == {"SOL", "JitoSOL"}
+    )

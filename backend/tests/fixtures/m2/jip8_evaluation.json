@@ -1,0 +1,19 @@
+[
+ {
+  "host": "mainnet.helius-rpc.com",
+  "request": {
+   "jsonrpc": "2.0",
+   "id": 1,
+   "method": "getTransaction",
+   "params": [
+    "3ngnHHedTWW7dC9pJYn3ySsEV5h3UckTzesNPbxSMX1PFsLm1decHizVFBrGQr1S54aMp7UCFPLs5zxJA819APN1",
+    {
+     "encoding": "jsonParsed",
+     "commitment": "finalized",
+     "maxSupportedTransactionVersion": 0
+    }
+   ]
+  },
+  "response": "{\"jsonrpc\":\"2.0\",\"id\":1,\"result\":{\"transaction\":{\"signatures\":[\"3ngnHHedTWW7dC9pJYn3ySsEV5h3UckTzesNPbxSMX1PFsLm1decHizVFBrGQr1S54aMp7UCFPLs5zxJA819APN1\"],\"message\":{\"accountKeys\":[{\"pubkey\":\"CpMNkz5JqYqgVU12teFBqd4H7pyzw4116os4pyFvaWau\",\"writable\":true,\"signer\":true,\"source\":\"transaction\"},{\"pubkey\":\"5eosrve6LktMZgVNszYzebgmmC7BjLK8NoWyRQtcmGTF\",\"writable\":true,\"signer\":false,\"source\":\"transaction\"},{\"pubkey\":\"8n7X2QRuPwcdseZ7RfdLJLivEkL2dGyXkSmXZEJ1DcoT\",\"writable\":true,\"signer\":false,\"source\":\"transaction\"},{\"pubkey\":\"9eZbWiHsPRsxLSiHxzg2pkXsAuQMwAjQrda7C7e21Fw6\",\"writable\":true,\"signer\":false,\"source\":\"transaction\"},{\"pubkey\":\"HTN4dpndMKNQct4NnFFoKwLY9HjtRCUabV12f7RpJyjT\",\"writable\":true,\"signer\":false,\"source\":\"transaction\"},{\"pubkey\":\"11111111111111111111111111111111\",\"writable\":false,\"signer\":false,\"source\":\"transaction\"},{\"pubkey\":\"8cEhMTswovtkzQKWZx7h66bL2ZKF8fBADyzfL6MPt4PK\",\"writable\":false,\"signer\":false,\"source\":\"transaction\"},{\"pubkey\":\"ComputeBudget111111111111111111111111111111\",\"writable\":false,\"signer\":false,\"source\":\"transaction\"},{\"pubkey\":\"jtogvBNH3WBSWDYD5FJfQP2ZxNTuf82zL8GkEhPeaJx\",\"writable\":false,\"signer\":false,\"source\":\"transaction\"}],\"recentBlockhash\":\"BMLypPJ3CBoTe5zd1WEeczjaHYFP23BdL6iNYwjU9SZj\",\"instructions\":[{\"programId\":\"ComputeBudget111111111111111111111111111111\",\"accounts\":[],\"data\":\"3d4ocwPeZftB\",\"stackHeight\":1},{\"programId\":\"ComputeBudget111111111111111111111111111111\",\"accounts\":[],\"data\":\"FjL4FH\",\"stackHeight\":1},{\"programId\":\"jtogvBNH3WBSWDYD5FJfQP2ZxNTuf82zL8GkEhPeaJx\",\"accounts\":[\"8cEhMTswovtkzQKWZx7h66bL2ZKF8fBADyzfL6MPt4PK\",\"8n7X2QRuPwcdseZ7RfdLJLivEkL2dGyXkSmXZEJ1DcoT\",\"HTN4dpndMKNQct4NnFFoKwLY9HjtRCUabV12f7RpJyjT\",\"11111111111111111111111111111111\",\"5eosrve6LktMZgVNszYzebgmmC7BjLK8NoWyRQtcmGTF\",\"9eZbWiHsPRsxLSiHxzg2pkXsAuQMwAjQrda7C7e21Fw6\"],\"data\":\"H\",\"stackHeight\":1}]}},\"meta\":{\"err\":null,\"status\":{\"Ok\":null},\"fee\":407573,\"preBalances\":[470991188,36653621952825,7057440,5871588209,2157600,1,2533440,1,1141440],\"postBalances\":[470583615,11653621952825,7057440,25005871588209,2157600,1,2533440,1,1141440],\"innerInstructions\":[{\"index\":2,\"instructions\":[{\"program\":\"system\",\"programId\":\"11111111111111111111111111111111\",\"parsed\":{\"info\":{\"destination\":\"9eZbWiHsPRsxLSiHxzg2pkXsAuQMwAjQrda7C7e21Fw6\",\"lamports\":25000000000000,\"source\":\"5eosrve6LktMZgVNszYzebgmmC7BjLK8NoWyRQtcmGTF\"},\"type\":\"transfer\"},\"stackHeight\":2}]}],\"logMessages\":[\"Program ComputeBudget111111111111111111111111111111 invoke [1]\",\"Program ComputeBudget111111111111111111111111111111 success\",\"Program ComputeBudget111111111111111111111111111111 invoke [1]\",\"Program ComputeBudget111111111111111111111111111111 success\",\"Program jtogvBNH3WBSWDYD5FJfQP2ZxNTuf82zL8GkEhPeaJx invoke [1]\",\"Program log: VERSION:\\\"3.1.1\\\"\",\"Program log: GOVERNANCE-INSTRUCTION: ExecuteTransaction\",\"Program 11111111111111111111111111111111 invoke [2]\",\"Program 11111111111111111111111111111111 success\",\"Program jtogvBNH3WBSWDYD5FJfQP2ZxNTuf82zL8GkEhPeaJx consumed 24851 of 999700 compute units\",\"Program jtogvBNH3WBSWDYD5FJfQP2ZxNTuf82zL8GkEhPeaJx success\"],\"preTokenBalances\":[],\"postTokenBalances\":[],\"rewards\":[],\"computeUnitsConsumed\":25151},\"version\":\"legacy\",\"slot\":309297447,\"transactionIndex\":960,\"blockTime\":1734955974}}"
+ }
+]
