@@ -107,14 +107,7 @@ jobs:
         run: npm run size
       - name: Coverage summary
         if: always()
-        run: |
-          [ -f coverage/coverage-summary.json ] || exit 0
-          node -e '
-            const t = require("./coverage/coverage-summary.json").total;
-            console.log("### Frontend unit coverage (reported, not gated)\n");
-            console.log("| Statements | Branches | Functions | Lines |\n| ---: | ---: | ---: | ---: |");
-            console.log(`| ${t.statements.pct}% | ${t.branches.pct}% | ${t.functions.pct}% | ${t.lines.pct}% |\n`);
-          ' >> "$GITHUB_STEP_SUMMARY"
+        run: node scripts/ci-summary.mjs coverage >> "$GITHUB_STEP_SUMMARY"
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         if: always()
         with:
@@ -177,14 +170,7 @@ jobs:
       - name: Summary
         if: always()
         working-directory: frontend
-        run: |
-          [ -f test-results/e2e.json ] || exit 0
-          node -e '
-            const r = require("./test-results/e2e.json").stats;
-            console.log("### Playwright E2E\n");
-            console.log(`${r.expected} passed · ${r.unexpected} failed · ${r.flaky} flaky · ${r.skipped} skipped in ${(r.duration / 1000).toFixed(1)} s (limit 120 s)\n`);
-            console.log("Real FastAPI backend serving the production bundle; third-party browser requests are blocked and fail the run; axe WCAG 2.1 AA on desktop and mobile.\n");
-          ' >> "$GITHUB_STEP_SUMMARY"
+        run: node scripts/ci-summary.mjs e2e >> "$GITHUB_STEP_SUMMARY"
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         if: failure()
         with:
