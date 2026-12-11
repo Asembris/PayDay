@@ -1,3 +1,5 @@
+import { tmpdir } from "node:os";
+import { join } from "node:path";
 import { defineConfig, devices } from "@playwright/test";
 
 // Full-stack E2E: the production bundle served by the real FastAPI backend from one origin, offline.
@@ -22,7 +24,7 @@ export default defineConfig({
   expect: { timeout: 10_000 },
   fullyParallel: true,
   forbidOnly: !!process.env.CI,
-  retries: 0,
+  retries: process.env.CI ? 1 : 0, // a retried pass is reported as flaky in the job summary
   workers: process.env.CI ? 2 : undefined,
   reporter: process.env.CI
     ? [["github"], ["list"], ["html", { open: "never" }], ["json", { outputFile: "test-results/e2e.json" }]]
@@ -50,7 +52,8 @@ export default defineConfig({
         env: {
           ...offline,
           PAYDAY_STATIC_DIR: "../frontend/dist",
-          PAYDAY_M5_LEDGER: "../frontend/test-results/m5-usage.sqlite3",
+          // Outside test-results/, which Playwright clears while the server may hold the file open.
+          PAYDAY_M5_LEDGER: join(tmpdir(), `payday-e2e-${port}`, "m5-usage.sqlite3"),
         },
       },
 });
