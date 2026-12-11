@@ -74,12 +74,57 @@ class Call(Frozen):
     cost_usd: Decimal
 
 
+ClaimSection = Literal["verdict", "finding", "outcome", "blocker"]
+Verdict = Literal["ready_at_cutoff", "verified_simulation", "blocked", "investigated"]
+
+
+class Claim(Frozen):
+    id: str
+    section: ClaimSection
+    text: str
+    evidence_ids: tuple[str, ...]
+
+
+class InvestigationReport(Frozen):
+    scope: Literal["pinned_cutoff", "hypothetical_payment", "live_investigation"]
+    verdict: Verdict
+    claims: tuple[Claim, ...]
+    next_actions: tuple[str, ...]
+
+
+class Exhibit(Frozen):
+    id: str
+    source_ids: tuple[str, ...]
+    content: str
+
+
+class Rejection(Frozen):
+    claim_id: str
+    reason: str
+    correction: str
+    rejected_claim: Claim | None = None
+
+
+class Review(Frozen):
+    candidate: InvestigationReport | None = None
+    round: int = Field(ge=0, le=2)
+    rejected: tuple[Rejection, ...]
+    model_rejected: tuple[str, ...] = ()
+    call: Call | None = None
+
+
+Phase = Literal[
+    "planning", "selected", "observed", "blocked", "finished", "verifying", "reviewed", "revising"
+]
+
+
 class Event(Frozen):
     run_id: str
     evidence: tuple[Evidence, ...] = ()
     seq: int
     elapsed_ms: int
-    phase: Literal["planning", "selected", "observed", "blocked", "finished"]
+    phase: Phase
+    review: Review | None = None
     action: str | None = None
     decision: Decision | None = None
     call: Call | None = None
@@ -89,7 +134,11 @@ class Event(Frozen):
 
 class InvestigationResult(Frozen):
     run_id: str
-    status: Literal["verified_simulation", "ready_at_cutoff", "investigated", "blocked"]
+    verification_status: Literal["unverified", "verified", "escalated"] = "unverified"
+    reviews: tuple[Review, ...] = ()
+    verification_evidence: tuple[Exhibit, ...] = ()
+    report: InvestigationReport | None = None
+    status: Verdict
     blockers: tuple[str, ...]
     evidence: tuple[Evidence, ...]
     trace: tuple[Event, ...]
@@ -103,3 +152,31 @@ class InvestigationResult(Frozen):
     funding_inputs: FundingInputs | None = None
     prepared: Prepared | None = None
     simulation: SimulationReport | None = None
+
+    @model_validator(mode="after")
+    def _verified_report(self) -> "InvestigationResult":
+        if self.verification_status != "verified":
+            if self.report is not None:
+                raise ValueError("Unverified results cannot publish a verified report")
+            return self
+        if not self.report or self.report.verdict != self.status or not self.reviews:
+            raise ValueError("Verified outcome requires a matching reviewed report")
+        final = self.reviews[-1]
+        if (
+            final.rejected
+            or not final.call
+            or not (
+                final.call.model == "gpt-6.2-astra" or final.call.model.startswith("gpt-6.2-astra-")
+            )
+        ):
+            raise ValueError("Final independent Astra review must accept all claims")
+        if final.candidate and self.report != final.candidate:
+            raise ValueError("Final report differs from the accepted candidate")
+        if tuple(r.round for r in self.reviews) != tuple(range(len(self.reviews))):
+            raise ValueError("Invalid verification round sequence")
+        exhibits = {e.id for e in self.verification_evidence}
+        if any(
+            not c.evidence_ids or not set(c.evidence_ids) <= exhibits for c in self.report.claims
+        ):
+            raise ValueError("Published claims must cite audited exhibits")
+        return self
