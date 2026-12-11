@@ -52,8 +52,8 @@ def test_jip8_api_exposes_uncertainty_without_quote_values_or_execution():
     }
 
 
-def test_historical_quote_lookup_never_instantiates_live_provider():
-    client = TestClient(app)
+def test_historical_quote_lookup_never_instantiates_live_provider(deployment_auth):
+    client = TestClient(app, headers=deployment_auth)
     params = LIVE_REQUEST | {"as_of": CUTOFF.isoformat()}
     assert client.get("/api/evidence/live/quote", params=params).status_code == 422
 
@@ -165,8 +165,8 @@ def test_scope_validation_happens_before_market_and_governance_requests():
             read()
 
 
-def test_typed_scope_errors_over_http():
-    client = TestClient(app)
+def test_typed_scope_errors_over_http(deployment_auth):
+    client = TestClient(app, headers=deployment_auth)
     unsupported = client.get("/api/evidence/live/markets/BTC")
     assert unsupported.status_code == 422
     assert unsupported.json()["detail"] == {

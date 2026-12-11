@@ -1,12 +1,14 @@
 """Explicit billable investigation requests and newline-delimited progress events."""
 
+import os
+import secrets
 import sqlite3
 from collections.abc import Iterator
 from contextlib import closing
 from pathlib import Path
 from typing import Annotated
 
-from fastapi import APIRouter, Header, HTTPException
+from fastapi import APIRouter, Header, HTTPException, Request
 from fastapi.responses import StreamingResponse
 from starlette.types import ASGIApp, Message, Receive, Scope, Send
 
@@ -95,12 +97,37 @@ def recorded(record_id: str) -> InvestigationResult:
     return InvestigationResult.model_validate_json(name.read_bytes())
 
 
+def live_authorization(http: Request, bearer: str | None) -> str | None:
+    """Browser invitations are distinct from the operator bearer and never embedded in builds."""
+    invitation = http.headers.get("x-payday-invitation")
+    if invitation is None:
+        return bearer
+    expected = os.environ.get("PAYDAY_JUDGE_INVITATION", "")
+    token = os.environ.get("PAYDAY_DEPLOYMENT_TOKEN", "")
+    local = (
+        http.client is not None
+        and http.client.host in ("127.0.0.1", "::1")
+        and http.url.hostname in ("127.0.0.1", "::1", "localhost")
+    )
+    if (
+        (http.url.scheme != "https" and not local)
+        or len(expected) < 32
+        or len(token) < 32
+        or expected == token
+        or not secrets.compare_digest(invitation.encode(), expected.encode())
+    ):
+        raise HTTPException(401, "Valid judge invitation over HTTPS required")
+    return "Bearer " + token
+
+
 Auth = Annotated[str | None, Header()]
 
 
 @router.post("")
-def investigate_payment(request: Investigation, authorization: Auth = None) -> InvestigationResult:
-    ledger, key = admit(request, authorization)
+def investigate_payment(
+    request: Investigation, http: Request, authorization: Auth = None
+) -> InvestigationResult:
+    ledger, key = admit(request, live_authorization(http, authorization))
     try:
         with closing(run_events(request, ledger.instance, key)) as events:
             for item in events:
@@ -129,8 +156,10 @@ def investigate_payment(request: Investigation, authorization: Auth = None) -> I
         }
     },
 )
-def stream_investigation(request: Investigation, authorization: Auth = None) -> StreamingResponse:
-    ledger, key = admit(request, authorization)
+def stream_investigation(
+    request: Investigation, http: Request, authorization: Auth = None
+) -> StreamingResponse:
+    ledger, key = admit(request, live_authorization(http, authorization))
 
     def stream() -> Iterator[str]:
         # Keep the lease until the worker has been closed, including on disconnect.
@@ -141,4 +170,8 @@ def stream_investigation(request: Investigation, authorization: Auth = None) -> 
         finally:
             ledger.release(key)
 
-    return StreamingResponse(stream(), media_type="application/x-ndjson")
+    return StreamingResponse(
+        stream(),
+        media_type="application/x-ndjson",
+        headers={"Cache-Control": "no-store", "X-Accel-Buffering": "no"},
+    )

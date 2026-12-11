@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import sqlite3
 from collections.abc import Iterator
 from datetime import datetime
 from decimal import DecimalException
@@ -11,7 +12,9 @@ from fastapi import APIRouter, Depends, HTTPException, Query, Request
 from fastapi.responses import JSONResponse
 from pydantic import BaseModel, ConfigDict, Field
 
-from payday.agent.api import recorded
+from payday.agent.api import live_authorization, recorded
+from payday.agent.budget import AgentLimitError
+from payday.agent.deployment import AdmissionLimitError, Deployment, DeploymentLedger
 from payday.config import get_settings
 from payday.contracts import Asset
 from payday.contracts.common import SolanaAddress, UtcDatetime
@@ -60,7 +63,24 @@ def scope_error(_request: Request, exc: Exception) -> JSONResponse:
     )
 
 
-def providers() -> Iterator[Providers]:
+def providers(request: Request) -> Iterator[Providers]:
+    try:
+        auth = live_authorization(request, request.headers.get("authorization"))
+        ledger = DeploymentLedger(Deployment.authorized(auth))
+        key = ledger.admit_read()
+    except PermissionError as exc:
+        raise HTTPException(401, "Judge invitation required for provider reads") from exc
+    except AdmissionLimitError as exc:
+        raise HTTPException(429, str(exc), headers={"Retry-After": "60"}) from exc
+    except (AgentLimitError, sqlite3.Error, OSError) as exc:
+        raise HTTPException(503, "Deployment persistence unavailable") from exc
+    try:
+        yield from provider_client()
+    finally:
+        ledger.release_read(key)
+
+
+def provider_client() -> Iterator[Providers]:
     with make_client() as client:
         try:
             yield Providers(client, get_settings())
