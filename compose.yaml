@@ -1,0 +1,35 @@
+# Production-like local deployment: one origin, non-root, read-only root filesystem,
+# persistent SQLite ledgers on a named volume. Recorded evidence works with no keys at all.
+#
+#   docker compose up --build -d     # http://127.0.0.1:8000
+#
+# Optional live provider reads and judge runs need server-side configuration only
+# (see docs/backend-hardening.md). Values are read from the shell or a local .env file
+# that never enters the image.
+services:
+  payday:
+    build: .
+    image: payday:local
+    ports:
+      - "127.0.0.1:8000:8000"
+    environment:
+      OPENAI_API_KEY: ${OPENAI_API_KEY:-}
+      OPENAI_MODEL: ${OPENAI_MODEL:-}
+      OPENAI_VERIFIER_MODEL: ${OPENAI_VERIFIER_MODEL:-}
+      COINGECKO_API_KEY: ${COINGECKO_API_KEY:-}
+      HELIUS_API_KEY: ${HELIUS_API_KEY:-}
+      PAYDAY_DEPLOYMENT_ID: ${PAYDAY_DEPLOYMENT_ID:-}
+      PAYDAY_DEPLOYMENT_TOKEN: ${PAYDAY_DEPLOYMENT_TOKEN:-}
+      PAYDAY_JUDGE_INVITATION: ${PAYDAY_JUDGE_INVITATION:-}
+    volumes:
+      - payday-data:/var/lib/payday
+    read_only: true
+    tmpfs:
+      - /tmp
+    cap_drop: [ALL]
+    security_opt:
+      - no-new-privileges:true
+    restart: unless-stopped
+
+volumes:
+  payday-data:
