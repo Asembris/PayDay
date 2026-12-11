@@ -33,6 +33,7 @@ class Denomination(StrEnum):
 
 
 class PricingRule(StrEnum):
+    REDEMPTION_PROCEEDS = "redemption_proceeds"
     NOT_APPLICABLE = "not_applicable"
     SPOT_AT_SETTLEMENT = "spot_at_settlement"
     TWAP_7D_AT_SETTLEMENT = "twap_7d_at_settlement"
@@ -51,7 +52,10 @@ class Obligation(Frozen):
     status: ObligationStatus
     payee: Payee
     denomination: Denomination
-    amount: Decimal = Field(gt=0, description="UI units of settlement_asset, or USD")
+    amount: Decimal = Field(gt=0, description="Denominated token units or USD")
+    denomination_asset: Asset | None = Field(
+        None, description="Source units for a redemption settled in a different asset"
+    )
     settlement_asset: Asset
     pricing_rule: PricingRule = PricingRule.NOT_APPLICABLE
     due_at: UtcDatetime | None = None
@@ -68,14 +72,23 @@ class Obligation(Frozen):
             raise ValueError("executed_at is required for, and only for, executed obligations")
         if executed and not self.execution_signature:
             raise ValueError("executed obligations must cite the execution transaction")
+        if self.denomination_asset is not None:
+            if (
+                self.denomination is not Denomination.TOKEN
+                or self.denomination_asset == self.settlement_asset
+                or self.pricing_rule is not PricingRule.REDEMPTION_PROCEEDS
+            ):
+                raise ValueError("A redemption needs distinct source and settlement assets")
+        elif self.pricing_rule is PricingRule.REDEMPTION_PROCEEDS:
+            raise ValueError("A redemption needs its denomination asset")
         if (
             self.denomination is Denomination.USD
             and self.pricing_rule is PricingRule.NOT_APPLICABLE
         ):
             raise ValueError("USD-denominated obligations need a pricing rule")
-        if (
-            self.denomination is Denomination.TOKEN
-            and self.pricing_rule is not PricingRule.NOT_APPLICABLE
+        if self.denomination is Denomination.TOKEN and self.pricing_rule not in (
+            PricingRule.NOT_APPLICABLE,
+            PricingRule.REDEMPTION_PROCEEDS,
         ):
             raise ValueError("token-denominated obligations have no pricing rule")
         return self

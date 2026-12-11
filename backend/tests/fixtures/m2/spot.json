@@ -1,0 +1,29 @@
+[
+ {
+  "host": "pro-api.coingecko.com",
+  "request": "/api/v3/simple/price?ids=jito-governance-token&vs_currencies=usd&include_last_updated_at=true&include_24hr_vol=true",
+  "response": "{\"jito-governance-token\":{\"usd\":0.151879,\"usd_24h_vol\":23986553.427060686,\"last_updated_at\":1796995477}}"
+ },
+ {
+  "host": "pro-api.coingecko.com",
+  "request": "/api/v3/onchain/simple/networks/solana/token_price/jtojtomepa8beP8AuQc6eXt5FriJwfFMwQx2v2f9mCL?include_24hr_vol=true",
+  "response": "{\"data\":{\"id\":\"eba4380d-8693-4016-a169-8168c8988691\",\"type\":\"simple_token_price\",\"attributes\":{\"token_prices\":{\"jtojtomepa8beP8AuQc6eXt5FriJwfFMwQx2v2f9mCL\":\"0.15186999897829149930317504662575219292722128\"},\"h24_volume_usd\":{\"jtojtomepa8beP8AuQc6eXt5FriJwfFMwQx2v2f9mCL\":\"220745.762488739\"}}}}"
+ },
+ {
+  "host": "lite-api.jup.ag",
+  "request": "/price/v3?ids=jtojtomepa8beP8AuQc6eXt5FriJwfFMwQx2v2f9mCL",
+  "response": "{\"jtojtomepa8beP8AuQc6eXt5FriJwfFMwQx2v2f9mCL\":{\"createdAt\":\"2024-06-07T10:15:02.516Z\",\"liquidity\":217751.4129762574,\"usdPrice\":0.15131242185150182,\"blockId\":480218055,\"decimals\":9,\"priceChange24h\":-6.204380921918023}}\n"
+ },
+ {
+  "host": "mainnet.helius-rpc.com",
+  "request": {
+   "jsonrpc": "2.0",
+   "id": 1,
+   "method": "getBlockTime",
+   "params": [
+    480218055
+   ]
+  },
+  "response": "{\"jsonrpc\":\"2.0\",\"id\":1,\"result\":1796995470}"
+ }
+]

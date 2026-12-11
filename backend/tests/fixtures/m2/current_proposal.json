@@ -1,0 +1,49 @@
+[
+ {
+  "host": "mainnet.helius-rpc.com",
+  "request": {
+   "jsonrpc": "2.0",
+   "id": 1,
+   "method": "getAccountInfo",
+   "params": [
+    "9jxZW8LxApcqxkFvd8bGUbPyCD8faUptCc3oFqWrFtrh",
+    {
+     "commitment": "finalized",
+     "encoding": "base64"
+    }
+   ]
+  },
+  "response": "{\"jsonrpc\":\"2.0\",\"id\":1,\"result\":{\"context\":{\"slot\":480218118,\"apiVersion\":\"4.5.0-rc.1\"},\"value\":{\"data\":[\"DnEIn2QzQiGlTRVTDLGxyVW9P5CttwNF5SxrYBkpBBkSCvz4louNq4hIHi0q5onJUsdXrrpkPjkZ6J8uVXlcdsEF49kF3omEjNJ12XaidMvnFTscGn/iW6wYS42ElBfAG0sBAQABAAAABwAAAEFwcHJvdmVmYqIC52YtAAEBAAEAAQABAAAAAAAAAAAAAAAmcpJoAAAAAAGpc5JoAAAAAAGpc5JoAAAAAAGhV1gVAAAAAAEprptoAAAAAAGKRpxoAAAAAAGKRpxoAAAAAAABPckphWm24A0AAQABAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAADkAAABKSVAgMjAg4oCTIFJlc29sdXRpb24gb2YgVHJhbnNpdGlvbmFyeSBUaXBSb3V0ZXIgUGF5bWVudHPsAQAAVGhpcyBwcm9wb3NhbCByZXNvbHZlcyBhbiBhY2NvdW50aW5nIGRpc2NyZXBhbmN5IGR1cmluZyBKSVAtMTbigJlzIHByaW9yaXR5IGZlZSBkaXN0cmlidXRpb24sIHdoaWNoIGFmZmVjdGVkIHZhbGlkYXRvciBwYXlvdXRzIGZvciBvbmUgZXBvY2guIEFuIGVycm9yIG92ZXJzdGF0ZWQgcmV3YXJkcyBmb3IgMzUgdmFsaWRhdG9ycywgZGVsYXlpbmcgZnVsbCBwYXltZW50cy4gSml0byBMYWJzIGNvdmVyZWQgdGhlIHNob3J0ZmFsbCBieSBkaXN0cmlidXRpbmcgMjgyOCBTT0wgdG8gYWZmZWN0ZWQgdmFsaWRhdG9ycywgcHJlc2VydmluZyB0cnVzdCBhbmQgcHJvdG9jb2wgc3RhYmlsaXR5LiBUaGlzIHByb3Bvc2FsIGF1dGhvcml6ZXMgdGhlIERBTyB0byByZWltYnVyc2UgSml0byBMYWJzIGZyb20gdGhlIHRyZWFzdXJ5OiBodHRwczovL2ZvcnVtLmppdG8ubmV0d29yay90L2ppcC0yMC1yZXNvbHV0aW9uLW9mLXRyYW5zaXRpb25hcnktdGlwcm91dGVyLXBheW1lbnRzAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=\",\"base64\"],\"executable\":false,\"lamports\":6960000,\"owner\":\"jtogvBNH3WBSWDYD5FJfQP2ZxNTuf82zL8GkEhPeaJx\",\"rentEpoch\":18446744073709551615,\"space\":872}}}"
+ },
+ {
+  "host": "mainnet.helius-rpc.com",
+  "request": {
+   "jsonrpc": "2.0",
+   "id": 1,
+   "method": "getProgramAccounts",
+   "params": [
+    "jtogvBNH3WBSWDYD5FJfQP2ZxNTuf82zL8GkEhPeaJx",
+    {
+     "commitment": "finalized",
+     "encoding": "base64",
+     "withContext": true,
+     "filters": [
+      {
+       "memcmp": {
+        "offset": 0,
+        "bytes": "E"
+       }
+      },
+      {
+       "memcmp": {
+        "offset": 1,
+        "bytes": "9jxZW8LxApcqxkFvd8bGUbPyCD8faUptCc3oFqWrFtrh"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  "response": "{\"jsonrpc\":\"2.0\",\"result\":{\"context\":{\"slot\":480218118,\"apiVersion\":\"4.5.0-rc.1\"},\"value\":[{\"pubkey\":\"ERh8VtugtQcZh8HhqMJe1WabAV9o7tmQw7GAX1VRUhUG\",\"account\":{\"lamports\":2157600,\"data\":[\"DYHetjMQ7sCpjJ/NKfzUK5ENNFL0bj9WbW8KnDmrIt/OAAAAAAAAAAEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAIAAABFHj3VDTt7hTYEXCt6wuwllHPrwlrjvL4fvrF9UvvHvgEBoiWOSJgf+yPdILVc+F3vhgZwXjdhWBglf2Gx+SVvkLkAAQwAAAACAAAAbZ4ZZpICAAABikacaAAAAAABAAAAAAAAAAA=\",\"base64\"],\"owner\":\"jtogvBNH3WBSWDYD5FJfQP2ZxNTuf82zL8GkEhPeaJx\",\"executable\":false,\"rentEpoch\":18446744073709551615,\"space\":182}}]},\"id\":1}"
+ }
+]

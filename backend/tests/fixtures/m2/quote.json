@@ -1,0 +1,19 @@
+[
+ {
+  "host": "lite-api.jup.ag",
+  "request": "/swap/v1/quote?inputMint=So11111111111111111111111111111111111111112&outputMint=EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v&amount=1000000000&slippageBps=50&swapMode=ExactIn",
+  "response": "{\"inputMint\":\"So11111111111111111111111111111111111111112\",\"inAmount\":\"1000000000\",\"outputMint\":\"EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v\",\"outAmount\":\"57305685\",\"otherAmountThreshold\":\"57019157\",\"swapMode\":\"ExactIn\",\"slippageBps\":50,\"platformFee\":null,\"priceImpactPct\":\"0\",\"routePlan\":[{\"swapInfo\":{\"ammKey\":\"8FnX3xo2yYw3EUE6w3nQA4GfXGS9wpK6oj3veJpbFzLo\",\"label\":\"BisonFi\",\"inputMint\":\"So11111111111111111111111111111111111111112\",\"outputMint\":\"EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v\",\"inAmount\":\"1000000000\",\"outAmount\":\"57305685\",\"updateContextSlot\":\"480218112\"},\"percent\":100,\"bps\":null}],\"contextSlot\":480218112,\"timeTaken\":0.000503987,\"swapUsdValue\":\"57.2936067055174\",\"mostReliableAmmsQuoteReport\":{\"info\":{\"Czfq3xZZDmsdGdUyrNLtRhGc47cXcZtLG4crryfu44zE\":\"57290157\",\"BZtgQEyS6eXUXicYPHecYQ7PybqodXQMvkjUbP4R8mUU\":\"57298763\"}},\"longtailMarketQuoteReport\":null,\"useIncurredSlippageForQuoting\":null,\"useRewards\":null,\"loadedLongtailToken\":false,\"instructionVersion\":null,\"transactionVersion\":0}"
+ },
+ {
+  "host": "mainnet.helius-rpc.com",
+  "request": {
+   "jsonrpc": "2.0",
+   "id": 1,
+   "method": "getBlockTime",
+   "params": [
+    480218112
+   ]
+  },
+  "response": "{\"jsonrpc\":\"2.0\",\"id\":1,\"result\":1796995482}"
+ }
+]

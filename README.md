@@ -14,7 +14,10 @@ Built for the CoinGecko × Superteam Long Tail hackathon, AI Agents track.
 
 ## Status
 
-Milestone M1 (Foundation & Factual Grounding). See [docs/roadmap.md](docs/roadmap.md).
+M2 implements read-only evidence ingestion and a reproducible TipRouter rent replay.
+The December 2024 case compares a governance request to unstake 25,000 JitoSOL with the paying
+address's 5.580575029 native SOL. See [demo cases](docs/demo-cases.md) and
+[evidence endpoints](docs/api-capabilities.md).
 
 ## Layout
 
@@ -40,6 +43,7 @@ Requirements: Python 3.12, [uv](https://docs.astral.sh/uv/), Node 20+.
 cp .env.example .env            # fill in keys
 cd backend && uv sync
 uv run pytest                   # offline suite
+uv run python scripts/rebuild_tiprouter.py   # compare historical inputs and held-out outcome to mainnet
 PAYDAY_LIVE_TESTS=1 uv run pytest -m live   # read-only live checks
 uv run python scripts/verify_apis.py        # writes docs/evidence/api-verification.json
 uv run uvicorn payday.main:app --reload     # http://127.0.0.1:8000/api/health

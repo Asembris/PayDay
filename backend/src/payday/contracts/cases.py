@@ -12,7 +12,8 @@ from enum import StrEnum
 
 from pydantic import Field, model_validator
 
-from payday.contracts.common import Asset, Evidence, Frozen, UtcDatetime
+from payday.contracts.common import Asset, Evidence, Frozen, SourceType, UtcDatetime
+from payday.contracts.conversion import HistoricalQuoteUnavailable, StakingRedemption
 from payday.contracts.obligations import Obligation, ObligationStatus
 from payday.contracts.treasury import TreasurySnapshot
 
@@ -30,21 +31,38 @@ class CaseInputs(Frozen):
     """Everything the agent may see. Nothing here may postdate ``as_of``."""
 
     as_of: UtcDatetime
+    as_of_slot: int | None = Field(None, ge=0)
     obligations: tuple[Obligation, ...] = Field(min_length=1)
     treasury: TreasurySnapshot
     evidence: tuple[Evidence, ...] = Field(min_length=1)
+    historical_quotes: tuple[HistoricalQuoteUnavailable, ...] = ()
+    staking_redemptions: tuple[StakingRedemption, ...] = ()
     notes: tuple[str, ...] = ()
 
     @model_validator(mode="after")
     def _no_future_data(self) -> CaseInputs:
-        ids = [e.id for e in self.evidence]
-        if len(ids) != len(set(ids)):
+        by_id = {e.id: e for e in self.evidence}
+        if any(e.use == "evaluation" for e in self.evidence):
+            raise ValueError("Evaluation evidence cannot enter agent inputs")
+        if any(e.use == "live" and e.retrieved_at > self.as_of for e in self.evidence):
+            raise ValueError("Live read completed after the input cutoff")
+        if self.as_of_slot is not None:
+            slots = [self.treasury.slot, *(e.slot for e in self.evidence)]
+            if any(slot is not None and slot > self.as_of_slot for slot in slots):
+                raise ValueError("Input slot exceeds cutoff")
+        if len(by_id) != len(self.evidence):
             raise ValueError("duplicate evidence ids")
         late = [e.id for e in self.evidence if e.observed_at > self.as_of]
         if late:
             raise ValueError(f"input evidence observed after as_of (future leakage): {late}")
         if self.treasury.as_of > self.as_of:
             raise ValueError("treasury snapshot postdates as_of")
+        if any(quote.as_of != self.as_of for quote in self.historical_quotes):
+            raise ValueError("Historical quote cutoff must match case cutoff")
+        if self.historical_quotes and any(
+            e.use == "live" or e.source_type == SourceType.LIQUIDITY_API for e in self.evidence
+        ):
+            raise ValueError("Historical quote requests cannot be supplemented with live evidence")
         for o in self.obligations:
             if (
                 o.status is ObligationStatus.EXECUTED
@@ -59,6 +77,21 @@ class CaseInputs(Frozen):
             cited.update(h.evidence_ids)
         for e in self.evidence:
             cited.update(e.derived_from)
+        for redemption in self.staking_redemptions:
+            if redemption.observed_at > self.as_of:
+                raise ValueError("Redemption observation postdates as_of")
+            for ref in redemption.evidence_ids:
+                item = by_id.get(ref)
+                if (
+                    item is None
+                    or item.source_type
+                    not in (
+                        SourceType.ONCHAIN_ACCOUNT,
+                        SourceType.ONCHAIN_TRANSACTION,
+                    )
+                    or item.observed_at > redemption.observed_at
+                ):
+                    raise ValueError("Redemption terms require point-in-time on-chain evidence")
         if missing := _unknown_ids(cited, self.evidence):
             raise ValueError(f"unknown evidence ids cited: {missing}")
         return self
@@ -99,6 +132,28 @@ class DemoCase(Frozen):
             raise ValueError("live cases cannot have ground truth")
         if self.ground_truth is None:
             return self
+        execution_refs = {
+            o.execution_signature for o in self.ground_truth.outcomes if o.execution_signature
+        }
+        execution_refs.update(
+            e.locator
+            for e in self.ground_truth.evidence
+            if e.source_type is SourceType.ONCHAIN_TRANSACTION and e.locator
+        )
+        if any(sig in self.inputs.model_dump_json() for sig in execution_refs):
+            raise ValueError("Held-out transaction reference in replay inputs")
+        if any(
+            e.use == "live" or e.source_type is SourceType.LIQUIDITY_API
+            for e in self.inputs.evidence
+        ):
+            raise ValueError("Replay inputs cannot use live observations")
+        if any(o.executed_at or o.execution_signature for o in self.inputs.obligations):
+            raise ValueError("Replay inputs cannot contain execution outcomes")
+        if any(
+            out.executed_at and out.executed_at <= self.inputs.as_of
+            for out in self.ground_truth.outcomes
+        ):
+            raise ValueError("Held-out executions must follow replay cutoff")
         input_ids = {e.id for e in self.inputs.evidence}
         truth_ids = {e.id for e in self.ground_truth.evidence}
         if input_ids & truth_ids:

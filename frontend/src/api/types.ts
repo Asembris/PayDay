@@ -19,6 +19,7 @@ export interface Obligation {
   status: ObligationStatus;
   payee: { label: string; address: string | null };
   denomination: "token" | "usd";
+  denomination_asset?: Asset | null;
   amount: DecimalString;
   settlement_asset: Asset;
   pricing_rule: string;
@@ -45,4 +46,5 @@ export interface CaseAudit {
   case_id: string;
   open_obligation_ids: string[];
   issues: AuditIssue[];
+  readiness?: "undetermined" | null;
 }

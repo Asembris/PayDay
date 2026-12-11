@@ -1,0 +1,55 @@
+[
+ {
+  "host": "mainnet.helius-rpc.com",
+  "request": {
+   "jsonrpc": "2.0",
+   "id": 1,
+   "method": "getBalance",
+   "params": [
+    "8G76Nr2jrBsVJGaJdfDKRYbLrfqAQ1TUe87JforqnMtE",
+    {
+     "commitment": "finalized"
+    }
+   ]
+  },
+  "response": "{\"jsonrpc\":\"2.0\",\"result\":{\"context\":{\"slot\":480218108,\"apiVersion\":\"4.5.0-rc.1\"},\"value\":288593835},\"id\":1}"
+ },
+ {
+  "host": "mainnet.helius-rpc.com",
+  "request": {
+   "jsonrpc": "2.0",
+   "id": 1,
+   "method": "getTokenAccountsByOwner",
+   "params": [
+    "8G76Nr2jrBsVJGaJdfDKRYbLrfqAQ1TUe87JforqnMtE",
+    {
+     "programId": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA"
+    },
+    {
+     "encoding": "jsonParsed",
+     "commitment": "finalized"
+    }
+   ]
+  },
+  "response": "{\"jsonrpc\":\"2.0\",\"id\":1,\"result\":{\"context\":{\"slot\":480218108,\"apiVersion\":\"4.5.0-rc.1\"},\"value\":[{\"account\":{\"data\":{\"parsed\":{\"info\":{\"isNative\":false,\"mint\":\"EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v\",\"owner\":\"8G76Nr2jrBsVJGaJdfDKRYbLrfqAQ1TUe87JforqnMtE\",\"state\":\"initialized\",\"tokenAmount\":{\"amount\":\"174756\",\"decimals\":6,\"uiAmount\":0.174756,\"uiAmountString\":\"0.174756\"}},\"type\":\"account\"},\"program\":\"spl-token\",\"space\":165},\"executable\":false,\"lamports\":2039280,\"owner\":\"TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA\",\"rentEpoch\":18446744073709551615,\"space\":165},\"pubkey\":\"6mKXpTgViX2sJw9X4Kw3pkvaMm2urYrwrDFgpy7kPJMe\"}]}}"
+ },
+ {
+  "host": "mainnet.helius-rpc.com",
+  "request": {
+   "jsonrpc": "2.0",
+   "id": 1,
+   "method": "getTokenAccountsByOwner",
+   "params": [
+    "8G76Nr2jrBsVJGaJdfDKRYbLrfqAQ1TUe87JforqnMtE",
+    {
+     "programId": "TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb"
+    },
+    {
+     "encoding": "jsonParsed",
+     "commitment": "finalized"
+    }
+   ]
+  },
+  "response": "{\"jsonrpc\":\"2.0\",\"id\":1,\"result\":{\"context\":{\"slot\":480218108,\"apiVersion\":\"4.5.0-rc.1\"},\"value\":[{\"account\":{\"data\":{\"parsed\":{\"info\":{\"extensions\":[{\"extension\":\"immutableOwner\"}],\"isNative\":false,\"mint\":\"AKvveayRG8iCCMkYxAbrK6JXutr3HQsEfdHppYzwGdAR\",\"owner\":\"8G76Nr2jrBsVJGaJdfDKRYbLrfqAQ1TUe87JforqnMtE\",\"state\":\"initialized\",\"tokenAmount\":{\"amount\":\"150020000000000000\",\"decimals\":9,\"uiAmount\":150020000.0,\"uiAmountString\":\"150020000\"}},\"type\":\"account\"},\"program\":\"spl-token-2022\",\"space\":170},\"executable\":false,\"lamports\":1513840,\"owner\":\"TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb\",\"rentEpoch\":18446744073709551615,\"space\":170},\"pubkey\":\"4NVJX6S3y2mrvcSEpCRZo7xVNcBAkA1MJP8nSWSVTCaG\"},{\"account\":{\"data\":{\"parsed\":{\"info\":{\"extensions\":[{\"extension\":\"immutableOwner\"},{\"extension\":\"transferFeeAmount\",\"state\":{\"withheldAmount\":0}},{\"extension\":\"transferHookAccount\",\"state\":{\"transferring\":false}}],\"isNative\":false,\"mint\":\"2b1kV6DkPAnxd5ixfnxCpjxmKwqjjaYmCZfHsFu24GXo\",\"owner\":\"8G76Nr2jrBsVJGaJdfDKRYbLrfqAQ1TUe87JforqnMtE\",\"state\":\"initialized\",\"tokenAmount\":{\"amount\":\"11895357459966\",\"decimals\":6,\"uiAmount\":11895357.459966,\"uiAmountString\":\"11895357.459966\"}},\"type\":\"account\"},\"program\":\"spl-token-2022\",\"space\":187},\"executable\":false,\"lamports\":2192400,\"owner\":\"TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb\",\"rentEpoch\":18446744073709551615,\"space\":187},\"pubkey\":\"85oGgS3uTWsuJFjmQB2ecRbjPZmhUx82AX73Cbhdi24r\"},{\"account\":{\"data\":{\"parsed\":{\"info\":{\"extensions\":[{\"extension\":\"immutableOwner\"}],\"isNative\":false,\"mint\":\"5afhFuBx5qK3htT55ctqijxpviEF5czP2hXCmSR4nsGi\",\"owner\":\"8G76Nr2jrBsVJGaJdfDKRYbLrfqAQ1TUe87JforqnMtE\",\"state\":\"initialized\",\"tokenAmount\":{\"amount\":\"38018998900000000\",\"decimals\":9,\"uiAmount\":38018998.9,\"uiAmountString\":\"38018998.9\"}},\"type\":\"account\"},\"program\":\"spl-token-2022\",\"space\":170},\"executable\":false,\"lamports\":1513840,\"owner\":\"TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb\",\"rentEpoch\":18446744073709551615,\"space\":170},\"pubkey\":\"CXPuUdfENM3Bx2tx1ZJQtXNbU6JqeGoCfjhuBG3rnQ7x\"}]}}"
+ }
+]

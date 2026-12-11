@@ -1,0 +1,104 @@
+[
+ {
+  "host": "mainnet.helius-rpc.com",
+  "request": {
+   "jsonrpc": "2.0",
+   "id": 1,
+   "method": "getBlockTime",
+   "params": [
+    359739383
+   ]
+  },
+  "response": "{\"jsonrpc\":\"2.0\",\"id\":1,\"result\":1755072120}"
+ },
+ {
+  "host": "mainnet.helius-rpc.com",
+  "request": {
+   "jsonrpc": "2.0",
+   "id": 1,
+   "method": "getTransactionsForAddress",
+   "params": [
+    "9jxZW8LxApcqxkFvd8bGUbPyCD8faUptCc3oFqWrFtrh",
+    {
+     "sortOrder": "asc",
+     "limit": 1,
+     "commitment": "finalized",
+     "filters": {
+      "slot": {
+       "lte": 359739383
+      },
+      "status": "succeeded"
+     }
+    }
+   ]
+  },
+  "response": "{\"jsonrpc\":\"2.0\",\"id\":1,\"result\":{\"data\":[{\"signature\":\"5BedAB2xRjgxtRtmCEPA81Y8umx2cuNsL7LLwgtVLYRHbsmSEqVrAEKck438LU6J3S3Doyuxr4tE7iH6S1LAFft6\",\"slot\":358110149,\"transactionIndex\":1328,\"err\":null,\"memo\":null,\"blockTime\":1754427942,\"confirmationStatus\":\"finalized\"}],\"paginationToken\":\"358110149:1328\"}}"
+ },
+ {
+  "host": "mainnet.helius-rpc.com",
+  "request": {
+   "jsonrpc": "2.0",
+   "id": 1,
+   "method": "getTransaction",
+   "params": [
+    "5BedAB2xRjgxtRtmCEPA81Y8umx2cuNsL7LLwgtVLYRHbsmSEqVrAEKck438LU6J3S3Doyuxr4tE7iH6S1LAFft6",
+    {
+     "encoding": "jsonParsed",
+     "commitment": "finalized",
+     "maxSupportedTransactionVersion": 0
+    }
+   ]
+  },
+  "response": "{\"jsonrpc\":\"2.0\",\"id\":1,\"result\":{\"transaction\":{\"signatures\":[\"5BedAB2xRjgxtRtmCEPA81Y8umx2cuNsL7LLwgtVLYRHbsmSEqVrAEKck438LU6J3S3Doyuxr4tE7iH6S1LAFft6\"],\"message\":{\"accountKeys\":[{\"pubkey\":\"SEcuRF8s9ec3cuZPiukPkCJZ3cAcNd5Ye1y4i8Xw5UJ\",\"writable\":true,\"signer\":true,\"source\":\"transaction\"},{\"pubkey\":\"8cEhMTswovtkzQKWZx7h66bL2ZKF8fBADyzfL6MPt4PK\",\"writable\":true,\"signer\":false,\"source\":\"transaction\"},{\"pubkey\":\"8fut2dR6eePSK9Lz3DxriMiZjevwYxnMoVS2AiD132vn\",\"writable\":true,\"signer\":false,\"source\":\"transaction\"},{\"pubkey\":\"9jxZW8LxApcqxkFvd8bGUbPyCD8faUptCc3oFqWrFtrh\",\"writable\":true,\"signer\":false,\"source\":\"transaction\"},{\"pubkey\":\"B3Dku9SSm1FD61M1Pvf6RVNddrrKTKcBTSJuyB2zn3Pu\",\"writable\":true,\"signer\":false,\"source\":\"transaction\"},{\"pubkey\":\"GLRV3j2GBStG1Vjact6MLddUx5kKWxbnQSWmSuuu67eA\",\"writable\":true,\"signer\":false,\"source\":\"transaction\"},{\"pubkey\":\"11111111111111111111111111111111\",\"writable\":false,\"signer\":false,\"source\":\"transaction\"},{\"pubkey\":\"aXqExv1XcTyC1ty34Gf8mzNs4eoXqD2YyGpVr1u1euK\",\"writable\":false,\"signer\":false,\"source\":\"transaction\"},{\"pubkey\":\"ComputeBudget111111111111111111111111111111\",\"writable\":false,\"signer\":false,\"source\":\"transaction\"},{\"pubkey\":\"jjCAwuuNpJCNMLAanpwgJZ6cdXzLPXe2GfD6TaDQBXt\",\"writable\":false,\"signer\":false,\"source\":\"transaction\"},{\"pubkey\":\"jtogvBNH3WBSWDYD5FJfQP2ZxNTuf82zL8GkEhPeaJx\",\"writable\":false,\"signer\":false,\"source\":\"transaction\"},{\"pubkey\":\"jtojtomepa8beP8AuQc6eXt5FriJwfFMwQx2v2f9mCL\",\"writable\":false,\"signer\":false,\"source\":\"transaction\"}],\"recentBlockhash\":\"41kCycTU9q1HHhKkXK1jz9GZ2gehtT4CZtYnKLytVzgn\",\"instructions\":[{\"programId\":\"ComputeBudget111111111111111111111111111111\",\"accounts\":[],\"data\":\"3ejKiqrZHtPy\",\"stackHeight\":1},{\"programId\":\"jtogvBNH3WBSWDYD5FJfQP2ZxNTuf82zL8GkEhPeaJx\",\"accounts\":[\"jjCAwuuNpJCNMLAanpwgJZ6cdXzLPXe2GfD6TaDQBXt\",\"9jxZW8LxApcqxkFvd8bGUbPyCD8faUptCc3oFqWrFtrh\",\"8cEhMTswovtkzQKWZx7h66bL2ZKF8fBADyzfL6MPt4PK\",\"GLRV3j2GBStG1Vjact6MLddUx5kKWxbnQSWmSuuu67eA\",\"jtojtomepa8beP8AuQc6eXt5FriJwfFMwQx2v2f9mCL\",\"SEcuRF8s9ec3cuZPiukPkCJZ3cAcNd5Ye1y4i8Xw5UJ\",\"SEcuRF8s9ec3cuZPiukPkCJZ3cAcNd5Ye1y4i8Xw5UJ\",\"11111111111111111111111111111111\",\"aXqExv1XcTyC1ty34Gf8mzNs4eoXqD2YyGpVr1u1euK\",\"8fut2dR6eePSK9Lz3DxriMiZjevwYxnMoVS2AiD132vn\"],\"data\":\"2AzQsXXkjVcfgFRnd7YkdDd46ujqAYrTus6PJ2SjKrxQPNT5Z882NU81QSiN3jHYtBX4UCAJ1SdqzAU1NnkmG1wNcZGsytzRSntzAtAX9EENBJFWyvcpzVpEsrz8jCKdLKfxXewYBVUbtE19u4JZ3Kd3J9WsMUAeCQE9dx8WtNQHiKy4h43zX3WwBvonoxQxXggD4xo2vApnqwuCZFyvJ3kidC5n73zeH3jqCGQm5SUugd88wtnUy3bKGD5pdEaKXWJvpWnvkE8NwmedMGqY9GY4dSttipP8s62mKKaG7SiosXBnXPixegiJs8vESPmEC7zu5Tu3sCRD8dvHowvg559L6vPEQXvYVBVBAp6yQkvzuv5ytb3dXj6ywrFrScCT9ep8koV9WhpYEfVYMSJye15C5J3sHN3AkLnJsUtrz9gXvGTtqVvAiYRkBFn1yhcV5WxZFDBwisZYDiLMyN3vgfJxQxLmCKBkzvPrwh9xp7sGPswEaDh8vHxs75AuKsE2LwtERj4Lx1KFauUPvSUapDArtk7fqi8sFkr1ok2xv4BDgzgbrzuri1T3nq7GQytCFwcmg2wBbbmC2xrvMrrytnF7b5zy2QViWiWjYtzhE73rPcsyurYcVcQvi4ugGjdGBiWP5remeNw3y6USZQopS657DY3gu3cMqY4ifPoGrVSrrezmBcD2xGVboZ2LCaiRmXGfNkbwHoRvufutmf7RQU3XY1FAkkMagMwr1xwSgNAqJA23s16bMJDV9UUg7x2CEAiQ46dBgkYMxSpSvjV6GvTNmjeYqrjrMZW2xZDdHX9okp29qsZ8uUjMT42mp\",\"stackHeight\":1},{\"programId\":\"jtogvBNH3WBSWDYD5FJfQP2ZxNTuf82zL8GkEhPeaJx\",\"accounts\":[\"9jxZW8LxApcqxkFvd8bGUbPyCD8faUptCc3oFqWrFtrh\",\"GLRV3j2GBStG1Vjact6MLddUx5kKWxbnQSWmSuuu67eA\",\"SEcuRF8s9ec3cuZPiukPkCJZ3cAcNd5Ye1y4i8Xw5UJ\",\"B3Dku9SSm1FD61M1Pvf6RVNddrrKTKcBTSJuyB2zn3Pu\",\"SEcuRF8s9ec3cuZPiukPkCJZ3cAcNd5Ye1y4i8Xw5UJ\",\"11111111111111111111111111111111\"],\"data\":\"363TDNwWLRUoz3CPUyx9pkHoxJW7Rpq7jvzhF6A7uYkCE\",\"stackHeight\":1}]}},\"meta\":{\"err\":null,\"status\":{\"Ok\":null},\"fee\":7434,\"preBalances\":[208629960,2533440,0,0,0,2853600,1,2930160,1,2756214,1141440,13942180145],\"postBalances\":[200256606,2533440,0,6960000,1405920,2853600,1,2930160,1,2756214,1141440,13942180145],\"innerInstructions\":[{\"index\":1,\"instructions\":[{\"program\":\"system\",\"programId\":\"11111111111111111111111111111111\",\"parsed\":{\"info\":{\"lamports\":6960000,\"newAccount\":\"9jxZW8LxApcqxkFvd8bGUbPyCD8faUptCc3oFqWrFtrh\",\"owner\":\"jtogvBNH3WBSWDYD5FJfQP2ZxNTuf82zL8GkEhPeaJx\",\"source\":\"SEcuRF8s9ec3cuZPiukPkCJZ3cAcNd5Ye1y4i8Xw5UJ\",\"space\":872},\"type\":\"createAccount\"},\"stackHeight\":2}]},{\"index\":2,\"instructions\":[{\"program\":\"system\",\"programId\":\"11111111111111111111111111111111\",\"parsed\":{\"info\":{\"lamports\":1405920,\"newAccount\":\"B3Dku9SSm1FD61M1Pvf6RVNddrrKTKcBTSJuyB2zn3Pu\",\"owner\":\"jtogvBNH3WBSWDYD5FJfQP2ZxNTuf82zL8GkEhPeaJx\",\"source\":\"SEcuRF8s9ec3cuZPiukPkCJZ3cAcNd5Ye1y4i8Xw5UJ\",\"space\":74},\"type\":\"createAccount\"},\"stackHeight\":2}]}],\"logMessages\":[\"Program ComputeBudget111111111111111111111111111111 invoke [1]\",\"Program ComputeBudget111111111111111111111111111111 success\",\"Program jtogvBNH3WBSWDYD5FJfQP2ZxNTuf82zL8GkEhPeaJx invoke [1]\",\"Program log: VERSION:\\\"3.1.1\\\"\",\"Program log: GOVERNANCE-INSTRUCTION: CreateProposal { name: \\\"JIP 20 \u2013 Resolution of Transitionary TipRouter Payments\\\", description_link: \\\"This proposal resolves an accounting discrepancy during JIP-16\u2019s priority fee distribution, which affected validator payouts for one epoch. An error overstated rewards for 35 validators, delaying full payments. Jito Labs covered the shortfall by distributing 2828 SOL to affected validators, preserving trust and protocol stability. This proposal authorizes the DAO to reimburse Jito Labs from the treasury: https://forum.jito.network/t/jip-20-resolution-of-transitionary-tiprouter-payments\\\", vote_type: SingleChoice, options: [\\\"Approve\\\"], use_deny_option: true, proposal_seed: 82BkmkhqREr2kXrd1JkHKuFc7UZKWxCuKZXgRCdeDv9p }\",\"Program 11111111111111111111111111111111 invoke [2]\",\"Program 11111111111111111111111111111111 success\",\"Program jtogvBNH3WBSWDYD5FJfQP2ZxNTuf82zL8GkEhPeaJx consumed 223063 of 402850 compute units\",\"Program jtogvBNH3WBSWDYD5FJfQP2ZxNTuf82zL8GkEhPeaJx success\",\"Program jtogvBNH3WBSWDYD5FJfQP2ZxNTuf82zL8GkEhPeaJx invoke [1]\",\"Program log: VERSION:\\\"3.1.1\\\"\",\"Program log: GOVERNANCE-INSTRUCTION: AddSignatory { signatory: SEcuRF8s9ec3cuZPiukPkCJZ3cAcNd5Ye1y4i8Xw5UJ }\",\"Program 11111111111111111111111111111111 invoke [2]\",\"Program 11111111111111111111111111111111 success\",\"Program jtogvBNH3WBSWDYD5FJfQP2ZxNTuf82zL8GkEhPeaJx consumed 32098 of 179787 compute units\",\"Program jtogvBNH3WBSWDYD5FJfQP2ZxNTuf82zL8GkEhPeaJx success\"],\"preTokenBalances\":[],\"postTokenBalances\":[],\"rewards\":[],\"computeUnitsConsumed\":255311},\"version\":\"legacy\",\"slot\":358110149,\"transactionIndex\":1328,\"blockTime\":1754427942}}"
+ },
+ {
+  "host": "forum.jito.network",
+  "request": "/posts/1527.json",
+  "response": "{\"id\": 1527, \"topic_slug\": \"jip-20-resolution-of-transitionary-tiprouter-payments\", \"topic_id\": 837, \"post_number\": 1}"
+ },
+ {
+  "host": "forum.jito.network",
+  "request": "/posts/1527/revisions/2.json",
+  "response": "{\"post_id\": 1527, \"current_revision\": 2, \"created_at\": \"2025-08-05T06:04:03.301Z\", \"body_changes\": {\"inline\": \"2828 SOL 2828 JitoSOL\"}}"
+ },
+ {
+  "host": "mainnet.helius-rpc.com",
+  "request": {
+   "jsonrpc": "2.0",
+   "id": 1,
+   "method": "getTransactionsForAddress",
+   "params": [
+    "ERh8VtugtQcZh8HhqMJe1WabAV9o7tmQw7GAX1VRUhUG",
+    {
+     "limit": 1,
+     "sortOrder": "desc",
+     "commitment": "finalized",
+     "filters": {
+      "slot": {
+       "lte": 359739383
+      },
+      "status": "succeeded"
+     }
+    }
+   ]
+  },
+  "response": "{\"jsonrpc\":\"2.0\",\"id\":1,\"result\":{\"data\":[{\"signature\":\"5AJtGj9s775kgbmJ3TRFXmbhMtwRjycBUJdxC94abizjPKq5ZQkm1nvwdRZV4YM2MXnxvvWzaxTxhnWyzLkTtEBt\",\"slot\":358110152,\"transactionIndex\":218,\"err\":null,\"memo\":null,\"blockTime\":1754427943,\"confirmationStatus\":\"finalized\"}],\"paginationToken\":\"358110152:218\"}}"
+ },
+ {
+  "host": "mainnet.helius-rpc.com",
+  "request": {
+   "jsonrpc": "2.0",
+   "id": 1,
+   "method": "getTransaction",
+   "params": [
+    "5AJtGj9s775kgbmJ3TRFXmbhMtwRjycBUJdxC94abizjPKq5ZQkm1nvwdRZV4YM2MXnxvvWzaxTxhnWyzLkTtEBt",
+    {
+     "encoding": "jsonParsed",
+     "commitment": "finalized",
+     "maxSupportedTransactionVersion": 0
+    }
+   ]
+  },
+  "response": "{\"jsonrpc\":\"2.0\",\"id\":1,\"result\":{\"transaction\":{\"signatures\":[\"5AJtGj9s775kgbmJ3TRFXmbhMtwRjycBUJdxC94abizjPKq5ZQkm1nvwdRZV4YM2MXnxvvWzaxTxhnWyzLkTtEBt\"],\"message\":{\"accountKeys\":[{\"pubkey\":\"SEcuRF8s9ec3cuZPiukPkCJZ3cAcNd5Ye1y4i8Xw5UJ\",\"writable\":true,\"signer\":true,\"source\":\"transaction\"},{\"pubkey\":\"9jxZW8LxApcqxkFvd8bGUbPyCD8faUptCc3oFqWrFtrh\",\"writable\":true,\"signer\":false,\"source\":\"transaction\"},{\"pubkey\":\"ERh8VtugtQcZh8HhqMJe1WabAV9o7tmQw7GAX1VRUhUG\",\"writable\":true,\"signer\":false,\"source\":\"transaction\"},{\"pubkey\":\"11111111111111111111111111111111\",\"writable\":false,\"signer\":false,\"source\":\"transaction\"},{\"pubkey\":\"8cEhMTswovtkzQKWZx7h66bL2ZKF8fBADyzfL6MPt4PK\",\"writable\":false,\"signer\":false,\"source\":\"transaction\"},{\"pubkey\":\"ComputeBudget111111111111111111111111111111\",\"writable\":false,\"signer\":false,\"source\":\"transaction\"},{\"pubkey\":\"GLRV3j2GBStG1Vjact6MLddUx5kKWxbnQSWmSuuu67eA\",\"writable\":false,\"signer\":false,\"source\":\"transaction\"},{\"pubkey\":\"jtogvBNH3WBSWDYD5FJfQP2ZxNTuf82zL8GkEhPeaJx\",\"writable\":false,\"signer\":false,\"source\":\"transaction\"},{\"pubkey\":\"SysvarRent111111111111111111111111111111111\",\"writable\":false,\"signer\":false,\"source\":\"transaction\"}],\"recentBlockhash\":\"41kCycTU9q1HHhKkXK1jz9GZ2gehtT4CZtYnKLytVzgn\",\"instructions\":[{\"programId\":\"ComputeBudget111111111111111111111111111111\",\"accounts\":[],\"data\":\"3ejKiqrZHtPy\",\"stackHeight\":1},{\"programId\":\"jtogvBNH3WBSWDYD5FJfQP2ZxNTuf82zL8GkEhPeaJx\",\"accounts\":[\"8cEhMTswovtkzQKWZx7h66bL2ZKF8fBADyzfL6MPt4PK\",\"9jxZW8LxApcqxkFvd8bGUbPyCD8faUptCc3oFqWrFtrh\",\"GLRV3j2GBStG1Vjact6MLddUx5kKWxbnQSWmSuuu67eA\",\"SEcuRF8s9ec3cuZPiukPkCJZ3cAcNd5Ye1y4i8Xw5UJ\",\"ERh8VtugtQcZh8HhqMJe1WabAV9o7tmQw7GAX1VRUhUG\",\"SEcuRF8s9ec3cuZPiukPkCJZ3cAcNd5Ye1y4i8Xw5UJ\",\"11111111111111111111111111111111\",\"SysvarRent111111111111111111111111111111111\"],\"data\":\"72YEmQGtUFqSsHYUDvMT5DVXHuMJJwtcduCgzWTR6xy6KbUBAWjd5kBmi2DVXwVxW1CJuDSg6WHFXZARQh8dXzxbzUbcs31fJRAfrSqkvDDtWZ5x7pqEtCq3sRkv1hju5uCNoZhnjdn9vsnp7ArzPEmZxmutwd8tHQ3nZSfYVTkn8cJsoM9q\",\"stackHeight\":1}]}},\"meta\":{\"err\":null,\"status\":{\"Ok\":null},\"fee\":6226,\"preBalances\":[200256606,6960000,0,1,2533440,1,2853600,1141440,1009200],\"postBalances\":[198092780,6960000,2157600,1,2533440,1,2853600,1141440,1009200],\"innerInstructions\":[{\"index\":1,\"instructions\":[{\"program\":\"system\",\"programId\":\"11111111111111111111111111111111\",\"parsed\":{\"info\":{\"lamports\":2157600,\"newAccount\":\"ERh8VtugtQcZh8HhqMJe1WabAV9o7tmQw7GAX1VRUhUG\",\"owner\":\"jtogvBNH3WBSWDYD5FJfQP2ZxNTuf82zL8GkEhPeaJx\",\"source\":\"SEcuRF8s9ec3cuZPiukPkCJZ3cAcNd5Ye1y4i8Xw5UJ\",\"space\":182},\"type\":\"createAccount\"},\"stackHeight\":2}]}],\"logMessages\":[\"Program ComputeBudget111111111111111111111111111111 invoke [1]\",\"Program ComputeBudget111111111111111111111111111111 success\",\"Program jtogvBNH3WBSWDYD5FJfQP2ZxNTuf82zL8GkEhPeaJx invoke [1]\",\"Program log: VERSION:\\\"3.1.1\\\"\",\"Program log: GOVERNANCE-INSTRUCTION: InsertInstruction {option_index: 0, index: 0, hold_up_time: 0 }\",\"Program 11111111111111111111111111111111 invoke [2]\",\"Program 11111111111111111111111111111111 success\",\"Program jtogvBNH3WBSWDYD5FJfQP2ZxNTuf82zL8GkEhPeaJx consumed 30050 of 202850 compute units\",\"Program jtogvBNH3WBSWDYD5FJfQP2ZxNTuf82zL8GkEhPeaJx success\"],\"preTokenBalances\":[],\"postTokenBalances\":[],\"rewards\":[],\"computeUnitsConsumed\":30200},\"version\":\"legacy\",\"slot\":358110152,\"transactionIndex\":218,\"blockTime\":1754427943}}"
+ }
+]

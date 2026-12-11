@@ -12,6 +12,7 @@ from payday.contracts import CaseMode, DemoCase, HoldingsCompleteness, Obligatio
 from payday.money import div
 
 EXPECTED = {
+    "jip8-tiprouter-rent-2024",
     "jip5-bug-bounty-2024",
     "jip20-tiprouter-reimbursement-2025",
     "jip41-subdao-strategy-2027",
@@ -33,7 +34,12 @@ def test_replay_inputs_contain_no_future_data() -> None:
         if c.mode is CaseMode.REPLAY:
             assert c.ground_truth is not None
             for o in c.inputs.obligations:
-                assert o.status is ObligationStatus.APPROVED
+                expected = (
+                    ObligationStatus.PROPOSED
+                    if c.id == "jip8-tiprouter-rent-2024"
+                    else ObligationStatus.APPROVED
+                )
+                assert o.status is expected
                 assert o.executed_at is None and o.execution_signature is None
             # Execution signatures appear only in ground truth.
             sigs = {out.execution_signature for out in c.ground_truth.outcomes}
@@ -108,8 +114,12 @@ def test_ground_truth_matches_payload_amounts() -> None:
             continue
         amounts = {o.id: o.amount for o in c.inputs.obligations}
         for out in c.ground_truth.outcomes:
-            assert out.settled_amount == amounts[out.obligation_id]
-            assert out.executed_at - c.inputs.as_of < timedelta(minutes=5)  # type: ignore[operator]
+            if c.id == "jip8-tiprouter-rent-2024":
+                assert out.settled_asset != c.inputs.obligations[0].denomination_asset
+                assert out.executed_at and out.executed_at > c.inputs.as_of
+            else:
+                assert out.settled_amount == amounts[out.obligation_id]
+                assert out.executed_at - c.inputs.as_of < timedelta(minutes=5)  # type: ignore[operator]
 
 
 def test_unknown_evidence_reference_is_rejected() -> None:

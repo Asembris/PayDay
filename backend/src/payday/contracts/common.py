@@ -5,13 +5,14 @@ from __future__ import annotations
 from datetime import datetime
 from decimal import Decimal
 from enum import StrEnum
-from typing import Annotated
+from typing import Annotated, Literal
 
 from pydantic import AfterValidator, BaseModel, ConfigDict, Field, model_validator
 
 from payday.money import from_base_units
 
 BASE58 = r"^[1-9A-HJ-NP-Za-km-z]{32,88}$"
+WRAPPED_SOL_MINT = "So11111111111111111111111111111111111111112"
 
 SolanaAddress = Annotated[str, Field(pattern=BASE58)]
 
@@ -65,6 +66,7 @@ class Evidence(Frozen):
     """Where a fact came from, precisely enough for a third party to re-check it."""
 
     id: str = Field(pattern=r"^[a-z0-9][a-z0-9_.:-]*$")
+    use: Literal["live", "archive", "evaluation"] | None = None
     source_type: SourceType
     description: str
     url: str | None = None
@@ -80,6 +82,7 @@ class Evidence(Frozen):
     observed_at: UtcDatetime
     retrieved_at: UtcDatetime
     derived_from: tuple[str, ...] = ()
+    content_sha256: str | None = Field(None, pattern=r"^[0-9a-f]{64}$")
 
     @model_validator(mode="after")
     def _locatable(self) -> Evidence:

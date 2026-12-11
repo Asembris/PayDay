@@ -25,6 +25,8 @@ passes; no replay input is observed after its case's `as_of`.
 
 ## M2 — Evidence ingestion and a real funding-planning case
 
+Implemented on `feat/m2-evidence-ingestion`. The JIP-8 replay rebuilds the proposed rent obligation and two account balances at slot 304,829,931, with its eventual settlement held out for evaluation. [Evidence API](api-capabilities.md) · [Demo and reproduction](demo-cases.md)
+
 - Holdings by owner and slot (SOL, SPL, Token-2022), mint allow-list, exclusion log, completeness label.
 - Prices (CoinGecko spot, on-chain, historical, range/TWAP) with Jupiter cross-check.
 - Governance ingestion: proposals, payload accounts and executed transfers, time-sliced by slot so

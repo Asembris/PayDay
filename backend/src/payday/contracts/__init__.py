@@ -8,6 +8,7 @@ from payday.contracts.cases import (
     ObligationOutcome,
 )
 from payday.contracts.common import Asset, Evidence, SourceType, TokenAmount
+from payday.contracts.conversion import HistoricalQuoteUnavailable, StakingRedemption
 from payday.contracts.funding import (
     FundingLeg,
     FundingPlan,
@@ -15,6 +16,12 @@ from payday.contracts.funding import (
     PolicyFinding,
     Readiness,
     asset_key,
+)
+from payday.contracts.jupiter import (
+    DexSwapQuote,
+    JupiterQuoteCapture,
+    JupiterQuoteRequest,
+    QuoteRead,
 )
 from payday.contracts.market import LiquidityQuote, PriceObservation, PriceSource
 from payday.contracts.obligations import (
@@ -38,12 +45,16 @@ __all__ = [
     "CaseMode",
     "DemoCase",
     "Denomination",
+    "DexSwapQuote",
     "DraftPurpose",
     "Evidence",
     "FundingLeg",
     "FundingPlan",
     "GroundTruth",
     "HoldingsCompleteness",
+    "HistoricalQuoteUnavailable",
+    "JupiterQuoteCapture",
+    "JupiterQuoteRequest",
     "LegAction",
     "LiquidityQuote",
     "Obligation",
@@ -54,9 +65,11 @@ __all__ = [
     "PriceObservation",
     "PriceSource",
     "PricingRule",
+    "QuoteRead",
     "Readiness",
     "SimulationResult",
     "SourceType",
+    "StakingRedemption",
     "TokenAmount",
     "TreasuryHolding",
     "TreasuryPolicy",
