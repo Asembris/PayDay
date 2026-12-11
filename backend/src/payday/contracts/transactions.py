@@ -29,7 +29,7 @@ class SimulationResult(Frozen):
     units_consumed: int | None = Field(None, ge=0)
     logs: tuple[str, ...] = ()
     sig_verify: Literal[False] = False  # simulation never checks or needs real signatures
-    replace_recent_blockhash: bool = True
+    replace_recent_blockhash: Literal[True] = True
 
     @property
     def succeeded(self) -> bool:
