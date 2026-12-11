@@ -1,3 +1,61 @@
 # Payday
 
-Autonomous Solana treasury payment-readiness agent. See docs/ for scope and architecture.
+Payday is an autonomous **Solana treasury payment-readiness agent**. Given a DAO's obligations
+(governance-approved or proposed payments) and its on-chain treasury, it answers one question with
+evidence: *can this treasury settle what it owes, in the asset it owes, when it owes it, within
+policy, and what is still unknown?*
+
+Payday is read-only. It never holds keys, signs, simulates for submission or sends transactions.
+Funding plans are advisory and structurally non-executable (`FundingPlan.executable: Literal[False]`).
+
+Built for the CoinGecko × Superteam Long Tail hackathon, AI Agents track.
+
+## Status
+
+Milestone M1 (Foundation & Factual Grounding) on branch `feat/m1-foundation`. See
+[docs/roadmap.md](docs/roadmap.md).
+
+## Layout
+
+```
+backend/            FastAPI + LangGraph service (Python 3.12, uv)
+  src/payday/
+    contracts/      Typed Pydantic contracts: obligations, treasury, market, policy, funding, evidence
+    agent/          LangGraph orchestration (deterministic audit graph in M1)
+    integrations/   HTTP client factory, SPL Governance decoder
+    money.py        Deterministic Decimal arithmetic (floats rejected)
+  scripts/          Live read-only verification and evidence capture
+  tests/            pytest suite (live tests opt-in)
+frontend/           React + TypeScript (Vite, Vitest); talks only to the backend
+data/demo_cases/    Reproducible, evidence-backed treasury cases
+docs/               Architecture, scope, roadmap, governance research, evidence snapshots
+```
+
+## Quick start
+
+Requirements: Python 3.12, [uv](https://docs.astral.sh/uv/), Node 20+.
+
+```bash
+cp .env.example .env            # fill in keys
+cd backend && uv sync
+uv run pytest                   # offline suite
+PAYDAY_LIVE_TESTS=1 uv run pytest -m live   # read-only live checks
+uv run python scripts/verify_apis.py        # writes docs/evidence/api-verification.json
+uv run uvicorn payday.main:app --reload     # http://127.0.0.1:8000/api/health
+
+cd ../frontend && npm ci && npm run dev     # http://localhost:5173 (proxies /api)
+npm test && npm run typecheck
+```
+
+Behind TLS-inspecting networks: `UV_NATIVE_TLS=1 uv sync`. The backend verifies certificates
+against the OS trust store (`truststore`); verification is never disabled. On Windows, unset
+`SSLKEYLOGFILE` if Python aborts with `OPENSSL_Uplink`.
+
+## Engineering rules
+
+- No fabricated data: every figure in a case cites evidence (forum post, on-chain proposal,
+  transaction or account, API response) with a locator a third party can re-check.
+- Deterministic finance: `Decimal` only, exact base-unit integers on-chain, floats rejected.
+- Secrets stay server-side; `tests/test_secrets.py` fails the build if a key value appears in any
+  tracked or untracked-unignored file.
+- No real transactions, ever.
