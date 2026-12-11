@@ -53,6 +53,54 @@ export function fromRaw(raw: number | string | bigint, decimals: number): string
   return (neg ? "-" : "") + int + (frac ? "." + frac : "");
 }
 
+function scaled(value: string): { n: bigint; scale: number } {
+  const v = value.trim();
+  const neg = v.startsWith("-");
+  const [int = "0", frac = ""] = (neg ? v.slice(1) : v).split(".");
+  const n = BigInt((int || "0") + frac);
+  return { n: neg ? -n : n, scale: frac.length };
+}
+
+/** Exact product of two decimal strings, as a plain decimal string. */
+export function multiplyDecimal(a: string, b: string): string {
+  const x = scaled(a);
+  const y = scaled(b);
+  const product = x.n * y.n;
+  const scale = x.scale + y.scale;
+  const neg = product < 0n;
+  let digits = (neg ? -product : product).toString().padStart(scale + 1, "0");
+  const int = digits.slice(0, digits.length - scale);
+  const frac = scale ? digits.slice(digits.length - scale).replace(/0+$/, "") : "";
+  digits = int + (frac ? "." + frac : "");
+  return (neg ? "-" : "") + digits;
+}
+
+/** Exact sum of decimal strings. */
+export function addDecimals(values: string[]): string {
+  const parts = values.map(scaled);
+  const scale = Math.max(0, ...parts.map((p) => p.scale));
+  const total = parts.reduce((acc, p) => acc + p.n * 10n ** BigInt(scale - p.scale), 0n);
+  return multiplyDecimal(total.toString(), scale ? "0." + "0".repeat(scale - 1) + "1" : "1");
+}
+
+/** Compact USD for headline figures, e.g. $32.81M, rounded half-up from an exact decimal. */
+export function usdCompact(value: string): string {
+  const [int = "0"] = value.replace("-", "").split(".");
+  const units: [number, string][] = [
+    [12, "T"],
+    [9, "B"],
+    [6, "M"],
+    [3, "K"],
+  ];
+  for (const [exp, suffix] of units) {
+    if (int.length > exp) {
+      const shifted = int.slice(0, int.length - exp) + "." + int.slice(int.length - exp);
+      return "$" + formatDecimal(shifted, 2, true) + suffix;
+    }
+  }
+  return usd(value);
+}
+
 export function amount(raw: number | string | bigint, decimals: number, maxPlaces = decimals): string {
   return formatDecimal(fromRaw(raw, decimals), maxPlaces);
 }
