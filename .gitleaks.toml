@@ -1,0 +1,16 @@
+# Gitleaks configuration: the default ruleset plus one narrow, audited exception.
+#
+# Payday records public Solana addresses (AMM pools, token accounts, governance mints) in its
+# evidence. These base58 public keys have high entropy and trip `generic-api-key`, but they are
+# public on-chain identifiers, not credentials. All 189 historical matches were verified to decode
+# as 32-byte Ed25519 public keys. Only those field names holding a base58 address are exempt.
+[extend]
+useDefault = true
+
+[[allowlists]]
+description = "Public Solana addresses in recorded evidence"
+targetRules = ["generic-api-key"]
+regexTarget = "match"
+regexes = [
+  '''(?:amm_key|token_account|governing_token_mint)"?\s*(?::|==)\s*"[1-9A-HJ-NP-Za-km-z]{32,44}"''',
+]
