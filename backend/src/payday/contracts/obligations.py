@@ -5,7 +5,7 @@ from __future__ import annotations
 from decimal import Decimal
 from enum import StrEnum
 
-from pydantic import Field, model_validator
+from pydantic import Field, field_validator, model_validator
 
 from payday.contracts.common import Asset, Frozen, SolanaAddress, UtcDatetime
 
@@ -64,6 +64,13 @@ class Obligation(Frozen):
     execution_signature: str | None = None
     evidence_ids: tuple[str, ...] = Field(min_length=1)
     notes: tuple[str, ...] = ()
+
+    @field_validator("amount", mode="before")
+    @classmethod
+    def _exact_amount(cls, value: object) -> object:
+        if isinstance(value, (bool, float)):
+            raise ValueError("Payment amounts require exact decimal values")
+        return value
 
     @model_validator(mode="after")
     def _consistent(self) -> Obligation:

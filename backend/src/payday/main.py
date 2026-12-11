@@ -9,9 +9,10 @@ from fastapi import FastAPI, HTTPException
 from payday import __version__
 from payday.agent.graph import run_audit
 from payday.cases import load_cases
-from payday.contracts import CaseInputs, DemoCase
+from payday.contracts import CaseInputs, DemoCase, FundingPlan, TreasuryPolicy
 from payday.evidence_api import router as evidence_router
 from payday.evidence_api import scope_error
+from payday.funding import evaluate
 from payday.integrations.scope import UnsupportedScopeError
 
 app = FastAPI(title="Payday", version=__version__)
@@ -65,3 +66,9 @@ def audit_case(case_id: str) -> dict[str, Any]:
         "issues": result.get("issues", []),
         "readiness": result.get("readiness"),
     }
+
+
+@app.get("/api/cases/{case_id}/funding")
+def funding_case(case_id: str) -> FundingPlan:
+    case = _case(case_id)
+    return evaluate(case.inputs, case.mode, TreasuryPolicy(id="default"))
