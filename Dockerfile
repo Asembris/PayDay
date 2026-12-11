@@ -31,6 +31,10 @@ FROM ${PYTHON_IMAGE} AS runtime
 LABEL org.opencontainers.image.title="payday" \
       org.opencontainers.image.description="Solana treasury payment-readiness agent (read-only, never signs)" \
       org.opencontainers.image.licenses="UNLICENSED"
+# Apply Debian security fixes released after the base digest; Trivy gates what remains.
+RUN apt-get update \
+ && apt-get upgrade -y --no-install-recommends \
+ && rm -rf /var/lib/apt/lists/*
 RUN groupadd --system --gid 10001 payday \
  && useradd --system --uid 10001 --gid payday --home-dir /nonexistent --no-create-home --shell /usr/sbin/nologin payday \
  && install -d -o payday -g payday -m 0700 /var/lib/payday
