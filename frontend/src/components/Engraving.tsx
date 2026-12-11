@@ -1,4 +1,4 @@
-import { Fragment, useEffect, useRef, useState, type CSSProperties, type ReactNode } from "react";
+import { Fragment, useEffect, useState, type CSSProperties, type ReactNode } from "react";
 
 // SVG engravings in the same curve family as the three.js seals: rosettes for medallions and
 // phase-shifted sine strands for the rules that frame headers and the footer.
@@ -26,10 +26,10 @@ function strand(width: number, mid: number, amp: number, period: number, phase: 
 
 /** Sets data-inview once the element first scrolls into view, so entrances run when seen. */
 export function useInView<T extends Element>(margin = "0px 0px -10% 0px") {
-  const ref = useRef<T>(null);
+  // A callback ref, so an element that mounts after a loading state is still observed.
+  const [el, ref] = useState<T | null>(null);
   const [seen, setSeen] = useState(false);
   useEffect(() => {
-    const el = ref.current;
     if (!el || seen) return;
     if (typeof IntersectionObserver === "undefined") {
       setSeen(true);
@@ -56,7 +56,7 @@ export function useInView<T extends Element>(margin = "0px 0px -10% 0px") {
       window.clearTimeout(settle);
       io.disconnect();
     };
-  }, [margin, seen]);
+  }, [el, margin, seen]);
   return { ref, seen };
 }
 
