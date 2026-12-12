@@ -34,7 +34,7 @@ Non-complete snapshots must carry an `excluded_note`.
 | `jip5-bug-bounty-2024` | replay | 2024-08-20 06:57:00Z | **partial** (JTO only) | Token-denominated obligation in the DAO's own token. |
 | `jip8-tiprouter-rent-2024` | replay | 2024-12-01 22:40:40Z | **partial** (native SOL and one JitoSOL account) | Proposed rent funding denominated in JitoSOL with native SOL settlement. |
 | `jip20-tiprouter-reimbursement-2025` | replay | 2025-08-13 08:02:00Z | **partial** (SOL only) | Text names SOL and JitoSOL; the pre-vote payload fixes native SOL. |
-| `jip41-subdao-strategy-2027` | live | 2026-12-11 12:30:00Z | filtered | USD-denominated, JitoSOL-settled, proposed-only obligations with unknown payees and pricing rule. |
+| `jip41-subdao-strategy-2027` | recorded contemporary investigation (`live` at capture) | 2026-12-11 12:30:00Z | filtered | USD-denominated, JitoSOL-settled, proposed-only obligations with unknown payees and pricing rule. |
 
 Replay balances are valid at `as_of`: the JTO account last changed on 2024-06-15 (slot
 272,021,463) and the SOL treasury at 2025-08-13 08:01:47Z (slot 359,739,350), both before `as_of`
