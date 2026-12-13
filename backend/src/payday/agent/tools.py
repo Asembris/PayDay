@@ -214,6 +214,9 @@ class Toolkit:
             }
         )
 
+        # A fresh funding plan needs its own receipt, even after an earlier simulation failed.
+        if "simulate" in available and "finish" in available:
+            available.remove("finish")
         return available or ["escalate"]
 
     @property
@@ -361,6 +364,9 @@ class Toolkit:
                 TokenAmount(asset=ASSETS[self.target], raw=gap + (gap + 49) // 50),
                 ((self.markets[src], v),),
                 self.req.policy,
+                # After a route rejection avoid writable intermediate accounts on the next source.
+                direct_sources=frozenset({ASSETS[src]}) if self.rejected else frozenset(),
+                require_consistent_time=True,
             )
             if not quotes:
                 raise AgentLimitError("Source has no quote capacity within policy")

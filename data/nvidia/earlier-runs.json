@@ -1,0 +1,1075 @@
+[
+  {
+    "run_id": "9e2f1e5a538b4c70a936c5c34d5d0c40",
+    "request": {
+      "case_id": null,
+      "treasury": null,
+      "proposal": null,
+      "payment": {
+        "treasury": "5eosrve6LktMZgVNszYzebgmmC7BjLK8NoWyRQtcmGTF",
+        "payee": "BuxGAw2bxBAWUynBQvjvSetB98nJtaY4yTDs3BSMXGGg",
+        "symbol": "USDC",
+        "amount": "100",
+        "deadline": "2026-12-13T13:29:01.984744Z",
+        "hypothetical": true
+      },
+      "policy": {
+        "id": "hypothetical-payment",
+        "max_price_impact": "0.01",
+        "max_slippage_bps": 50,
+        "max_share_of_holding_sold": "0.25",
+        "reserves": [],
+        "spending_limits": [],
+        "min_post_payment_reserve_usd": "0",
+        "usd_buffer_for_usd_obligations": "0.10",
+        "max_quote_age_seconds": 120,
+        "max_observation_age_seconds": 900,
+        "max_market_deviation": "0.10",
+        "max_daily_volume_share": "0.001",
+        "max_pool_reserve_share": "0.001",
+        "fee_budget_lamports_per_operation": 3000000,
+        "require_human_approval": true
+      },
+      "max_steps": 20,
+      "timeout_seconds": 180,
+      "max_cost_usd": "0.75"
+    },
+    "status": "blocked",
+    "verification_status": "escalated",
+    "blockers": [
+      "Invalid NVIDIA response, usage or structured output",
+      "Independent verification incomplete"
+    ],
+    "nvidia_requests": 1,
+    "latency_ms": 2344,
+    "report": null,
+    "events": [
+      [
+        "planning",
+        null,
+        "nvidia/nemotron-3.5-lightning-30b-a3b"
+      ],
+      [
+        "finished",
+        null,
+        "blocked"
+      ]
+    ]
+  },
+  {
+    "run_id": "6a4718bcd3f84c83b45879c3c2873913",
+    "request": {
+      "case_id": null,
+      "treasury": null,
+      "proposal": null,
+      "payment": {
+        "treasury": "5eosrve6LktMZgVNszYzebgmmC7BjLK8NoWyRQtcmGTF",
+        "payee": "BuxGAw2bxBAWUynBQvjvSetB98nJtaY4yTDs3BSMXGGg",
+        "symbol": "USDC",
+        "amount": "100",
+        "deadline": "2026-12-13T13:30:06.044483Z",
+        "hypothetical": true
+      },
+      "policy": {
+        "id": "hypothetical-payment",
+        "max_price_impact": "0.01",
+        "max_slippage_bps": 50,
+        "max_share_of_holding_sold": "0.25",
+        "reserves": [],
+        "spending_limits": [],
+        "min_post_payment_reserve_usd": "0",
+        "usd_buffer_for_usd_obligations": "0.10",
+        "max_quote_age_seconds": 120,
+        "max_observation_age_seconds": 900,
+        "max_market_deviation": "0.10",
+        "max_daily_volume_share": "0.001",
+        "max_pool_reserve_share": "0.001",
+        "fee_budget_lamports_per_operation": 3000000,
+        "require_human_approval": true
+      },
+      "max_steps": 20,
+      "timeout_seconds": 180,
+      "max_cost_usd": "0.75"
+    },
+    "status": "blocked",
+    "verification_status": "verified",
+    "blockers": [
+      "Insufficient evidence for the requested payment or simulation"
+    ],
+    "nvidia_requests": 17,
+    "latency_ms": 22094,
+    "report": {
+      "scope": "hypothetical_payment",
+      "verdict": "blocked",
+      "claims": [
+        {
+          "id": "funding",
+          "section": "verdict",
+          "text": "Funding assessment at 2026-12-13T12:30:25.336997+00:00 is ready_with_swap.",
+          "evidence_ids": [
+            "source.funding"
+          ]
+        },
+        {
+          "id": "required",
+          "section": "outcome",
+          "text": "Resolved settlement requirement: 100.000000 USDC.",
+          "evidence_ids": [
+            "source.required"
+          ]
+        },
+        {
+          "id": "incomplete",
+          "section": "blocker",
+          "text": "The investigation did not establish a complete payment verdict.",
+          "evidence_ids": [
+            "source.incomplete"
+          ]
+        }
+      ],
+      "next_actions": [
+        "Resolve the listed constraints and obtain evidence before reassessment."
+      ]
+    },
+    "events": [
+      [
+        "planning",
+        null,
+        "nvidia/nemotron-3.5-lightning-30b-a3b"
+      ],
+      [
+        "selected",
+        "treasury",
+        null
+      ],
+      [
+        "observed",
+        "treasury",
+        null
+      ],
+      [
+        "planning",
+        null,
+        "nvidia/nemotron-3.5-lightning-30b-a3b"
+      ],
+      [
+        "selected",
+        "funding",
+        null
+      ],
+      [
+        "observed",
+        "funding",
+        null
+      ],
+      [
+        "planning",
+        null,
+        "nvidia/nemotron-3.5-lightning-30b-a3b"
+      ],
+      [
+        "selected",
+        "market:USDC",
+        null
+      ],
+      [
+        "observed",
+        "market:USDC",
+        null
+      ],
+      [
+        "planning",
+        null,
+        "nvidia/nemotron-3.5-lightning-30b-a3b"
+      ],
+      [
+        "selected",
+        "market:SOL",
+        null
+      ],
+      [
+        "observed",
+        "market:SOL",
+        null
+      ],
+      [
+        "planning",
+        null,
+        "nvidia/nemotron-3.5-lightning-30b-a3b"
+      ],
+      [
+        "selected",
+        "quote:SOL",
+        null
+      ],
+      [
+        "observed",
+        "quote:SOL",
+        null
+      ],
+      [
+        "planning",
+        null,
+        "nvidia/nemotron-3.5-lightning-30b-a3b"
+      ],
+      [
+        "selected",
+        "funding",
+        null
+      ],
+      [
+        "observed",
+        "funding",
+        null
+      ],
+      [
+        "planning",
+        null,
+        "nvidia/nemotron-3.5-lightning-30b-a3b"
+      ],
+      [
+        "selected",
+        "simulate",
+        null
+      ],
+      [
+        "blocked",
+        "simulate",
+        "Only classic SPL to SPL ExactIn swaps are supported"
+      ],
+      [
+        "planning",
+        null,
+        "nvidia/nemotron-3.5-lightning-30b-a3b"
+      ],
+      [
+        "selected",
+        "diagnose",
+        null
+      ],
+      [
+        "observed",
+        "diagnose",
+        null
+      ],
+      [
+        "planning",
+        null,
+        "nvidia/nemotron-3.5-lightning-30b-a3b"
+      ],
+      [
+        "selected",
+        "funding",
+        null
+      ],
+      [
+        "observed",
+        "funding",
+        null
+      ],
+      [
+        "planning",
+        null,
+        "nvidia/nemotron-3.5-lightning-30b-a3b"
+      ],
+      [
+        "selected",
+        "market:JTO",
+        null
+      ],
+      [
+        "observed",
+        "market:JTO",
+        null
+      ],
+      [
+        "planning",
+        null,
+        "nvidia/nemotron-3.5-lightning-30b-a3b"
+      ],
+      [
+        "selected",
+        "market:JitoSOL",
+        null
+      ],
+      [
+        "observed",
+        "market:JitoSOL",
+        null
+      ],
+      [
+        "planning",
+        null,
+        "nvidia/nemotron-3.5-lightning-30b-a3b"
+      ],
+      [
+        "selected",
+        "quote:JTO",
+        null
+      ],
+      [
+        "observed",
+        "quote:JTO",
+        null
+      ],
+      [
+        "planning",
+        null,
+        "nvidia/nemotron-3.5-lightning-30b-a3b"
+      ],
+      [
+        "selected",
+        "quote:JitoSOL",
+        null
+      ],
+      [
+        "observed",
+        "quote:JitoSOL",
+        null
+      ],
+      [
+        "planning",
+        null,
+        "nvidia/nemotron-3.5-lightning-30b-a3b"
+      ],
+      [
+        "selected",
+        "funding",
+        null
+      ],
+      [
+        "observed",
+        "funding",
+        null
+      ],
+      [
+        "planning",
+        null,
+        "nvidia/nemotron-3.5-lightning-30b-a3b"
+      ],
+      [
+        "selected",
+        "finish",
+        null
+      ],
+      [
+        "verifying",
+        null,
+        "Independent model review 0"
+      ],
+      [
+        "reviewed",
+        "verify",
+        null
+      ],
+      [
+        "finished",
+        null,
+        "blocked"
+      ]
+    ]
+  },
+  {
+    "run_id": "c827919d180a4228b66b9dc9cec5b4ea",
+    "request": {
+      "case_id": null,
+      "treasury": null,
+      "proposal": null,
+      "payment": {
+        "treasury": "5eosrve6LktMZgVNszYzebgmmC7BjLK8NoWyRQtcmGTF",
+        "payee": "BuxGAw2bxBAWUynBQvjvSetB98nJtaY4yTDs3BSMXGGg",
+        "symbol": "USDC",
+        "amount": "100",
+        "deadline": "2026-12-13T13:31:10.086339Z",
+        "hypothetical": true
+      },
+      "policy": {
+        "id": "hypothetical-payment",
+        "max_price_impact": "0.01",
+        "max_slippage_bps": 50,
+        "max_share_of_holding_sold": "0.25",
+        "reserves": [],
+        "spending_limits": [],
+        "min_post_payment_reserve_usd": "0",
+        "usd_buffer_for_usd_obligations": "0.10",
+        "max_quote_age_seconds": 120,
+        "max_observation_age_seconds": 900,
+        "max_market_deviation": "0.10",
+        "max_daily_volume_share": "0.001",
+        "max_pool_reserve_share": "0.001",
+        "fee_budget_lamports_per_operation": 3000000,
+        "require_human_approval": true
+      },
+      "max_steps": 20,
+      "timeout_seconds": 180,
+      "max_cost_usd": "0.75"
+    },
+    "status": "blocked",
+    "verification_status": "verified",
+    "blockers": [
+      "Uncovered 24799989 USDC base units"
+    ],
+    "nvidia_requests": 20,
+    "latency_ms": 25937,
+    "report": {
+      "scope": "hypothetical_payment",
+      "verdict": "blocked",
+      "claims": [
+        {
+          "id": "funding",
+          "section": "verdict",
+          "text": "Funding assessment at 2026-12-13T12:31:32.846771+00:00 is undetermined.",
+          "evidence_ids": [
+            "source.funding"
+          ]
+        },
+        {
+          "id": "required",
+          "section": "outcome",
+          "text": "Resolved settlement requirement: 100.000000 USDC.",
+          "evidence_ids": [
+            "source.required"
+          ]
+        },
+        {
+          "id": "constraints",
+          "section": "blocker",
+          "text": "Uncovered 24799989 USDC base units",
+          "evidence_ids": [
+            "source.constraints"
+          ]
+        }
+      ],
+      "next_actions": [
+        "Resolve the listed constraints and obtain evidence before reassessment."
+      ]
+    },
+    "events": [
+      [
+        "planning",
+        null,
+        "nvidia/nemotron-3.5-lightning-30b-a3b"
+      ],
+      [
+        "selected",
+        "treasury",
+        null
+      ],
+      [
+        "observed",
+        "treasury",
+        null
+      ],
+      [
+        "planning",
+        null,
+        "nvidia/nemotron-3.5-lightning-30b-a3b"
+      ],
+      [
+        "selected",
+        "funding",
+        null
+      ],
+      [
+        "observed",
+        "funding",
+        null
+      ],
+      [
+        "planning",
+        null,
+        "nvidia/nemotron-3.5-lightning-30b-a3b"
+      ],
+      [
+        "selected",
+        "market:USDC",
+        null
+      ],
+      [
+        "observed",
+        "market:USDC",
+        null
+      ],
+      [
+        "planning",
+        null,
+        "nvidia/nemotron-3.5-lightning-30b-a3b"
+      ],
+      [
+        "selected",
+        "market:SOL",
+        null
+      ],
+      [
+        "observed",
+        "market:SOL",
+        null
+      ],
+      [
+        "planning",
+        null,
+        "nvidia/nemotron-3.5-lightning-30b-a3b"
+      ],
+      [
+        "selected",
+        "quote:SOL",
+        null
+      ],
+      [
+        "observed",
+        "quote:SOL",
+        null
+      ],
+      [
+        "planning",
+        null,
+        "nvidia/nemotron-3.5-lightning-30b-a3b"
+      ],
+      [
+        "selected",
+        "funding",
+        null
+      ],
+      [
+        "observed",
+        "funding",
+        null
+      ],
+      [
+        "planning",
+        null,
+        "nvidia/nemotron-3.5-lightning-30b-a3b"
+      ],
+      [
+        "selected",
+        "simulate",
+        null
+      ],
+      [
+        "blocked",
+        "simulate",
+        "Only classic SPL to SPL ExactIn swaps are supported"
+      ],
+      [
+        "planning",
+        null,
+        "nvidia/nemotron-3.5-lightning-30b-a3b"
+      ],
+      [
+        "selected",
+        "diagnose",
+        null
+      ],
+      [
+        "observed",
+        "diagnose",
+        null
+      ],
+      [
+        "planning",
+        null,
+        "nvidia/nemotron-3.5-lightning-30b-a3b"
+      ],
+      [
+        "selected",
+        "funding",
+        null
+      ],
+      [
+        "observed",
+        "funding",
+        null
+      ],
+      [
+        "planning",
+        null,
+        "nvidia/nemotron-3.5-lightning-30b-a3b"
+      ],
+      [
+        "selected",
+        "market:JTO",
+        null
+      ],
+      [
+        "observed",
+        "market:JTO",
+        null
+      ],
+      [
+        "planning",
+        null,
+        "nvidia/nemotron-3.5-lightning-30b-a3b"
+      ],
+      [
+        "selected",
+        "market:JitoSOL",
+        null
+      ],
+      [
+        "observed",
+        "market:JitoSOL",
+        null
+      ],
+      [
+        "planning",
+        null,
+        "nvidia/nemotron-3.5-lightning-30b-a3b"
+      ],
+      [
+        "selected",
+        "quote:JitoSOL",
+        null
+      ],
+      [
+        "observed",
+        "quote:JitoSOL",
+        null
+      ],
+      [
+        "planning",
+        null,
+        "nvidia/nemotron-3.5-lightning-30b-a3b"
+      ],
+      [
+        "selected",
+        "funding",
+        null
+      ],
+      [
+        "observed",
+        "funding",
+        null
+      ],
+      [
+        "planning",
+        null,
+        "nvidia/nemotron-3.5-lightning-30b-a3b"
+      ],
+      [
+        "selected",
+        "simulate",
+        null
+      ],
+      [
+        "blocked",
+        "simulate",
+        "Route can write another treasury holding"
+      ],
+      [
+        "planning",
+        null,
+        "nvidia/nemotron-3.5-lightning-30b-a3b"
+      ],
+      [
+        "selected",
+        "diagnose",
+        null
+      ],
+      [
+        "observed",
+        "diagnose",
+        null
+      ],
+      [
+        "planning",
+        null,
+        "nvidia/nemotron-3.5-lightning-30b-a3b"
+      ],
+      [
+        "selected",
+        "funding",
+        null
+      ],
+      [
+        "observed",
+        "funding",
+        null
+      ],
+      [
+        "planning",
+        null,
+        "nvidia/nemotron-3.5-lightning-30b-a3b"
+      ],
+      [
+        "selected",
+        "quote:JTO",
+        null
+      ],
+      [
+        "observed",
+        "quote:JTO",
+        null
+      ],
+      [
+        "planning",
+        null,
+        "nvidia/nemotron-3.5-lightning-30b-a3b"
+      ],
+      [
+        "selected",
+        "funding",
+        null
+      ],
+      [
+        "observed",
+        "funding",
+        null
+      ],
+      [
+        "planning",
+        null,
+        "nvidia/nemotron-3.5-lightning-30b-a3b"
+      ],
+      [
+        "selected",
+        "finish",
+        null
+      ],
+      [
+        "verifying",
+        null,
+        "Independent model review 0"
+      ],
+      [
+        "reviewed",
+        "verify",
+        null
+      ],
+      [
+        "finished",
+        null,
+        "blocked"
+      ]
+    ]
+  },
+  {
+    "run_id": "29eafac04e7b4daba302638a7ec60604",
+    "request": {
+      "case_id": null,
+      "treasury": null,
+      "proposal": null,
+      "payment": {
+        "treasury": "5eosrve6LktMZgVNszYzebgmmC7BjLK8NoWyRQtcmGTF",
+        "payee": "BuxGAw2bxBAWUynBQvjvSetB98nJtaY4yTDs3BSMXGGg",
+        "symbol": "USDC",
+        "amount": "100",
+        "deadline": "2026-12-13T13:31:37.814605Z",
+        "hypothetical": true
+      },
+      "policy": {
+        "id": "hypothetical-rent",
+        "max_price_impact": "0.01",
+        "max_slippage_bps": 50,
+        "max_share_of_holding_sold": "0.25",
+        "reserves": [],
+        "spending_limits": [],
+        "min_post_payment_reserve_usd": "0",
+        "usd_buffer_for_usd_obligations": "0.10",
+        "max_quote_age_seconds": 120,
+        "max_observation_age_seconds": 900,
+        "max_market_deviation": "0.10",
+        "max_daily_volume_share": "0.001",
+        "max_pool_reserve_share": "0.001",
+        "fee_budget_lamports_per_operation": 100000,
+        "require_human_approval": true
+      },
+      "max_steps": 20,
+      "timeout_seconds": 180,
+      "max_cost_usd": "0.75"
+    },
+    "status": "blocked",
+    "verification_status": "verified",
+    "blockers": [
+      "liquidity_api.49e41a24214feb23cf6a7801, liquidity_api.5bee469d355178d255472799: overlapping route liquidity",
+      "unused after bounded allocation search",
+      "Uncovered 24821159 USDC base units"
+    ],
+    "nvidia_requests": 17,
+    "latency_ms": 19296,
+    "report": {
+      "scope": "hypothetical_payment",
+      "verdict": "blocked",
+      "claims": [
+        {
+          "id": "funding",
+          "section": "verdict",
+          "text": "Funding assessment at 2026-12-13T12:31:53.743932+00:00 is undetermined.",
+          "evidence_ids": [
+            "source.funding"
+          ]
+        },
+        {
+          "id": "required",
+          "section": "outcome",
+          "text": "Resolved settlement requirement: 100.000000 USDC.",
+          "evidence_ids": [
+            "source.required"
+          ]
+        },
+        {
+          "id": "constraints",
+          "section": "blocker",
+          "text": "liquidity_api.49e41a24214feb23cf6a7801, liquidity_api.5bee469d355178d255472799: overlapping route liquidity | unused after bounded allocation search | Uncovered 24821159 USDC base units",
+          "evidence_ids": [
+            "source.constraints"
+          ]
+        }
+      ],
+      "next_actions": [
+        "Resolve the listed constraints and obtain evidence before reassessment."
+      ]
+    },
+    "events": [
+      [
+        "planning",
+        null,
+        "nvidia/nemotron-3.5-lightning-30b-a3b"
+      ],
+      [
+        "selected",
+        "treasury",
+        null
+      ],
+      [
+        "observed",
+        "treasury",
+        null
+      ],
+      [
+        "planning",
+        null,
+        "nvidia/nemotron-3.5-lightning-30b-a3b"
+      ],
+      [
+        "selected",
+        "funding",
+        null
+      ],
+      [
+        "observed",
+        "funding",
+        null
+      ],
+      [
+        "planning",
+        null,
+        "nvidia/nemotron-3.5-lightning-30b-a3b"
+      ],
+      [
+        "selected",
+        "market:USDC",
+        null
+      ],
+      [
+        "observed",
+        "market:USDC",
+        null
+      ],
+      [
+        "planning",
+        null,
+        "nvidia/nemotron-3.5-lightning-30b-a3b"
+      ],
+      [
+        "selected",
+        "market:SOL",
+        null
+      ],
+      [
+        "observed",
+        "market:SOL",
+        null
+      ],
+      [
+        "planning",
+        null,
+        "nvidia/nemotron-3.5-lightning-30b-a3b"
+      ],
+      [
+        "selected",
+        "quote:SOL",
+        null
+      ],
+      [
+        "observed",
+        "quote:SOL",
+        null
+      ],
+      [
+        "planning",
+        null,
+        "nvidia/nemotron-3.5-lightning-30b-a3b"
+      ],
+      [
+        "selected",
+        "funding",
+        null
+      ],
+      [
+        "observed",
+        "funding",
+        null
+      ],
+      [
+        "planning",
+        null,
+        "nvidia/nemotron-3.5-lightning-30b-a3b"
+      ],
+      [
+        "selected",
+        "simulate",
+        null
+      ],
+      [
+        "blocked",
+        "simulate",
+        "Only classic SPL to SPL ExactIn swaps are supported"
+      ],
+      [
+        "planning",
+        null,
+        "nvidia/nemotron-3.5-lightning-30b-a3b"
+      ],
+      [
+        "selected",
+        "diagnose",
+        null
+      ],
+      [
+        "observed",
+        "diagnose",
+        null
+      ],
+      [
+        "planning",
+        null,
+        "nvidia/nemotron-3.5-lightning-30b-a3b"
+      ],
+      [
+        "selected",
+        "funding",
+        null
+      ],
+      [
+        "observed",
+        "funding",
+        null
+      ],
+      [
+        "planning",
+        null,
+        "nvidia/nemotron-3.5-lightning-30b-a3b"
+      ],
+      [
+        "selected",
+        "market:JTO",
+        null
+      ],
+      [
+        "observed",
+        "market:JTO",
+        null
+      ],
+      [
+        "planning",
+        null,
+        "nvidia/nemotron-3.5-lightning-30b-a3b"
+      ],
+      [
+        "selected",
+        "quote:JTO",
+        null
+      ],
+      [
+        "observed",
+        "quote:JTO",
+        null
+      ],
+      [
+        "planning",
+        null,
+        "nvidia/nemotron-3.5-lightning-30b-a3b"
+      ],
+      [
+        "selected",
+        "funding",
+        null
+      ],
+      [
+        "observed",
+        "funding",
+        null
+      ],
+      [
+        "planning",
+        null,
+        "nvidia/nemotron-3.5-lightning-30b-a3b"
+      ],
+      [
+        "selected",
+        "market:JitoSOL",
+        null
+      ],
+      [
+        "observed",
+        "market:JitoSOL",
+        null
+      ],
+      [
+        "planning",
+        null,
+        "nvidia/nemotron-3.5-lightning-30b-a3b"
+      ],
+      [
+        "selected",
+        "quote:JitoSOL",
+        null
+      ],
+      [
+        "observed",
+        "quote:JitoSOL",
+        null
+      ],
+      [
+        "planning",
+        null,
+        "nvidia/nemotron-3.5-lightning-30b-a3b"
+      ],
+      [
+        "selected",
+        "funding",
+        null
+      ],
+      [
+        "observed",
+        "funding",
+        null
+      ],
+      [
+        "planning",
+        null,
+        "nvidia/nemotron-3.5-lightning-30b-a3b"
+      ],
+      [
+        "selected",
+        "finish",
+        null
+      ],
+      [
+        "verifying",
+        null,
+        "Independent model review 0"
+      ],
+      [
+        "reviewed",
+        "verify",
+        null
+      ],
+      [
+        "finished",
+        null,
+        "blocked"
+      ]
+    ]
+  }
+]
