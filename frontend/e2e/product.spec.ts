@@ -72,6 +72,18 @@ test("the featured investigation replays to its verdict", async ({ page }) => {
   await expect(page.getByRole("region", { name: "Run outcome" })).toBeVisible();
 });
 
+test("NVIDIA replay attributes decisions, requests and verification without a dollar estimate", async ({ page }) => {
+  await open(page, "investigations/nvidia-payment-repeat", VIEWS[1]!.heading);
+  const replay = page.getByRole("region", { name: "Investigation replay" });
+  await replay.getByRole("button", { name: "Jump to verdict" }).click();
+  const outcome = page.getByRole("region", { name: "Run outcome" });
+  await expect(outcome).toContainText("Lightning 16");
+  await expect(outcome).toContainText("NVIDIA requests17");
+  await expect(outcome).not.toContainText("Model cost");
+  await expect(page.getByText(/with Nemotron Ultra/).first()).toBeVisible();
+  await expect(page.locator(".colophon-sources")).toContainText("NVIDIA");
+});
+
 for (const view of VIEWS) {
   test(`@responsive ${view.nav} meets WCAG 2.1 AA (serious and critical)`, async ({ page }) => {
     await open(page, view.hash, view.heading);

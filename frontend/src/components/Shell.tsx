@@ -261,7 +261,8 @@ export function Shell({
 const SOURCES: { name: string; role: string }[] = [
   { name: "Helius RPC", role: "Treasury balances, governance accounts and the bank simulation" },
   { name: "Jupiter", role: "Executable routes and quotes, never the size of a sale" },
-  { name: "OpenAI", role: "Sol, the planner, and Astra, the independent verifier" },
+  { name: "OpenAI", role: "Sol plans and Astra reviews the original runs" },
+  { name: "NVIDIA", role: "Nemotron Lightning plans and Ultra reviews the experimental runs" },
 ];
 
 /** The closing plate: a dark engraving that bookends the intro, drawn in when it scrolls into view. */
@@ -281,7 +282,7 @@ function Colophon() {
           <p className="colophon-pitch">Before a treasury pays, Payday proves it can.</p>
           <p>
             An autonomous payment-readiness agent for Solana DAO treasuries. It reads, prices, routes and simulates, and an
-            independent model checks every claim. It never holds a key, never signs and never broadcasts.
+            independent model checks every claim. It never holds a signing key, never signs and never broadcasts.
           </p>
         </div>
         <nav className="colophon-col" aria-label="Footer" style={{ "--c": 1 } as React.CSSProperties}>

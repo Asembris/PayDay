@@ -1,3 +1,4 @@
+import pytest
 from fastapi.testclient import TestClient
 
 from payday.main import app
@@ -52,6 +53,21 @@ def test_recorded_catalog_includes_revision_and_adaptive_failures():
     assert any(i.startswith("intentionally-mutated-revision-") for i in ids)
     assert any(i.startswith("rent-") for i in ids)
     assert any(i.startswith("payment-") for i in ids)
+
+
+def test_every_catalog_entry_loads_without_credentials(monkeypatch):
+    from payday.agent import api
+
+    monkeypatch.setattr(api, "get_settings", lambda: pytest.fail("provider configuration read"))
+    ids = client.get("/api/investigations/recorded").json()
+    assert {"nvidia-payment", "nvidia-payment-repeat", "nvidia-rent", "nvidia-rent-repeat"} <= set(
+        ids
+    )
+    for name in ids:
+        result = client.get(f"/api/investigations/recorded/{name}")
+        result.raise_for_status()
+        assert result.json()["provider"] == ("nvidia" if name.startswith("nvidia-") else "openai")
+    assert client.get("/api/investigations/recorded/earlier-runs").status_code == 404
 
 
 def test_recorded_receipt_retains_original_jto_integer_tokens():

@@ -65,7 +65,7 @@ export function actionLabel(action: string | null): string {
     funding: "Funding engine",
     simulate: "Unsigned simulation",
     diagnose: "Route diagnosis",
-    verify: "Astra review",
+    verify: "Independent review",
     rebuild_report: "Rebuild report",
     escalate: "Escalation",
     compare_terms: "Compare terms",
@@ -132,6 +132,7 @@ export function buildGraph(result: InvestigationResult): TraceGraph {
 
 export interface TraceTotals {
   decisions: number;
+  lightning: number;
   sol: number;
   astra: number;
   blocked: number;
@@ -142,12 +143,13 @@ export interface TraceTotals {
 }
 
 export function totals(result: InvestigationResult): TraceTotals {
-  const t: TraceTotals = { decisions: 0, sol: 0, astra: 0, blocked: 0, reviews: 0, rejected: 0, tokensIn: 0, tokensOut: 0 };
+  const t: TraceTotals = { decisions: 0, lightning: 0, sol: 0, astra: 0, blocked: 0, reviews: 0, rejected: 0, tokensIn: 0, tokensOut: 0 };
   for (const e of result.trace) {
     if (e.phase === "selected") {
       t.decisions += 1;
       if (e.call?.model.includes("astra")) t.astra += 1;
-      else t.sol += 1;
+      else if (e.call?.model.includes("lightning")) t.lightning += 1;
+      else if (e.call?.model.includes("gpt-6.2-sol")) t.sol += 1;
     }
     if (e.phase === "blocked" || e.phase === "failed") t.blocked += 1;
     if (e.phase === "reviewed") {

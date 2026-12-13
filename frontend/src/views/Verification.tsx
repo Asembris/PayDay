@@ -23,7 +23,8 @@ const TRIAL_TITLE: Record<string, string> = {
 const PANEL = [
   { config: "Deterministic rechecks", valid: 10, invalid: 30 },
   { config: "Astra review alone", valid: 10, invalid: 19 },
-  { config: "Both, as deployed", valid: 10, invalid: 30 },
+  { config: "NVIDIA Ultra review alone", valid: 10, invalid: 11 },
+  { config: "Rechecks with either reviewer", valid: 10, invalid: 30 },
 ];
 
 export default function Verification() {
@@ -41,11 +42,10 @@ export default function Verification() {
         lobes={8}
       >
         <p className="lede">
-          Sol plans and writes the report. Astra, a separate model with no
-          access to the plan's reasoning, reviews every claim against the cited
-          evidence, while deterministic code recomputes every quantity. A
-          rejected claim goes back for revision; a report that cannot be
-          repaired is withheld.
+          Deterministic tools assemble the report and recheck its quantities.
+          A separate model reviews each claim against its cited evidence.
+          The original runs use Sol and Astra. The experimental NVIDIA runs
+          use Lightning and Ultra. Reports that fail review after two revisions are withheld.
         </p>
       </ViewHead>
       {state.status === "loading" && (
@@ -243,8 +243,9 @@ function Panel() {
         </h2>
         <p className="section-lede">
           Ten valid reports and thirty mutated ones, frozen before scoring.
-          Astra alone missed eleven mutations, mostly substituted citations; the
-          deterministic rechecks caught every one. Payday ships both.
+          Astra alone missed eleven mutations and Ultra missed nineteen.
+          Deterministic rechecks caught all thirty. Neither model added
+          another detection on this panel.
         </p>
       </header>
       <table className="ledger panel-table">
@@ -277,7 +278,7 @@ function Panel() {
         <a href="https://github.com/Asembris/PayDay/blob/main/docs/backend-hardening.md">
           backend hardening report
         </a>
-        , reproducible offline with{" "}
+        {" and "}<a href="https://github.com/Asembris/PayDay/blob/main/docs/nvidia.md">NVIDIA evaluation</a>, reproducible offline with{" "}
         <span className="code">scripts/summarize_panel.py</span>. Controls use
         canonical wording, so this does not measure open-ended paraphrase.
       </p>

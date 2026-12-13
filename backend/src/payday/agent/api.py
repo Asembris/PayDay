@@ -104,7 +104,7 @@ def recordings() -> dict[str, Path]:
     verified = REPO_ROOT / "data/verification"
     hardening = REPO_ROOT / "data/hardening"
     adaptive = REPO_ROOT / "data/investigations"
-    return {
+    archive = {
         p.stem: p
         for folder, patterns in (
             (
@@ -117,6 +117,10 @@ def recordings() -> dict[str, Path]:
         for pattern in patterns
         for p in folder.glob(pattern)
     }
+
+    for name in ("payment", "payment-repeat", "rent", "rent-repeat"):
+        archive[f"nvidia-{name}"] = REPO_ROOT / "data/nvidia" / f"{name}.json"
+    return archive
 
 
 @router.get("/recorded")
