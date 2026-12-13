@@ -24,7 +24,7 @@ A second run used the same funding evidence and the M3 default allowance of 100,
 
 ## Reproduce
 
-From `backend`, run `uv run python -m payday.simulation_demo` for offline reconstruction and verification. Use `uv run python -m payday.simulation_demo --capture` for fresh observations and mainnet simulation. Capture mode replaces the example only after the funded and blocked outcomes verify. Market prices, routes and account existence can change.
+From `backend`, run `uv run python -m payday.simulation_demo` for offline reconstruction and verification. Use `uv run python -m payday.simulation_demo --capture` for fresh observations and mainnet simulation. Capture mode writes `simulation.json` in a new directory under `.payday/captures/` after the funded and blocked outcomes verify. The committed example stays unchanged. Market prices, routes and account existence can change.
 
 The quote response SHA-256 for the recorded swap is `3a03252b912116d43c8c234fb5df8391f043c3efab40b41a51477f28f2483d1f`. The raw builder request embeds that response exactly. Each instruction links to its quote and builder receipt or to its payment obligation. The compiled message hash binds the instruction bytes and account order. The simulation receipt binds the actual unsigned wire payload, fixed RPC options, observation time and result. RPC receipt hashes use normalized JSON. Token quantities are verified from integer base units.
 

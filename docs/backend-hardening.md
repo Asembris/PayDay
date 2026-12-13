@@ -18,7 +18,7 @@ The first market capture failed the observation-age policy. For the successful c
 
 Preparation accepts up to four distinct classic SPL swap inputs and eight fixed payments in one settlement asset. Reconciliation checks per-route CPI token movements, cumulative treasury debits, beneficiary credits, fees, rent and reserves. If a multi-swap portfolio cannot fit, individually encodable swap messages can produce `independent_swap_diagnostics`. These cannot establish sequential settlement. The final payment verdict requires an atomic payment receipt.
 
-From `backend/`, replay both successful captures with `uv run python scripts/multiswap_demo.py`. Use `--capture` for a fresh read and simulation written to `.payday/multiswap-new.json`. Fresh runs can return a blocker.
+From `backend/`, replay both successful captures with `uv run python scripts/multiswap_demo.py`. Use `--capture` for a fresh read and simulation written to a new directory under `.payday/captures/`. An explicit `--output` requires a new file. Fresh runs can return a blocker.
 
 ## Documented governance obligation · PARTIAL
 
@@ -64,14 +64,14 @@ Configure `PAYDAY_DEPLOYMENT_LEDGER` with that path, `PAYDAY_DEPLOYMENT_ID` with
 
 The OpenAI example authorizes up to $5 for the installation. Each OpenAI run is capped at the lower of its request and $0.75. [NVIDIA](nvidia.md) requires its own explicit request allowance. An NVIDIA-only installation sets the OpenAI allowance to zero. All processes share two active leases and six admissions per rolling minute. Requests are limited to 16 KiB. Every paid call requires an active lease and an atomic pre-call reservation. Ambiguous charges retain their reservations. The server opens an existing ledger in read/write mode, verifies its identity and never creates a replacement at startup. Missing authorization returns 401, an oversized body 413, an excessive run budget 422, admission limits 429 and unavailable persistence 503.
 
-The supported deployment is a trusted backend with all workers on the same durable local database and reliable SQLite locking. Independent volumes, stale backup restores and exposed browser bearer tokens fall outside that operating model. The CLI development ledger and all three release manifests remain separate from the deployment allowance.
+The supported live deployment is a trusted backend with all workers on the same durable local database and reliable SQLite locking. Independent volumes, stale backup restores and exposed browser bearer tokens fall outside that operating model. The CLI development ledger and all three release manifests remain separate from the deployment allowance.
 
 
 ### Judge access in the product UI
 
 Serve the production frontend and `/api` from the same HTTPS origin. Configure the deployment ledger and service token above, then set `PAYDAY_JUDGE_INVITATION` in the backend process environment to a separate cryptographically random invitation of at least 32 characters. Share only the invitation with judges. Redact authorization and invitation headers in proxy logs. Configure the reverse proxy to preserve the HTTPS scheme, trust forwarded headers only from that proxy and disable buffering for the investigation stream.
 
-In **Investigations → Open the live investigation desk**, enter the invitation. **Enable provider reads** unlocks Overview and Markets for the tab without a model call. **Start live run** explicitly authorizes a fresh investigation, limited to 180 seconds and either $0.50 for OpenAI or the NVIDIA request cap, subject to the deployment lifetime ceiling. The judge can investigate a treasury, a governance proposal or a hypothetical payment due in 24 hours. Activity, recovery observations, review decisions and the terminal report appear as they arrive. A disconnected stream requires an explicit new run. Refreshing the page drops the invitation. Rotate the backend invitation to revoke access.
+On a configured installation the UI checks [browser availability](ci.md#render-free--recorded-mode) before offering live controls. In **Investigations → Open the live investigation desk**, enter the invitation. **Enable provider reads** unlocks Overview and Markets for the tab without a model call. **Start live run** explicitly authorizes a fresh investigation, limited to 180 seconds and either $0.50 for OpenAI or the NVIDIA request cap, subject to the deployment lifetime ceiling. The judge can investigate a treasury, a governance proposal or a hypothetical payment due in 24 hours. Activity, recovery observations, review decisions and the terminal report appear as they arrive. A disconnected stream requires an explicit new run. Refreshing the page drops the invitation. Rotate the backend invitation to revoke access.
 
 All provider-backed evidence routes require authorization. Their separate SQLite quota allows 30 reads per rolling minute and four concurrent reads across workers. A crashed reader's slot expires after five minutes. The recorded catalog, receipts, funding replays and case files remain publicly readable. Local development also supports HTTP on loopback. Keep deployment configuration out of frontend build variables.
 

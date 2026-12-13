@@ -1,4 +1,4 @@
-# CI/CD and release assurance (M7.5)
+# CI/CD and release assurance
 
 One workflow, [`.github/workflows/ci.yml`](../.github/workflows/ci.yml), runs on every push to `main` or `feat/**`, on every pull request and on demand. It needs no secrets, never calls a paid API and works on forks. Eleven jobs run in parallel. A final **release gate** passes only when every required job succeeds.
 
@@ -24,7 +24,7 @@ Coverage is reported, never gated: Payday's correctness rests on the offline sui
 
 | Pillar | Reproduced |
 | --- | --- |
-| Financial invariants | Exact base-unit arithmetic; deterministic funding plans for all four governance cases; every recorded model charge recomputed from token usage and rates, with each manifest total matching its calls; no artifact claims signing, broadcast, execution or governance authorization |
+| Financial invariants | Exact base-unit arithmetic; deterministic funding plans for all four governance cases; every recorded OpenAI model charge recomputed from token usage and rates, with each manifest total matching its calls; no artifact claims signing, broadcast, execution or governance authorization |
 | Adversarial evaluation | Six planted lies rejected and the honest control released; all 40 frozen panel decisions re-derived by the deterministic verifier (30/30 flawed reports rejected, 10/10 valid released; Astra alone 19/30) |
 | Authorization boundaries | Only the two investigation routes mutate; anonymous, forged-bearer and forged-invitation requests get 401; bodies over 16 KiB get 413; live evidence routes stay closed and the archive stays public |
 | Simulation reconciliation | The single-route 100 USDC payment rebuilds and verifies, and its fee-limited variant stays blocked; the atomic two-swap receipt rebuilds byte for byte and credits exactly 60 + 40 USDC while conserving treasury balances |
@@ -35,7 +35,7 @@ cd backend && uv run python scripts/offline_assurance.py
 
 ## Container
 
-The [multi-stage Dockerfile](../Dockerfile) builds the frontend with Node.js 24, installs the locked backend with uv and copies both into a slim Python runtime. Base images are pinned by digest, and Debian security updates are applied at build time. The service runs as uid 10001 on a read-only root filesystem. FastAPI serves the production bundle and `/api` from one origin (`PAYDAY_STATIC_DIR`). The only writable path is the `/var/lib/payday` volume, which holds the SQLite ledgers. A Python health check probes `/api/health`.
+The [multi-stage Dockerfile](../Dockerfile) builds the frontend with Node.js 24, installs the locked backend with uv and copies both into a slim Python runtime. Base images are pinned by digest, and Debian security updates are applied at build time. The service runs as uid 10001. Compose and the smoke test enforce a read-only root filesystem. FastAPI serves the production bundle and `/api` from one origin (`PAYDAY_STATIC_DIR`). Compose supplies temporary storage at `/tmp` and a persistent volume at `/var/lib/payday` for SQLite. Both Uvicorn and the Python health check use `PORT` (default 8000).
 
 ```sh
 docker compose up --build -d                       # http://127.0.0.1:8000
@@ -45,6 +45,20 @@ bash .github/scripts/container-smoke.sh payday:local                         # r
 ```
 
 Compose adds `cap_drop: ALL` and `no-new-privileges`, and binds to loopback. Provider keys and deployment settings come from the operator's environment and never enter the image (see [deployment](backend-hardening.md#deployment-spending--pass-for-a-shared-durable-volume)).
+
+## Render Free · recorded mode
+
+The root [Blueprint](../render.yaml) defines a single Docker web service from `main`, with `plan: free` and health path `/api/health`. It requests no secrets, disks, databases, deployment hooks or additional services. The production build includes the UI and recorded evidence. No Blueprint has been applied as part of M8.
+
+- [Render's CI integration](https://render.com/docs/deploys#integrating-with-ci) uses `autoDeployTrigger: checksPass`. Once connected, automatic deploys follow checks on the linked branch. Render counts neutral and skipped checks as passing. The GitHub workflow retains its own aggregate release gate. No checks means no automatic deploy. Initial provisioning still requires separate authorization after the reviewed changes reach main.
+- [Free instances](https://render.com/docs/free) can spin down after 15 idle minutes. Allow for cold starts and shared workspace usage limits. Local file changes can disappear on replacement. Leave invitations, provider credentials and live spending disabled here. An authorized live installation needs [durable accounting](backend-hardening.md#deployment-spending--pass-for-a-shared-durable-volume).
+- `GET /api/investigations/availability` returns two capability flags, `reads` and `investigations`. Both are false here. The endpoint makes no provider requests and grants no authorization. On a configured installation, a true flag does not reserve capacity or guarantee remaining quota.
+
+Validate locally from the repository root using the [public schema](https://render.com/schema/render.yaml.json) and [Blueprint reference](https://render.com/docs/blueprint-spec). This checks file structure only. It does not contact the workspace or confirm available capacity.
+
+```sh
+uv run --no-project --with pyyaml --with jsonschema python -c "import json, pathlib, urllib.request, yaml, jsonschema; jsonschema.validate(yaml.safe_load(pathlib.Path('render.yaml').read_text()), json.load(urllib.request.urlopen('https://render.com/schema/render.yaml.json', timeout=30)))"
+```
 
 ## Supply chain
 
@@ -66,28 +80,24 @@ cd ../frontend && npm ci && npm run typecheck && npm run test:coverage && npm ru
   && npm run size && npx playwright install chromium && npm run e2e
 ```
 
-## Measured locally (Windows 10, Docker Desktop, warm caches)
+## M8 clean checkout · December 13, 2026
 
-| Step | Time | Result |
-| --- | ---: | --- |
-| Backend lint, format, mypy | 3 s | clean |
-| Backend tests with coverage | 24 s | 220 passed, 17 live tests skipped; 85.9% lines, 69.7% branches |
-| Frontend install, typecheck, tests, build | 22 s | 27 passed; 31.9% lines |
-| Bundle budget | < 1 s | entry 80.5 kB, three.js 127.3 kB, total JS 243.7 kB gzip |
-| Playwright E2E | 33 s | 22 passed (16 desktop, 6 mobile) |
-| Lighthouse, three pages | 56 s | performance 88–94, accessibility 100, best practices 96–100, SEO 100 |
-| Offline assurance | 3 s | 10/10 checks |
-| Docker build (cold / cached layers) | 66 s / 37 s | 416 MB unpacked |
-| Container smoke | 19 s | 12 checks passed |
-| Trivy image (first DB download) | 2 min 7 s | 0 fixable HIGH/CRITICAL; Dockerfile misconfigurations 0 |
-| gitleaks, 99 commits | 1 s | no leaks |
-| pip-audit / npm audit | 20 s / 2 s | 0 known vulnerabilities |
-| actionlint, zizmor (pedantic) | < 2 s | no findings |
-| Bandit | 11 s | 0 high, 0 medium, 36 low |
+Windows with Docker Desktop, Node 24 and Python 3.12. Provider keys were absent. A fresh temporary directory resolved a Windows permission error in pytest fixture setup.
+
+| Step | Result |
+| --- | --- |
+| Backend | Ruff lint and formatting, strict mypy passed. 244 passed, 17 opt-in live tests skipped. 86.5% lines and 70.4% branches. |
+| Frontend | Typecheck, 30 tests and production build passed. 244.4 kB gzip JS including 80.8 kB entry and 127.3 kB Three.js. |
+| Playwright | 24 passed across desktop and mobile, including axe checks. |
+| Offline assurance | 10/10 passed. Funding, simulation and multi-swap demos replayed offline. |
+| Container | 14 smoke checks including credential-free mode, port override and persistent local ledger. |
+| Resource check | A separate local run at 0.1 CPU and 512 MiB returned health after about 24.5 s, served all 19 recordings and sampled 82.36 MiB in use. This single sample is neither peak memory nor a hosted startup measurement. |
+
+Use the [workflow run for the relevant commit](https://github.com/Asembris/PayDay/actions/workflows/ci.yml) for Lighthouse and scanner results. Vulnerability databases change independently of this repository.
 
 ## Known limitations
 
-- Trivy reports 2 CRITICAL and 69 HIGH Debian vulnerabilities with no fixed package yet, including SQLite CVE-2025-7458 and zlib CVE-2023-45853 (marked will-not-fix). The gate fails only on fixable findings, so newly fixed packages break the next build and prompt a rebuild.
+- Trivy reports unfixed Debian vulnerabilities separately. The gate fails on fixable HIGH or CRITICAL findings and HIGH or CRITICAL Dockerfile misconfigurations.
 - `apt-get upgrade` makes the runtime layer depend on the build date; the base digest and Python dependencies stay pinned.
 - Lighthouse performance scores on shared runners vary, so performance only warns.
 - E2E covers recorded and offline behaviour. Authorized live runs need deployment secrets and are still covered by the opt-in live tests.

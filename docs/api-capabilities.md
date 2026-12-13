@@ -1,7 +1,7 @@
 # Verified API capabilities
 
 Verified live on 2026-12-11 (12:21Z) by `backend/scripts/verify_apis.py`; redacted output in
-`docs/evidence/api-verification.json`. All calls are read-only.
+[`docs/evidence/api-verification.json`](evidence/api-verification.json). These checks establish capability at capture time. Repeating the script consumes provider quota including paid OpenAI calls and writes a new file under `.payday/captures/`. [NVIDIA was evaluated separately on December 13](nvidia.md).
 
 | Provider | Capability | Result |
 | --- | --- | --- |
@@ -32,7 +32,7 @@ Notes:
 
 ## M2 evidence API
 
-All operations below use GET under `/api/evidence`. FastAPI serves the parameter and response schemas at `/docs`. Python callers can use the same functions in `payday.integrations.treasury`, `market` and `governance` with a `Providers` instance.
+All operations below use GET under `/api/evidence`. Provider-backed routes require [deployment authorization](backend-hardening.md#judge-access-in-the-product-ui), including historical reads that fetch data. Recorded replays require no credentials. FastAPI serves the parameter and response schemas at `/docs`. Python callers can use the same functions in `payday.integrations.treasury`, `market` and `governance` with a `Providers` instance.
 
 | Path | Inputs and result |
 | --- | --- |
