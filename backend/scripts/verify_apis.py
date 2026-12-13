@@ -12,6 +12,8 @@ import time
 from datetime import UTC, datetime
 from typing import Any
 
+from payday.agent.contracts import NVIDIA_PLANNER, NVIDIA_VERIFIER
+from payday.agent.nvidia import ENDPOINT
 from payday.config import REPO_ROOT, get_settings
 from payday.integrations.http import make_client
 
@@ -21,7 +23,11 @@ USDC_MINT = "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v"
 SOL_MINT = "So11111111111111111111111111111111111111112"
 JITO_TREASURY = "5eosrve6LktMZgVNszYzebgmmC7BjLK8NoWyRQtcmGTF"
 
-SECRET_PATTERNS = [re.compile(r"api-key=[^&\s\"]+"), re.compile(r"sk-[A-Za-z0-9_\-]{8,}")]
+SECRET_PATTERNS = [
+    re.compile(r"nvapi-[A-Za-z0-9_-]+"),
+    re.compile(r"api-key=[^&\s\"]+"),
+    re.compile(r"sk-[A-Za-z0-9_\-]{8,}"),
+]
 
 
 def redact(text: str) -> str:
@@ -125,9 +131,26 @@ def main() -> None:
 
         return run
 
-    results.append(check("openai.primary_model", openai_model(s.openai_model)))
-    results.append(check("openai.verifier_model", openai_model(s.openai_verifier_model)))
-    results.append(check("openai.primary_structured_output", openai_structured(s.openai_model)))
+    if s.llm_provider == "nvidia":
+
+        def nvidia_catalog() -> dict[str, bool]:
+            if not s.nvidia_api_key:
+                raise ValueError("NVIDIA credentials unavailable")
+            response = client.get(
+                ENDPOINT + "/models",
+                headers={"Authorization": "Bearer " + s.nvidia_api_key.get_secret_value()},
+            )
+            response.raise_for_status()
+            listed = {entry["id"] for entry in response.json()["data"]}
+            if not {NVIDIA_PLANNER, NVIDIA_VERIFIER} <= listed:
+                raise ValueError("Selected NVIDIA model missing")
+            return {NVIDIA_PLANNER: True, NVIDIA_VERIFIER: True}
+
+        results.append(check("nvidia.catalog", nvidia_catalog))
+    else:
+        results.append(check("openai.primary_model", openai_model(s.openai_model)))
+        results.append(check("openai.verifier_model", openai_model(s.openai_verifier_model)))
+        results.append(check("openai.primary_structured_output", openai_structured(s.openai_model)))
 
     # ---------------- CoinGecko Pro ----------------
     cg_headers = {
@@ -275,6 +298,8 @@ def main() -> None:
         "results": results,
     }
     out = REPO_ROOT / "docs" / "evidence" / "api-verification.json"
+    if s.llm_provider == "nvidia":
+        out = REPO_ROOT / ".payday" / "nvidia-api-verification.json"
     out.parent.mkdir(parents=True, exist_ok=True)
     text = redact(json.dumps(report, indent=2, default=str))
     out.write_text(text + "\n", encoding="utf-8")

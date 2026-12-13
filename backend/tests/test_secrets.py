@@ -6,6 +6,7 @@ import subprocess
 from payday.config import REPO_ROOT
 
 PATTERNS = [
+    re.compile(r"nvapi-[A-Za-z0-9_-]{20,}"),
     re.compile(r"sk-(proj-)?[A-Za-z0-9_\-]{20,}"),
     re.compile(r"CG-[A-Za-z0-9]{20,}"),
     re.compile(r"api-key=[0-9a-f]{8}-[0-9a-f]{4}"),

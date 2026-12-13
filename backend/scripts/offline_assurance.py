@@ -25,6 +25,7 @@ from typing import Any
 
 # Provider keys and deployment configuration are cleared before any payday import reads settings.
 for _name in (
+    "NVIDIA_API_KEY",
     "OPENAI_API_KEY",
     "COINGECKO_API_KEY",
     "HELIUS_API_KEY",

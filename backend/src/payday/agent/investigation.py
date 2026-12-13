@@ -62,6 +62,7 @@ def investigate(
     events: list[Event] = []
     blockers: list[str] = []
     steps = 0
+    nvidia = isinstance(planner, Planner) and planner.settings.llm_provider == "nvidia"
     astra_used = False
     invalid = 0
     reviews: list[Review] = []
@@ -113,10 +114,13 @@ def investigate(
             previous.action in ("consult_astra", "diagnose")
             or previous.action.startswith("compare")
         )
-        model = ASTRA if difficult and not astra_used else SOL
-        astra_used |= model == ASTRA
+        if isinstance(planner, Planner) and nvidia:
+            model = planner.planner_model
+        else:
+            model = ASTRA if difficult and not astra_used else SOL
+            astra_used |= model == ASTRA
         menu = tools.menu()
-        if astra_used and "consult_astra" in menu:
+        if (nvidia or astra_used) and "consult_astra" in menu:
             menu.remove("consult_astra")
         if revising:
             menu = sorted(
@@ -235,7 +239,7 @@ def investigate(
         stopped = bool(tools.source_blockers or blockers or tools.failure)
         try:
             draft, _ = material(tools, audit=corrected, stopped=stopped)
-            event("verifying", detail=f"Independent Astra review {len(reviews)}")
+            event("verifying", detail=f"Independent model review {len(reviews)}")
             review, exhibits = verify(
                 tools,
                 draft,
@@ -325,6 +329,8 @@ def investigate(
         evidence=tuple(tools.refs.values()),
         trace=tuple(events),
         latency_ms=int((monotonic() - start) * 1000),
+        provider="nvidia" if nvidia else "openai",
+        nvidia_requests=ledger.nvidia_count(run_id) if nvidia else 0,
         openai_cost_usd=Decimal(paid) / NANO,
         outstanding_reservation_usd=Decimal(held) / NANO,
         request=req,

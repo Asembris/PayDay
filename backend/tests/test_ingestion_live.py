@@ -7,9 +7,9 @@ from uuid import uuid4
 
 import pytest
 
-from payday.agent.budget import NANO, Ledger
-from payday.agent.planner import SOL as PLANNER_MODEL
+from payday.agent.budget import NANO
 from payday.agent.planner import Planner
+from payday.agent.runtime import development_ledger
 from payday.cases import load_cases
 from payday.config import get_settings
 from payday.contracts import QuoteRead
@@ -40,13 +40,23 @@ def test_live_owner_inventory(api):
 
 
 def test_live_metered_structured_tool_selection(api):
-    ledger = Ledger()
+    ledger = development_ledger()
     run = f"live-test-{uuid4().hex}"
-    decision, call = Planner(api.client, api.settings, ledger).choose(
-        run, PLANNER_MODEL, ["treasury"], "Inspect treasury holdings", set(), Decimal("0.10"), 25
+    planner = Planner(api.client, api.settings, ledger)
+    decision, call = planner.choose(
+        run,
+        planner.planner_model,
+        ["treasury"],
+        "Inspect treasury holdings",
+        set(),
+        Decimal("0.10"),
+        25,
     )
     assert decision.action == "treasury" and call.usage.output_tokens > 0
-    assert ledger.totals(run) == (int(call.cost_usd * NANO), 0)
+    if api.settings.llm_provider == "nvidia":
+        assert call.cost_usd is None and ledger.nvidia_count(run) >= 1
+    else:
+        assert ledger.totals(run) == (int(call.cost_usd * NANO), 0)
 
 
 def test_live_market_and_volume(api):

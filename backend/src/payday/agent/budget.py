@@ -150,6 +150,43 @@ class Ledger:
     def connect(self) -> sqlite3.Connection:
         return sqlite3.connect(self.path, timeout=3)
 
+    def nvidia_allowance(self, db: sqlite3.Connection, configured: int) -> int:
+        db.execute(
+            "CREATE TABLE IF NOT EXISTS nvidia_calls(id TEXT PRIMARY KEY,run TEXT,model TEXT,usage TEXT,response TEXT)"
+        )
+        return configured
+
+    def nvidia_count(self, run: str) -> int:
+        with closing(self.connect()) as db:
+            if not db.execute("SELECT 1 FROM sqlite_master WHERE name='nvidia_calls'").fetchone():
+                return 0
+            return int(
+                db.execute("SELECT count(*) FROM nvidia_calls WHERE run=?", (run,)).fetchone()[0]
+            )
+
+    def reserve_nvidia(self, run: str, model: str, cap: int, per_run: int) -> str:
+        # Requests are the quota unit. Unknown responses permanently consume an attempt.
+        with closing(self.connect()) as db, db:
+            db.execute("BEGIN IMMEDIATE")
+            cap = self.nvidia_allowance(db, cap)
+            total, local = db.execute(
+                "SELECT count(*),count(CASE WHEN run=? THEN 1 END) FROM nvidia_calls", (run,)
+            ).fetchone()
+            if total >= cap or local >= per_run:
+                raise AgentLimitError("NVIDIA request allowance exhausted")
+            key = uuid4().hex
+            db.execute("INSERT INTO nvidia_calls VALUES(?,?,?,NULL,NULL)", (key, run, model))
+            return key
+
+    def settle_nvidia(self, key: str, usage: Usage, response: str) -> None:
+        with closing(self.connect()) as db, db:
+            updated = db.execute(
+                "UPDATE nvidia_calls SET usage=?,response=? WHERE id=? AND usage IS NULL",
+                (usage.model_dump_json(), response, key),
+            )
+            if updated.rowcount != 1:
+                raise AgentLimitError("NVIDIA usage settlement failed")
+
     def reserve(self, run: str, model: str, body: bytes, max_output: int, run_usd: Decimal) -> str:
         # One token per UTF-8 byte, plus envelope/schema framing. Text-only requests, no hosted tools.
         limit = len(body) + 2048

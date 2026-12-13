@@ -46,8 +46,21 @@ def test_jupiter_quote() -> None:
     assert int(r.json()["outAmount"]) > 0
 
 
-def test_openai_models_available() -> None:
+def test_selected_models_available() -> None:
     s = get_settings()
+    if s.llm_provider == "nvidia":
+        from payday.agent.contracts import NVIDIA_PLANNER, NVIDIA_VERIFIER
+        from payday.agent.nvidia import ENDPOINT
+
+        assert s.nvidia_api_key
+        with make_client() as c:
+            catalog = c.get(
+                ENDPOINT + "/models",
+                headers={"Authorization": "Bearer " + s.nvidia_api_key.get_secret_value()},
+            )
+            assert catalog.status_code == 200
+            assert {NVIDIA_PLANNER, NVIDIA_VERIFIER} <= {m["id"] for m in catalog.json()["data"]}
+        return
     assert s.openai_api_key and s.openai_model and s.openai_verifier_model
     with make_client() as c:
         for m in (s.openai_model, s.openai_verifier_model):

@@ -16,7 +16,7 @@ from payday.agent.budget import AgentLimitError
 from payday.agent.contracts import Investigation, InvestigationResult
 from payday.agent.deployment import RUN_CAP, AdmissionLimitError, Deployment, DeploymentLedger
 from payday.agent.runtime import run_events
-from payday.config import REPO_ROOT
+from payday.config import REPO_ROOT, get_settings
 
 router = APIRouter(prefix="/api/investigations", tags=["investigation"])
 
@@ -56,7 +56,9 @@ def admit(request: Investigation, authorization: str | None) -> tuple[Deployment
         if request.max_cost_usd > RUN_CAP:
             raise HTTPException(422, "Requested live budget exceeds per-run deployment limit")
         ledger = DeploymentLedger(config)
-        return ledger, ledger.admit(request.timeout_seconds)
+        return ledger, ledger.admit(
+            request.timeout_seconds, nvidia=get_settings().llm_provider == "nvidia"
+        )
     except PermissionError as exc:
         raise HTTPException(401, str(exc)) from exc
     except AdmissionLimitError as exc:

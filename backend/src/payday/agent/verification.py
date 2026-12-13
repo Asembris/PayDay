@@ -1,4 +1,4 @@
-"""Independent Astra review of each claim with exact evidence and deterministic vetoes."""
+"""Independent model review of each claim with exact evidence and deterministic vetoes."""
 
 import json
 from decimal import Decimal
@@ -90,7 +90,13 @@ def review_report(
         )
     )
     output, call = reviewer.respond(
-        run, ASTRA, INSTRUCTIONS, context, schema, budget, deadline - monotonic()
+        run,
+        getattr(reviewer, "verifier_model", ASTRA),
+        INSTRUCTIONS,
+        context,
+        schema,
+        budget,
+        deadline - monotonic(),
     )
 
     try:

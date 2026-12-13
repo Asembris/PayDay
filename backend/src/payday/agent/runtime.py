@@ -15,16 +15,22 @@ from payday.agent.deployment import Deployment, DeploymentLedger
 from payday.agent.investigation import investigate
 from payday.agent.planner import Planner
 from payday.agent.tools import Toolkit
-from payday.config import get_settings
+from payday.config import REPO_ROOT, get_settings
 from payday.integrations.http import make_client
 from payday.integrations.provider import Providers
+
+
+def development_ledger() -> Ledger:
+    if get_settings().llm_provider == "nvidia":
+        return Ledger(REPO_ROOT / ".payday" / "nvidia-usage.sqlite3")
+    return Ledger()
 
 
 def _worker(
     channel: Connection, req: Investigation, run: str, start: float, deployment: Deployment | None
 ) -> None:
     try:
-        ledger = DeploymentLedger(deployment) if deployment else Ledger()
+        ledger = DeploymentLedger(deployment) if deployment else development_ledger()
         settings = get_settings()
         requests = 0
 
@@ -95,7 +101,8 @@ def run_events(
             worker.kill()
             worker.join()
         reader.close()
-    paid, held = (DeploymentLedger(deployment) if deployment else Ledger()).totals(run)
+    ledger = DeploymentLedger(deployment) if deployment else development_ledger()
+    paid, held = ledger.totals(run)
     elapsed = int((monotonic() - start) * 1000)
     terminal = Event(
         run_id=run, seq=len(trace) + 1, elapsed_ms=elapsed, phase="finished", detail=reason
@@ -111,6 +118,8 @@ def run_events(
         trace=tuple([*trace, terminal]),
         evidence=tuple({e.id: e for step in trace for e in step.evidence}.values()),
         latency_ms=elapsed,
+        provider=get_settings().llm_provider,
+        nvidia_requests=ledger.nvidia_count(run) if get_settings().llm_provider == "nvidia" else 0,
         openai_cost_usd=Decimal(paid) / NANO,
         outstanding_reservation_usd=Decimal(held) / NANO,
     )
