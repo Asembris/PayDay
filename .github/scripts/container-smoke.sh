@@ -40,22 +40,33 @@ expect 200 GET /api/health
 expect 200 GET /
 expect 200 GET /api/cases
 expect 200 GET /api/investigations/recorded
+docker exec "$name" python -c '
+import json, urllib.request
+with urllib.request.urlopen("http://127.0.0.1:8000/api/investigations/availability", timeout=5) as r:
+    if json.load(r) != {"reads": False, "investigations": False}:
+        raise SystemExit("Expected recorded-only mode")
+'
+echo "ok   no live features advertised without credentials"
 expect 401 GET /api/evidence/live/markets/SOL
 expect 401 POST /api/investigations -H 'content-type: application/json' -d '{"case_id":"jip8-tiprouter-rent-2024"}'
-[[ "$(curl -s "$base/")" == *'<div id="root">'* ]] && echo "ok   production frontend served from the API origin"
+[[ "$(curl -s "$base/")" == *'<div id="root">'* ]]
+echo "ok   production frontend served from the API origin"
 
-[ "$(docker exec "$name" id -u)" = 10001 ] && echo "ok   runs as uid 10001"
+[ "$(docker exec "$name" id -u)" = 10001 ]
+echo "ok   runs as uid 10001"
 if docker exec "$name" sh -c 'touch /app/probe' 2>/dev/null; then echo "FAIL root filesystem writable" >&2; exit 1; fi
 echo "ok   root filesystem read-only"
 
 id=$(docker exec "$name" python -m payday.agent.deployment \
   --new-ledger /var/lib/payday/deployment.sqlite3 --authorize-budget-usd 1)
-[ ${#id} -eq 32 ] && echo "ok   deployment ledger provisioned on the volume"
+[ ${#id} -eq 32 ]
+echo "ok   deployment ledger provisioned on the volume"
 docker rm -f "$name" >/dev/null
 start 10000
 wait_healthy
 expect 200 GET /api/health
-docker exec "$name" test -s /var/lib/payday/deployment.sqlite3 && echo "ok   ledger persisted across container replacement"
+docker exec "$name" test -s /var/lib/payday/deployment.sqlite3
+echo "ok   ledger persisted across container replacement"
 if docker exec "$name" python -m payday.agent.deployment \
   --new-ledger /var/lib/payday/deployment.sqlite3 --authorize-budget-usd 1 >/dev/null 2>&1; then
   echo "FAIL existing ledger was re-provisioned" >&2; exit 1
