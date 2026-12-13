@@ -1,18 +1,22 @@
 import hashlib
 import json
 
-from payday.agent.contracts import InvestigationReport, InvestigationResult
+import pytest
+
+from payday.agent.contracts import NVIDIA_VERIFIER, InvestigationReport, InvestigationResult
 from payday.agent.verification import deterministic_rejections
 from payday.config import REPO_ROOT
 
 FOLDER = REPO_ROOT / "data/hardening"
 
 
-def test_frozen_panel_and_all_individual_outcomes():
+@pytest.mark.parametrize("method", ["astra", "nvidia"])
+def test_frozen_panel_and_all_individual_outcomes(method):
+    folder = FOLDER if method == "astra" else REPO_ROOT / "data/nvidia"
     panel = json.loads((FOLDER / "panel.json").read_bytes())
     scores = {
         r["id"]: r
-        for line in (FOLDER / "scores.jsonl").read_text().splitlines()
+        for line in (folder / "scores.jsonl").read_text().splitlines()
         if (r := json.loads(line))
     }
     assert len(scores) == len(panel) == 40 and sum(r["expected_valid"] for r in panel) == 10
@@ -28,5 +32,10 @@ def test_frozen_panel_and_all_individual_outcomes():
         assert score["deterministic"] == deterministic_rejections(
             source.report, InvestigationReport.model_validate(row["candidate"])
         )
-        assert set(score["combined"]) == set(score["deterministic"]) | set(score["astra"])
-        assert score["call"]["model"].startswith("gpt-6.2-astra")
+        assert set(score["combined"]) == set(score["deterministic"]) | set(score[method])
+        if method == "nvidia":
+            assert score["attempts"] >= 1
+            assert score["call"]["model"] == NVIDIA_VERIFIER
+            assert score["call"]["cost_usd"] is None
+        else:
+            assert score["call"]["model"].startswith("gpt-6.2-astra")

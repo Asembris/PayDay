@@ -4,12 +4,12 @@ import argparse
 import hashlib
 import json
 from decimal import Decimal
-from time import monotonic
+from time import monotonic, sleep
 from uuid import uuid4
 
-from payday.agent.budget import Ledger
 from payday.agent.contracts import Claim, InvestigationReport, InvestigationResult
 from payday.agent.planner import Planner
+from payday.agent.runtime import development_ledger
 from payday.agent.verification import deterministic_rejections, review_report
 from payday.config import REPO_ROOT, get_settings
 from payday.integrations.http import make_client
@@ -116,12 +116,15 @@ def freeze():
 
 
 def score():
+    settings = get_settings()
+    method = "nvidia" if settings.llm_provider == "nvidia" else "astra"
+    scores = REPO_ROOT / ".payday" / "nvidia-panel.jsonl" if method == "nvidia" else SCORES
+    ledger = development_ledger()
     done = (
-        {json.loads(line)["id"] for line in SCORES.read_text().splitlines()}
-        if SCORES.exists()
+        {json.loads(line)["id"] for line in scores.read_text().splitlines()}
+        if scores.exists()
         else set()
     )
-    ledger = Ledger()
     with make_client() as client:
         reviewer = Planner(client, get_settings(), ledger)
         for row in json.loads(MANIFEST.read_bytes()):
@@ -138,9 +141,8 @@ def score():
             deterministic = deterministic_rejections(obs.report, candidate)
             run = uuid4().hex
             start = monotonic()
-            outcome = dict(
-                id=row["id"], run=run, deterministic=deterministic, astra=None, combined=None
-            )
+            outcome = dict(id=row["id"], run=run, deterministic=deterministic, combined=None)
+            outcome[method] = None
             try:
                 review, _ = review_report(
                     obs.report,
@@ -153,7 +155,7 @@ def score():
                     0,
                 )
                 outcome.update(
-                    astra=list(review.model_rejected),
+                    **{method: list(review.model_rejected)},
                     combined={r.claim_id: r.reason for r in review.rejected},
                     call=review.call.model_dump(mode="json"),
                 )
@@ -164,9 +166,13 @@ def score():
                     else type(exc).__name__
                 )
             outcome["latency_ms"] = round((monotonic() - start) * 1000)
-            with SCORES.open("a", encoding="utf8") as f:
+            if method == "nvidia":
+                outcome["attempts"] = ledger.nvidia_count(run)
+            with scores.open("a", encoding="utf8") as f:
                 f.write(json.dumps(outcome) + "\n")
             print(row["id"], outcome.get("error", "scored"), flush=True)
+            if method == "nvidia":
+                sleep(max(0, 2.4 - (monotonic() - start)))
 
 
 if __name__ == "__main__":
