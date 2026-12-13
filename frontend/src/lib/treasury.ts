@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { hasInvitation } from "../api/live";
 import { api, JITO_TREASURY } from "../api/client";
 import type { Inventory, SpotMarket, TreasurySnapshot } from "../api/types";
 import { addDecimals, fromRaw, multiplyDecimal } from "./format";
@@ -144,12 +145,13 @@ export async function loadLive(): Promise<TreasuryView> {
 
 /** Capture first, live second: the page is never empty while the live read is in flight. */
 export function useTreasury(): TreasuryState {
-  const [state, setState] = useState<TreasuryState>({ view: null, upgrading: true, liveError: null, error: null });
+  const [state, setState] = useState<TreasuryState>({ view: null, upgrading: hasInvitation(), liveError: null, error: null });
   useEffect(() => {
     let alive = true;
     loadRecorded()
       .then((view) => alive && setState((s) => (s.view?.provenance === "live" ? s : { ...s, view })))
       .catch((e: unknown) => alive && setState((s) => ({ ...s, error: s.view ? null : String(e) })));
+    if (!hasInvitation()) return () => { alive = false; };
     loadLive()
       .then((view) => alive && setState({ view, upgrading: false, liveError: null, error: null }))
       .catch(

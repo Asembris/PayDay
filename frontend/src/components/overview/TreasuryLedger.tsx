@@ -149,7 +149,7 @@ export function TreasuryLedger({
               <CoinGeckoCredit compact />
             </div>
             {view.provenance === "recorded" && state.liveError && (
-              <p className="treasury-note">Showing the December 11 capture. {state.liveError.includes("401") ? <a href="#/investigations">Enable judge access for current reads.</a> : "The provider read was unavailable."}</p>
+              <p className="treasury-note">Live balances unavailable. Showing the recorded snapshot above.</p>
             )}
           </footer>
         )}

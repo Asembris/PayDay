@@ -55,6 +55,7 @@ describe("treasury valuation", () => {
 afterEach(() => vi.restoreAllMocks());
 
 test("retains fresh balances when every price fails and a recording arrives late", async () => {
+  vi.spyOn(await import("../api/live"), "hasInvitation").mockReturnValue(true);
   let finish!: (capture: FundingCapture) => void;
   vi.spyOn(api, "fundingCapture").mockReturnValue(new Promise(resolve => { finish = resolve; }));
   vi.spyOn(api, "liveTreasury").mockResolvedValue({snapshot, totals: [

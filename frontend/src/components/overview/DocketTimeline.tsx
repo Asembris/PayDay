@@ -41,7 +41,7 @@ function split(title: string): { jip: string; name: string } {
 
 /**
  * The docket as a timeline: each proposal is pinned to the date its assessment was frozen, so the
- * reader sees how far back the replays reach and that the last one is read live.
+ * reader sees how far back the replays reach and that the last one was contemporary at capture.
  */
 export function DocketTimeline() {
   const state = useAsync(loadDocket, []);

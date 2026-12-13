@@ -88,6 +88,7 @@ export const api = {
   audit: (id: string) => getJson<CaseAudit>(`/api/cases/${enc(id)}/audit`),
   case: (id: string) => once<DemoCase>(`/api/cases/${enc(id)}`),
   caseFunding: (id: string) => once<FundingPlan>(`/api/cases/${enc(id)}/funding`),
+  availability: () => getJson<{ reads: boolean; investigations: boolean }>("/api/investigations/availability"),
   recordedCatalog: () => once<string[]>("/api/investigations/recorded"),
   recorded: (id: string) => once<InvestigationResult>(`/api/investigations/recorded/${enc(id)}`).then(validateOutcome),
   fundingCapture: () => once<FundingCapture>("/api/records/funding/capture"),

@@ -98,7 +98,8 @@ export function TreasurySeal({
             ? "Mainnet inventory read this session. Price coverage is shown below."
             : state.upgrading
               ? "December 11 capture shown while mainnet is read."
-              : "December 11 capture; the live read did not answer."}
+              : state.liveError ? "Live read unavailable. Showing the recorded treasury."
+                : "Recorded on December 11, 2026. Current balances may differ."}
         </span>
         {state.upgrading && <span className="seal-reading" aria-hidden="true" />}
       </figcaption>

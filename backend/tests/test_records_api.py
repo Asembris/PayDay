@@ -62,3 +62,37 @@ def test_recorded_receipt_retains_original_jto_integer_tokens():
     assert jto["pre_raw"] == 210150709070881107
     assert jto["post_raw"] == 210150396477286711
     assert str(jto["pre_raw"]).encode() in receipt.content
+
+
+def test_browser_availability_requires_authorization_and_separate_allowance(
+    monkeypatch, deployment_auth
+):
+    from secrets import token_urlsafe
+
+    from payday.agent import api
+    from payday.config import Settings
+
+    url = "/api/investigations/availability"
+    off = {"reads": False, "investigations": False}
+    monkeypatch.delenv("PAYDAY_JUDGE_INVITATION", raising=False)
+    config = Settings(
+        _env_file=None,
+        llm_provider="nvidia",
+        helius_api_key="fake",
+        coingecko_api_key="fake",
+        nvidia_api_key=None,
+    )
+    monkeypatch.setattr(api, "get_settings", lambda: config)
+    assert client.get(url).json() == off
+    monkeypatch.setenv("PAYDAY_JUDGE_INVITATION", token_urlsafe(40))
+    assert client.get(url).json() == {"reads": True, "investigations": False}
+    config = Settings(
+        _env_file=None,
+        llm_provider="nvidia",
+        helius_api_key="fake",
+        coingecko_api_key="fake",
+        nvidia_api_key="fake",
+    )
+    assert client.get(url).json() == {"reads": True, "investigations": True}
+    monkeypatch.delenv("PAYDAY_DEPLOYMENT_ID")
+    assert client.get(url).json() == off
