@@ -4,7 +4,7 @@
 
 <br/>
 
-[![Live demo: pending](https://img.shields.io/badge/live_demo-pending_deployment-a8863a?style=for-the-badge)](#try-it)
+[![Live demo with recorded evidence](https://img.shields.io/badge/live_demo-recorded_evidence-2e6b5b?style=for-the-badge)](https://payday-61px.onrender.com)
 [![Demo video: pending](https://img.shields.io/badge/3--minute_video-pending-a8863a?style=for-the-badge)](#try-it)
 [![Judge walkthrough](https://img.shields.io/badge/judge_walkthrough-5_minutes-2e6b5b?style=for-the-badge)](#judge-walkthrough)
 
@@ -74,13 +74,13 @@ The [evidence ledger](docs/claims.md) links these results to committed artifacts
 
 | | |
 | --- | --- |
-| **Live deployment** | _Pending._ [Render Free configuration](docs/ci.md#render-free--recorded-mode) is prepared for recorded mode. |
+| **Hosted demo** | [https://payday-61px.onrender.com](https://payday-61px.onrender.com) · Explore recorded evidence and test funding policies without an account or API keys. |
 | **Three-minute demo video** | _Pending recording._ |
 | **Run it yourself, no keys** | `docker compose up --build -d`, then open http://127.0.0.1:8000 |
 
 ### Judge walkthrough
 
-About five minutes, entirely on recorded evidence. No account or key needed. The archive includes 19 investigations. Live reads and new investigations stay unavailable on an unconfigured server.
+[Open Payday](https://payday-61px.onrender.com) for a five-minute walkthrough. The hosted demo replays 19 investigations and recalculates plans against recorded observations. Fresh provider reads and new investigations are disabled on this [Render instance](docs/ci.md#render-free--recorded-mode).
 
 1. **Overview.** The Jito treasury ledger, priced with CoinGecko and stamped **Recorded**. Open *How to read the provenance stamps*.
 2. **Investigations → "100 USDC: first adaptive recovery".** Press *Replay*. Watch a route get rejected at 16 s and the planner switch funding source. The certificate on the right fills as the run completes. Compare the December 13 NVIDIA recovery and fee-cap replays to see Lightning plan and Ultra review.
@@ -90,7 +90,7 @@ About five minutes, entirely on recorded evidence. No account or key needed. The
 6. **Markets.** Compare four recorded assets and their observation times. The later JTO observation does not fill the gap in the earlier treasury snapshot.
 7. **Reproduce the numbers** (needs [uv](https://docs.astral.sh/uv/)): `cd backend && uv sync --locked && uv run python scripts/offline_assurance.py` prints 10/10 checks with outbound network blocked.
 
-On a deployment with judge access enabled, **Investigations → Open the live investigation desk** runs a fresh investigation for up to 180 seconds, capped at $0.50 for OpenAI or a separate request allowance for NVIDIA ([how access works](docs/backend-hardening.md#judge-access-in-the-product-ui)).
+On a [separately configured installation](#optional-live-setup) with judge access enabled, **Investigations → Open the live investigation desk** runs a fresh investigation for up to 180 seconds, capped at $0.50 for OpenAI or a separate request allowance for NVIDIA ([how access works](docs/backend-hardening.md#judge-access-in-the-product-ui)).
 
 ## How it works
 
@@ -217,8 +217,6 @@ git clone https://github.com/Asembris/PayDay.git
 cd PayDay
 ```
 
-Before M8 merges, select `feat/m8-deployment-submission` with `git switch feat/m8-deployment-submission` after cloning.
-
 ### Zero keys, one command
 
 Requires Docker with Compose v2. Serves the production UI and `/api` from one origin, non-root, on a read-only filesystem, with every recorded investigation available.
@@ -297,9 +295,9 @@ Payday's claims are only as wide as its evidence, so here is where they stop.
 - **Providers are trusted for what they return.** The verifier audits captured provider data; it cannot detect a compromised upstream.
 - **Deployment model.** Live runs assume one trusted backend and a single durable SQLite volume. Image scans can report unfixed Debian CVEs; the gate fails only on fixable ones ([details](docs/ci.md#known-limitations)).
 
-## Development since December 1
+## Development milestones
 
-The [development log](docs/development-log.md) covers merged work through PR #11, including the README showcase and NVIDIA provider. M8 adds the [final evaluation](docs/evaluation.md), recorded-mode improvements and deployment preparation. Hosting, the video and submission remain pending.
+We built the entire project during the hackathon window. The [development log](docs/development-log.md) covers M1 through M8, merged in 12 pull requests. The [final evaluation](docs/evaluation.md) and [hosted recorded demo](https://payday-61px.onrender.com) are available. Video recording and submission remain pending.
 
 ## Documentation
 
