@@ -48,9 +48,9 @@ Compose adds `cap_drop: ALL` and `no-new-privileges`, and binds to loopback. Pro
 
 ## Render Free · recorded mode
 
-The root [Blueprint](../render.yaml) defines a single Docker web service from `main`, with `plan: free` and health path `/api/health`. It requests no secrets, disks, databases, deployment hooks or additional services. The production build includes the UI and recorded evidence. No Blueprint has been applied as part of M8.
+The [hosted demo](https://payday-61px.onrender.com) serves the UI and recorded evidence without live provider access. The root [Blueprint](../render.yaml) defines a single Docker web service from `main`, with `plan: free` and health path `/api/health`. It requests no secrets, disks, databases, deployment hooks or additional services.
 
-- [Render's CI integration](https://render.com/docs/deploys#integrating-with-ci) uses `autoDeployTrigger: checksPass`. Once connected, automatic deploys follow checks on the linked branch. Render counts neutral and skipped checks as passing. The GitHub workflow retains its own aggregate release gate. No checks means no automatic deploy. Initial provisioning still requires separate authorization after the reviewed changes reach main.
+- The Blueprint specifies `autoDeployTrigger: checksPass` for [Render's CI integration](https://render.com/docs/deploys#integrating-with-ci). Automatic deploys follow checks on the linked branch. Render counts neutral and skipped checks as passing. The GitHub workflow retains its own aggregate release gate. No checks means no automatic deploy.
 - [Free instances](https://render.com/docs/free) can spin down after 15 idle minutes. Allow for cold starts and shared workspace usage limits. Local file changes can disappear on replacement. Leave invitations, provider credentials and live spending disabled here. An authorized live installation needs [durable accounting](backend-hardening.md#deployment-spending--pass-for-a-shared-durable-volume).
 - `GET /api/investigations/availability` returns two capability flags, `reads` and `investigations`. Both are false here. The endpoint makes no provider requests and grants no authorization. On a configured installation, a true flag does not reserve capacity or guarantee remaining quota.
 

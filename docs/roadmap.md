@@ -90,7 +90,7 @@ sources, stale quotes, missing payees) are caught; loops terminate within bounds
 
 ## M8 — Evaluation, hardening and submission
 
-The [evaluation report](evaluation.md) and [local release checks](ci.md) cover the recorded experience. The Blueprint is prepared for review. Hosting, the video and submission remain pending.
+The [evaluation report](evaluation.md) and [release checks](ci.md) cover the [recorded demo hosted on Render](https://payday-61px.onrender.com). Video recording and submission remain pending.
 
 - Replay evaluation across historical JIPs with ground truth held out from inputs.
 - Rate limits, retries, observability, deployment, demo script and video, submission write-up.
