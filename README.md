@@ -5,7 +5,8 @@
 <br/>
 
 [![Live demo with recorded evidence](https://img.shields.io/badge/live_demo-recorded_evidence-2e6b5b?style=for-the-badge)](https://payday-61px.onrender.com)
-[![Demo video: pending](https://img.shields.io/badge/3--minute_video-pending-a8863a?style=for-the-badge)](#try-it)
+[![Watch the Payday demo on YouTube](https://img.shields.io/badge/YouTube-watch_demo-a8863a?style=for-the-badge&logo=youtube&logoColor=white)](https://youtu.be/FPMsqcPzTjA)
+[![Read the announcement on X](https://img.shields.io/badge/X-announcement-14232b?style=for-the-badge&logo=x&logoColor=white)](https://x.com/asembriss/status/2132213659237535951)
 [![Judge walkthrough](https://img.shields.io/badge/judge_walkthrough-5_minutes-2e6b5b?style=for-the-badge)](#judge-walkthrough)
 
 [![CI](https://github.com/Asembris/PayDay/actions/workflows/ci.yml/badge.svg)](https://github.com/Asembris/PayDay/actions/workflows/ci.yml)
@@ -72,10 +73,15 @@ The [evidence ledger](docs/claims.md) links these results to committed artifacts
 
 ## Try it
 
+<div align="center">
+<a href="https://youtu.be/FPMsqcPzTjA"><img src="docs/assets/readme/payday-thumbnail.jpg" width="100%" alt="Watch the Payday demo on YouTube. A treasury with $7.8M in priced holdings has only $4 in USDC. Can it pay $100?"></a>
+</div>
+
 | | |
 | --- | --- |
 | **Hosted demo** | [https://payday-61px.onrender.com](https://payday-61px.onrender.com) · Explore recorded evidence and test funding policies without an account or API keys. |
-| **Three-minute demo video** | _Pending recording._ |
+| **Demo video** | [Watch on YouTube](https://youtu.be/FPMsqcPzTjA) · 2 min 55 s · A hypothetical 100 USDC payment against recorded treasury balances. |
+| **Announcement** | [Read the launch post on X](https://x.com/asembriss/status/2132213659237535951) |
 | **Run it yourself, no keys** | `docker compose up --build -d`, then open http://127.0.0.1:8000 |
 
 ### Judge walkthrough
@@ -297,7 +303,7 @@ Payday's claims are only as wide as its evidence, so here is where they stop.
 
 ## Development milestones
 
-We built the entire project during the hackathon window. The [development log](docs/development-log.md) covers M1 through M8, merged in 12 pull requests. The [final evaluation](docs/evaluation.md) and [hosted recorded demo](https://payday-61px.onrender.com) are available. Video recording and submission remain pending.
+We built the entire project during the hackathon window. The [development log](docs/development-log.md) covers M1 through M8. Explore the [final evaluation](docs/evaluation.md), [hosted recorded demo](https://payday-61px.onrender.com) and [video walkthrough](https://youtu.be/FPMsqcPzTjA).
 
 ## Documentation
 

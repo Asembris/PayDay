@@ -16,5 +16,6 @@ We built Payday entirely during the hackathon window, starting with the first co
 | README showcase · Dec 12 | [#10](https://github.com/Asembris/PayDay/pull/10) | Animated introduction, judge walkthrough, product screenshots and evidence ledger | [Evidence ledger](claims.md) |
 | NVIDIA provider · Dec 13 | [#11](https://github.com/Asembris/PayDay/pull/11) | Selectable Nemotron planner and independent reviewer, separate request accounting, frozen-panel comparison and four payment runs | [Provider evaluation](nvidia.md) |
 | [M8 Evaluation and deployment](roadmap.md#m8--evaluation-hardening-and-submission) | [#12](https://github.com/Asembris/PayDay/pull/12) | Credential-free replays, isolated evidence captures and the Render Blueprint | [Final evaluation](evaluation.md) · [Render configuration](ci.md#render-free--recorded-mode) |
+| Hosted demo | [#13](https://github.com/Asembris/PayDay/pull/13) | Published the demo link and clarified which features use recorded evidence | [Judge walkthrough](../README.md#judge-walkthrough) |
 
-The [hosted demo](https://payday-61px.onrender.com) runs in recorded mode. Video recording and submission remain pending.
+The [hosted demo](https://payday-61px.onrender.com) runs in recorded mode. The [video walkthrough](https://youtu.be/FPMsqcPzTjA) and [launch announcement](https://x.com/asembriss/status/2132213659237535951) are public.

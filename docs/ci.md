@@ -14,7 +14,7 @@ One workflow, [`.github/workflows/ci.yml`](../.github/workflows/ci.yml), runs on
 | Dependencies | Any known vulnerability in a locked Python package (pip-audit, hashes required), npm high/critical advisories | Tool output |
 | Workflows | actionlint (with shellcheck) or zizmor findings | Annotations |
 | SAST | Bandit medium or high severity in backend source and scripts | Severity and rule counts; SARIF artifact |
-| CodeQL | Python and TypeScript `security-extended` alerts | GitHub code scanning |
+| CodeQL | An eligible Python or JavaScript/TypeScript analysis job fails or is skipped | GitHub code scanning |
 
 Coverage is reported, never gated: Payday's correctness rests on the offline suite, the assurance runner and E2E, not on a percentage.
 
@@ -68,6 +68,8 @@ uv run --no-project --with pyyaml --with jsonschema python -c "import json, path
 - npm, uv, Playwright browsers, Docker layers and the Trivy database are cached.
 
 **CodeQL eligibility.** Code scanning is free for public repositories, but a private repository needs GitHub Code Security. The CodeQL job runs automatically when the repository is public, or when the repository variable `CODEQL_ENABLED` is `true`. Otherwise it is skipped, and the release gate records it as not eligible. Bandit always provides Python SAST.
+
+The first eligible workflow run after publication requires both CodeQL analyses. The workflow uploads `security-extended` results to GitHub. Its release gate checks job completion. Blocking a merge on individual alerts depends on repository rules.
 
 **gitleaks exception.** [`.gitleaks.toml`](../.gitleaks.toml) keeps the default rules and exempts only base58 values in the `amm_key`, `token_account` and `governing_token_mint` fields. All 189 historical matches were verified to decode as 32-byte Solana public keys.
 
