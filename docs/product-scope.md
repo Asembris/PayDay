@@ -5,7 +5,7 @@
 DAO treasuries approve payments in governance, often denominated in USD but settled in volatile
 tokens, and frequently without checking whether the treasury holds the settlement asset, at what
 price it will be converted, or whether the market can absorb the required swap. Discrepancies
-between proposal text and executed payloads are common (see JIP-20).
+between proposal text and executed payloads can change the required asset (see JIP-20).
 
 ## Users
 
@@ -20,7 +20,7 @@ between proposal text and executed payloads are common (see JIP-20).
 - USD and token denominated obligations, with explicit pricing rules.
 - Market prices (CoinGecko, cross-checked with Jupiter) and executable liquidity (Jupiter quotes).
 - Policy checks: price impact, slippage, max share of a holding sold, reserves, quote freshness.
-- Readiness verdicts: ready, ready_with_swap, at_risk, insufficient, undetermined.
+- Readiness verdicts: ready, ready_with_swap, ready_with_redemption (planning only), at_risk, insufficient, undetermined.
 - An adaptive agent that investigates gaps, selects tools, plans funding, verifies its own claims
   and revises within fixed bounds.
 - Unsigned transaction construction and safe simulation of funding legs and payments (M4).
@@ -29,7 +29,7 @@ between proposal text and executed payloads are common (see JIP-20).
 
 ## Out of scope
 
-- Custody of any key, signing any transaction or message, or broadcasting / submitting
+- Custody of signing keys, signing any transaction or message, or broadcasting / submitting
   transactions or bundles. Simulation of unsigned drafts is in scope; execution is not.
 - Investment advice, price predictions, or recommendations to buy or sell.
 - Chains other than Solana; non-Jito DAOs until the core is proven (the contracts are DAO-agnostic).
