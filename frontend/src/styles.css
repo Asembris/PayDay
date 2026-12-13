@@ -1925,8 +1925,7 @@ main:focus {
   font-family: var(--mono);
   font-size: 0.72rem;
   font-weight: 500;
-  color: var(--ink-3);
-  opacity: 0.8;
+  color: var(--ink-2);
 }
 
 /* Shared highlights: the plate follows the pointer, the marker follows the selection. */

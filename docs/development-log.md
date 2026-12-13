@@ -1,6 +1,6 @@
 # Development since December 1
 
-The repository was initialized after December 1, 2026, so everything in it was built in the hackathon window. Each milestone landed on its own branch and merged through a pull request. Acceptance criteria live in the [roadmap](roadmap.md).
+The first commit dates to December 11, 2026. The merged work through PR #11 is listed below. Acceptance criteria live in the [roadmap](roadmap.md).
 
 | Milestone | Pull request | What it added | Write-up |
 | --- | --- | --- | --- |
@@ -13,5 +13,7 @@ The repository was initialized after December 1, 2026, so everything in it was b
 | M6.5 Hardening | [#7](https://github.com/Asembris/PayDay/pull/7) | Atomic multi-swap settlement, isolated deployment budgets, frozen 40-report panel, governance instruction export | [Backend hardening](backend-hardening.md) |
 | M7 Product | [#8](https://github.com/Asembris/PayDay/pull/8) | The security-printing interface, investigation replays, judge access and live streaming | [Judge access](backend-hardening.md#judge-access-in-the-product-ui) |
 | M7.5 CI/CD | [#9](https://github.com/Asembris/PayDay/pull/9) | Eleven parallel CI jobs behind a release gate, hardened container, offline assurance runner | [CI and release assurance](ci.md) |
+| README showcase · Dec 12 | [#10](https://github.com/Asembris/PayDay/pull/10) | Animated introduction, judge walkthrough, product screenshots and evidence ledger | [Evidence ledger](claims.md) |
+| NVIDIA provider · Dec 13 | [#11](https://github.com/Asembris/PayDay/pull/11) | Selectable Nemotron planner and independent reviewer, separate request accounting, frozen-panel comparison and four payment runs | [Provider evaluation](nvidia.md) |
 
-M8 (evaluation report, deployment, demo video and submission) has not started. See the [roadmap](roadmap.md#m8--evaluation-hardening-and-submission).
+[M8](roadmap.md#m8--evaluation-hardening-and-submission) adds the [final evaluation](evaluation.md), the credential-free recorded experience and [Render preparation](ci.md#render-free--recorded-mode). Deployment, video and submission are pending.

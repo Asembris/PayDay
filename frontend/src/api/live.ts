@@ -8,6 +8,7 @@ export function setInvitation(value: string) {
   if (value && !window.isSecureContext) throw new Error("Open Payday over HTTPS to use an invitation.");
   invitation = value;
 }
+export function hasInvitation() { return invitation.length > 0; }
 export function judgeHeaders(): Record<string, string> {
   return invitation ? { "X-Payday-Invitation": invitation } : {};
 }

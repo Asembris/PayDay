@@ -49,7 +49,7 @@ const STEPS: Step[] = [
   },
   {
     verb: "Verify",
-    source: "Astra and deterministic rechecks",
+    source: "Independent review and deterministic rechecks",
     text: "A second model checks every claim against its evidence while code recomputes every quantity.",
     route: { view: "verification" },
     link: "See the planted lies it caught",

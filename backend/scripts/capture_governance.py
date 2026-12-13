@@ -1,4 +1,4 @@
-"""Snapshot every Jito DAO on-chain proposal (read-only) to docs/evidence/jito-onchain-proposals.json."""
+"""Snapshot every Jito DAO on-chain proposal (read-only) under .payday/captures/."""
 
 from __future__ import annotations
 
@@ -7,7 +7,8 @@ import json
 from datetime import UTC, datetime
 from typing import Any
 
-from payday.config import REPO_ROOT, get_settings
+from payday.captures import capture_directory
+from payday.config import get_settings
 from payday.integrations.http import make_client
 from payday.integrations.spl_governance import JITO_GOVERNANCE_PROGRAM, decode_proposal
 
@@ -52,7 +53,7 @@ def main() -> None:
             }
         )
     rows.sort(key=lambda r: r["draft_at"])
-    out = REPO_ROOT / "docs" / "evidence" / "jito-onchain-proposals.json"
+    out = capture_directory() / "jito-onchain-proposals.json"
     out.write_text(
         json.dumps(
             {

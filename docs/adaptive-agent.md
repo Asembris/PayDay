@@ -4,7 +4,7 @@ Payday runs a LangGraph decision loop over the existing evidence, funding and un
 
 ## Recorded investigations
 
-These are separate observations on December 11, 2026. The pinned case cutoffs govern their financial evidence. Elapsed times include model decisions and provider reads. Opening a record is free.
+These M5 OpenAI runs were recorded on December 11, 2026, before independent report review. See also the [December 13 NVIDIA replays](nvidia.md#live-investigations). The pinned case cutoffs govern their financial evidence. Elapsed times include model decisions and provider reads. Opening a record is free.
 
 | Target and record | Outcome | Decisions | Elapsed | Model cost |
 | --- | --- | ---: | ---: | ---: |
@@ -42,7 +42,7 @@ From `backend/`, run `uv run pytest -m "not live"` for offline regression checks
 
 ## Budget and evidence boundaries
 
-Both configured model IDs passed the account's model lookup and returned strict JSON-schema decisions on the standard Responses endpoint. The budget ledger uses the following short-context USD rates per million tokens. [Sol model](https://developers.openai.com/api/docs/models/gpt-6.2-sol) · [Astra model](https://developers.openai.com/api/docs/models/gpt-6.2-astra) · [Pricing](https://developers.openai.com/api/docs/pricing) · [Cache charges](https://developers.openai.com/api/docs/guides/prompt-caching)
+During M5 both OpenAI model IDs passed the account's model lookup and returned strict JSON-schema decisions on the standard Responses endpoint. The budget ledger uses the following short-context USD rates per million tokens. [Sol model](https://developers.openai.com/api/docs/models/gpt-6.2-sol) · [Astra model](https://developers.openai.com/api/docs/models/gpt-6.2-astra) · [Pricing](https://developers.openai.com/api/docs/pricing) · [Cache charges](https://developers.openai.com/api/docs/guides/prompt-caching)
 
 | Model | Input | Cache read | 30-minute write | 12-hour write | Output |
 | --- | ---: | ---: | ---: | ---: | ---: |
@@ -51,8 +51,8 @@ Both configured model IDs passed the account's model lookup and returned strict 
 
 Across development, acceptance and the live test, **192 Responses calls** used **224,903 input tokens** and **5,751 output tokens**. Sol accounted for 179 calls and $0.4767029. Astra accounted for 13 calls and $0.1586664. Total cost from provider-reported usage was **$0.6353693**, with **$0** outstanding reservations. This is usage-based accounting at the verified rates. The manifest includes calls from development runs that exhausted their bounds or stopped before reconciling all the sources. [Per-call expenditure](../data/investigations/expenditure.json)
 
-Each call reserves a conservative upper bound for text input at the highest applicable cache-write rate and all 512 permitted output tokens. The database enforces the run limit and the cumulative $5 ceiling atomically. On an ambiguous response the reservation stays charged against the available budget. Model, tier, pricing envelope and cache classifications are validated before settlement. The default run permits 20 planner decisions, 180 seconds and $0.75. Hard maxima are 24 decisions, 300 seconds and 96 provider exchanges including retries. The worker can be terminated at the wall-clock deadline. A malformed decision can be retried once within those bounds.
+Each OpenAI call reserves a conservative upper bound for text input at the highest applicable cache-write rate and all 512 permitted output tokens. The database enforces the run limit and the cumulative ceiling ($5 during M5) atomically. On an ambiguous response the reservation stays charged against the available budget. Model, tier, pricing envelope and cache classifications are validated before settlement. The default run permits 20 planner decisions, 180 seconds and $0.75. Hard maxima are 24 decisions, 300 seconds and 96 provider exchanges including retries. The worker can be terminated at the wall-clock deadline. A malformed decision can be retried once within those bounds.
 
-Development commands use the persistent ledger at `.payday/m5-usage.sqlite3` or the `PAYDAY_M5_LEDGER` override. The HTTP service uses its separately authorized deployment ledger. [Deployment budgets](backend-hardening.md)
+OpenAI development commands use the persistent ledger at `.payday/m5-usage.sqlite3` or the `PAYDAY_M5_LEDGER` override. NVIDIA development uses [separate request limits](nvidia.md) and no USD estimate. The HTTP service uses its separately authorized deployment ledger. [Deployment budgets](backend-hardening.md)
 
-Pinned investigations expose cutoff-safe case inputs, primary revision extracts, archived transfer payloads and slot-bounded account observations. The source packets can be recaptured with `uv run python -m payday.agent.sources`. Evaluation outcomes, authored case notes and live market or simulation actions are excluded from the replay planner. Evidence supports readiness at the recorded cutoff. Future authority, route availability and actual payment still require new evidence.
+Pinned investigations expose cutoff-safe case inputs, primary revision extracts, archived transfer payloads and slot-bounded account observations. The source packets can be recaptured with `uv run python -m payday.agent.sources` into a fresh directory under `.payday/captures/` using live provider reads. Evaluation outcomes, authored case notes and live market or simulation actions are excluded from the replay planner. Evidence supports readiness at the recorded cutoff. Future authority, route availability and actual payment still require new evidence.

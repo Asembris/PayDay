@@ -5,7 +5,7 @@
 1. Ground every statement in verifiable evidence (on-chain first, then governance text, then APIs).
 2. Separate *facts* (deterministic engine output) from *judgement* (agent reasoning, flagged as such).
 3. Act as an adaptive agent: investigate, select tools, plan, verify and revise within bounds.
-4. Never custody keys, sign or broadcast. Unsigned transaction construction and simulation are allowed (M4).
+4. Never custody signing keys, sign or broadcast. Unsigned transaction construction and simulation are allowed (M4).
 
 ## Components
 
@@ -29,7 +29,7 @@
 │     spl_governance.py  ProposalV2 decoder (Jito governance)       │
 └──────┬───────────────┬───────────────┬───────────────┬────────────┘
        │ Helius RPC    │ CoinGecko Pro │ Jupiter lite  │ OpenAI or NVIDIA
-       │ DAS, Enhanced │ spot, onchain,│ quote, price  │ Responses API,
+       │ DAS, Enhanced │ spot, onchain,│ quote, price  │ Responses or Chat Completions,
        │ Tx (read)     │ history, range│ v3 (read)     │ structured output
 ```
 
@@ -61,7 +61,7 @@
 2. **Holdings**: slot-pinned owner snapshots with a completeness label (`complete`, `filtered`,
    `partial`).
 3. **Prices**: CoinGecko (aggregate and on-chain) cross-checked with Jupiter price v3.
-4. **Liquidity**: Jupiter quotes sized to shortfalls. Coverage uses the guaranteed minimum output
+4. **Liquidity**: Jupiter quotes sized to shortfalls. Coverage uses the quoted minimum output
    (`otherAmountThreshold`), not the expected output. `priceImpactPct` is a fraction.
 5. **Simulation** (M4): `simulateTransaction` with `sigVerify: false` on unsigned drafts.
 
@@ -91,4 +91,4 @@ state.
 | Explicit investigation POST | Only the investigation routes accept POST. They can incur metered model charges and simulate unsigned drafts. |
 | No signing or broadcast | Enforced by contracts (`signed`/`broadcast` are `Literal[False]`) and a static guard test. |
 | Status from chain, not text | JIP-20's text says SOL and JitoSOL; the executed payload was SOL. |
-| No premature abstractions | One HTTP factory, no provider interfaces until a second implementation exists. |
+| Explicit provider | OpenAI Responses or NVIDIA Chat Completions with distinct planner and reviewer requests, separate allowances and no automatic fallback. |

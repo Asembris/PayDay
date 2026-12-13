@@ -32,7 +32,7 @@ DAOs vote on payments in one language and settle them in another. A proposal say
 
 Payday proves payment readiness under the conditions it observes. Prices, routes and balances can change before execution, so readiness carries no execution guarantee.
 
-It reads governance and balances on Solana, prices them with CoinGecko, finds executable Jupiter routes, builds the unsigned payment, simulates it against mainnet state, and has a second model check every claim against the evidence. It never holds a key, never signs, never broadcasts.
+It reads governance and balances on Solana, prices them with CoinGecko, finds executable Jupiter routes, builds the unsigned payment, simulates it against mainnet state, and submits material claims to deterministic checks and an independent reviewer. It never holds signing keys, never signs and never broadcasts.
 
 **Built for** DAO delegates deciding how to vote, treasury stewards planning conversions, and multisig signers checking a payment before they approve it.
 
@@ -44,12 +44,12 @@ It reads governance and balances on Solana, prices them with CoinGecko, finds ex
 | **Autonomous recovery** | A 100 USDC objective: the planner's first route was rejected by the draft builder, so it retired it, read new markets, funded through JitoSOL and verified the payment in simulation. 14 decisions, 32.9 s, $0.0416. | Hypothetical · Recorded |
 | **Knowing when to stop** | The same objective under a tighter fee allowance: swap simulated fine, but 759,475 lamports of fee and rent exceeded the 200,000 allowance. Verdict withheld with `fee_budget`. | Hypothetical · Simulated |
 | **Planted lies** | Six reports, each with one falsified claim, all rejected. The honest control was released. | Recorded |
-| **Frozen 40-report panel** | Deterministic plus model review: 10/10 valid released, 30/30 mutated rejected. Astra alone caught 19/30, which is why both ship. | Recorded |
+| **Frozen 40-report panel** | Deterministic plus model review: 10/10 valid released, 30/30 mutated rejected. Deterministic checks alone matched that result. OpenAI Astra alone caught 19/30 and NVIDIA Nemotron Ultra alone caught 11/30. | Recorded |
 | **Real governance** | Historical replays covered JIP-5, JIP-8 and JIP-20. The agent found that JIP-20's forum mentions JitoSOL while its payload pays native SOL. A separate investigation recorded on December 11, 2026 found 693,249.05 JTO in JIP-41's vault against roughly 742,000 mentioned in the forum. | Historical · Recorded |
 
-Every figure links to a committed artifact in the [evidence ledger](docs/claims.md), and the [offline assurance runner](docs/ci.md#payday-offline-assurance) recomputes the financial and verification claims with the network blocked. The five labels mean different things and Payday never blurs them:
+The [evidence ledger](docs/claims.md) links these results to committed artifacts. The [offline assurance runner](docs/ci.md#payday-offline-assurance) recomputes key financial and verification checks with the network blocked. The [final evaluation](docs/evaluation.md) covers held-out outcomes, missed errors and limitations.
 
-> **Hypothetical** objectives were invented for the demo · **Recorded** runs were captured on mainnet on December 11, 2026 and replay exactly · **Historical** cases see only what was knowable at their cutoff · **Live** reads are fresh and can change · **Simulated** messages ran through `simulateTransaction` unsigned; nothing was executed and no governance approved them.
+> **Hypothetical** objectives were invented for the demo · **Recorded** observations and OpenAI runs date to December 11, 2026, with NVIDIA runs on December 13 · **Historical** cases see only what was knowable at their cutoff · **Live** reads are fresh and can change · **Simulated** messages ran unsigned through `simulateTransaction` without authorizing or executing a payment.
 
 <table>
 <tr>
@@ -57,7 +57,7 @@ Every figure links to a committed artifact in the [evidence ledger](docs/claims.
 <td width="50%"><img src="docs/assets/readme/investigation.png" alt="Investigation replay of the 100 USDC adaptive recovery: a lane graph of tool calls across chain, CoinGecko markets, Jupiter liquidity, funding engine, bank simulation and review, with one rejected simulation and an outcome card reading Verified in simulation."></td>
 </tr>
 <tr>
-<td><sub><b>Overview.</b> The Jito treasury, valued exactly with CoinGecko prices. Each band of the seal is one holding.</sub></td>
+<td><sub><b>Overview.</b> The priced holdings in the recorded Jito treasury total $7,815,951.01. The missing JTO price leaves the valuation partial.</sub></td>
 <td><sub><b>Investigation replay.</b> Every tool call, the rejected route (red) and the final verdict, replayed at recorded pace.</sub></td>
 </tr>
 <tr>
@@ -74,21 +74,21 @@ Every figure links to a committed artifact in the [evidence ledger](docs/claims.
 
 | | |
 | --- | --- |
-| **Live deployment** | _Placeholder: URL added when the M8 deployment is published._ |
-| **Three-minute demo video** | _Placeholder: link added when the video is recorded._ |
+| **Live deployment** | _Pending._ [Render Free configuration](docs/ci.md#render-free--recorded-mode) is prepared for recorded mode. |
+| **Three-minute demo video** | _Pending recording._ |
 | **Run it yourself, no keys** | `docker compose up --build -d`, then open http://127.0.0.1:8000 |
 
 ### Judge walkthrough
 
-About five minutes, entirely on recorded evidence. No account or key needed.
+About five minutes, entirely on recorded evidence. No account or key needed. The archive includes 19 investigations. Live reads and new investigations stay unavailable on an unconfigured server.
 
 1. **Overview.** The Jito treasury ledger, priced with CoinGecko and stamped **Recorded**. Open *How to read the provenance stamps*.
-2. **Investigations → "100 USDC: first adaptive recovery".** Press *Replay*. Watch a route get rejected at 16 s and the planner switch funding source. The certificate on the right fills as the run completes.
+2. **Investigations → "100 USDC: first adaptive recovery".** Press *Replay*. Watch a route get rejected at 16 s and the planner switch funding source. The certificate on the right fills as the run completes. Compare the December 13 NVIDIA recovery and fee-cap replays to see Lightning plan and Ultra review.
 3. **Funding.** Move a policy dial, such as the share of CoinGecko 24h volume or pool reserves a sale may use. The plan is recomputed server-side from the same recorded observations, and the chosen route can change.
 4. **Settlement.** Two swaps, two payments, one message. Open *Program logs* to see the compute budget per instruction.
 5. **Verification.** Click through the six planted lies. Then *Caught, corrected, then released* shows the agent repairing its own report.
-6. **Markets.** What CoinGecko contributes to every decision, per asset.
-7. **Reproduce the numbers** (needs [uv](https://docs.astral.sh/uv/)): `cd backend && uv sync && uv run python scripts/offline_assurance.py` prints 10/10 checks with outbound network blocked.
+6. **Markets.** Compare four recorded assets and their observation times. The later JTO observation does not fill the gap in the earlier treasury snapshot.
+7. **Reproduce the numbers** (needs [uv](https://docs.astral.sh/uv/)): `cd backend && uv sync --locked && uv run python scripts/offline_assurance.py` prints 10/10 checks with outbound network blocked.
 
 On a deployment with judge access enabled, **Investigations → Open the live investigation desk** runs a fresh investigation for up to 180 seconds, capped at $0.50 for OpenAI or a separate request allowance for NVIDIA ([how access works](docs/backend-hardening.md#judge-access-in-the-product-ui)).
 
@@ -140,7 +140,7 @@ flowchart TD
     VERIFY -->|claim rejected| PLAN
 ```
 
-Defaults allow 20 decisions, 180 seconds and $0.75 per run. Hard caps are 24 decisions, 300 seconds and 96 provider exchanges, under a cumulative ceiling enforced atomically in SQLite. A rejected tool result stays in the trace; the planner has to route around it.
+Default investigation limits allow 20 decisions and 180 seconds. OpenAI runs default to a $0.75 cap. NVIDIA uses a separate attempt limit and reports no USD estimate. Hard caps are 24 decisions, 300 seconds and 96 provider exchanges, under a cumulative ceiling enforced atomically in SQLite. A rejected tool result stays in the trace; the planner has to route around it.
 
 ### Verification and revision
 
@@ -171,7 +171,7 @@ flowchart TD
     Q["Swap candidate"] --> P1{"CoinGecko aggregate, on-chain and TWAP<br/>agree with Jupiter within 10%?"}
     P1 -->|yes| P2{"Inside CoinGecko volume<br/>and pool-reserve shares?"}
     P2 -->|yes| P3{"Quote fresh, impact and<br/>slippage inside policy?"}
-    P3 -->|yes| P4{"Guaranteed minimum output<br/>covers the payment?"}
+    P3 -->|yes| P4{"Quoted minimum output<br/>covers the payment?"}
     P4 -->|yes| P5{"Reserves, sale caps,<br/>fee and rent budget hold?"}
     P5 -->|yes| SIM["Unsigned atomic simulation on mainnet state"]
     SIM --> P6{"Every balance reconciles<br/>to the base unit?"}
@@ -179,7 +179,7 @@ flowchart TD
     P1 & P2 & P3 & P4 & P5 & P6 -->|no| X(["Refused, with the reason recorded"])
 ```
 
-Coverage counts only Jupiter's guaranteed `otherAmountThreshold`, never the expected output. Arithmetic is `Decimal` and exact base units; floats are rejected at the boundary. Policies are frozen values, so a plan cannot change after it was checked.
+Coverage counts only Jupiter's quoted `otherAmountThreshold`, never the expected output. Arithmetic is `Decimal` and exact base units; floats are rejected at the boundary. Policies are frozen values, so a plan cannot change after it was checked.
 
 ## How CoinGecko API is used
 
@@ -210,14 +210,23 @@ Every RPC method and its purpose: [CoinGecko and Solana in detail](docs/integrat
 
 ## Quickstart
 
-### Zero keys, one command
-
-Requires Docker. Serves the production UI and `/api` from one origin, non-root, on a read-only filesystem, with every recorded investigation available.
+Start from a clean checkout of this revision. No `.env` file is required.
 
 ```sh
-docker compose up --build -d          # http://127.0.0.1:8000
+git clone https://github.com/Asembris/PayDay.git
+cd PayDay
+```
+
+Before M8 merges, select `feat/m8-deployment-submission` with `git switch feat/m8-deployment-submission` after cloning.
+
+### Zero keys, one command
+
+Requires Docker with Compose v2. Serves the production UI and `/api` from one origin, non-root, on a read-only filesystem, with every recorded investigation available.
+
+```sh
+docker compose up --build -d --wait   # open http://127.0.0.1:8000
 curl http://127.0.0.1:8000/api/health # {"status":"ok","version":"0.1.0"}
-docker compose down
+# When finished, stop with docker compose down
 ```
 
 ### From source
@@ -226,14 +235,14 @@ Python 3.12 with [uv](https://docs.astral.sh/uv/), Node.js 24.
 
 ```sh
 # terminal 1, from the repository root
-cd backend && uv sync && uv run uvicorn payday.main:app --reload   # http://127.0.0.1:8000/api/health
+cd backend && uv sync --locked && uv run uvicorn payday.main:app --reload   # http://127.0.0.1:8000/api/health
 # terminal 2, from the repository root
 cd frontend && npm ci && npm run dev                               # http://localhost:5173, proxies /api
 ```
 
 ### Optional live setup
 
-Live reads and new investigations need provider keys on the server. Copy [`.env.example`](.env.example) to `.env`, which git ignores:
+Leave the [free Render Blueprint](render.yaml) credential-free. Optional live investigations require separate durable accounting. Live reads and new investigations need provider keys on the server. Copy [`.env.example`](.env.example) to `.env`, which git ignores:
 
 | Variable | Needed for |
 | --- | --- |
@@ -244,12 +253,12 @@ Live reads and new investigations need provider keys on the server. Copy [`.env.
 | `NVIDIA_API_KEY`, `NVIDIA_CALL_LIMIT`, `NVIDIA_RUN_LIMIT` | NVIDIA key, cumulative development attempts (default 0) and per-run attempts (default 24). [Setup, benchmarks and limitations](docs/nvidia.md) |
 | `PAYDAY_DEPLOYMENT_*`, `PAYDAY_JUDGE_INVITATION` | Authorized live runs on a deployment, under a separately provisioned lifetime allowance (up to $5 for OpenAI, request count for NVIDIA) ([setup](docs/backend-hardening.md#deployment-spending--pass-for-a-shared-durable-volume)) |
 
-Jupiter needs no key. Keys are read only by the backend and never reach the browser. Live runs spend real money, bounded per run and by a cumulative ledger, and fresh market data can produce a different verdict from the recordings.
+Jupiter needs no key. Keys are read only by the backend and never reach the browser. Live runs consume quota and can incur charges. The HTTP service requires a provisioned ledger and authorization. Development commands use separate allowances. Fresh observations can change the verdict.
 
 ```sh
 cd backend
 uv run python -m payday.agent.demo payment     # a new, billable investigation
-uv run python -m payday.simulation_demo --capture
+uv run python -m payday.simulation_demo --capture  # fresh provider reads, isolated under .payday/captures/
 ```
 
 ### Offline assurance
@@ -258,7 +267,8 @@ uv run python -m payday.simulation_demo --capture
 cd backend
 uv run python scripts/offline_assurance.py     # 10 claims recomputed, network blocked
 uv run pytest -m "not live"                    # recorded responses and offline checks
-uv run python scripts/summarize_panel.py       # the 40-report panel counts
+uv run python scripts/summarize_panel.py       # the 40-report Astra panel counts
+uv run python scripts/summarize_panel.py --nvidia ../data/nvidia/scores.jsonl
 uv run python scripts/multiswap_demo.py        # replay the atomic settlement receipt
 ```
 
@@ -266,15 +276,15 @@ uv run python scripts/multiswap_demo.py        # replay the atomic settlement re
 
 One workflow, eleven parallel jobs, one release gate. It needs no secrets and never calls a paid API ([pipeline](docs/ci.md)).
 
-| Area | Gate | Measured locally |
+| Area | Gate | Clean checkout or CI evidence |
 | --- | --- | --- |
-| Backend | Ruff, strict mypy, offline pytest | 240 passed · 86.0% lines, 69.8% branches (reported) |
-| Frontend | TypeScript, Vitest, build, bundle budget | 27 passed; 243.8 kB gzip JS |
-| End to end | Playwright with axe WCAG 2.1 AA, no third-party requests | 22 passed (desktop and mobile) |
-| Lighthouse | Accessibility ≥ 95, best practices and SEO ≥ 90 | Accessibility 100 on three pages |
+| Backend | Ruff, strict mypy, offline pytest | 244 passed · 17 live skipped · 86.5% lines, 70.4% branches |
+| Frontend | TypeScript, Vitest, build, bundle budget | 30 passed · 244.4 kB gzip JS |
+| End to end | Playwright with axe WCAG 2.1 AA, no third-party requests | 24 passed (desktop and mobile) |
+| Lighthouse | Accessibility ≥ 95, best practices and SEO ≥ 90 | Three pages checked in CI |
 | Assurance | Published claims recompute from committed evidence | 10/10 |
-| Container | Build, 12-check smoke test, Trivy on fixable HIGH/CRITICAL | 0 fixable findings |
-| Security | gitleaks over full history, pip-audit, npm audit, actionlint, zizmor, Bandit, CodeQL when eligible | No findings at gate level |
+| Container | Build, smoke test, Trivy on fixable HIGH/CRITICAL | 14 smoke checks passed locally |
+| Security | gitleaks over full history, pip-audit, npm audit, actionlint, zizmor, Bandit, CodeQL when eligible | [Per-commit results](https://github.com/Asembris/PayDay/actions/workflows/ci.yml) |
 
 ## Limitations
 
@@ -282,17 +292,17 @@ Payday's claims are only as wide as its evidence, so here is where they stop.
 
 - **Scope.** Governance decoding supports the Jito DAO's SPL Governance deployment, and markets support six assets. A real Pyth reserve mandate was investigated; the agent escalated and planning stayed blocked because PYTH and its governance program are outside that scope ([details](docs/backend-hardening.md#documented-governance-obligation--partial)).
 - **No real payment was made.** Every payment Payday prepared is hypothetical. Simulation shows a message's effect at one slot; it is not execution and carries no governance approval.
-- **Evaluation is finite.** The 40-report panel uses canonical report wording, so it does not measure open-ended paraphrase or population error rates. The recorded OpenAI reviewer alone missed 11 of 30 mutations, and one clean report was initially rejected before a rebuild passed.
+- **Evaluation is finite.** The 40-report panel uses canonical report wording, so it does not measure open-ended paraphrase or population error rates. Astra alone missed 11 of 30 mutations and Ultra missed 19. In a separate trial, one clean report was initially rejected before a rebuild passed.
 - **Historical snapshots are often partial.** Partial inventories can prove a payment is covered but cannot prove a treasury is insolvent. JIP-5 stays undetermined because its partial snapshot cannot establish the fee allowance.
 - **Providers are trusted for what they return.** The verifier audits captured provider data; it cannot detect a compromised upstream.
-- **Deployment model.** Live runs assume one trusted backend and a single durable SQLite volume. The container image carries Debian CVEs with no upstream fix yet; the gate fails only on fixable ones ([details](docs/ci.md#known-limitations)).
+- **Deployment model.** Live runs assume one trusted backend and a single durable SQLite volume. Image scans can report unfixed Debian CVEs; the gate fails only on fixable ones ([details](docs/ci.md#known-limitations)).
 
 ## Development since December 1
 
-The whole repository was built in the hackathon window, milestone by milestone, each through its own pull request: foundation, evidence ingestion, funding engine, simulation, adaptive agent, verification, hardening, product experience and CI/CD ([log with links](docs/development-log.md)). M8, the evaluation report, deployment and submission, is next.
+The [development log](docs/development-log.md) covers merged work through PR #11, including the README showcase and NVIDIA provider. M8 adds the [final evaluation](docs/evaluation.md), recorded-mode improvements and deployment preparation. Hosting, the video and submission remain pending.
 
 ## Documentation
 
-[Product scope](docs/product-scope.md) · [Architecture](docs/architecture.md) · [Integrations](docs/integrations.md) · [Evidence ledger](docs/claims.md) · [Demo cases](docs/demo-cases.md) · [Funding engine](docs/funding-engine.md) · [Simulation](docs/transaction-simulation.md) · [Adaptive agent](docs/adaptive-agent.md) · [Verification](docs/verification.md) · [Hardening](docs/backend-hardening.md) · [CI/CD](docs/ci.md) · [Roadmap](docs/roadmap.md)
+[Product scope](docs/product-scope.md) · [Architecture](docs/architecture.md) · [Integrations](docs/integrations.md) · [Evidence ledger](docs/claims.md) · [Demo cases](docs/demo-cases.md) · [Funding engine](docs/funding-engine.md) · [Simulation](docs/transaction-simulation.md) · [Adaptive agent](docs/adaptive-agent.md) · [Verification](docs/verification.md) · [Hardening](docs/backend-hardening.md) · [NVIDIA](docs/nvidia.md) · [Final evaluation](docs/evaluation.md) · [CI/CD](docs/ci.md) · [Roadmap](docs/roadmap.md)
 
 <sub>Built for the CoinGecko × Superteam Long Tail hackathon, AI Agents track. Payday gives no investment advice and makes no price predictions.</sub>

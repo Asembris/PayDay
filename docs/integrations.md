@@ -13,7 +13,7 @@ Base URL `https://pro-api.coingecko.com/api/v3`, authenticated with the `x-cg-pr
 | `/coins/{id}/market_chart/range` (hourly, seven days before the cutoff) | `historical_market` | Seven-day time-weighted price and hourly volumes. The window is validated against the cutoff so a replay cannot see the future. |
 | `/onchain/networks/solana/tokens/{mint}/pools` | [`funding_market.py`](../backend/src/payday/funding_market.py) `capture_market` | Largest observed pool's `reserve_in_usd` for the verified mint. |
 | `/simple/price` for the counter-asset | `spot(quote_valuation=True)` | Timestamped USD mark used to turn a one-token Jupiter probe into a quote-implied USD price. |
-| `/key` and `/coins/{id}/history` | [`scripts/verify_apis.py`](../backend/scripts/verify_apis.py) | Startup verification of plan limits and historical snapshots ([recorded result](api-capabilities.md)). |
+| `/key` and `/coins/{id}/history` | [`scripts/verify_apis.py`](../backend/scripts/verify_apis.py) | Optional, metered verification of plan limits and historical snapshots ([recorded result](api-capabilities.md)). |
 
 ### Decisions that change because of CoinGecko
 

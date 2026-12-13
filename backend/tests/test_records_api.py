@@ -1,3 +1,4 @@
+import pytest
 from fastapi.testclient import TestClient
 
 from payday.main import app
@@ -54,6 +55,21 @@ def test_recorded_catalog_includes_revision_and_adaptive_failures():
     assert any(i.startswith("payment-") for i in ids)
 
 
+def test_every_catalog_entry_loads_without_credentials(monkeypatch):
+    from payday.agent import api
+
+    monkeypatch.setattr(api, "get_settings", lambda: pytest.fail("provider configuration read"))
+    ids = client.get("/api/investigations/recorded").json()
+    assert {"nvidia-payment", "nvidia-payment-repeat", "nvidia-rent", "nvidia-rent-repeat"} <= set(
+        ids
+    )
+    for name in ids:
+        result = client.get(f"/api/investigations/recorded/{name}")
+        result.raise_for_status()
+        assert result.json()["provider"] == ("nvidia" if name.startswith("nvidia-") else "openai")
+    assert client.get("/api/investigations/recorded/earlier-runs").status_code == 404
+
+
 def test_recorded_receipt_retains_original_jto_integer_tokens():
     receipt = client.get("/api/records/artifacts/multiswap")
     receipt.raise_for_status()
@@ -62,3 +78,37 @@ def test_recorded_receipt_retains_original_jto_integer_tokens():
     assert jto["pre_raw"] == 210150709070881107
     assert jto["post_raw"] == 210150396477286711
     assert str(jto["pre_raw"]).encode() in receipt.content
+
+
+def test_browser_availability_requires_authorization_and_separate_allowance(
+    monkeypatch, deployment_auth
+):
+    from secrets import token_urlsafe
+
+    from payday.agent import api
+    from payday.config import Settings
+
+    url = "/api/investigations/availability"
+    off = {"reads": False, "investigations": False}
+    monkeypatch.delenv("PAYDAY_JUDGE_INVITATION", raising=False)
+    config = Settings(
+        _env_file=None,
+        llm_provider="nvidia",
+        helius_api_key="fake",
+        coingecko_api_key="fake",
+        nvidia_api_key=None,
+    )
+    monkeypatch.setattr(api, "get_settings", lambda: config)
+    assert client.get(url).json() == off
+    monkeypatch.setenv("PAYDAY_JUDGE_INVITATION", token_urlsafe(40))
+    assert client.get(url).json() == {"reads": True, "investigations": False}
+    config = Settings(
+        _env_file=None,
+        llm_provider="nvidia",
+        helius_api_key="fake",
+        coingecko_api_key="fake",
+        nvidia_api_key="fake",
+    )
+    assert client.get(url).json() == {"reads": True, "investigations": True}
+    monkeypatch.delenv("PAYDAY_DEPLOYMENT_ID")
+    assert client.get(url).json() == off

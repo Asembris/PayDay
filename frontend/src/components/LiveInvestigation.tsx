@@ -3,9 +3,11 @@ import { useEffect, useRef, useState } from "react";
 import { JITO_TREASURY, api } from "../api/client";
 import { setInvitation, streamInvestigation } from "../api/live";
 import type { InvestigationResult, TraceEvent } from "../api/types";
+import { useAsync } from "../lib/useAsync";
 import { Stamp } from "./Provenance";
 
 export function LiveInvestigation({ report }: { report: (result: InvestigationResult) => React.ReactNode }) {
+  const access = useAsync(api.availability, []);
   const [kind, setKind] = useState<"treasury" | "proposal" | "payment">("treasury");
   const [address, setAddress] = useState(JITO_TREASURY);
   const [symbol, setSymbol] = useState<"USDC" | "SOL">("USDC");
@@ -19,7 +21,7 @@ export function LiveInvestigation({ report }: { report: (result: InvestigationRe
   const [message, setMessage] = useState("");
   useEffect(() => () => controller.current?.abort(), []);
   async function start(readOnly: boolean) {
-    if (controller.current) return;
+    if (controller.current || access.status !== "ready" || !access.data.reads || (!readOnly && !access.data.investigations)) return;
     const active = new AbortController();
     controller.current = active;
     setBusy(true); setMessage(""); setResult(undefined); setEvents([]);
@@ -43,11 +45,17 @@ export function LiveInvestigation({ report }: { report: (result: InvestigationRe
       if (!active.signal.aborted) setBusy(false);
     }
   }
+  if (access.status === "loading") return <p className="live-desk">Checking live availability…</p>;
+  if (access.status !== "ready" || !access.data.reads) {
+    return <p className="live-desk"><Stamp kind="recorded" /> Live reads and new investigations are unavailable here. Replay any run below.</p>;
+  }
+  const readsOnly = !access.data.investigations;
   return <details className="live-desk">
     <summary>Open the live investigation desk</summary>
-    <form onSubmit={e => { e.preventDefault(); void start(false); }}>
+    <form onSubmit={e => { e.preventDefault(); void start(readsOnly); }}>
       <label>Judge invitation <input type="password" autoComplete="off" ref={code} placeholder="Invitation for this tab" /></label>
       <button type="button" disabled={busy} onClick={() => void start(true)}>Enable provider reads</button>
+      {readsOnly ? <p>New investigations are unavailable. You can still replay every recording.</p> : <>
       <label>Investigate <select aria-label="Investigation target" value={kind} onChange={e => setKind(e.target.value as typeof kind)}>
         <option value="treasury">Treasury address</option><option value="proposal">Governance proposal</option><option value="payment">Hypothetical payment</option>
       </select></label>
@@ -62,6 +70,7 @@ export function LiveInvestigation({ report }: { report: (result: InvestigationRe
         <label>Hypothetical recipient <input required pattern="[1-9A-HJ-NP-Za-km-z]{32,44}" value={payee} onChange={e => setPayee(e.target.value)} /></label>
       </>}
       <button type="submit" disabled={busy}>{busy ? "Reading evidence…" : "Start live run · metered"}</button>
+      </>}
     </form>
     <div role="status">{message}</div>
     {events.length > 0 && <ol className="claims" aria-label="Live activity" aria-live="polite">

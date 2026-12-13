@@ -3,6 +3,7 @@
 import json
 
 from payday.agent.contracts import InvestigationResult
+from payday.captures import capture_directory
 from payday.config import REPO_ROOT, get_settings
 from payday.governance_export import authority_read, check_candidate, export_instructions
 from payday.integrations.http import make_client
@@ -31,10 +32,11 @@ def main():
             historical["option"],
             historical["index"],
         )
-    (folder / "governance-preflight.json").write_text(
+    out = capture_directory()
+    (out / "governance-preflight.json").write_text(
         checked.model_dump_json(indent=2) + "\n", encoding="utf8"
     )
-    (folder / "governance-export.json").write_text(
+    (out / "governance-export.json").write_text(
         packet.model_dump_json(indent=2) + "\n", encoding="utf8"
     )
     print(packet.finalized_slot, len(packet.instructions), packet.compatibility, packet.approval)

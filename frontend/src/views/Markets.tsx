@@ -1,4 +1,5 @@
 import { useMemo } from "react";
+import { hasInvitation } from "../api/live";
 import { api } from "../api/client";
 import type { FundingMarket, SpotMarket } from "../api/types";
 import { Cite } from "../components/Evidence";
@@ -68,47 +69,53 @@ export default function Markets() {
   );
 }
 
+async function recordedMarkets() {
+  const [cap, multi] = await Promise.all([
+    api.fundingCapture(),
+    api.multiswap(),
+  ]);
+  const bySymbol = new Map<string, FundingMarket>();
+  for (const m of [...multi.funding.markets, ...cap.markets])
+    bySymbol.set(m.asset.symbol, m);
+  return SYMBOLS.map((s) => bySymbol.get(s)).filter(
+    (m): m is FundingMarket => !!m,
+  );
+}
+
 function LiveBoard() {
-  const state = useAsync(
-    () =>
-      Promise.all(
-        SYMBOLS.map(
-          async (s) =>
-            [
-              s,
-              await api
-                .liveMarket(s)
-                .catch((e: unknown) =>
-                  e instanceof Error ? e.message : "unavailable",
-                ),
-            ] as const,
-        ),
-      ),
-    [],
-  );
-  if (state.status === "loading") return <Loading what="live markets" />;
+  const state = useAsync(async () => {
+    const live: [string, SpotMarket][] = [];
+    if (hasInvitation()) {
+      for (const symbol of SYMBOLS) {
+        const market = await api.liveMarket(symbol).catch(() => null);
+        if (market) live.push([symbol, market]);
+      }
+    }
+    if (live.length) return { live: true, markets: live };
+    const recorded = await recordedMarkets();
+    return { live: false, markets: recorded.map(m => [m.asset.symbol, m.current] as const) };
+  }, []);
+  if (state.status === "loading") return <Loading what="market observations" />;
   if (state.status === "error")
-    return <Problem what="live markets" error={state.error} />;
-  const all = state.data.filter(
-    (x): x is readonly [(typeof SYMBOLS)[number], SpotMarket] =>
-      typeof x[1] !== "string",
-  );
+    return <Problem what="market observations" error={state.error} />;
+  const { live, markets: all } = state.data;
+  const missing = SYMBOLS.filter(s => !all.some(([symbol]) => s === symbol));
   return (
     <section className="section" aria-labelledby="live-title">
       <header className="section-head">
         <h2 id="live-title">
-          Market observations {all.length > 0 && <Stamp kind="live" />}
+          Market observations <Stamp kind={live ? "live" : "recorded"} />
         </h2>
         <p className="section-lede">
           Disagreement is reported in basis points against the CoinGecko
           aggregate.
         </p>
       </header>
-      {all.length === 0 && (
-        <p className="problem" role="alert">
-          Current observations unavailable. Open <a href="#/investigations">the live investigation desk</a> to enable judge access.
-        </p>
-      )}
+      {!live && <p className="muted">
+        Recorded December 11, 2026. These observations come from two funding runs at different times.
+        {" "}{hasInvitation() ? "Live quotes are unavailable." : "Live prices require enabled judge access."}
+      </p>}
+      {missing.length > 0 && <p>Unavailable in this reading: {missing.join(", ")}.</p>}
       <div className="quotes">
         {all.map(([s, m]) => (
           <article key={s} className="quote-card" aria-labelledby={`q-${s}`}>
@@ -160,18 +167,7 @@ function LiveBoard() {
 }
 
 function History() {
-  const state = useAsync(async () => {
-    const [cap, multi] = await Promise.all([
-      api.fundingCapture(),
-      api.multiswap(),
-    ]);
-    const bySymbol = new Map<string, FundingMarket>();
-    for (const m of [...multi.funding.markets, ...cap.markets])
-      bySymbol.set(m.asset.symbol, m);
-    return SYMBOLS.map((s) => bySymbol.get(s)).filter(
-      (m): m is FundingMarket => !!m,
-    );
-  }, []);
+  const state = useAsync(recordedMarkets, []);
   if (state.status === "loading") return <Loading what="market history" />;
   if (state.status === "error")
     return <Problem what="market history" error={state.error} />;

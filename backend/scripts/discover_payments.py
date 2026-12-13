@@ -6,7 +6,8 @@ import json
 from collections import Counter
 from datetime import UTC, datetime
 
-from payday.config import REPO_ROOT, get_settings
+from payday.captures import capture_directory
+from payday.config import get_settings
 from payday.integrations.governance import current_proposal
 from payday.integrations.http import make_client
 from payday.integrations.provider import Providers
@@ -61,8 +62,7 @@ def main():
             proposals=sorted(rows, key=lambda row: row["draft_at"]),
             outstanding=payloads,
         )
-        dest = REPO_ROOT / "data/hardening"
-        dest.mkdir(exist_ok=True)
+        dest = capture_directory()
         (dest / "proposal-census.json").write_text(
             json.dumps(report, indent=1) + "\n", encoding="utf8"
         )

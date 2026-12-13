@@ -6,7 +6,8 @@ from datetime import UTC, datetime
 
 from payday.agent.contracts import Investigation, InvestigationResult
 from payday.agent.runtime import run_events
-from payday.config import REPO_ROOT, get_settings
+from payday.captures import capture_directory
+from payday.config import get_settings
 from payday.integrations.assets import SPL
 from payday.integrations.http import make_client
 from payday.integrations.provider import Providers
@@ -23,7 +24,7 @@ PREVIOUS = "Wzyd58ZfK8gedrSLLqaLjVTX5jhYaB7r5MZWQoZxWQumxhsHw9AzghD1UdXD9m899UWV
 
 
 def main():
-    out = REPO_ROOT / "data/hardening"
+    out = capture_directory()
     with make_client() as client:
         api = Providers(client, get_settings())
         states = []

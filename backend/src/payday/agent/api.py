@@ -15,6 +15,7 @@ from starlette.types import ASGIApp, Message, Receive, Scope, Send
 from payday.agent.budget import AgentLimitError
 from payday.agent.contracts import Investigation, InvestigationResult
 from payday.agent.deployment import RUN_CAP, AdmissionLimitError, Deployment, DeploymentLedger
+from payday.agent.planner import ASTRA, SOL
 from payday.agent.runtime import run_events
 from payday.config import REPO_ROOT, get_settings
 
@@ -67,11 +68,43 @@ def admit(request: Investigation, authorization: str | None) -> tuple[Deployment
         raise HTTPException(503, "Deployment persistence unavailable") from exc
 
 
+@router.get("/availability")
+def availability() -> dict[str, bool]:
+    """Browser capabilities only. No admission, provider probes or balance disclosures."""
+    unavailable = {"reads": False, "investigations": False}
+    invitation = os.environ.get("PAYDAY_JUDGE_INVITATION", "")
+    token = os.environ.get("PAYDAY_DEPLOYMENT_TOKEN", "")
+    if len(invitation) < 32 or len(token) < 32 or token == invitation:
+        return unavailable
+    settings = get_settings()
+    if not settings.helius_api_key:
+        return unavailable
+    try:
+        ledger = DeploymentLedger(Deployment.authorized("Bearer " + token))
+    except (sqlite3.Error, AgentLimitError, OSError, ValueError):
+        return unavailable
+    if settings.llm_provider == "nvidia":
+        try:
+            with closing(ledger.connect()) as db:
+                enabled = bool(settings.nvidia_api_key and ledger.nvidia_allowance(db, 0))
+        except (sqlite3.Error, AgentLimitError, OSError, ValueError):
+            enabled = False
+    else:
+        enabled = bool(
+            ledger.cap
+            and settings.openai_api_key
+            and settings.openai_model == SOL
+            and settings.openai_verifier_model == ASTRA
+            and settings.openai_base_url == "https://api.openai.com/v1"
+        )
+    return {"reads": True, "investigations": bool(enabled and settings.coingecko_api_key)}
+
+
 def recordings() -> dict[str, Path]:
     verified = REPO_ROOT / "data/verification"
     hardening = REPO_ROOT / "data/hardening"
     adaptive = REPO_ROOT / "data/investigations"
-    return {
+    archive = {
         p.stem: p
         for folder, patterns in (
             (
@@ -84,6 +117,10 @@ def recordings() -> dict[str, Path]:
         for pattern in patterns
         for p in folder.glob(pattern)
     }
+
+    for name in ("payment", "payment-repeat", "rent", "rent-repeat"):
+        archive[f"nvidia-{name}"] = REPO_ROOT / "data/nvidia" / f"{name}.json"
+    return archive
 
 
 @router.get("/recorded")

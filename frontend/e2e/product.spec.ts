@@ -17,6 +17,23 @@ test("@responsive overview falls back to the recorded treasury and lists the doc
   await expect(docket.getByRole("link", { name: "Case file" })).toHaveCount(4);
 });
 
+test("keyless mode shows recorded markets and replays without contacting live routes", async ({ page }) => {
+  const requests: string[] = [];
+  page.on("request", r => {
+    if (r.url().includes("/api/evidence/") || r.method() === "POST") requests.push(r.url());
+  });
+  await open(page, "", VIEWS[0]!.heading);
+  await expect(page.getByText(/Current balances may differ/)).toBeVisible();
+  await open(page, "markets", VIEWS[5]!.heading);
+  await expect(page.getByRole("heading", { name: /Market observations Recorded/ })).toBeVisible();
+  await expect(page.locator(".quote-card")).toHaveCount(4);
+  await expect(page.locator(".ribbons figure")).toHaveCount(4);
+  await open(page, "investigations", VIEWS[1]!.heading);
+  await expect(page.getByText(/Live reads and new investigations are unavailable/)).toBeVisible();
+  await expect(page.getByRole("button", { name: /Start live run/ })).toHaveCount(0);
+  expect(requests).toEqual([]);
+});
+
 test("primary navigation reaches every view", async ({ page }) => {
   await open(page, "", VIEWS[0]!.heading);
   const nav = page.getByRole("navigation", { name: "Primary" });
@@ -53,6 +70,18 @@ test("the featured investigation replays to its verdict", async ({ page }) => {
   await expect(replay).toBeVisible();
   await replay.getByRole("button", { name: "Jump to verdict" }).click();
   await expect(page.getByRole("region", { name: "Run outcome" })).toBeVisible();
+});
+
+test("NVIDIA replay attributes decisions, requests and verification without a dollar estimate", async ({ page }) => {
+  await open(page, "investigations/nvidia-payment-repeat", VIEWS[1]!.heading);
+  const replay = page.getByRole("region", { name: "Investigation replay" });
+  await replay.getByRole("button", { name: "Jump to verdict" }).click();
+  const outcome = page.getByRole("region", { name: "Run outcome" });
+  await expect(outcome).toContainText("Lightning 16");
+  await expect(outcome).toContainText("NVIDIA requests17");
+  await expect(outcome).not.toContainText("Model cost");
+  await expect(page.getByText(/with Nemotron Ultra/).first()).toBeVisible();
+  await expect(page.locator(".colophon-sources")).toContainText("NVIDIA");
 });
 
 for (const view of VIEWS) {

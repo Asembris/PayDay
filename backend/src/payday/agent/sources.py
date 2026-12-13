@@ -5,6 +5,7 @@ import re
 from datetime import datetime
 from decimal import Decimal
 
+from payday.captures import capture_directory
 from payday.cases import load_cases
 from payday.config import REPO_ROOT, get_settings
 from payday.contracts import Evidence, TokenAmount
@@ -137,10 +138,10 @@ def read_sources(case_id: str, cutoff: datetime) -> SourcePacket:
 
 
 if __name__ == "__main__":
-    ROOT.mkdir(exist_ok=True)
+    dest = capture_directory()
     with make_client() as client:
         for key in LOCATORS:
             result = capture_sources(Providers(client, get_settings()), key)
-            (ROOT / f"{key}.json").write_text(
+            (dest / f"{key}.json").write_text(
                 result.model_dump_json(indent=2) + "\n", encoding="utf8"
             )

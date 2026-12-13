@@ -5,7 +5,7 @@ Eight milestones. Each lands on its own branch and merges only after review. Pay
 LLM narration is one output of that loop, not the product.
 
 Safety boundary for every milestone: Payday may **construct unsigned transactions** and run
-**safe simulation** (M4). It never holds keys, never signs and never broadcasts.
+**safe simulation** (M4). It never holds signing keys, never signs and never broadcasts.
 
 ## M1 — Foundation & factual grounding
 
@@ -89,6 +89,8 @@ sources, stale quotes, missing payees) are caught; loops terminate within bounds
 **Acceptance:** a judge reproduces every number from the UI's evidence links.
 
 ## M8 — Evaluation, hardening and submission
+
+The [evaluation report](evaluation.md) and [local release checks](ci.md) cover the recorded experience. The Blueprint is prepared for review. Hosting, the video and submission remain pending.
 
 - Replay evaluation across historical JIPs with ground truth held out from inputs.
 - Rate limits, retries, observability, deployment, demo script and video, submission write-up.

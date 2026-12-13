@@ -4,7 +4,7 @@
 
 ## Reproduce the live observation
 
-From `backend`, run `uv run python -m payday.funding_demo` to evaluate the committed capture offline at its original observation time. The optional `--capture` flag replaces the example with fresh read-only observations. Both modes evaluate the same explicitly hypothetical 100 USDC obligation. The market, governance and payment evaluation code uses no LLM.
+From `backend`, run `uv run python -m payday.funding_demo` to evaluate the committed capture offline at its original observation time. The optional `--capture` flag makes fresh provider reads and saves `funding.json` in a new directory under `.payday/captures/`. It preserves the committed example. Both modes evaluate the same explicitly hypothetical 100 USDC obligation. The market, governance and payment evaluation code uses no LLM.
 
 The December 11 capture observed the Jito treasury across finalized slots 480229877 and 480229878. Helius marks that inventory partial. It included 4 USDC, 12,245.570205814 SOL and 95,176.123886940 JitoSOL. Four Jupiter responses covered full and split quote sizes from two sources. They retain their exact response bodies, request parameters, route details and SHA-256 digests. The quote lifetime under the example policy was 120 seconds. [Recorded inputs](../data/funding/hypothetical-usdc.json)
 

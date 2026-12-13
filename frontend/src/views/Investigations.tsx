@@ -10,7 +10,7 @@ import { Stamp } from "../components/Provenance";
 import { CoinGeckoCredit } from "../components/Shell";
 import { Stage } from "../components/Stage";
 import { Loading, Problem, TONE, Verdict } from "../components/ui";
-import { FEATURED, metaFor, RECORDS } from "../lib/catalog";
+import { FEATURED, metaFor } from "../lib/catalog";
 import { readinessLabel, seconds, sentence, usd } from "../lib/format";
 import { href } from "../lib/router";
 import {
@@ -53,8 +53,9 @@ export default function Investigations({ id }: { id?: string }) {
         <p className="lede">
           The archive holds LangGraph investigations on mainnet data,
           replayed at the pace it happened. The planner chooses one tool at a
-          time. Rejections are kept, not hidden, and an independent model
-          reviews the report before it is released.
+          time. The archive includes rejected routes and early runs that predate
+          independent review. OpenAI runs were recorded December 11, 2026,
+          and NVIDIA runs December 13, 2026.
         </p>
       </ViewHead>
       <LiveInvestigation report={result => <Outcome result={result} />} />
@@ -262,10 +263,8 @@ function RecordIndex({ ids, selected }: { ids: string[]; selected?: string }) {
           </div>
         ))}
         <p className="inv-index-note">
-          {ids.length} recordings,{" "}
-          {RECORDS.length >= ids.length ? "all" : "some"} published in the
-          repository. Opening a record is free; new live runs are
-          operator-authorized and metered on the server.
+          {ids.length} recordings in the repository. Replays are free.
+          Live runs require operator authorization and are metered.
         </p>
       </div>
       <span className="inv-fade inv-fade-top" aria-hidden="true" />
@@ -375,7 +374,7 @@ function Replay({ id, result }: { id: string; result: InvestigationResult }) {
           {meta.caseId && (
             <p>
               <a href={href({ view: "case", id: meta.caseId })}>
-                Open the case file and its held-out outcome
+                Open the case file{meta.provenance.includes("historical") && " and its held-out outcome"}
               </a>
             </p>
           )}
@@ -432,7 +431,7 @@ function Replay({ id, result }: { id: string; result: InvestigationResult }) {
             <span className="lg lg-tool">Tool result</span>
             <span className="lg lg-market">CoinGecko read</span>
             <span className="lg lg-block">Rejected</span>
-            <span className="lg lg-astra">Astra decision</span>
+            {t.astra > 0 && <span className="lg lg-astra">Astra decision</span>}
           </p>
         </Stage>
 
@@ -648,15 +647,15 @@ function NodeDetail({
       <h3 id="detail-title">{node.label}</h3>
       {decision?.decision && (
         <p className="detail-decision">
-          {decision.call?.model.includes("astra") ? "Astra" : "Sol"} chose this
+          {result.provider === "nvidia" ? "Lightning" : decision.call?.model.includes("astra") ? "Astra" : "Sol"} chose this
           to {decision.decision.intent.replace(/_/g, " ")}
           {decision.decision.references.length > 0 && (
             <>, citing {decision.decision.references.join(", ")}</>
           )}
           {decision.call && (
             <>
-              . Decision took {seconds(decision.call.latency_ms)} and cost{" "}
-              {usd(decision.call.cost_usd, 6)}.
+              . Decision took {seconds(decision.call.latency_ms)}
+              {decision.call.cost_usd != null && ` and cost ${usd(decision.call.cost_usd, 6)}`}.
             </>
           )}
         </p>
@@ -696,7 +695,7 @@ function ReviewNote({ review }: { review: Review }) {
         {review.call && (
           <>
             , in {seconds(review.call.latency_ms)}
-            {review.call.cost_usd == null ? ` with ${review.call.model}` : ` for ${usd(review.call.cost_usd, 6)}`}
+            {review.call.cost_usd == null ? " with Nemotron Ultra" : ` for ${usd(review.call.cost_usd, 6)}`}
           </>
         )}
         .
@@ -827,7 +826,8 @@ function RunCertificate({
 }) {
   const tone = TONE[result.status] ?? "neutral";
   const done = progress >= 1;
-  const solShare = t.decisions ? t.sol / t.decisions : 0;
+  const nvidia = result.provider === "nvidia";
+  const primaryShare = t.decisions ? (t.sol + t.lightning) / t.decisions : 0;
   const [secs, unit] = seconds(result.latency_ms).split(" ");
   const circumference = 2 * Math.PI * 44;
   return (
@@ -878,12 +878,12 @@ function RunCertificate({
           <dd>
             <span className="cert-num">{t.decisions}</span>
             <span className="cert-split" aria-hidden="true">
-              <span className="cert-split-sol" style={{ flexGrow: solShare }} />
-              <span className="cert-split-astra" style={{ flexGrow: 1 - solShare }} />
+              <span className="cert-split-sol" style={{ flexGrow: primaryShare }} />
+              <span className="cert-split-astra" style={{ flexGrow: 1 - primaryShare }} />
             </span>
             <span className="cert-split-key">
-              <span className="cert-key-sol">Sol {t.sol}</span>
-              <span className="cert-key-astra">Astra {t.astra}</span>
+              <span className="cert-key-sol">{nvidia ? `Lightning ${t.lightning}` : `Sol ${t.sol}`}</span>
+              {!nvidia && <span className="cert-key-astra">Astra {t.astra}</span>}
             </span>
           </dd>
         </div>
@@ -901,9 +901,9 @@ function RunCertificate({
           </dd>
         </div>
         <div className="cert-fact cert-fact-r">
-          <dt>Model cost</dt>
+          <dt>{nvidia ? "NVIDIA requests" : "Model cost"}</dt>
           <dd>
-            <span className="cert-num">{usd(result.openai_cost_usd, 4)}</span>
+            <span className="cert-num">{nvidia ? result.nvidia_requests : usd(result.openai_cost_usd, 4)}</span>
           </dd>
         </div>
       </dl>

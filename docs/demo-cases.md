@@ -57,8 +57,9 @@ From `backend/`, run `uv run python scripts/rebuild_tiprouter.py` to re-fetch th
 
 ## Reproducing
 
-- Governance: `uv run python scripts/capture_governance.py` (snapshot in
-  `docs/evidence/jito-onchain-proposals.json`).
+For offline checks, run `uv run pytest tests/test_cases.py` from `backend/`. The following are optional fresh provider reads. Capture scripts use a new directory under `.payday/captures/` and leave published evidence intact.
+
+- Governance: `uv run python scripts/capture_governance.py` ([original snapshot](evidence/jito-onchain-proposals.json)).
 - Balances: `getSignaturesForAddress` / `getTransaction` on the cited accounts and slots, or
   `getBalance` / `getTokenAccountsByOwner` on `5eosrve6LktMZgVNszYzebgmmC7BjLK8NoWyRQtcmGTF` (live).
-- Market data: `uv run python scripts/verify_apis.py`.
+- The [API probe](api-capabilities.md) includes billable OpenAI calls. Use its recorded results for offline evaluation.

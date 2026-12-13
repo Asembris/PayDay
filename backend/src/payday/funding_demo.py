@@ -4,6 +4,7 @@ import argparse
 from datetime import UTC, datetime, timedelta
 from decimal import Decimal
 
+from payday.captures import capture_directory
 from payday.config import REPO_ROOT, get_settings
 from payday.contracts import (
     Asset,
@@ -109,8 +110,9 @@ def main() -> None:
     if args.capture:
         with make_client() as client:
             example = capture(Providers(client, get_settings()))
-        CAPTURE.parent.mkdir(exist_ok=True)
-        CAPTURE.write_text(example.model_dump_json(indent=2) + "\n", encoding="utf-8")
+        (capture_directory() / "funding.json").write_text(
+            example.model_dump_json(indent=2) + "\n", encoding="utf-8"
+        )
     else:
         example = FundingExample.model_validate_json(CAPTURE.read_bytes())
     plan = evaluate(
