@@ -3,6 +3,7 @@
 import argparse
 import json
 
+from payday.captures import capture_directory
 from payday.config import REPO_ROOT, get_settings
 from payday.contracts import CaseMode, DraftPurpose, TreasuryPolicy
 from payday.contracts.common import Frozen
@@ -162,8 +163,9 @@ def main() -> None:
                     ]
                 )
             )
-        RECORD.parent.mkdir(exist_ok=True)
-        RECORD.write_text(demo.model_dump_json(indent=2) + "\n", encoding="utf-8")
+        (capture_directory() / "simulation.json").write_text(
+            demo.model_dump_json(indent=2) + "\n", encoding="utf-8"
+        )
     else:
         demo = Demonstration.model_validate_json(RECORD.read_bytes())
         verify_record(demo)

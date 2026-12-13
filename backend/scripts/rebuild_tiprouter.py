@@ -6,6 +6,7 @@ import argparse
 import json
 from typing import Any
 
+from payday.captures import capture_directory
 from payday.config import REPO_ROOT, get_settings
 from payday.contracts import CaseMode, DemoCase
 from payday.integrations.http import make_client
@@ -25,7 +26,9 @@ def facts(case: DemoCase) -> dict[str, Any]:
 
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--write", action="store_true", help="refresh the committed capture")
+    parser.add_argument(
+        "--write", action="store_true", help="save a separate local capture before comparison"
+    )
     args = parser.parse_args()
     with make_client() as client:
         api = Providers(client, get_settings())
@@ -40,7 +43,7 @@ def main() -> None:
         ground_truth=truth,
     )
     if args.write:
-        PATH.write_text(
+        (capture_directory() / PATH.name).write_text(
             json.dumps(case.model_dump(mode="json", exclude_none=True), indent=2) + "\n",
             encoding="utf-8",
         )

@@ -1,7 +1,7 @@
 """Live, read-only verification of every external capability Payday depends on.
 
 Run: ``uv run python scripts/verify_apis.py``. Writes a redacted report to
-``docs/evidence/api-verification.json``. No transactions are signed or sent.
+a new directory under ``.payday/captures/``. OpenAI probes use paid calls. No transactions are signed or sent.
 """
 
 from __future__ import annotations
@@ -14,7 +14,8 @@ from typing import Any
 
 from payday.agent.contracts import NVIDIA_PLANNER, NVIDIA_VERIFIER
 from payday.agent.nvidia import ENDPOINT
-from payday.config import REPO_ROOT, get_settings
+from payday.captures import capture_directory
+from payday.config import get_settings
 from payday.integrations.http import make_client
 
 JTO_MINT = "jtojtomepa8beP8AuQc6eXt5FriJwfFMwQx2v2f9mCL"
@@ -297,10 +298,7 @@ def main() -> None:
         "read_only": True,
         "results": results,
     }
-    out = REPO_ROOT / "docs" / "evidence" / "api-verification.json"
-    if s.llm_provider == "nvidia":
-        out = REPO_ROOT / ".payday" / "nvidia-api-verification.json"
-    out.parent.mkdir(parents=True, exist_ok=True)
+    out = capture_directory() / "api-verification.json"
     text = redact(json.dumps(report, indent=2, default=str))
     out.write_text(text + "\n", encoding="utf-8")
     for r_ in results:

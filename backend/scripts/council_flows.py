@@ -2,6 +2,7 @@
 
 import json
 
+from payday.captures import capture_directory
 from payday.config import REPO_ROOT, get_settings
 from payday.integrations.http import make_client
 from payday.integrations.provider import Providers
@@ -63,7 +64,7 @@ def main():
             )
         )
     output = dict(account=account, request=opts, pagination_token=cursor, rows=rows)
-    (folder / "pyth-council-flows.json").write_text(
+    (capture_directory() / "pyth-council-flows.json").write_text(
         json.dumps(output, indent=1, default=str) + "\n", encoding="utf8"
     )
     print("Transactions", len(rows), "from", previous, "through", end)

@@ -5,6 +5,7 @@ import json
 from decimal import Decimal
 from pathlib import Path
 
+from payday.captures import capture_directory
 from payday.cases import load_cases
 from payday.config import REPO_ROOT, get_settings
 from payday.contracts import (
@@ -111,19 +112,18 @@ def capture_portfolio(dest):
         dest.parent.mkdir(exist_ok=True, parents=True)
         if not report.verified:
             dest = dest.with_name("multiswap-runtime-blocked.json")
-        dest.write_text(
-            json.dumps(
+        with dest.open("x", encoding="utf8") as output:
+            json.dump(
                 dict(
                     hypothetical=True,
                     funding=x.model_dump(mode="json"),
                     prepared=prepared.model_dump(mode="json"),
                     simulation=report.model_dump(mode="json"),
                 ),
+                output,
                 indent=1,
             )
-            + "\n",
-            encoding="utf8",
-        )
+            output.write("\n")
         print(report.verified, report.checks[-1].effects, report.checks[-1].blocked_reason)
         if not report.verified:
             raise RuntimeError(report.checks[-1].blocked_reason)
@@ -132,10 +132,13 @@ def capture_portfolio(dest):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--capture", action="store_true")
-    parser.add_argument("--output", type=Path, default=REPO_ROOT / ".payday/multiswap-new.json")
+    parser.add_argument("--output", type=Path, help="New file only. Defaults to .payday/captures/")
     args = parser.parse_args()
     if args.capture:
-        capture_portfolio(args.output)
+        dest = args.output or capture_directory() / "multiswap.json"
+        if dest.exists():
+            parser.error("Output already exists, refusing to replace it")
+        capture_portfolio(dest)
     else:
         for path in sorted((REPO_ROOT / "data/hardening").glob("multiswap*.json")):
             record = json.loads(path.read_bytes())
