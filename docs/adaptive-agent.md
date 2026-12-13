@@ -1,6 +1,6 @@
 # Adaptive investigations
 
-Payday runs a LangGraph decision loop over the existing evidence, funding and unsigned simulation tools. Every iteration gives the planner the target, immutable policy, observations and currently admissible tool names. Sol chooses one action, an intent and up to four prior observation IDs. Astra can take one decision when a comparison or rejection warrants additional reasoning. Neither model can supply an amount, address, instruction, policy override or financial conclusion. The final classification is computed from tool results.
+Payday runs a LangGraph decision loop over the existing evidence, funding and unsigned simulation tools. Every iteration gives the planner the target, immutable policy, observations and currently admissible tool names. In the default OpenAI configuration, Sol chooses one action, an intent and up to four prior observation IDs. Astra can take one decision when a comparison or rejection warrants additional reasoning. Neither model can supply an amount, address, instruction, policy override or financial conclusion. The final classification is computed from tool results.
 
 ## Recorded investigations
 
@@ -24,7 +24,7 @@ The successful hypothetical run started with 4 USDC. After a native SOL quote pa
 
 Authenticated live POSTs require a provisioned deployment ledger. Free recordings and deployment configuration are documented in the [M6.5 runbook](backend-hardening.md).
 
-POST one target to `/api/investigations` to receive an `InvestigationResult`. POST the same request to `/api/investigations/stream` to receive newline-delimited JSON. Each progress event carries a run ID, sequence number, elapsed milliseconds and phase. Tool results carry observations and evidence IDs. Planner selections carry model, response ID, token categories, latency and cost. The final line contains the terminal result, blockers, trace and available financial artifacts. The OpenAPI document is served at `/openapi.json`.
+POST one target to `/api/investigations` to receive an `InvestigationResult`. POST the same request to `/api/investigations/stream` to receive newline-delimited JSON. Each progress event carries a run ID, sequence number, elapsed milliseconds and phase. Tool results carry observations and evidence IDs. Planner selections carry model, response ID, token categories, latency and cost. With [NVIDIA](nvidia.md), Lightning plans and Ultra only reviews. The result reports request count and per-call USD cost is null. The final line contains the terminal result, blockers, trace and available financial artifacts. The OpenAPI document is served at `/openapi.json`.
 
 ```json
 {

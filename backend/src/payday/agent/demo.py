@@ -48,8 +48,9 @@ def main() -> None:
             print(
                 item.status,
                 item.blockers,
-                item.openai_cost_usd,
-                item.outstanding_reservation_usd,
+                f"NVIDIA requests {item.nvidia_requests}, USD cost unknown"
+                if item.provider == "nvidia"
+                else f"OpenAI USD {item.openai_cost_usd}, pending {item.outstanding_reservation_usd}",
                 flush=True,
             )
         else:

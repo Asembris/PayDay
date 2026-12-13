@@ -695,8 +695,8 @@ function ReviewNote({ review }: { review: Review }) {
         Round {review.round}: every submitted claim accepted
         {review.call && (
           <>
-            , in {seconds(review.call.latency_ms)} for{" "}
-            {usd(review.call.cost_usd, 6)}
+            , in {seconds(review.call.latency_ms)}
+            {review.call.cost_usd == null ? ` with ${review.call.model}` : ` for ${usd(review.call.cost_usd, 6)}`}
           </>
         )}
         .
@@ -710,7 +710,7 @@ function ReviewNote({ review }: { review: Review }) {
             Round {review.round} rejected claim <strong>{r.claim_id}</strong>{" "}
             for {r.reason.replace(/_/g, " ")}:
           </p>
-          <blockquote className="struck">{r.rejected_claim.text}</blockquote>
+          {r.rejected_claim && <blockquote className="struck">{r.rejected_claim.text}</blockquote>}
           <p>Correction requested: {r.correction}</p>
         </div>
       ))}

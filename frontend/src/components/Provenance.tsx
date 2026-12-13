@@ -11,7 +11,7 @@ const TEXT: Record<ProvenanceKind, { label: string; title: string }> = {
   recorded: { label: "Recorded", title: "A committed capture replayed as it was observed" },
   hypothetical: { label: "Hypothetical", title: "An objective posed for analysis; no governance authority" },
   simulated: { label: "Simulated", title: "Effects of an unsigned message in a bank simulation; never executed" },
-  verified: { label: "Verified", title: "Passed the independent Astra review and deterministic rechecks" },
+  verified: { label: "Verified", title: "Passed independent model review and deterministic rechecks" },
   blocked: { label: "Blocked", title: "Evidence could not support the payment" },
 };
 

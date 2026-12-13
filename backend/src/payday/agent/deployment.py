@@ -36,10 +36,19 @@ class Deployment:
         )
 
 
-def provision(path: Path, budget: Decimal) -> Deployment:
+def provision(path: Path, budget: Decimal, *, nvidia_calls: int = 0) -> Deployment:
+    if not 0 <= nvidia_calls <= 100000:
+        raise ValueError("Invalid NVIDIA call allowance")
     raw = budget * NANO
-    if not path.is_absolute() or not 0 < raw <= 5 * NANO or raw != int(raw):
-        raise ValueError("Specify an absolute persistent path and a positive budget up to $5")
+    if (
+        not path.is_absolute()
+        or not 0 <= raw <= 5 * NANO
+        or raw != int(raw)
+        or (raw == 0 and not nvidia_calls)
+    ):
+        raise ValueError(
+            "Specify an absolute persistent path and authorize NVIDIA calls or a positive budget up to $5"
+        )
     # Exclusive creation. A partial initialization stays unusable after a crash.
     with path.open("xb"):
         pass
@@ -54,6 +63,15 @@ def provision(path: Path, budget: Decimal) -> Deployment:
         db.execute(
             "CREATE TABLE admissions(id TEXT PRIMARY KEY, started REAL NOT NULL, until REAL NOT NULL)"
         )
+        if nvidia_calls:
+            db.execute("CREATE TABLE nvidia_budget(cap INTEGER NOT NULL)")
+            db.execute("INSERT INTO nvidia_budget VALUES(?)", (nvidia_calls,))
+            db.execute(
+                "CREATE TABLE nvidia_calls(id TEXT PRIMARY KEY,run TEXT,model TEXT,usage TEXT,response TEXT)"
+            )
+            db.execute("""CREATE TRIGGER require_nvidia_admission BEFORE INSERT ON nvidia_calls
+                WHEN NOT EXISTS(SELECT 1 FROM admissions WHERE id=NEW.run AND until>unixepoch())
+                BEGIN SELECT RAISE(ABORT,'live admission required'); END""")
         db.execute("""CREATE TRIGGER require_live_admission BEFORE INSERT ON calls
             WHEN NOT EXISTS(SELECT 1 FROM admissions WHERE id=NEW.run AND until>unixepoch())
             BEGIN SELECT RAISE(ABORT,'live admission required'); END""")
@@ -77,7 +95,7 @@ class DeploymentLedger(Ledger):
             if (
                 len(rows) != 1
                 or rows[0][0] != self.instance.installation
-                or not 0 < rows[0][1] <= 5 * NANO
+                or not 0 <= rows[0][1] <= 5 * NANO
             ):
                 raise AgentLimitError("Deployment ledger identity or budget mismatch")
             if getattr(self, "cap", rows[0][1]) != rows[0][1]:
@@ -111,6 +129,23 @@ class DeploymentLedger(Ledger):
         with closing(self.connect()) as db, db:
             db.execute("UPDATE provider_reads SET active=0 WHERE id=?", (key,))
 
+    def nvidia_allowance(self, db: sqlite3.Connection, configured: int) -> int:
+        if (
+            db.execute(
+                "SELECT count(*) FROM sqlite_master WHERE (type='table' AND name='nvidia_calls') OR (type='trigger' AND name='require_nvidia_admission')"
+            ).fetchone()[0]
+            != 2
+        ):
+            raise AgentLimitError("NVIDIA accounting or admission guard unavailable")
+        if not db.execute(
+            "SELECT 1 FROM sqlite_master WHERE type='table' AND name='nvidia_budget'"
+        ).fetchone():
+            raise AgentLimitError("NVIDIA allowance not provisioned")
+        rows = db.execute("SELECT cap FROM nvidia_budget").fetchall()
+        if len(rows) != 1 or not 0 < rows[0][0] <= 100000:
+            raise AgentLimitError("Invalid NVIDIA deployment budget")
+        return int(rows[0][0])
+
     def reserve(self, run: str, model: str, body: bytes, max_output: int, run_usd: Decimal) -> str:
         try:
             return super().reserve(run, model, body, max_output, min(run_usd, RUN_CAP))
@@ -124,13 +159,17 @@ class DeploymentLedger(Ledger):
                 raise AgentLimitError("Live admission expired before worker start")
             return max(0.0, float(row[0]) - 10 - time())
 
-    def admit(self, timeout: int) -> str:
+    def admit(self, timeout: int, *, nvidia: bool = False) -> str:
         with closing(self.connect()) as db, db:
             db.execute("BEGIN IMMEDIATE")
             committed = db.execute(
                 "SELECT coalesce(sum(coalesce(paid,reserved)),0) FROM calls"
             ).fetchone()[0]
-            if committed >= self.cap:
+            if nvidia:
+                cap = self.nvidia_allowance(db, 0)
+                if db.execute("SELECT count(*) FROM nvidia_calls").fetchone()[0] >= cap:
+                    raise AdmissionLimitError("NVIDIA allowance exhausted")
+            elif committed >= self.cap:
                 raise AdmissionLimitError("Deployment allowance exhausted")
             now = time()
             db.execute("DELETE FROM admissions WHERE started < ? AND until < ?", (now - 60, now))
@@ -157,8 +196,13 @@ def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--authorize-budget-usd", required=True, type=Decimal)
     parser.add_argument("--new-ledger", required=True, type=Path)
+    parser.add_argument("--authorize-nvidia-calls", type=int, default=0)
     args = parser.parse_args()
-    print(provision(args.new_ledger, args.authorize_budget_usd).installation)
+    print(
+        provision(
+            args.new_ledger, args.authorize_budget_usd, nvidia_calls=args.authorize_nvidia_calls
+        ).installation
+    )
 
 
 if __name__ == "__main__":

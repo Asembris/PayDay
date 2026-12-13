@@ -215,7 +215,7 @@ export interface ModelCall {
   response_id: string;
   latency_ms: number;
   usage: Record<string, number>;
-  cost_usd: DecimalString;
+  cost_usd: DecimalString | null;
 }
 
 export interface Observation {
@@ -316,6 +316,8 @@ export interface InvestigationResult {
   reviews?: Review[];
   verification_evidence?: { id: string; source_ids: string[]; content: string }[];
   latency_ms: number;
+  provider?: "openai" | "nvidia";
+  nvidia_requests?: number;
   openai_cost_usd: DecimalString;
   outstanding_reservation_usd?: DecimalString;
 }

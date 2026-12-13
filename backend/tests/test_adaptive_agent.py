@@ -59,7 +59,11 @@ def test_run_limit_and_uncertain_http_response_never_release_reservation(tmp_pat
         planner = Planner(
             client,
             Settings(
-                openai_api_key="test", openai_model=SOL, openai_verifier_model="gpt-6.2-astra"
+                llm_provider="openai",
+                openai_base_url="https://api.openai.com/v1",
+                openai_api_key="test",
+                openai_model=SOL,
+                openai_verifier_model="gpt-6.2-astra",
             ),
             ledger,
         )
@@ -76,9 +80,9 @@ def test_unrecognized_model_fails_before_network_or_charge(tmp_path):
     ledger = Ledger(tmp_path / "usage.db")
     with httpx.Client(transport=httpx.MockTransport(lambda _: pytest.fail("network"))) as client:
         with pytest.raises(AgentLimitError, match="verified price"):
-            Planner(client, Settings(openai_model="different"), ledger).choose(
-                "r", SOL, ["finish"], "", set(), Decimal(1), 5
-            )
+            Planner(
+                client, Settings(llm_provider="openai", openai_model="different"), ledger
+            ).choose("r", SOL, ["finish"], "", set(), Decimal(1), 5)
     assert ledger.totals() == (0, 0)
 
 

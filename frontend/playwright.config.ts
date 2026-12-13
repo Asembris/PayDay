@@ -8,6 +8,8 @@ const port = Number(process.env.E2E_PORT ?? 8765);
 const external = process.env.E2E_BASE_URL;
 const baseURL = external ?? `http://127.0.0.1:${port}`;
 const offline = {
+  NVIDIA_API_KEY: "",
+  NVIDIA_CALL_LIMIT: "0",
   OPENAI_API_KEY: "",
   COINGECKO_API_KEY: "",
   HELIUS_API_KEY: "",

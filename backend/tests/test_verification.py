@@ -179,11 +179,13 @@ def test_mismatched_policy_or_objective_cannot_be_certified(payment):
 
 @pytest.mark.live
 @pytest.mark.skipif(os.environ.get("PAYDAY_LIVE_TESTS") != "1", reason="live tests are opt-in")
-def test_live_astra_checks_real_bank_receipt(payment):
+def test_live_verifier_checks_real_bank_receipt(payment):
     from uuid import uuid4
 
     run = uuid4().hex
-    ledger = Ledger()
+    from payday.agent.runtime import development_ledger
+
+    ledger = development_ledger()
     with make_client() as client:
         draft, _ = material(payment, audit=False)
         result, _ = verify(
@@ -196,7 +198,10 @@ def test_live_astra_checks_real_bank_receipt(payment):
             0,
         )
     assert not result.rejected and result.call.usage.output_tokens > 0
-    assert ledger.totals(run) == (int(result.call.cost_usd * 10**9), 0)
+    if get_settings().llm_provider == "nvidia":
+        assert result.call.cost_usd is None and ledger.nvidia_count(run) >= 1
+    else:
+        assert ledger.totals(run) == (int(result.call.cost_usd * 10**9), 0)
 
 
 @pytest.mark.parametrize(

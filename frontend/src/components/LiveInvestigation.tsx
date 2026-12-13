@@ -61,7 +61,7 @@ export function LiveInvestigation({ report }: { report: (result: InvestigationRe
         </label>
         <label>Hypothetical recipient <input required pattern="[1-9A-HJ-NP-Za-km-z]{32,44}" value={payee} onChange={e => setPayee(e.target.value)} /></label>
       </>}
-      <button type="submit" disabled={busy}>{busy ? "Reading evidence…" : "Start live run · up to $0.50"}</button>
+      <button type="submit" disabled={busy}>{busy ? "Reading evidence…" : "Start live run · metered"}</button>
     </form>
     <div role="status">{message}</div>
     {events.length > 0 && <ol className="claims" aria-label="Live activity" aria-live="polite">
@@ -70,7 +70,7 @@ export function LiveInvestigation({ report }: { report: (result: InvestigationRe
         {e.observations?.map(o => <p key={o.id}>{o.text}</p>)}
       </li>)}</ol>}
     {result && <><Stamp kind="live" /> {result.request?.payment && <Stamp kind="hypothetical" />} <strong>{result.verification_status} · {result.status}</strong>
-      <p>{result.latency_ms} ms · ${result.openai_cost_usd} model usage</p>
+      <p>{result.latency_ms} ms · {result.provider === "nvidia" ? `${result.nvidia_requests} NVIDIA requests · USD cost unavailable` : `$${result.openai_cost_usd} model usage`}</p>
       {result.outstanding_reservation_usd && /[1-9]/.test(result.outstanding_reservation_usd) && <p>Pending reservation: ${result.outstanding_reservation_usd}</p>}
       {report(result)}</>}
   </details>;

@@ -11,7 +11,6 @@ from uuid import uuid4
 import httpx
 
 from payday.agent import investigation
-from payday.agent.budget import Ledger
 from payday.agent.contracts import (
     Investigation,
     InvestigationReport,
@@ -20,7 +19,7 @@ from payday.agent.contracts import (
 )
 from payday.agent.planner import Planner
 from payday.agent.reporting import material
-from payday.agent.runtime import run_events
+from payday.agent.runtime import development_ledger, run_events
 from payday.agent.tools import Toolkit
 from payday.agent.verification import verify
 from payday.config import REPO_ROOT, get_settings
@@ -47,7 +46,9 @@ def save(name, result):
         result.status,
         result.verification_status,
         len(result.reviews),
-        result.openai_cost_usd,
+        result.openai_cost_usd
+        if result.provider == "openai"
+        else f"{result.nvidia_requests} NVIDIA requests",
         result.blockers,
         flush=True,
     )
@@ -110,7 +111,7 @@ def mutation_round():
             )
         ), exhibits
 
-    ledger = Ledger()
+    ledger = development_ledger()
     with make_client() as client, patch.object(investigation, "material", first_draft):
         model = Planner(client, get_settings(), ledger)
         t = Toolkit(req, Providers(client, get_settings()))
@@ -167,7 +168,7 @@ def adversarial():
                 False,
             ),
         ]
-        ledger = Ledger()
+        ledger = development_ledger()
         model = Planner(client, get_settings(), ledger)
         batch = uuid4().hex
         rows = []

@@ -13,6 +13,9 @@ services:
     ports:
       - "127.0.0.1:8000:8000"
     environment:
+      LLM_PROVIDER: ${LLM_PROVIDER:-openai}
+      NVIDIA_API_KEY: ${NVIDIA_API_KEY:-}
+      NVIDIA_RUN_LIMIT: ${NVIDIA_RUN_LIMIT:-24}
       OPENAI_API_KEY: ${OPENAI_API_KEY:-}
       OPENAI_MODEL: ${OPENAI_MODEL:-}
       OPENAI_VERIFIER_MODEL: ${OPENAI_VERIFIER_MODEL:-}
