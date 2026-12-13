@@ -54,5 +54,5 @@ USER 10001:10001
 VOLUME ["/var/lib/payday"]
 EXPOSE 8000
 HEALTHCHECK --interval=15s --timeout=3s --start-period=10s --retries=3 \
-  CMD ["python", "-c", "import json,sys,urllib.request as u; r=u.urlopen('http://127.0.0.1:8000/api/health',timeout=2); sys.exit(0 if json.load(r).get('status')=='ok' else 1)"]
-CMD ["uvicorn", "payday.main:app", "--host", "0.0.0.0", "--port", "8000", "--no-server-header"]
+  CMD ["python", "-c", "import json,os,sys,urllib.request as u; port=int(os.getenv('PORT') or 8000); r=u.urlopen(f'http://127.0.0.1:{port}/api/health',timeout=2); sys.exit(0 if json.load(r).get('status')=='ok' else 1)"]
+CMD ["sh", "-c", "exec uvicorn payday.main:app --host 0.0.0.0 --port \"${PORT:-8000}\" --no-server-header"]
