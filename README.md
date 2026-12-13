@@ -44,7 +44,7 @@ It reads governance and balances on Solana, prices them with CoinGecko, finds ex
 | **Autonomous recovery** | A 100 USDC objective: the planner's first route was rejected by the draft builder, so it retired it, read new markets, funded through JitoSOL and verified the payment in simulation. 14 decisions, 32.9 s, $0.0416. | Hypothetical · Recorded |
 | **Knowing when to stop** | The same objective under a tighter fee allowance: swap simulated fine, but 759,475 lamports of fee and rent exceeded the 200,000 allowance. Verdict withheld with `fee_budget`. | Hypothetical · Simulated |
 | **Planted lies** | Six reports, each with one falsified claim, all rejected. The honest control was released. | Recorded |
-| **Frozen 40-report panel** | Deterministic plus model review: 10/10 valid released, 30/30 mutated rejected. The model alone caught 19/30, which is why both ship. | Recorded |
+| **Frozen 40-report panel** | Deterministic plus model review: 10/10 valid released, 30/30 mutated rejected. Astra alone caught 19/30, which is why both ship. | Recorded |
 | **Real governance** | Historical replays covered JIP-5, JIP-8 and JIP-20. The agent found that JIP-20's forum mentions JitoSOL while its payload pays native SOL. A separate investigation recorded on December 11, 2026 found 693,249.05 JTO in JIP-41's vault against roughly 742,000 mentioned in the forum. | Historical · Recorded |
 
 Every figure links to a committed artifact in the [evidence ledger](docs/claims.md), and the [offline assurance runner](docs/ci.md#payday-offline-assurance) recomputes the financial and verification claims with the network blocked. The five labels mean different things and Payday never blurs them:
@@ -90,7 +90,7 @@ About five minutes, entirely on recorded evidence. No account or key needed.
 6. **Markets.** What CoinGecko contributes to every decision, per asset.
 7. **Reproduce the numbers** (needs [uv](https://docs.astral.sh/uv/)): `cd backend && uv sync && uv run python scripts/offline_assurance.py` prints 10/10 checks with outbound network blocked.
 
-On a deployment with judge access enabled, **Investigations → Open the live investigation desk** runs a fresh investigation, capped at $0.50 and 180 seconds ([how access works](docs/backend-hardening.md#judge-access-in-the-product-ui)).
+On a deployment with judge access enabled, **Investigations → Open the live investigation desk** runs a fresh investigation for up to 180 seconds, capped at $0.50 for OpenAI or a separate request allowance for NVIDIA ([how access works](docs/backend-hardening.md#judge-access-in-the-product-ui)).
 
 ## How it works
 
@@ -118,6 +118,8 @@ flowchart TD
     BUILD -->|"quotes, swap instructions"| JUP
     BUILD -->|"simulateTransaction, sigVerify false"| RPC
 ```
+
+The diagrams show the default OpenAI configuration. The [experimental NVIDIA provider](docs/nvidia.md) pairs Nemotron Lightning with a separate Ultra reviewer.
 
 The models choose **what to look at next**. They never supply an amount, an address, an instruction or a verdict. Those come from typed, deterministic tools, and the final classification is computed from tool results ([adaptive agent](docs/adaptive-agent.md)).
 
@@ -237,8 +239,10 @@ Live reads and new investigations need provider keys on the server. Copy [`.env.
 | --- | --- |
 | `COINGECKO_API_KEY` | CoinGecko Pro market reads |
 | `HELIUS_API_KEY` | Solana mainnet RPC and simulation |
-| `OPENAI_API_KEY`, `OPENAI_MODEL`, `OPENAI_VERIFIER_MODEL` | The planner and the independent reviewer |
-| `PAYDAY_DEPLOYMENT_*`, `PAYDAY_JUDGE_INVITATION` | Authorized live runs on a deployment, under a lifetime budget of at most $5 ([setup](docs/backend-hardening.md#deployment-spending--pass-for-a-shared-durable-volume)) |
+| `LLM_PROVIDER` | Server-side choice of `openai` (default) or `nvidia`. No automatic fallback. |
+| `OPENAI_API_KEY`, `OPENAI_MODEL`, `OPENAI_VERIFIER_MODEL` | OpenAI planner and independent reviewer |
+| `NVIDIA_API_KEY`, `NVIDIA_CALL_LIMIT`, `NVIDIA_RUN_LIMIT` | NVIDIA key, cumulative development attempts (default 0) and per-run attempts (default 24). [Setup, benchmarks and limitations](docs/nvidia.md) |
+| `PAYDAY_DEPLOYMENT_*`, `PAYDAY_JUDGE_INVITATION` | Authorized live runs on a deployment, under a separately provisioned lifetime allowance (up to $5 for OpenAI, request count for NVIDIA) ([setup](docs/backend-hardening.md#deployment-spending--pass-for-a-shared-durable-volume)) |
 
 Jupiter needs no key. Keys are read only by the backend and never reach the browser. Live runs spend real money, bounded per run and by a cumulative ledger, and fresh market data can produce a different verdict from the recordings.
 
@@ -253,7 +257,7 @@ uv run python -m payday.simulation_demo --capture
 ```sh
 cd backend
 uv run python scripts/offline_assurance.py     # 10 claims recomputed, network blocked
-uv run pytest -m "not live"                    # 220 tests, recorded responses only
+uv run pytest -m "not live"                    # recorded responses and offline checks
 uv run python scripts/summarize_panel.py       # the 40-report panel counts
 uv run python scripts/multiswap_demo.py        # replay the atomic settlement receipt
 ```
@@ -264,8 +268,8 @@ One workflow, eleven parallel jobs, one release gate. It needs no secrets and ne
 
 | Area | Gate | Measured locally |
 | --- | --- | --- |
-| Backend | Ruff, strict mypy, offline pytest | 220 passed; 85.9% lines, 69.7% branches (reported, not gated) |
-| Frontend | TypeScript, Vitest, build, bundle budget | 27 passed; 243.7 kB gzip JS |
+| Backend | Ruff, strict mypy, offline pytest | 240 passed · 86.0% lines, 69.8% branches (reported) |
+| Frontend | TypeScript, Vitest, build, bundle budget | 27 passed; 243.8 kB gzip JS |
 | End to end | Playwright with axe WCAG 2.1 AA, no third-party requests | 22 passed (desktop and mobile) |
 | Lighthouse | Accessibility ≥ 95, best practices and SEO ≥ 90 | Accessibility 100 on three pages |
 | Assurance | Published claims recompute from committed evidence | 10/10 |
@@ -278,7 +282,7 @@ Payday's claims are only as wide as its evidence, so here is where they stop.
 
 - **Scope.** Governance decoding supports the Jito DAO's SPL Governance deployment, and markets support six assets. A real Pyth reserve mandate was investigated; the agent escalated and planning stayed blocked because PYTH and its governance program are outside that scope ([details](docs/backend-hardening.md#documented-governance-obligation--partial)).
 - **No real payment was made.** Every payment Payday prepared is hypothetical. Simulation shows a message's effect at one slot; it is not execution and carries no governance approval.
-- **Evaluation is finite.** The 40-report panel uses canonical report wording, so it does not measure open-ended paraphrase or population error rates. The model reviewer alone missed 11 of 30 mutations, and one clean report was initially rejected before a rebuild passed.
+- **Evaluation is finite.** The 40-report panel uses canonical report wording, so it does not measure open-ended paraphrase or population error rates. The recorded OpenAI reviewer alone missed 11 of 30 mutations, and one clean report was initially rejected before a rebuild passed.
 - **Historical snapshots are often partial.** Partial inventories can prove a payment is covered but cannot prove a treasury is insolvent. JIP-5 stays undetermined because its partial snapshot cannot establish the fee allowance.
 - **Providers are trusted for what they return.** The verifier audits captured provider data; it cannot detect a compromised upstream.
 - **Deployment model.** Live runs assume one trusted backend and a single durable SQLite volume. The container image carries Debian CVEs with no upstream fix yet; the gate fails only on fixable ones ([details](docs/ci.md#known-limitations)).
